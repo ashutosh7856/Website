@@ -35,6 +35,7 @@ const TOOL_LINKS: { name: string; to: string }[] = [
   { name: "MHT-CET College Predictor", to: "/mhtcet-college-predictor" },
   { name: "MHT-CET Option Form Filling", to: "/mhtcet-option-form-filling" },
   { name: "CAT College Predictor", to: "/cat-college-predictor" },
+  { name: "CAT 2026 Answer Key", to: "/cat-2026-answer-key" },
   { name: "CAT Score Calculator", to: "/cat-score-calculator" },
   { name: "Free CAT Mock Tests", to: "/free-cat-mock-test" },
   { name: "Compare MBA Colleges", to: "/mba-colleges/compare" },

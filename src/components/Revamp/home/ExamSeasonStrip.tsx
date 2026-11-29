@@ -33,11 +33,12 @@ function catStrip(now: Date): StripContent | null {
   const d = daysUntil(CAT_ISO, now);
   if (d > 1) return { ...BEFORE, badge: `${d} days to go` };
   if (d === 1) return { text: `${NEXT_EXAM.mba.name} is tomorrow. You've got this.`, badge: "Tomorrow", links: [CHECKLIST] };
-  if (d === 0) return { text: `All the best for ${NEXT_EXAM.mba.name} today!`, badge: "Today", links: [CHECKLIST] };
+  if (d === 0) return { text: `All the best for ${NEXT_EXAM.mba.name} today!`, badge: "Today", links: [CHECKLIST, { label: "CAT 2026 answer key", to: "/cat-2026-answer-key" }] };
   if (d >= -60) {
     return {
       text: "CAT done? Work out your score from your response sheet",
       links: [
+        { label: "CAT 2026 answer key", to: "/cat-2026-answer-key" },
         { label: "CAT score calculator", to: "/cat-score-calculator" },
         { label: "Which IIMs can I get?", to: "/cat-college-predictor" },
       ],

@@ -34,6 +34,7 @@ const STREAMS: { label: string; hint: string; to: string; icon: LucideIcon; tint
 ];
 
 const POPULAR = [
+  { label: "CAT 2026 answer key", to: "/cat-2026-answer-key" },
   { label: "CAT college predictor", to: "/cat-college-predictor" },
   { label: "Free CAT mocks", to: "/free-cat-mock-test" },
   { label: "CAT past papers", to: "/cat-previous-year-papers" },

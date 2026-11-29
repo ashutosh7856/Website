@@ -72,6 +72,8 @@ export function Hero({
   officialData = true,
   lead = true,
   leadExam = "CAT",
+  leadHeading = "Get a free MBA counselling call",
+  leadSubheading = "Tell us where you stand and an MBA counsellor will call you back. Free, no login needed.",
   children,
 }: {
   crumbs: Crumb[];
@@ -91,6 +93,9 @@ export function Hero({
   lead?: boolean;
   /** Exam sent with the lead, e.g. "XAT" on the XAT page. */
   leadExam?: string;
+  /** Heading and line on the top callback form, when the page has a sharper offer than a general call. */
+  leadHeading?: string;
+  leadSubheading?: string;
   children?: ReactNode;
 }) {
   const formId = `mba-top-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
@@ -116,8 +121,8 @@ export function Hero({
                 course="MBA"
                 exam={leadExam}
                 formId={formId}
-                heading="Get a free MBA counselling call"
-                subheading="Tell us where you stand and an MBA counsellor will call you back. Free, no login needed."
+                heading={leadHeading}
+                subheading={leadSubheading}
               />
             </aside>
           )}
@@ -322,6 +327,7 @@ export function StartCatPrepButton({
 }
 
 const RELATED = [
+  { to: MBA_PATHS.answerKey, label: "CAT 2026 answer key", detail: "Memory-based questions, solutions, analysis" },
   { to: MBA_HUB_PATH, label: "MBA Admission Guide 2027", detail: "Exams, colleges, fees and the process" },
   { to: CAT_PATTERN_PATH, label: "CAT 2026 exam pattern", detail: "Sections, timing, marking, dates" },
   { to: SCORE_CALCULATOR_PATH, label: "CAT score calculator", detail: "Your raw score, official marking" },
@@ -525,6 +531,7 @@ export function HowToSteps({ title, steps }: { title: string; steps: HowToStep[]
 
 /** Every free MBA / CAT tool, for cross-linking between tools and from guides. */
 const TOOLS: LinkItem[] = [
+  { to: MBA_PATHS.answerKey, label: "CAT 2026 answer key", detail: "Memory-based questions with solutions, slot-wise analysis" },
   { to: MBA_PATHS.predictor, label: "CAT college predictor", detail: "Your percentile against every IIM's published minimums" },
   { to: MBA_PATHS.scoreCalculator, label: "CAT score calculator", detail: "Raw score by section with the official marking" },
   { to: MBA_PATHS.iimCutoffs, label: "IIM cut-offs", detail: "Official minimum percentiles by category" },
