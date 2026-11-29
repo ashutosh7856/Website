@@ -327,6 +327,7 @@ export function StartCatPrepButton({
 }
 
 const RELATED = [
+  { to: MBA_PATHS.percentilePredictor, label: "CAT percentile predictor", detail: "Estimate your CAT 2026 percentile" },
   { to: MBA_PATHS.answerKey, label: "CAT 2026 answer key", detail: "Memory-based questions, solutions, analysis" },
   { to: MBA_HUB_PATH, label: "MBA Admission Guide 2027", detail: "Exams, colleges, fees and the process" },
   { to: CAT_PATTERN_PATH, label: "CAT 2026 exam pattern", detail: "Sections, timing, marking, dates" },
@@ -531,6 +532,7 @@ export function HowToSteps({ title, steps }: { title: string; steps: HowToStep[]
 
 /** Every free MBA / CAT tool, for cross-linking between tools and from guides. */
 const TOOLS: LinkItem[] = [
+  { to: MBA_PATHS.percentilePredictor, label: "CAT percentile predictor", detail: "Your expected score to an estimated percentile range" },
   { to: MBA_PATHS.answerKey, label: "CAT 2026 answer key", detail: "Memory-based questions with solutions, slot-wise analysis" },
   { to: MBA_PATHS.predictor, label: "CAT college predictor", detail: "Your percentile against every IIM's published minimums" },
   { to: MBA_PATHS.scoreCalculator, label: "CAT score calculator", detail: "Raw score by section with the official marking" },

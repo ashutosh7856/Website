@@ -504,6 +504,7 @@ export function routeToPriority(route) {
     route === "/cat-college-predictor" ||
     route === "/cat-score-calculator" ||
     route === "/cat-2026-answer-key" ||
+    route === "/cat-percentile-predictor" ||
     route === "/free-cat-mock-test" ||
     route === "/cat-previous-year-papers" ||
     route === "/mba-colleges" ||

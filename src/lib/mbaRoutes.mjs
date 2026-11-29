@@ -27,6 +27,7 @@ export const MBA_PATHS = Object.freeze({
   scoreCalculator: "/cat-score-calculator",
   freeMocks: "/free-cat-mock-test",
   answerKey: "/cat-2026-answer-key",
+  percentilePredictor: "/cat-percentile-predictor",
   pyqPapers: "/cat-previous-year-papers",
   compare: "/mba-colleges/compare",
   roiCalculator: "/mba-fees-roi-calculator",
@@ -458,6 +459,7 @@ export function mbaPublishedRoutes(snapshot) {
     ...(snapshot.catExam ? [MBA_PATHS.scoreCalculator, MBA_PATHS.freeMocks] : []),
     // Memory-based questions and our solutions (src/content/cat2026AnswerKey.ts); no data dependency.
     MBA_PATHS.answerKey,
+    MBA_PATHS.percentilePredictor,
     // Lists the actual CAT papers in content/ (identity and pattern only, never questions).
     ...((snapshot.pyqPapers ?? []).length > 0 ? [MBA_PATHS.pyqPapers] : []),
     // The ROI calculator prefills from official fees and medians.

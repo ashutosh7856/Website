@@ -110,6 +110,7 @@ const CatEligibilityToolPage = lazy(() => import('@/pages/mba-public/CatEligibil
 const CatScoreCalculatorPage = lazy(() => import('@/pages/mba-public/CatScoreCalculator'));
 const FreeCatMockTestPage = lazy(() => import('@/pages/mba-public/FreeCatMockTest'));
 const Cat2026AnswerKeyPage = lazy(() => import('@/pages/mba-public/Cat2026AnswerKey'));
+const CatPercentilePredictorPage = lazy(() => import('@/pages/mba-public/CatPercentilePredictor'));
 const CatPreviousYearPapersPage = lazy(() => import('@/pages/mba-public/CatPreviousYearPapers'));
 const IimCutoffsPage = lazy(() => import('@/pages/mba-public/IimCutoffs'));
 const MbaCollegeSlugPage = lazy(() => import('@/pages/mba-public/MbaCollegeSlug'));
@@ -330,6 +331,7 @@ export default function AppRoutes() {
                         <Route path='/cat-score-calculator' element={<CatScoreCalculatorPage />} />
                         <Route path='/free-cat-mock-test' element={<FreeCatMockTestPage />} />
                         <Route path='/cat-2026-answer-key' element={<Cat2026AnswerKeyPage />} />
+                        <Route path='/cat-percentile-predictor' element={<CatPercentilePredictorPage />} />
                         <Route path='/cat-previous-year-papers' element={<CatPreviousYearPapersPage />} />
                         <Route path='/mba-colleges' element={<MbaCollegesHubPage />} />
                         <Route path='/mba-colleges/iim-cutoffs' element={<IimCutoffsPage />} />

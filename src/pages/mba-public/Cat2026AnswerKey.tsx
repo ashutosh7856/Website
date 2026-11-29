@@ -183,6 +183,14 @@ export default function Cat2026AnswerKey() {
               See the answers
             </a>
             <Link
+              to={MBA_PATHS.percentilePredictor}
+              onClick={() => trackEvent("cat_answer_key_click", { cta: "percentile_predictor_hero" })}
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
+            >
+              <Target className="h-4 w-4" aria-hidden />
+              Predict your percentile
+            </Link>
+            <Link
               to={SCORE_CALCULATOR_PATH}
               onClick={() => trackEvent("cat_answer_key_click", { cta: "score_calculator_hero" })}
               className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
@@ -330,6 +338,20 @@ export default function Cat2026AnswerKey() {
                       Work out your raw score with the{" "}
                       <Link to={SCORE_CALCULATOR_PATH} className="font-medium text-[#2F43F2] underline">
                         CAT score calculator
+                      </Link>
+                      .
+                    </span>
+                  </li>
+                  <li className="flex gap-2">
+                    <Target className="mt-1.5 h-4 w-4 shrink-0 text-[#2F43F2]" aria-hidden />
+                    <span>
+                      Turn your score into an estimated percentile with the{" "}
+                      <Link
+                        to={MBA_PATHS.percentilePredictor}
+                        onClick={() => trackEvent("cat_answer_key_click", { cta: "percentile_predictor" })}
+                        className="font-medium text-[#2F43F2] underline"
+                      >
+                        CAT percentile predictor
                       </Link>
                       .
                     </span>
