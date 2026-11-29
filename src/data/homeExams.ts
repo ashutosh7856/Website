@@ -306,3 +306,9 @@ export function whatsappHref(exam?: ExamKey): string {
   const text = `Hi ProCounsel,${about} I'd like some help with my admission.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
+
+/** Chat link with a page-specific first message, or the channel when no number is configured. */
+export function whatsappMessageHref(text: string): string {
+  if (!WHATSAPP_CHAT_ENABLED) return WHATSAPP_CHANNEL;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}

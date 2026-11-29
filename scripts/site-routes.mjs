@@ -503,6 +503,7 @@ export function routeToPriority(route) {
     route === "/mba-admission-2027" ||
     route === "/cat-college-predictor" ||
     route === "/cat-score-calculator" ||
+    route === "/cat-2026-answer-key" ||
     route === "/free-cat-mock-test" ||
     route === "/cat-previous-year-papers" ||
     route === "/mba-colleges" ||
