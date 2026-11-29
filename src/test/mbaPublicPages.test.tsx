@@ -11,6 +11,7 @@ import CatEligibilityTool from "@/pages/mba-public/CatEligibilityTool";
 import CatScoreCalculator from "@/pages/mba-public/CatScoreCalculator";
 import FreeCatMockTest from "@/pages/mba-public/FreeCatMockTest";
 import Cat2026AnswerKey from "@/pages/mba-public/Cat2026AnswerKey";
+import CatPercentilePredictor from "@/pages/mba-public/CatPercentilePredictor";
 import CatPreviousYearPapers from "@/pages/mba-public/CatPreviousYearPapers";
 import IimCutoffs from "@/pages/mba-public/IimCutoffs";
 import MbaCollegeSlug from "@/pages/mba-public/MbaCollegeSlug";
@@ -65,6 +66,7 @@ function MbaRoutes() {
       <Route path="/cat-score-calculator" element={<CatScoreCalculator />} />
       <Route path="/free-cat-mock-test" element={<FreeCatMockTest />} />
       <Route path="/cat-2026-answer-key" element={<Cat2026AnswerKey />} />
+      <Route path="/cat-percentile-predictor" element={<CatPercentilePredictor />} />
       <Route path="/cat-previous-year-papers" element={<CatPreviousYearPapers />} />
       <Route path="/mba-colleges" element={<MbaCollegesHub />} />
       <Route path="/mba-colleges/iim-cutoffs" element={<IimCutoffs />} />

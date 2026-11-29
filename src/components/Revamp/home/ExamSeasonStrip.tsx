@@ -36,11 +36,11 @@ function catStrip(now: Date): StripContent | null {
   if (d === 0) return { text: `All the best for ${NEXT_EXAM.mba.name} today!`, badge: "Today", links: [CHECKLIST, { label: "CAT 2026 answer key", to: "/cat-2026-answer-key" }] };
   if (d >= -60) {
     return {
-      text: "CAT done? Work out your score from your response sheet",
+      text: "CAT done? Check your answers and estimate your percentile",
       links: [
         { label: "CAT 2026 answer key", to: "/cat-2026-answer-key" },
+        { label: "Percentile predictor", to: "/cat-percentile-predictor" },
         { label: "CAT score calculator", to: "/cat-score-calculator" },
-        { label: "Which IIMs can I get?", to: "/cat-college-predictor" },
       ],
     };
   }

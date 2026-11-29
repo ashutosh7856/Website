@@ -92,6 +92,7 @@ export declare const MBA_PATHS: Readonly<{
   scoreCalculator: string;
   freeMocks: string;
   answerKey: string;
+  percentilePredictor: string;
   pyqPapers: string;
   compare: string;
   roiCalculator: string;
