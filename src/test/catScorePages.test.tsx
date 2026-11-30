@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -71,14 +71,21 @@ describe("/cat-score-calculator", () => {
     expect(post).not.toHaveBeenCalled();
   });
 
-  it("calculates section and total raw scores, then offers WhatsApp share and the counsellor form", async () => {
+  it("locks the score until login, then shows section and total raw scores, WhatsApp share and the counsellor form", async () => {
     const user = userEvent.setup();
     renderAt("/cat-score-calculator", <CatScoreCalculator />);
     await user.type(screen.getByLabelText("VARC MCQ correct"), "12");
     await user.type(screen.getByLabelText("VARC MCQ wrong"), "4");
     await user.type(screen.getByLabelText("VARC TITA correct"), "5");
     await user.type(screen.getByLabelText("QA MCQ correct"), "10");
+    useAuthStore.setState({ isAuthenticated: false });
     await user.click(screen.getByRole("button", { name: "Calculate my score" }));
+
+    // Signed out: the result is behind a free login, and the search is kept for the lead.
+    expect(screen.getByRole("button", { name: "Log in to see my score" })).toBeInTheDocument();
+    expect(screen.queryByRole("table", { name: /raw score by section/i })).not.toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem("pc_predictor_search") || "null")).toMatchObject({ exam: "CAT", tool: "Score Calculator" });
+    act(() => useAuthStore.setState({ isAuthenticated: true }));
 
     const table = screen.getByRole("table", { name: /raw score by section/i });
     const row = (id: string) => within(table).getByText(id).closest("tr")!;
@@ -92,6 +99,7 @@ describe("/cat-score-calculator", () => {
     expect(decodeURIComponent(share.getAttribute("href")!)).toContain("raw score: 77");
     expect(screen.getByText("Get your score reviewed and a college plan from an MBA counsellor")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "CAT college predictor" })[0]).toHaveAttribute("href", "/cat-college-predictor");
+    useAuthStore.setState({ isAuthenticated: false });
   });
 
   it("blocks more answers than a section can have (30 while 2026 counts are unannounced)", async () => {

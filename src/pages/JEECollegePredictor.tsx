@@ -1,4 +1,5 @@
 import { ADMISSION_YEAR } from "../lib/admissionYear";
+import LoginGate from "@/components/leads/LoginGate";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -480,6 +481,7 @@ export default function JEECollegePredictor() {
 
             {/* Right Column - Results */}
             <section className="lg:col-span-8 space-y-6 relative">
+              <LoginGate tool="jee_college_predictor">
               <div className="space-y-6">
               {/* Dashboard Header */}
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -764,6 +766,7 @@ export default function JEECollegePredictor() {
                 </div>
               )}
               </div>
+              </LoginGate>
 
               {prediction && search && (
                 <PredictorLeadPrompt

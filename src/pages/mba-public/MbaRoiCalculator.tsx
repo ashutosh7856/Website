@@ -3,6 +3,8 @@ import { Link, Navigate } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
+import LoginGate from "@/components/leads/LoginGate";
+import { useSignedIn } from "@/lib/loginGate";
 import { trackEvent } from "@/lib/analytics";
 import { SrcLink } from "@/components/mba-public/CollegeTable";
 import {
@@ -109,7 +111,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Do you store what I enter?",
-    a: "No. The calculation runs in your browser and nothing you type into the calculator is sent anywhere. Sharing your phone number in the callback form is optional.",
+    a: "No. The calculation runs in your browser and the figures you type are not sent anywhere. To see the result you log in free with your mobile number (a one-time code).",
   },
 ];
 
@@ -256,6 +258,7 @@ function ResultTable({ r }: { r: RoiResult }) {
 }
 
 function Calculator() {
+  const signedIn = useSignedIn();
   const [draft, setDraft] = useState<RoiDraft>(EMPTY);
   const [errors, setErrors] = useState<RoiErrors>({});
   const [choiceKey, setChoiceKey] = useState("");
@@ -304,6 +307,13 @@ function Calculator() {
       </Card>
       {result && (
         <div ref={resultRef} className="scroll-mt-24 space-y-8">
+          <LoginGate
+            tool="mba_roi_calculator"
+            search={{ exam: "CAT", tool: "MBA Fees and ROI Calculator", summary: roiShareSummary(result, label) }}
+            title="Your EMI and payback are ready"
+            message="Log in free with your mobile number to see your EMI, total cost and payback period. It takes 20 seconds and your result opens right here."
+            button="Log in to see my result"
+          >
           <Section title="Your result, from your inputs">
             <ResultTable r={result} />
             <p className="mt-3 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[13.5px] leading-6 text-amber-900">
@@ -322,14 +332,17 @@ function Calculator() {
               Share on WhatsApp
             </a>
           </Section>
-          <QuickLeadForm
-            intent="MBA fees and ROI calculator result"
-            course="MBA"
-            exam="CAT"
-            formId="mba_roi_calculator_result"
-            heading="Want help weighing the cost of an MBA?"
-            subheading="A ProCounsel MBA counsellor can go through fees, scholarships and loan options for the colleges you are considering. Free call, no login needed."
-          />
+          </LoginGate>
+          {signedIn && (
+            <QuickLeadForm
+              intent="MBA fees and ROI calculator result"
+              course="MBA"
+              exam="CAT"
+              formId="mba_roi_calculator_result"
+              heading="Want help weighing the cost of an MBA?"
+              subheading="A ProCounsel MBA counsellor can go through fees, scholarships and loan options for the colleges you are considering. Free call."
+            />
+          )}
         </div>
       )}
     </>
@@ -366,7 +379,7 @@ function Page() {
         <Hero
           lead={false}
           crumbs={CRUMBS}
-          eyebrow="Free tool · no login"
+          eyebrow="Free tool"
           title="MBA Fees and ROI Calculator: EMI, Total Cost and Payback"
           answer={
             <p>

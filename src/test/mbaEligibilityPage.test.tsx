@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { useAuthStore } from "@/store/AuthStore";
 import userEvent from "@testing-library/user-event";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
@@ -130,7 +131,12 @@ describe("CAT percentile eligibility tool — checking", () => {
     expect(await screen.findByText("API limitations text")).toBeInTheDocument();
     expect(screen.getByText("API methodology text")).toBeInTheDocument();
     expect(screen.getByText(/Not checked \(add your percentile\): VARC, DILR, QA/)).toBeInTheDocument();
+    // Signed out: the IIM list sits behind a free login; signing in opens it and the result callback form.
+    expect(screen.getByRole("button", { name: "Log in to see my IIM list" })).toBeInTheDocument();
+    expect(screen.queryByText("Want help deciding where to apply?")).not.toBeInTheDocument();
+    act(() => useAuthStore.setState({ isAuthenticated: true }));
     expect(screen.getByText("Want help deciding where to apply?")).toBeInTheDocument();
+    useAuthStore.setState({ isAuthenticated: false });
     expect(JSON.parse(localStorage.getItem("pc:mbaEligibilityInput") || "null")).toMatchObject({ overall: 96 });
   });
 });

@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { BellRing, Calculator, CheckCircle2, MessageCircle, Target } from "lucide-react";
+import { BellRing, Calculator, CheckCircle2, Lock, MessageCircle, Target } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
+import { useOpenLogin, useSignedIn } from "@/lib/loginGate";
 import { trackEvent } from "@/lib/analytics";
 import {
   Card,
@@ -79,7 +80,16 @@ const FAQS: Faq[] = [
   },
 ];
 
+/**
+ * Answers open to everyone (and in the prerendered page) as a sample; the rest
+ * need a free login, which makes every reader who wants the full key a lead.
+ */
+const FREE_ANSWERS = new Set(["s1-va-01", "s1-qa-01", "s1-qa-02"]);
+
 function QuestionCard({ q, n }: { q: KeyQuestion; n: number }) {
+  const signedIn = useSignedIn();
+  const openLogin = useOpenLogin("cat_answer_key");
+  const locked = !signedIn && !FREE_ANSWERS.has(q.id);
   return (
     <li id={q.id} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-2 text-[12px]">
@@ -98,14 +108,29 @@ function QuestionCard({ q, n }: { q: KeyQuestion; n: number }) {
           ))}
         </ul>
       )}
-      <p className="mt-3 inline-flex items-start gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-[14px] font-semibold text-emerald-800">
-        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-        <span>Answer: {q.answer}</span>
-      </p>
-      <details className="group mt-2">
-        <summary className="cursor-pointer text-[13px] font-medium text-[#2F43F2] hover:underline">Show solution</summary>
-        <p className="mt-2 text-[13.5px] leading-6 text-slate-700">{q.solution}</p>
-      </details>
+      {locked ? (
+        <button
+          type="button"
+          onClick={() =>
+            openLogin({ exam: "CAT", tool: "2026 Answer Key", summary: `opened ${q.section} ${q.topic} (${q.id})` })
+          }
+          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-[#2F43F2]/30 bg-[#F5F7FF] px-3 py-2 text-[13.5px] font-semibold text-[#2F43F2] hover:bg-[#2F43F2]/10"
+        >
+          <Lock className="h-4 w-4 shrink-0" aria-hidden />
+          Log in free to see the answer and solution
+        </button>
+      ) : (
+        <>
+          <p className="mt-3 inline-flex items-start gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-[14px] font-semibold text-emerald-800">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            <span>Answer: {q.answer}</span>
+          </p>
+          <details className="group mt-2">
+            <summary className="cursor-pointer text-[13px] font-medium text-[#2F43F2] hover:underline">Show solution</summary>
+            <p className="mt-2 text-[13.5px] leading-6 text-slate-700">{q.solution}</p>
+          </details>
+        </>
+      )}
     </li>
   );
 }
@@ -237,7 +262,7 @@ export default function Cat2026AnswerKey() {
             title="CAT 2026 Slot 1 answer key with solutions"
             lead={
               <p>
-                Questions as candidates recalled them, with our answers. Tap &ldquo;Show solution&rdquo; for the working.
+                Questions as candidates recalled them, with our answers. The first few answers are open; log in free with your mobile number to see every answer and solution.
                 Candidates&rsquo; Slot 2 recollections largely repeat this list; the extra Slot 2 question is further down.
               </p>
             }

@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { MessageCircle, TrendingUp } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
+import LoginGate from "@/components/leads/LoginGate";
+import { useSignedIn } from "@/lib/loginGate";
 import { trackEvent } from "@/lib/analytics";
 import {
   Card,
@@ -90,8 +92,8 @@ const FAQS: Faq[] = [
     a: "The CAT 2026 bulletin says the result is likely by the first week of January 2027. The official percentile on your scorecard replaces any estimate.",
   },
   {
-    q: "Do you store the scores I enter?",
-    a: "No. The estimate runs in your browser. Sharing your phone number for a counsellor call is optional.",
+    q: "Do I need to log in, and do you store my scores?",
+    a: "Yes, a free login with your mobile number (a one-time code) shows the estimate, and lets an MBA counsellor follow up if you want help with colleges. The scores themselves are not stored: the estimate is worked out in your browser.",
   },
 ];
 
@@ -119,6 +121,7 @@ function collegesPageFor(r: PercentileRange): { to: string; band: number } | nul
 
 export default function CatPercentilePredictor() {
   const uid = useId();
+  const signedIn = useSignedIn();
   const [drafts, setDrafts] = useState<Drafts>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<PredictorSection, string>>>({});
   const [result, setResult] = useState<Result | null>(null);
@@ -178,7 +181,7 @@ export default function CatPercentilePredictor() {
           lead={false}
           officialData={false}
           crumbs={CRUMBS}
-          eyebrow="Free tool · estimate · no login"
+          eyebrow="Free tool · estimate"
           title="CAT 2026 Percentile Predictor: Estimate Your Percentile"
           answer={
             <p>
@@ -252,6 +255,17 @@ export default function CatPercentilePredictor() {
 
           {result && (
             <div ref={resultRef} className="scroll-mt-24 space-y-6">
+              <LoginGate
+                tool="cat_percentile_predictor"
+                search={{
+                  exam: "CAT",
+                  tool: "Percentile Predictor",
+                  summary: `score ${result.total} (VARC ${result.scores.VARC}, DILR ${result.scores.DILR}, QA ${result.scores.QA}), est. ${rangeText} percentile`,
+                }}
+                title="Your percentile estimate is ready"
+                message="Log in free with your mobile number to see your overall and sectional percentile. It takes 20 seconds and your result opens right here."
+                button="Log in to see my percentile"
+              >
               <Section id="result" title="Your estimated CAT 2026 percentile">
                 <div className="rounded-2xl border border-[#2F43F2]/25 bg-[#F5F7FF] p-5">
                   <p className="text-[13px] font-medium text-slate-600">
@@ -302,14 +316,17 @@ export default function CatPercentilePredictor() {
                   </a>
                 </div>
               </Section>
-              <QuickLeadForm
-                intent={`CAT percentile predictor: score ${result.total} (VARC ${result.scores.VARC}, DILR ${result.scores.DILR}, QA ${result.scores.QA}), est. ${rangeText}`}
-                course="MBA"
-                exam="CAT"
-                formId="cat_percentile_predictor_result"
-                heading={`Get your IIM call list for ${rangeText} percentile`}
-                subheading="An MBA counsellor will call you with the IIMs and top B-schools likely to shortlist you at this percentile, given your academics and work experience, and how to prepare for WAT-PI. Free, no login needed."
-              />
+              </LoginGate>
+              {signedIn && (
+                <QuickLeadForm
+                  intent={`CAT percentile predictor: score ${result.total} (VARC ${result.scores.VARC}, DILR ${result.scores.DILR}, QA ${result.scores.QA}), est. ${rangeText}`}
+                  course="MBA"
+                  exam="CAT"
+                  formId="cat_percentile_predictor_result"
+                  heading={`Get your IIM call list for ${rangeText} percentile`}
+                  subheading="An MBA counsellor will call you with the IIMs and top B-schools likely to shortlist you at this percentile, given your academics and work experience, and how to prepare for WAT-PI. Free call."
+                />
+              )}
             </div>
           )}
 

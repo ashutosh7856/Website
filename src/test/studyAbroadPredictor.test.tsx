@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
+import { useAuthStore } from "@/store/AuthStore";
 import userEvent from "@testing-library/user-event";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
@@ -130,7 +131,7 @@ describe("Study Abroad College Predictor", () => {
     expect(screen.getByText("82")).toBeInTheDocument();
   }, 15000);
 
-  it("builds the shortlist without contact details and offers a soft call-back", async () => {
+  it("builds the shortlist without contact details, locks it until login, then offers a soft call-back", async () => {
     const user = userEvent.setup();
     renderPage();
 
@@ -143,6 +144,10 @@ describe("Study Abroad College Predictor", () => {
     await waitFor(() => expect(predictStudyAbroadColleges).toHaveBeenCalledTimes(1));
     expect(createForeignStudent).not.toHaveBeenCalled();
     expect(await screen.findByText("Your six initial matches")).toBeInTheDocument();
+    // No number given on the form: the matches are behind a free login.
+    expect(screen.getByRole("button", { name: "Log in to see my matches" })).toBeInTheDocument();
+    act(() => useAuthStore.setState({ isAuthenticated: true }));
     expect(screen.getByRole("heading", { name: /want a counsellor to review this list/i })).toBeInTheDocument();
+    useAuthStore.setState({ isAuthenticated: false });
   }, 15000);
 });

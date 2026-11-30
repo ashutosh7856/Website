@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
+import LoginGate from "@/components/leads/LoginGate";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -454,6 +455,7 @@ export default function MHTCETCollegePredictor() {
             </aside>
 
             <section className="lg:col-span-8 space-y-6 relative">
+              <LoginGate tool="mhtcet_college_predictor">
               <div className="space-y-6">
                 <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                   <div>
@@ -705,6 +707,7 @@ export default function MHTCETCollegePredictor() {
                   </div>
                 )}
               </div>
+              </LoginGate>
 
               {prediction && search && (
                 <PredictorLeadPrompt
