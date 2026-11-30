@@ -49,5 +49,31 @@ export function onboardingNext(state: unknown): string {
     : "/mba/dashboard";
 }
 
+/** The free predictors outside the MBA section; their results also need a login. */
+const OPEN_TOOL_PATHS = [
+  "/jee-rank-predictor",
+  "/jee-college-predictor",
+  "/mhtcet-college-predictor",
+  "/neet-rank-predictor",
+  "/neet-college-predictor",
+  "/study-abroad/university-predictor",
+];
+
+/**
+ * Site pages an MBA student may stay on instead of being sent into the MBA app
+ * (/mba/…): the public MBA/CAT pages (/cat-…, /free-cat-…, /mba-…) and the free
+ * predictors. Every free tool locks its result behind login, so a student who
+ * signs in from a tool's lock must land back on that page with the result open.
+ */
+export function isMbaStudentOpenPath(pathname: string): boolean {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return (
+    path.startsWith("/mba-") ||
+    path.startsWith("/cat-") ||
+    path.startsWith("/free-cat-") ||
+    OPEN_TOOL_PATHS.includes(path)
+  );
+}
+
 /** Logged-in roles that are students on the main site and can switch their course to MBA themselves. */
 export const canSwitchToMba = (role: string | null | undefined): boolean => role === "student" || role === "user";

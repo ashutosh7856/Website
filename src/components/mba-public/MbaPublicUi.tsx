@@ -289,8 +289,10 @@ export function StartCatPrepButton({
   const [offerSwitch, setOfferSwitch] = useState(false);
   const onClick = () => {
     trackEvent("free_mock_cta_click", { location: pathname, cta: label, logged_in: isAuthenticated });
+    // MBA students can now browse these public pages, so the button always
+    // takes them into the app (the dashboard when no tool is named).
     if (isAuthenticated && isMbaStudentRole(role)) {
-      if (studentTo) navigate(studentTo);
+      navigate(studentTo ?? "/mba/dashboard");
       return;
     }
     if (isAuthenticated) {
@@ -299,8 +301,9 @@ export function StartCatPrepButton({
       return;
     }
     rememberIntendedCourse("MBA");
-    // An MBA login then goes straight to this tool rather than the dashboard.
-    if (studentTo) setReturnToPath(studentTo);
+    // An MBA login then goes straight to this tool (or the dashboard). The
+    // /mba/ target is also what tells RevampLayout to leave this public page.
+    setReturnToPath(studentTo ?? "/mba/dashboard");
     toggleLogin();
   };
   return (

@@ -1,8 +1,13 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Lock } from "lucide-react";
-import { persistPredictorSearch, type PredictorSearch } from "@/lib/predictorIntent";
+import { clearPredictorSearch, getPredictorSearch, persistPredictorSearch, type PredictorSearch } from "@/lib/predictorIntent";
 import { trackEvent } from "@/lib/analytics";
 import { useOpenLogin, useSignedIn } from "@/lib/loginGate";
+import { captureLeadFromUser } from "@/api/leads";
+import { useAuthStore } from "@/store/AuthStore";
+
+/** Roles whose tool use is worth a counsellor's call (not counsellors, ProBuddies or school students). */
+const STUDENT_ROLES = new Set(["student", "user", "mbaStudent"]);
 
 interface LoginGateProps {
   /** Analytics name of the tool, e.g. "cat_percentile_predictor". */
@@ -35,9 +40,30 @@ export default function LoginGate({
   className = "",
   unlocked = false,
 }: LoginGateProps) {
-  const signedIn = useSignedIn() || unlocked;
+  const authed = useSignedIn();
+  const signedIn = authed || unlocked;
   const openLogin = useOpenLogin(tool);
   const shown = useRef(false);
+  const role = useAuthStore((s) => s.role);
+  const userId = useAuthStore((s) => s.userId);
+  const sentFor = useRef<string | null>(null);
+
+  // A signed-in student used a tool: add this search to their lead, so a
+  // counsellor sees a returning student's fresh intent (the backend appends
+  // it to the existing lead, or creates one for accounts that predate lead
+  // capture). Once per search; the stored search is then cleared so it is
+  // never attached to someone else's lead on a shared device.
+  useEffect(() => {
+    if (!authed || !userId || !role || !STUDENT_ROLES.has(role)) return;
+    const s = search ?? getPredictorSearch();
+    if (!s) return;
+    const key = `${s.exam}|${s.tool}|${s.summary}`;
+    if (sentFor.current === key) return;
+    sentFor.current = key;
+    persistPredictorSearch(s);
+    captureLeadFromUser(useAuthStore.getState().user, userId, { update: true });
+    clearPredictorSearch();
+  }, [authed, userId, role, search]);
 
   useEffect(() => {
     if (signedIn || shown.current) return;
@@ -50,7 +76,8 @@ export default function LoginGate({
 
   return (
     <div className={`relative ${className}`}>
-      <div aria-hidden className="pointer-events-none select-none blur-[6px]">
+      {/* inert: the blurred result can't be focused, clicked or shared (e.g. its WhatsApp link). */}
+      <div aria-hidden inert className="pointer-events-none select-none blur-[6px]">
         {children}
       </div>
       <div className="absolute inset-0 z-10 flex items-start justify-center rounded-2xl bg-white/70 px-4 pt-6 sm:pt-10">

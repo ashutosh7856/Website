@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, cleanup } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import RevampLayout from "@/layouts/RevampLayout";
@@ -198,6 +198,9 @@ const renderApp = (at: string) =>
       <Routes>
         <Route element={<RevampLayout />}>
           <Route path="/admissions" element={<div>site content</div>} />
+          <Route path="/cat-percentile-predictor" element={<div>percentile predictor</div>} />
+          <Route path="/mba-colleges/iim-cutoffs" element={<div>iim cutoffs</div>} />
+          <Route path="/jee-rank-predictor" element={<div>jee rank predictor</div>} />
         </Route>
         <Route path="/" element={<div>home</div>} />
         <Route path="/school-student/dashboard" element={<div>school shell</div>} />
@@ -214,6 +217,28 @@ describe("role routing", () => {
     renderApp("/admissions");
     expect(screen.getByText("mba shell")).toBeInTheDocument();
     expect(screen.queryByText("site content")).not.toBeInTheDocument();
+  });
+
+  it("lets an MBA student stay on the public CAT/MBA pages, whose tool results unlock at login", () => {
+    signIn("mbaStudent");
+    renderApp("/cat-percentile-predictor");
+    expect(screen.getByText("percentile predictor")).toBeInTheDocument();
+    expect(screen.queryByText("mba shell")).not.toBeInTheDocument();
+    cleanup();
+    renderApp("/mba-colleges/iim-cutoffs");
+    expect(screen.getByText("iim cutoffs")).toBeInTheDocument();
+    cleanup();
+    // The free predictors outside the MBA section too, so a result unlocked at login stays on screen.
+    renderApp("/jee-rank-predictor/");
+    expect(screen.getByText("jee rank predictor")).toBeInTheDocument();
+  });
+
+  it("still takes an MBA student into the app when a CAT-prep button or the switch dialog set an /mba/ target", () => {
+    signIn("mbaStudent");
+    useAuthStore.setState({ returnToPath: "/mba/dashboard" });
+    renderApp("/cat-percentile-predictor");
+    expect(screen.getByText("mba shell")).toBeInTheDocument();
+    useAuthStore.setState({ returnToPath: null });
   });
 
   it("still sends a school student to their own shell", () => {

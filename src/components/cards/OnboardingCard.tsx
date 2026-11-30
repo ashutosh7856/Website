@@ -465,16 +465,17 @@ const OnboardingCard = ({
       const response = await schoolStudentSignup(payload);
       completeSchoolStudentSignup(payload, response);
 
-      // The only point in the SSC path where school and class exist together,
-      // so the lead is captured here rather than at login. The backend upserts
-      // by phone, so a later login re-sending a thinner version is harmless.
+      // The only point in the SSC path where school and class exist together.
+      // A new number's login has already filed a thinner lead (and marked the
+      // phone as sent on this device), so this is an update: the backend fills
+      // in the SSC course and appends the class and school to the remarks.
       captureSchoolStudentLead({
         phoneNumber: response.userId?.trim() || payload.phoneNumber,
         firstName: payload.firstName,
         lastName: payload.lastName,
         school: payload.school,
         className: payload.className,
-      });
+      }, { update: true });
 
       toast.success("Welcome to ProCounsel!");
       if (onSchoolStudentComplete) {

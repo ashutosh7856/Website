@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+const captureLeadFromUser = vi.hoisted(() => vi.fn());
+vi.mock("@/api/leads", async (original) => ({ ...(await original<typeof import("@/api/leads")>()), captureLeadFromUser }));
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
@@ -23,8 +25,9 @@ function renderPage(node: React.ReactNode) {
 }
 
 afterEach(() => {
-  useAuthStore.setState({ isAuthenticated: false, isLoginToggle: false });
+  useAuthStore.setState({ isAuthenticated: false, isLoginToggle: false, role: null, userId: null, returnToPath: null });
   localStorage.clear();
+  captureLeadFromUser.mockClear();
 });
 
 describe("LoginGate", () => {
@@ -43,6 +46,53 @@ describe("LoginGate", () => {
     act(() => useAuthStore.setState({ isAuthenticated: true, isLoginToggle: false }));
     expect(screen.queryByRole("button", { name: "Log in to see it" })).not.toBeInTheDocument();
     expect(screen.getByText("secret result").closest("[aria-hidden]")).toBeNull();
+  });
+
+  it("opening login from a lock clears leftovers that would send the student elsewhere or skip onboarding", () => {
+    useAuthStore.setState({ returnToPath: "/mba/mocks", isCounselorSignupFlow: true, skipOnboardingForPromo: true, isLoginToggle: false });
+    render(
+      <LoginGate tool="test_tool" button="Log in to see it">
+        <p>r</p>
+      </LoginGate>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Log in to see it" }));
+    const s = useAuthStore.getState();
+    expect(s.returnToPath).toBeNull();
+    expect(s.isCounselorSignupFlow).toBe(false);
+    expect(s.skipOnboardingForPromo).toBe(false);
+    expect(s.isLoginToggle).toBe(true);
+  });
+
+  it("a signed-in student's tool use updates their lead once, and the stored search is then forgotten", () => {
+    useAuthStore.setState({ isAuthenticated: true, role: "mbaStudent" as never, userId: "9876543210" });
+    const search = { exam: "CAT", tool: "Percentile Predictor", summary: "score 90" };
+    const { rerender } = render(
+      <LoginGate tool="t" search={search}>
+        <p>result</p>
+      </LoginGate>,
+    );
+    expect(screen.queryByRole("button", { name: /log in/i })).not.toBeInTheDocument();
+    expect(captureLeadFromUser).toHaveBeenCalledTimes(1);
+    const [, phone, opts] = captureLeadFromUser.mock.calls[0] as unknown[];
+    expect(phone).toBe("9876543210");
+    expect(opts).toEqual({ update: true });
+    expect(localStorage.getItem("pc_predictor_search")).toBeNull();
+    rerender(
+      <LoginGate tool="t" search={search}>
+        <p>result</p>
+      </LoginGate>,
+    );
+    expect(captureLeadFromUser).toHaveBeenCalledTimes(1);
+  });
+
+  it("a counsellor using a tool is not filed as a student lead", () => {
+    useAuthStore.setState({ isAuthenticated: true, role: "counselor" as never, userId: "9876543210" });
+    render(
+      <LoginGate tool="t" search={{ exam: "CAT", tool: "x", summary: "y" }}>
+        <p>result</p>
+      </LoginGate>,
+    );
+    expect(captureLeadFromUser).not.toHaveBeenCalled();
   });
 
   it("an `unlocked` gate shows the result without login", () => {

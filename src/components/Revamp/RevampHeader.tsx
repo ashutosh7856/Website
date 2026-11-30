@@ -271,6 +271,9 @@ export default function RevampHeader() {
             navigate("/counsellor-dashboard");
         } else if (role === "proBuddy") {
             navigate("/pro-buddies/dashboard");
+        } else if (role === "mbaStudent") {
+            // MBA students can now browse the public CAT pages; their home is the MBA app.
+            navigate("/mba/dashboard");
         } else {
             if (isMobile) {
                 navigate("/dashboard-student");
