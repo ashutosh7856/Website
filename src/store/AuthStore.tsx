@@ -10,7 +10,7 @@ import type { CounselorProfileData } from "@/types/counselorProfile";
 import type { Transaction as UserTransaction } from "@/types/user";
 import { setToken, clearToken, cacheTokenInMemory, getToken } from '@/lib/tokenManager';
 import { captureLeadFromUser, captureSchoolStudentLead } from "@/api/leads";
-import { getPredictorSearch } from "@/lib/predictorIntent";
+import { clearPredictorSearch, getPredictorSearch } from "@/lib/predictorIntent";
 
 const mapCounselorToUser = (counselorData: CounselorProfileData): User => {
   return {
@@ -683,6 +683,9 @@ export const useAuthStore = create<AuthState>()(
           // search) is sent even if this device filed their lead before: the
           // backend adds the new search to the existing lead's remarks.
           captureLeadFromUser(get().user, phone, getPredictorSearch() ? { update: true } : undefined);
+          // The search is on this lead now (the payload was built above); forget
+          // it so it can't land on another person's lead on a shared device.
+          clearPredictorSearch();
         }
 
         const { pendingAction } = get();
@@ -700,6 +703,7 @@ export const useAuthStore = create<AuthState>()(
 
       logout: () => {
         clearToken();
+        clearPredictorSearch();
         set({
           user: null,
           userId: null,

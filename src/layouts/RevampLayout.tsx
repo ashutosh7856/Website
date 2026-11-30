@@ -4,6 +4,7 @@ import SeoFooterLinks from "@/components/layout/SeoFooterLinks";
 import RevampHeader from "@/components/Revamp/RevampHeader";
 import RevampBreadcrumbs from "@/components/Revamp/RevampBreadcrumbs";
 import { Navigate, Outlet, useNavigate, useLocation } from "react-router-dom";
+import { isMbaStudentOpenPath } from "@/lib/mbaCourse";
 import { motion } from "framer-motion";
 import { Bot } from "lucide-react";
 import { IS_PRERENDER } from "@/lib/clientReady";
@@ -264,7 +265,12 @@ export default function RevampLayout() {
     // were on their way to an MBA tool (the home page's "Live AI mock
     // interview", or a course switch to MBA), take them there instead of the
     // dashboard; MbaStudentLayout clears returnToPath once it has mounted.
-    if (isAuthenticated && role === 'mbaStudent') {
+    // Except on the public MBA/CAT pages: their tools unlock after login, so the
+    // student stays to see the result they signed in for.
+    // A pending /mba/… target (a "Start free CAT prep" click, the switch-to-MBA
+    // dialog) still wins: those flows rely on this redirect to take them there.
+    const headingIntoMbaApp = returnToPath?.startsWith('/mba/') ?? false;
+    if (isAuthenticated && role === 'mbaStudent' && (headingIntoMbaApp || !isMbaStudentOpenPath(location.pathname))) {
         const mbaTarget = returnToPath?.startsWith('/mba/') ? returnToPath : '/mba/dashboard';
         return <Navigate to={mbaTarget} replace />;
     }

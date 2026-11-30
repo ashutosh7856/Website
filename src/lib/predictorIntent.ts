@@ -34,6 +34,18 @@ export function getPredictorSearch(): PredictorSearch | null {
   }
 }
 
+/**
+ * Forget the stored search once it is on a lead (and on logout), so it is
+ * never attached to a different person's lead on a shared device.
+ */
+export function clearPredictorSearch() {
+  try {
+    localStorage.removeItem(SEARCH_KEY);
+  } catch {
+    // storage unavailable — ignore
+  }
+}
+
 /** Compact one-liner for the lead's remarks field. */
 export function formatPredictorRemark(search: PredictorSearch): string {
   return `${search.exam} ${search.tool}: ${search.summary}`;
