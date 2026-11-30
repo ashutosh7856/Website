@@ -1,13 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 
 /**
- * Every predictor is open to a signed-out visitor: the full result renders
- * with no blur, no lock and no login prompt, and a soft call-back form follows
- * it carrying the search. These pages rank in search, so a login wall over the
- * answer is a dead end — the lead is asked for, never required.
+ * Every predictor page is open to read (it ranks in search), but its RESULT
+ * needs a free login (phone + OTP): a signed-out visitor who runs a prediction
+ * sees the result blurred under a "Log in with OTP" lock, and the search is
+ * saved so the lead created at login carries it. Signing in unlocks the result
+ * in place. (Team-lead decision, 30 Nov 2026: every tool user becomes a lead.)
  */
 
 const predictNEETRank = vi.hoisted(() => vi.fn());
@@ -44,11 +45,16 @@ function renderPage(node: React.ReactNode) {
   );
 }
 
-function expectNoLoginWall() {
-  expect(screen.queryByText(/login to view results/i)).not.toBeInTheDocument();
-  expect(screen.queryByRole("button", { name: /login now/i })).not.toBeInTheDocument();
-  expect(screen.queryByText(/login to (unlock|see)/i)).not.toBeInTheDocument();
-  expect(document.querySelector(".blur-sm")).toBeNull();
+function expectLoginWall() {
+  expect(screen.getByRole("button", { name: /log in/i })).toBeInTheDocument();
+}
+
+function signIn() {
+  act(() => useAuthStore.setState({ isAuthenticated: true }));
+}
+
+function expectUnlocked() {
+  expect(screen.queryByRole("button", { name: /log in/i })).not.toBeInTheDocument();
 }
 
 function storedSearch() {
@@ -58,10 +64,10 @@ function storedSearch() {
 beforeEach(() => {
   vi.clearAllMocks();
   Element.prototype.scrollIntoView = vi.fn();
-  expect(useAuthStore.getState().isAuthenticated).toBe(false);
+  useAuthStore.setState({ isAuthenticated: false });
 });
 
-describe("predictors without login", () => {
+describe("predictors: result behind a free login", () => {
   it("NEET rank predictor calls the real API and shows the full rank", async () => {
     predictNEETRank.mockResolvedValue({
       marks: 650,
@@ -78,7 +84,11 @@ describe("predictors without login", () => {
 
     expect(await screen.findByText("4,321")).toBeInTheDocument();
     expect(predictNEETRank).toHaveBeenCalledWith({ marks: 650, year: 2025 });
-    expectNoLoginWall();
+    expectLoginWall();
+    // Locked: the result is hidden from assistive tech and can't be shared yet.
+    expect(screen.queryByRole("link", { name: "Share on WhatsApp" })).not.toBeInTheDocument();
+    signIn();
+    expectUnlocked();
     expect(
       screen.getByRole("heading", { name: /want a counsellor to review your rank/i }),
     ).toBeInTheDocument();
@@ -96,7 +106,7 @@ describe("predictors without login", () => {
     expect(screen.queryByRole("link", { name: "Share on WhatsApp" })).not.toBeInTheDocument();
   });
 
-  it("JEE rank predictor shows the API result, not an estimate behind a lock", async () => {
+  it("JEE rank predictor locks the API result until login", async () => {
     predictJEERank.mockResolvedValue({
       marks: 200,
       shift_level: "moderate",
@@ -112,7 +122,9 @@ describe("predictors without login", () => {
 
     expect(await screen.findByText("15,432")).toBeInTheDocument();
     expect(predictJEERank).toHaveBeenCalledWith({ marks: 200, shift_level: "moderate" });
-    expectNoLoginWall();
+    expectLoginWall();
+    signIn();
+    expectUnlocked();
     expect(storedSearch()).toMatchObject({ exam: "JEE Main", tool: "Rank Predictor" });
   });
 
@@ -130,7 +142,9 @@ describe("predictors without login", () => {
 
     expect(await screen.findByText("NIT Example")).toBeInTheDocument();
     expect(predictJEEColleges).toHaveBeenCalledTimes(1);
-    expectNoLoginWall();
+    expectLoginWall();
+    signIn();
+    expectUnlocked();
     expect(
       screen.getByRole("heading", { name: /want a counsellor to review this list/i }),
     ).toBeInTheDocument();
@@ -151,7 +165,9 @@ describe("predictors without login", () => {
 
     expect(await screen.findByText("Alpha Institute of Technology")).toBeInTheDocument();
     expect(screen.getByText("Beta College of Engineering")).toBeInTheDocument();
-    expectNoLoginWall();
+    expectLoginWall();
+    signIn();
+    expectUnlocked();
     expect(storedSearch()).toMatchObject({ exam: "MHT-CET", tool: "College Predictor" });
 
     // The call-back lead carries the search in its remarks.

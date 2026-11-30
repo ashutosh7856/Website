@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { AlertTriangle } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
+import LoginGate from "@/components/leads/LoginGate";
+import { useSignedIn } from "@/lib/loginGate";
 import WhatsAppShare from "@/components/predictors/WhatsAppShare";
 import { bucket, trackEvent } from "@/lib/analytics";
 import EligibilityForm from "@/components/mba-public/EligibilityForm";
@@ -138,7 +140,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Do you store the percentiles I enter?",
-    a: "Your inputs are sent once to calculate the result and are remembered only in this browser so the form is pre-filled next time. Sharing your phone number in the callback form below is optional.",
+    a: "Your inputs are sent once to calculate the result and are remembered only in this browser so the form is pre-filled next time. To see the result you log in free with your mobile number (a one-time code).",
   },
 ];
 
@@ -154,6 +156,7 @@ function eligibilityShareSummary(result: EligibilityResponse): string {
 }
 
 export default function CatEligibilityTool() {
+  const signedIn = useSignedIn();
   const [draft, setDraft] = useState<EligibilityDraft>(EMPTY_DRAFT);
   const [errors, setErrors] = useState<EligibilityErrors>({});
   const [result, setResult] = useState<EligibilityResponse | null>(null);
@@ -216,7 +219,7 @@ export default function CatEligibilityTool() {
     <>
       <PageSEO
         title={`CAT College Predictor ${YEAR}: IIM Eligibility`}
-        description={`Free CAT ${YEAR} college predictor: check your percentile against the official minimums of all ${COUNT} IIMs by category, PwD and gender. No login.`}
+        description={`Free CAT ${YEAR} college predictor: check your percentile against the official minimums of all ${COUNT} IIMs by category, PwD and gender.`}
         canonical={ELIGIBILITY_TOOL_PATH}
         jsonLd={jsonLd}
       />
@@ -224,7 +227,7 @@ export default function CatEligibilityTool() {
         <Hero
           lead={false}
           crumbs={CRUMBS}
-          eyebrow="Free tool · no login"
+          eyebrow="Free tool"
           title="CAT College Predictor: Which IIMs' Minimums Does Your Percentile Clear?"
           answer={
             <p>
@@ -266,6 +269,13 @@ export default function CatEligibilityTool() {
 
           {result && (
             <div ref={resultRef} className="scroll-mt-24 space-y-8">
+              <LoginGate
+                tool="cat_eligibility"
+                search={{ exam: "CAT", tool: "College Predictor", summary: eligibilityShareSummary(result) }}
+                title="Your IIM list is ready"
+                message="Log in free with your mobile number to see which IIMs' minimums your percentile clears. It takes 20 seconds and your result opens right here."
+                button="Log in to see my IIM list"
+              >
               <Section title="Your result">
                 <WhatsAppShare
                   summary={eligibilityShareSummary(result)}
@@ -275,14 +285,17 @@ export default function CatEligibilityTool() {
                 />
                 <EligibilityResults response={result} institutePathFor={institutePath} />
               </Section>
-              <QuickLeadForm
-                intent="CAT percentile vs IIM minimum eligibility check"
-                course="MBA"
-                exam="CAT"
-                formId="cat_eligibility_result"
-                heading="Want help deciding where to apply?"
-                subheading="A ProCounsel MBA counsellor can go through your result, academics and work experience with you. Free call, no login needed."
-              />
+              </LoginGate>
+              {signedIn && (
+                <QuickLeadForm
+                  intent={`CAT college predictor: ${eligibilityShareSummary(result)}`}
+                  course="MBA"
+                  exam="CAT"
+                  formId="cat_eligibility_result"
+                  heading="Want help deciding where to apply?"
+                  subheading="A ProCounsel MBA counsellor can go through your result, academics and work experience with you. Free call."
+                />
+              )}
             </div>
           )}
 

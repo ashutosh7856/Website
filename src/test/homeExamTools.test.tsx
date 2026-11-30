@@ -173,7 +173,8 @@ describe("home hero", () => {
         <HomeHero />
       </MemoryRouter>,
     );
-    for (const e of UPCOMING_MBA_EXAMS.slice(0, 3)) {
+    // Past exams drop off after load (CAT 2026 once 29 Nov 2026 has gone), so compare with what is still ahead.
+    for (const e of UPCOMING_MBA_EXAMS.filter((x) => !x.date || daysUntil(x.date) >= 0).slice(0, 3)) {
       expect(Array.from(document.querySelectorAll("a[href]")).some((a) => a.getAttribute("href") === e.to)).toBe(true);
     }
   });

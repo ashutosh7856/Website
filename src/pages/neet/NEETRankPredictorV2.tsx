@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import LoginGate from "@/components/leads/LoginGate";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -176,6 +177,7 @@ export default function NEETRankPredictorV2() {
             </form>
 
             {prediction && (
+              <LoginGate tool="neet_rank_predictor">
               <div className="mt-7" aria-live="polite">
                 <div>
                   <div className="flex items-center gap-2 mb-4">
@@ -231,6 +233,7 @@ export default function NEETRankPredictorV2() {
                 </div>
 
               </div>
+              </LoginGate>
             )}
           </div>
 

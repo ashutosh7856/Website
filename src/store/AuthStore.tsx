@@ -10,6 +10,7 @@ import type { CounselorProfileData } from "@/types/counselorProfile";
 import type { Transaction as UserTransaction } from "@/types/user";
 import { setToken, clearToken, cacheTokenInMemory, getToken } from '@/lib/tokenManager';
 import { captureLeadFromUser, captureSchoolStudentLead } from "@/api/leads";
+import { getPredictorSearch } from "@/lib/predictorIntent";
 
 const mapCounselorToUser = (counselorData: CounselorProfileData): User => {
   return {
@@ -678,7 +679,10 @@ export const useAuthStore = create<AuthState>()(
         // deduped per phone, runs even if the profile fetch above failed so we
         // always get at least phone + tracked source.
         if (isUser || isMba) {
-          captureLeadFromUser(get().user, phone);
+          // A student who logged in from a tool's lock (or after any tool
+          // search) is sent even if this device filed their lead before: the
+          // backend adds the new search to the existing lead's remarks.
+          captureLeadFromUser(get().user, phone, getPredictorSearch() ? { update: true } : undefined);
         }
 
         const { pendingAction } = get();

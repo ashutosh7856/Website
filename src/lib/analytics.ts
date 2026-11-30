@@ -28,6 +28,7 @@ export interface AnalyticsEvents {
   home_readiness_check: { band: string };
   cat_score_calculated: { score_bucket: string };
   cat_answer_key_click: { cta: string };
+  login_gate: { tool: string; action: "shown" | "login_click" };
   mba_college_predictor_used: { tool: string; percentile_bucket?: string; results?: number };
   free_mock_cta_click: { location: string; cta: string; logged_in: boolean };
   /** A logged-in non-MBA account hit an MBA-only tool: shown / switched / asked for a call. */

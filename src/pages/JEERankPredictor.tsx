@@ -1,4 +1,5 @@
 import { ADMISSION_YEAR } from "../lib/admissionYear";
+import LoginGate from "@/components/leads/LoginGate";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 // import { Input } from "@/components/ui/input";
@@ -211,6 +212,7 @@ export default function JEERankPredictor() {
 
           {/* Prediction Result */}
           {prediction && (
+            <LoginGate tool="jee_rank_predictor">
             <div className="mt-8" aria-live="polite">
               {isLoading ? (
                 <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
@@ -278,6 +280,7 @@ export default function JEERankPredictor() {
               )}
 
             </div>
+            </LoginGate>
           )}
           </div>
 

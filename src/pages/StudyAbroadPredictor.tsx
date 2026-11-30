@@ -1,3 +1,4 @@
+import LoginGate from "@/components/leads/LoginGate";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { readNumberParam } from "@/lib/predictorPrefill";
@@ -491,7 +492,11 @@ export default function StudyAbroadPredictor() {
           </aside>
         </section>
 
-        {result && <PredictionResults ref={resultRef} result={result} onReset={reset} leadSaved={leadSaved} leadIntent={`Study Abroad University Predictor: ${profile.studyLevel} · ${profile.fieldOfStudy.trim()} · ${profile.preferredCountries.join(", ")} · ${profile.intake}`} />}
+        {result && (
+          <LoginGate tool="study_abroad_predictor" unlocked={leadSaved} title="Your university matches are ready" message="Log in free with your mobile number to see your country fit and university matches. It takes 20 seconds and your report opens right here." button="Log in to see my matches">
+            <PredictionResults ref={resultRef} result={result} onReset={reset} leadSaved={leadSaved} leadIntent={`Study Abroad University Predictor: ${profile.studyLevel} · ${profile.fieldOfStudy.trim()} · ${profile.preferredCountries.join(", ")} · ${profile.intake}`} />
+          </LoginGate>
+        )}
 
         <AdSenseUnit />
 

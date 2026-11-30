@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
+import LoginGate from "@/components/leads/LoginGate";
+import { useSignedIn } from "@/lib/loginGate";
 import { bucket, trackEvent } from "@/lib/analytics";
 import {
   Card,
@@ -130,7 +132,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Do you store the numbers I enter?",
-    a: "No. The calculation runs in your browser and nothing you type into the calculator is sent anywhere. Sharing your phone number in the callback form is optional.",
+    a: "No. The calculation runs in your browser and the answers you type are not sent anywhere. To see the result you log in free with your mobile number (a one-time code).",
   },
 ];
 
@@ -145,6 +147,7 @@ const EMPTY_DRAFTS = Object.fromEntries(SECTIONS.map((s) => [s.id, EMPTY_SECTION
 
 export default function CatScoreCalculator() {
   const uid = useId();
+  const signedIn = useSignedIn();
   const [drafts, setDrafts] = useState<Drafts>(EMPTY_DRAFTS);
   const [errors, setErrors] = useState<Errors>({});
   const [score, setScore] = useState<CatScore | null>(null);
@@ -203,7 +206,7 @@ export default function CatScoreCalculator() {
         <Hero
           lead={false}
           crumbs={CRUMBS}
-          eyebrow="Free tool · no login"
+          eyebrow="Free tool"
           title={`CAT ${YEAR} Score Calculator: Work Out Your Raw Score`}
           answer={
             <p>
@@ -283,6 +286,17 @@ export default function CatScoreCalculator() {
 
           {score && (
             <div ref={resultRef} className="scroll-mt-24 space-y-8">
+              <LoginGate
+                tool="cat_score_calculator"
+                search={{
+                  exam: "CAT",
+                  tool: "Score Calculator",
+                  summary: `raw score ${score.total} (${score.sections.map((s) => `${s.id} ${s.raw}`).join(", ")})`,
+                }}
+                title="Your CAT score is ready"
+                message="Log in free with your mobile number to see your section-wise and total raw score. It takes 20 seconds and your result opens right here."
+                button="Log in to see my score"
+              >
               <Section title="Your CAT raw score">
                 {/* The table is wider than a phone, so its total column was off-screen: lead with it. */}
                 <p className="mb-3 font-[Poppins] text-[15px] text-[#0E1629]">
@@ -346,14 +360,17 @@ export default function CatScoreCalculator() {
                   Share on WhatsApp
                 </a>
               </Section>
-              <QuickLeadForm
-                intent="CAT score calculator result"
-                course="MBA"
-                exam="CAT"
-                formId="cat_score_calculator_result"
-                heading="Get your score reviewed and a college plan from an MBA counsellor"
-                subheading="A ProCounsel MBA counsellor can go through your score, academics and work experience and help you plan where to apply. Free call, no login needed."
-              />
+              </LoginGate>
+              {signedIn && (
+                <QuickLeadForm
+                  intent={`CAT score calculator result: raw score ${score.total}`}
+                  course="MBA"
+                  exam="CAT"
+                  formId="cat_score_calculator_result"
+                  heading="Get your score reviewed and a college plan from an MBA counsellor"
+                  subheading="A ProCounsel MBA counsellor can go through your score, academics and work experience and help you plan where to apply. Free call."
+                />
+              )}
             </div>
           )}
 
