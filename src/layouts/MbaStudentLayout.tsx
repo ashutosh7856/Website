@@ -206,7 +206,7 @@ export default function MbaStudentLayout() {
                   <strong className="block text-[13px] font-bold text-[var(--neutral-900)]">
                     Hi{firstName ? `, ${firstName}` : ''}!
                   </strong>
-                  CAT aspirant
+                  {postExam ? 'MBA aspirant' : 'CAT aspirant'}
                 </span>
                 <ChevronDown className="hidden h-4 w-4 text-[var(--neutral-500)] sm:block" />
               </button>
