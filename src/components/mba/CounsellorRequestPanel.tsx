@@ -233,11 +233,12 @@ export default function CounsellorRequestPanel({ institutes }: { institutes: Sho
   const [params, setParams] = useSearchParams();
   const mock = topic === 'mock_interview';
 
-  // "Book a mock interview" links from interview prep open the form at /mba/shortlist?request=mock_interview#counsellor.
+  // Links from interview prep and the dashboard open the form on a topic: /mba/shortlist?request=mock_interview#counsellor.
   const wanted = params.get('request');
   useEffect(() => {
-    if (wanted !== 'mock_interview') return;
-    setTopic('mock_interview');
+    const topicWanted = COUNSELLOR_TOPICS.find((t) => t.id === wanted)?.id;
+    if (!topicWanted) return;
+    setTopic(topicWanted);
     setOpen(true);
     setSent(false);
     const next = new URLSearchParams(params);

@@ -32,6 +32,7 @@ import {
   type EligibilityErrors,
 } from '@/lib/mbaEligibilityInput';
 import { formatDay, formatInr, institutePath, isPublished } from '@/lib/mbaPublic';
+import { eligibilityInputFromProfile } from '@/lib/mbaCandidateProfile';
 
 const STATUS_CHIP: Record<EligibilityStatus, { label: string; cls: string }> = {
   meets_minimum: { label: 'Meets minimum', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
@@ -261,16 +262,18 @@ export default function MbaColleges() {
   const savedSlugs = useMemo(() => new Set(shortlist.data?.items.map((i) => i.slug)), [shortlist.data]);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
-  // "Your latest percentile inputs": the last check on this device (public tool
-  // or here), else the target percentile from onboarding as a starting point.
+  // The CAT result entered in the profile (entered once, reused), else the last
+  // check on this device (public tool or here), else the onboarding target.
+  const fromProfile = eligibilityInputFromProfile(profile);
   const [draft, setDraft] = useState<EligibilityDraft>(() => {
+    if (fromProfile) return draftFromInput(fromProfile);
     const last = loadLastEligibilityInput();
     if (last) return draftFromInput(last);
     return profile?.targetPercentile != null
       ? { ...EMPTY_DRAFT, overall: String(profile.targetPercentile) }
       : EMPTY_DRAFT;
   });
-  const [usingTarget] = useState(() => !loadLastEligibilityInput() && profile?.targetPercentile != null);
+  const [usingTarget] = useState(() => !fromProfile && !loadLastEligibilityInput() && profile?.targetPercentile != null);
   const [errors, setErrors] = useState<EligibilityErrors>({});
   const [result, setResult] = useState<EligibilityResponse | null>(null);
   const [showFull, setShowFull] = useState(false);
@@ -322,9 +325,11 @@ export default function MbaColleges() {
             Check my eligibility
           </h2>
           <p className="mt-1 font-[Poppins] text-[12.5px] text-[var(--neutral-500)]">
-            {usingTarget
-              ? 'Pre-filled with your target percentile from onboarding. Replace it with a mock or real percentile.'
-              : 'Pre-filled with the percentiles you last checked on this device.'}{' '}
+            {fromProfile
+              ? 'Pre-filled with the CAT result in your profile.'
+              : usingTarget
+                ? 'Pre-filled with your target percentile from onboarding. Replace it with a mock or real percentile.'
+                : 'Pre-filled with the percentiles you last checked on this device.'}{' '}
             Compares against each IIM&rsquo;s published minimums &mdash; not cut-offs, and never a prediction.
           </p>
         </div>

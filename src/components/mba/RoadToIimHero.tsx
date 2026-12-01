@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Icon } from '@/components/school-student/assets';
 import type { MbaPhase, ResultInfo } from '@/api/mba';
 import { campProgressLabel, type ClimbView, type CampState } from '@/lib/mbaLevels';
-import { POST_EXAM_ACTIONS } from '@/lib/mbaPhase';
+import { PHASE_ACTIONS, POST_EXAM_ACTIONS } from '@/lib/mbaPhase';
 import { formatDate } from './format';
 
 /**
@@ -353,25 +353,54 @@ const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
  * the wait for results (the bulletin's own wording, never a made-up date),
  * then "results are out" when an official update says so.
  */
+/** What the hero says once the exam is behind the student: calls, interviews, decisions. */
+export interface SeasonFacts {
+  /** Entered CAT overall percentile. */
+  catOverall?: number | null;
+  nextInterview?: { name: string; date: string; daysLeft: number } | null;
+  admits?: number;
+}
+
 function ExamDoneCard({
   phase,
   examLabel,
   examDate,
   result,
-  children,
+  facts,
 }: {
   phase: MbaPhase;
   examLabel: string;
   examDate: string | null | undefined;
   result: ResultInfo | null | undefined;
-  children?: React.ReactNode;
+  facts: SeasonFacts;
 }) {
   const when = formatDate(examDate);
   const name = upperFirst(examLabel);
   let eyebrow: string;
   let headline: string;
   let detail: React.ReactNode;
-  if (phase === 'exam_day') {
+  const done = `${name} done${when ? ` · ${when}` : ''}`;
+  const next = facts.nextInterview;
+  if (phase === 'calls') {
+    eyebrow = done;
+    headline = facts.catOverall != null ? `${facts.catOverall} percentile` : 'Calls are coming in';
+    detail =
+      facts.catOverall != null
+        ? 'Your CAT result. Log each WAT / PI call and its date on your shortlist as it arrives.'
+        : 'Log each WAT / PI call and its interview date on your shortlist.';
+  } else if (phase === 'interviews') {
+    eyebrow = 'Interview season';
+    headline = next
+      ? `${next.name}: ${next.daysLeft === 0 ? 'today' : next.daysLeft === 1 ? 'tomorrow' : `in ${next.daysLeft} days`}`
+      : 'Interviews ahead';
+    detail = next
+      ? `Your next interview is on ${formatDate(next.date)}. Rehearse your answers and take a live AI mock before it.`
+      : 'Add each interview date on your shortlist to see what is next.';
+  } else if (phase === 'decisions') {
+    eyebrow = 'Decision time';
+    headline = facts.admits ? `${facts.admits} admit${facts.admits === 1 ? '' : 's'} so far` : 'Results are coming in';
+    detail = 'Record each result and your decision on your shortlist.';
+  } else if (phase === 'exam_day') {
     eyebrow = when ? `Today, ${when}` : 'Today';
     headline = `${name} is today`;
     detail = 'All the best. Read every question fully and keep an eye on the section timer.';
@@ -428,6 +457,7 @@ export default function RoadToIimHero({
   phase = 'preparing',
   examLabel = 'CAT',
   result = null,
+  facts = {},
 }: {
   climb: ClimbView;
   firstName: string | null;
@@ -439,6 +469,7 @@ export default function RoadToIimHero({
   phase?: MbaPhase;
   examLabel?: string;
   result?: ResultInfo | null;
+  facts?: SeasonFacts;
 }) {
   const { current, next } = climb;
   const total = climb.camps.length;
@@ -489,27 +520,25 @@ export default function RoadToIimHero({
               student's to change, so it gets the instrument face. Once the
               exam is no longer ahead it gives way to what happens next. */}
           {!preparing ? (
-            // The next steps sit inside the card, compact, so the copy stays clear of the ridge on wide screens.
-            <div className="mt-5">
-              <ExamDoneCard phase={phase} examLabel={examLabel} examDate={examDate} result={result}>
-                {phase !== 'exam_day' && (
-                  <nav aria-label="Next steps after the exam" className="mt-3 border-t border-white/15 pt-3">
-                    <ul className="space-y-1">
-                      {POST_EXAM_ACTIONS.map((a) => (
-                        <li key={a.to}>
-                          <Link
-                            to={a.to}
-                            className="inline-flex min-h-[28px] items-center gap-1.5 font-[Poppins] text-[13px] font-semibold text-white underline-offset-2 hover:underline"
-                          >
-                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#FBBF24]" aria-hidden />
-                            {a.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                )}
-              </ExamDoneCard>
+            <div className="mt-5 space-y-3">
+              <ExamDoneCard phase={phase} examLabel={examLabel} examDate={examDate} result={result} facts={facts} />
+              {phase !== 'exam_day' && (
+                <nav aria-label="Next steps after the exam">
+                  <ul className="flex flex-wrap gap-2">
+                    {(PHASE_ACTIONS[phase] ?? POST_EXAM_ACTIONS).map((a) => (
+                      <li key={a.to}>
+                        <Link
+                          to={a.to}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 font-[Poppins] text-[12.5px] font-semibold text-[#0B1636] hover:bg-white/90"
+                        >
+                          {a.label}
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
             </div>
           ) : (
             <div className="mt-5 flex items-end gap-3">

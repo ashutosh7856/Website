@@ -43,8 +43,8 @@ export type OutcomeDecision = "accepted" | "declined";
 /** null = the stage is not reached (or not recorded). Dates are YYYY-MM-DD and optional. */
 export interface Outcome {
   applied: { date: string | null } | null;
-  /** Called for WAT / GD / PI. */
-  shortlisted: { date: string | null } | null;
+  /** Called for WAT / GD / PI. `interviewDate` is the interview day itself and may be upcoming (within a year). */
+  shortlisted: { date: string | null; interviewDate?: string | null } | null;
   interviewDone: { date: string | null } | null;
   result: { value: OutcomeResult; date: string | null } | null;
   decision: { value: OutcomeDecision; date: string | null } | null;

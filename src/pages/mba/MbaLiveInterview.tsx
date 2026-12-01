@@ -22,6 +22,9 @@ import {
   type ReportSection,
 } from '@/api/mbaLiveInterview';
 import { usePresenceTracker, type TrackerStatus } from '@/lib/presenceTracker';
+import { useInterviewAnswers } from '@/api/mbaInterviewAnswers';
+import { interviewBackground, workChoice } from '@/lib/mbaCandidateProfile';
+import { useMbaShell, type MbaShellContext } from '@/lib/mbaShellContext';
 
 /* ------------------------------------------------------------------ */
 /* The panel: three seats, as at a real B-school PI                    */
@@ -194,10 +197,17 @@ const LENGTHS = [
 ];
 
 function Setup({ onStarted }: { onStarted: (id: string, prefs: Prefs) => void }) {
-  const [background, setBackground] = useState<Background | undefined>();
-  const [workMonths, setWorkMonths] = useState(0);
-  const [target, setTarget] = useState('');
-  const [about, setAbout] = useState('');
+  // Prefilled from Profile 2.0 and the saved "Tell me about yourself", so the student is not asked again each time.
+  const profile = (useMbaShell() as MbaShellContext | undefined)?.profile ?? null;
+  const fromProfileBackground = interviewBackground(profile?.graduationDiscipline);
+  const fromProfileWork = workChoice(profile?.workExMonths);
+  const [background, setBackground] = useState<Background | undefined>(fromProfileBackground);
+  const [workMonths, setWorkMonths] = useState(fromProfileWork ?? 0);
+  const [target, setTarget] = useState(() => (profile?.targetPrograms ?? []).join(', ').slice(0, 120));
+  const tmay = useInterviewAnswers().data?.items.find((s) => s.kind === 'tmay')?.versions[0]?.text ?? '';
+  const [typedAbout, setAbout] = useState<string | null>(null);
+  const about = typedAbout ?? tmay.slice(0, 1500);
+  const prefilled = fromProfileBackground !== undefined || fromProfileWork !== undefined || (!typedAbout && !!tmay);
   const [questions, setQuestions] = useState(7);
   const [prefs, setPrefs] = useState<Prefs>(loadPrefs);
   const create = useCreateLiveInterview();
@@ -228,6 +238,17 @@ function Setup({ onStarted }: { onStarted: (id: string, prefs: Prefs) => void })
           little about you. You'll get no feedback during the interview, just a full report at the end.
         </p>
       </div>
+
+      {prefilled && (
+        <p className="rounded-xl bg-[var(--brand-purple-50)] px-3.5 py-2.5 font-[Poppins] text-[12.5px] text-[var(--neutral-700)]">
+          Filled in from your profile and your saved &lsquo;Tell me about yourself&rsquo;. Change anything for this
+          interview, or{' '}
+          <Link to="/mba/profile#background" className="font-semibold text-[var(--brand-purple-600)] underline">
+            update your profile
+          </Link>
+          .
+        </p>
+      )}
 
       <fieldset>
         <legend className="font-[Poppins] text-[12px] font-semibold text-[var(--neutral-600)]">Your undergraduate background</legend>

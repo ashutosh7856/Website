@@ -48,6 +48,10 @@ export interface AnalyticsEvents {
   mba_ai_coach_message: { coach: string };
   mba_ai_plan_explained: { week: string };
   mba_syllabus_completed: { section: string };
+  /** Post-exam dashboard: the student entered their CAT percentiles (no values sent, only how many sections). */
+  mba_cat_result_entered: { sections: number };
+  mba_counsellor_card_open: { phase: string; topic: string };
+  mba_tmay_drafted: { kind: string };
 }
 
 /**

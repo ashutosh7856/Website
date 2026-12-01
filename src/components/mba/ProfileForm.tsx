@@ -1,5 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { MBA_EXAMS, mbaErrorMessage, useSaveMbaProfile, type ExamId, type MbaLevel, type MbaProfile, type MbaProfileInput } from '@/api/mba';
+import ProfileDetailsFields from '@/components/mba/ProfileDetailsFields';
+import { catYearOf, detailsDraftFrom, detailsFrom, type DetailsErrors } from '@/lib/mbaProfileDetails';
 
 const LEVELS: { id: MbaLevel; label: string; detail: string }[] = [
   { id: 'beginner', label: 'Just starting', detail: 'New to CAT-style questions' },
@@ -15,16 +18,20 @@ const todayIso = () => {
 
 /**
  * Onboarding answers (PUT /mba/me/profile). Used by the onboarding page and,
- * prefilled, by the profile page.
+ * prefilled, by the profile page. "Your background" (Profile 2.0: CAT result,
+ * academics, work experience, category) is optional and folded away unless
+ * `detailsOpen`; it is entered once and reused across the app.
  */
 export default function ProfileForm({
   initial,
   submitLabel,
   onSaved,
+  detailsOpen = false,
 }: {
   initial: MbaProfile | null;
   submitLabel: string;
   onSaved?: (profile: MbaProfile) => void;
+  detailsOpen?: boolean;
 }) {
   const save = useSaveMbaProfile();
   const [examDate, setExamDate] = useState(initial?.examDate ?? '');
@@ -38,6 +45,10 @@ export default function ProfileForm({
   const [exams, setExams] = useState<ExamId[]>(initial?.targetExams ?? ['cat']);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [details, setDetails] = useState(() => detailsDraftFrom(initial));
+  const [detailErrors, setDetailErrors] = useState<DetailsErrors>({});
+  const [showDetails, setShowDetails] = useState(detailsOpen);
+  const detailsId = useId();
 
   const toggleExam = (id: ExamId) =>
     setExams((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -57,6 +68,12 @@ export default function ProfileForm({
     if (pctNum !== undefined && (Number.isNaN(pctNum) || pctNum < 0 || pctNum > 100))
       return setError('Target percentile must be between 0 and 100.');
     if (days.length === 0) return setError('Pick at least one study day.');
+    const checked = detailsFrom(details, catYearOf(initial, examDate));
+    setDetailErrors(checked.errors);
+    if (!checked.details) {
+      setShowDetails(true);
+      return setError('Check the highlighted background fields.');
+    }
 
     const body: MbaProfileInput = {
       targetExam: 'cat',
@@ -67,6 +84,7 @@ export default function ProfileForm({
       ...(pctNum !== undefined ? { targetPercentile: pctNum } : {}),
       ...(initial?.targetPrograms ? { targetPrograms: initial.targetPrograms } : {}),
       targetExams: MBA_EXAMS.map((e) => e.id).filter((id) => id === 'cat' || exams.includes(id)),
+      ...checked.details,
     };
     save.mutate(body, {
       onSuccess: (profile) => {
@@ -199,6 +217,34 @@ export default function ProfileForm({
           ))}
         </div>
       </fieldset>
+
+      <section id="background" className="scroll-mt-24 rounded-2xl border border-[var(--borders-default)] bg-[var(--neutral-50)]">
+        <button
+          type="button"
+          aria-expanded={showDetails}
+          aria-controls={detailsId}
+          onClick={() => setShowDetails((v) => !v)}
+          className="flex w-full cursor-pointer items-center gap-2 p-4 text-left"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block font-[Poppins] text-[14px] font-bold text-[var(--ink)]">
+              Your background and CAT result <span className="font-normal text-[var(--neutral-400)]">(optional)</span>
+            </span>
+            <span className="block font-[Poppins] text-[12px] text-[var(--neutral-500)]">
+              Enter it once: college checks, interview practice and your counsellor use it, so you are not asked again.
+            </span>
+          </span>
+          <ChevronDown
+            className={`h-5 w-5 shrink-0 text-[var(--neutral-500)] transition-transform ${showDetails ? 'rotate-180' : ''}`}
+            aria-hidden
+          />
+        </button>
+        {showDetails && (
+          <div id={detailsId} className="border-t border-[var(--borders-default)] p-4">
+            <ProfileDetailsFields draft={details} errors={detailErrors} onChange={setDetails} />
+          </div>
+        )}
+      </section>
 
       {error && (
         <p role="alert" className="font-[Poppins] text-[13px] text-[var(--red-500)]">

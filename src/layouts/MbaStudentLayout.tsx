@@ -10,6 +10,8 @@ import { useMbaDashboard, useMbaProfile, mbaErrorMessage } from '@/api/mba';
 import type { MbaShellContext } from '@/lib/mbaShellContext';
 import { StateBlock } from '@/components/mba/ui';
 import NotificationsBell from '@/components/mba/NotificationsBell';
+import { isPostExam, resolvePhase } from '@/lib/mbaPhase';
+import { navItemsFor } from '@/lib/mbaNav';
 
 /**
  * The MBA student's app shell — the school-student shell, re-used.
@@ -21,29 +23,6 @@ import NotificationsBell from '@/components/mba/NotificationsBell';
  * (GET /mba/me/profile). A 404 there means "not onboarded", and every page
  * except onboarding itself is held behind it.
  */
-
-const NAV_ITEMS: SidebarNavItem[] = [
-  { key: 'dashboard', label: 'Dashboard', icon: 'navHome', to: '/mba/dashboard' },
-  { key: 'practice', label: 'Practice', icon: 'quizClipboard', to: '/mba/practice' },
-  {
-    key: 'mocks',
-    label: 'Mock Tests',
-    icon: 'bookingCalendar',
-    to: '/mba/mocks',
-    owns: ['/mba/results/', '/mba/mocks/'],
-  },
-  { key: 'pyq', label: 'Past papers', icon: 'navQuests', to: '/mba/pyq' },
-  { key: 'mistakes', label: 'Mistakes', icon: 'levelShield', to: '/mba/mistakes' },
-  { key: 'insights', label: 'Insights', icon: 'starPoints', to: '/mba/insights' },
-  { key: 'coach', label: 'AI coach', icon: 'badgeQuizMaster', to: '/mba/coach' },
-  { key: 'daily', label: 'Daily Challenge', icon: 'flameStreak', to: '/mba/daily' },
-  { key: 'planner', label: 'Study plan', icon: 'progressRing', to: '/mba/planner' },
-  { key: 'colleges', label: 'Colleges', icon: 'badgeExplorer', to: '/mba/colleges' },
-  { key: 'shortlist', label: 'My Shortlist', icon: 'completedCheck', to: '/mba/shortlist' },
-  { key: 'gdpi', label: 'Interview prep', icon: 'psychometricBrain', to: '/mba/gdpi', owns: ['/mba/gdpi/'] },
-  { key: 'learn', label: 'Learn', icon: 'quizBubble', to: '/mba/learn' },
-  { key: 'community', label: 'Community', icon: 'navLeaderboard', to: '/mba/community', owns: ['/mba/community/'] },
-];
 
 const PINNED: SidebarNavItem[] = [
   { key: 'help', label: 'Help', icon: 'quizBubble', to: '/mba/help' },
@@ -155,12 +134,15 @@ export default function MbaStudentLayout() {
     );
   }
 
+  // The dashboard query the header already uses; an older API without `phase` is read from the exam date.
+  const postExam =
+    !!dashboard.data && isPostExam(resolvePhase({ ...dashboard.data, profile: dashboard.data.profile ?? profile }).phase);
   const rail = (
     <DashboardSidebar
-      items={NAV_ITEMS}
+      items={navItemsFor(postExam)}
       pinnedItems={PINNED}
-      subtitle="CAT preparation"
-      tagline="One focused hour beats three distracted ones."
+      subtitle={postExam ? 'MBA admissions' : 'CAT preparation'}
+      tagline={postExam ? 'Calls, interviews, decisions: one step at a time.' : 'One focused hour beats three distracted ones.'}
       onNavigate={() => setDrawerOpen(false)}
       onClose={isDrawerOpen ? () => setDrawerOpen(false) : undefined}
     />
