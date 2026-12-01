@@ -14,7 +14,7 @@ import { liveInterviewApi } from "@/api/mbaLiveInterview";
 import type { MbaShellContext } from "@/lib/mbaShellContext";
 import { navItemsFor } from "@/lib/mbaNav";
 import { candidateFromProfile, eligibilityInputFromProfile, workChoice } from "@/lib/mbaCandidateProfile";
-import { detailsDraftFrom, detailsFrom } from "@/lib/mbaProfileDetails";
+import { catSeasonYear, catYearFor, currentCatResult, detailsDraftFrom, detailsFrom, isEarlierCat } from "@/lib/mbaProfileDetails";
 import MbaDashboard from "@/pages/mba/MbaDashboard";
 import MbaGdpiTmay from "@/pages/mba/MbaGdpiTmay";
 import MbaLiveInterview from "@/pages/mba/MbaLiveInterview";
@@ -151,6 +151,26 @@ describe("post-exam home by phase", () => {
     expect(screen.getByRole("link", { name: /Book a mock interview/ })).toHaveAttribute("href", "/mba/shortlist?request=mock_interview#counsellor");
   });
 
+  it("interviews with a date passed and not marked done: asks how it went, not for a date", async () => {
+    renderDashboard({
+      ...base,
+      phase: "interviews",
+      interviews: [],
+      applications: { ...base.applications!, calls: 1, interviewsToMark: 1 },
+    });
+    await stepper();
+    const hero = screen.getByRole("heading", { name: "Road to IIM" }).closest("section")!;
+    expect(within(hero).getByText("How did your interview go?")).toBeInTheDocument();
+    expect(within(hero).queryByText("Interviews ahead")).not.toBeInTheDocument();
+    expect(within(hero).queryByText(/Add each interview date/)).not.toBeInTheDocument();
+  });
+
+  it("interviews with calls that have no date yet: asks for the dates", async () => {
+    renderDashboard({ ...base, phase: "interviews", interviews: [], applications: { ...base.applications!, calls: 1 } });
+    await stepper();
+    expect(screen.getByText("Interviews ahead")).toBeInTheDocument();
+  });
+
   it("decisions: admits counted, last step current", async () => {
     renderDashboard({ ...base, phase: "decisions", applications: { ...base.applications!, admits: 1 } });
     const steps = await stepper();
@@ -197,9 +217,57 @@ describe("result day", () => {
     expect(patch.mock.calls[0][0]).toEqual({ catResult: { overall: 97.82, varc: null, dilr: null, qa: 99.1, year: 2026 } });
     expect(await within(card).findByText(/Saved\./)).toBeInTheDocument();
   });
+
+  it("a result saved for an earlier CAT asks for this season's, starting blank", async () => {
+    const retake = { ...profile, examDate: "2027-11-28", catResult: { overall: 91, varc: 88, year: 2026 } };
+    const patch = vi.spyOn(mbaApi, "patchProfile").mockResolvedValue({ ...retake, catResult: { overall: 98, year: 2027 } });
+    renderDashboard(
+      { ...base, profile: retake, examDate: "2027-11-28", result: { ...RESULT, declared: true } },
+      { profile: retake, firstName: null, phone: null },
+    );
+    const card = (await screen.findByRole("heading", { name: "CAT results are out: add yours" })).closest("section")!;
+    expect(within(card).getByText(/Your saved result is for CAT 2026\./)).toBeInTheDocument();
+    expect(within(card).getByLabelText("Overall percentile")).toHaveValue("");
+    // The hero does not show last year's percentile as this season's.
+    expect(screen.queryByText("91 percentile")).not.toBeInTheDocument();
+    const user = userEvent.setup();
+    await user.type(within(card).getByLabelText("Overall percentile"), "98");
+    await user.click(within(card).getByRole("button", { name: "Save my result" }));
+    await waitFor(() => expect(patch).toHaveBeenCalled());
+    expect(patch.mock.calls[0][0]).toEqual({ catResult: { overall: 98, varc: null, dilr: null, qa: null, year: 2027 } });
+  });
+
+  it("stores the CAT year of the season, not the year of a January exam", async () => {
+    const xat = { ...profile, examDate: "2027-01-04" };
+    const patch = vi.spyOn(mbaApi, "patchProfile").mockResolvedValue({ ...xat, catResult: { overall: 97, year: 2026 } });
+    renderDashboard({ ...base, profile: xat, examDate: "2027-01-04", examLabel: "your exam", result: null }, { profile: xat, firstName: null, phone: null });
+    const card = (await screen.findByRole("heading", { name: "Got your scorecard? Add your CAT result" })).closest("section")!;
+    const user = userEvent.setup();
+    await user.type(within(card).getByLabelText("Overall percentile"), "97");
+    await user.click(within(card).getByRole("button", { name: "Save my result" }));
+    await waitFor(() => expect(patch).toHaveBeenCalled());
+    expect(patch.mock.calls[0][0]).toMatchObject({ catResult: { overall: 97, year: 2026 } });
+  });
 });
 
 describe("Profile 2.0 helpers", () => {
+  it("works out the CAT year of the season and spots an earlier CAT's result", () => {
+    expect(catSeasonYear("2026-11-29")).toBe(2026);
+    expect(catSeasonYear("2027-01-04")).toBe(2026);
+    expect(catSeasonYear("2026-12-14")).toBe(2026);
+    expect(catSeasonYear(null)).toBeNull();
+    expect(isEarlierCat({ overall: 90, year: 2026 }, "2027-11-28")).toBe(true);
+    expect(isEarlierCat({ overall: 90, year: 2026 }, "2027-01-04")).toBe(false);
+    expect(isEarlierCat({ overall: 90 }, "2027-11-28")).toBe(false);
+    expect(currentCatResult({ ...profile, catResult: { overall: 90, year: 2025 } }, "2026-11-29")).toBeNull();
+    // The profile form keeps the stored year while the percentiles are unchanged, else uses the season's CAT.
+    const p = { ...profile, examDate: "2027-11-28", catResult: { overall: 90, varc: 85, year: 2026 } };
+    expect(catYearFor(p, detailsDraftFrom(p), p.examDate)).toBe(2026);
+    expect(catYearFor(p, { ...detailsDraftFrom(p), overall: "95" }, p.examDate)).toBe(2027);
+    expect(catYearFor(null, { ...detailsDraftFrom(null), overall: "95" }, "2027-01-04")).toBe(2026);
+  });
+
+
   it("names a call predictor can prefill from", () => {
     const p = { ...profile, catResult: { overall: 99.1, varc: 98, year: 2026 }, workExMonths: 20, category: "EWS" as const, gender: "Female" as const };
     expect(candidateFromProfile(p)).toEqual({

@@ -314,7 +314,8 @@ export type PriorityKind =
   | "wat_practice"
   | "decide_offer"
   | "log_results"
-  | "compare_offers";
+  | "compare_offers"
+  | "mark_interview_done";
 /**
  * Where the student is in the season, derived on the server (no manual toggle):
  * the exam date, then the CAT result in the profile and the shortlist outcomes.
@@ -353,6 +354,8 @@ export interface MbaDashboard {
     interviewsDone: number;
     admits: number;
     waitlists: number;
+    /** Calls whose interview date has passed, not yet marked done or given a result (absent from older APIs). */
+    interviewsToMark?: number;
   } | null;
   sections: { id: SectionId; attempted: number; correct: number; accuracy: number | null }[];
   totals: {

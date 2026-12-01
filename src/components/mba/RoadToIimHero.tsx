@@ -359,6 +359,8 @@ export interface SeasonFacts {
   catOverall?: number | null;
   nextInterview?: { name: string; date: string; daysLeft: number } | null;
   admits?: number;
+  /** Calls whose interview date has passed, not yet marked done or given a result. */
+  interviewsToMark?: number;
 }
 
 function ExamDoneCard({
@@ -392,12 +394,18 @@ function ExamDoneCard({
         : 'Log each WAT / PI call and its interview date on your shortlist.';
   } else if (phase === 'interviews') {
     eyebrow = 'Interview season';
-    headline = next
-      ? `${next.name}: ${next.daysLeft === 0 ? 'today' : next.daysLeft === 1 ? 'tomorrow' : `in ${next.daysLeft} days`}`
-      : 'Interviews ahead';
-    detail = next
-      ? `Your next interview is on ${formatDate(next.date)}. Rehearse your answers and take a live AI mock before it.`
-      : 'Add each interview date on your shortlist to see what is next.';
+    const toMark = facts.interviewsToMark ?? 0;
+    if (next) {
+      headline = `${next.name}: ${next.daysLeft === 0 ? 'today' : next.daysLeft === 1 ? 'tomorrow' : `in ${next.daysLeft} days`}`;
+      detail = `Your next interview is on ${formatDate(next.date)}. Rehearse your answers and take a live AI mock before it.`;
+    } else if (toMark > 0) {
+      // The date is already in; what is missing is how it went.
+      headline = toMark === 1 ? 'How did your interview go?' : `${toMark} interviews to log`;
+      detail = 'Mark each finished interview done, or log its result, on your shortlist.';
+    } else {
+      headline = 'Interviews ahead';
+      detail = 'Add each interview date on your shortlist to see what is next.';
+    }
   } else if (phase === 'decisions') {
     eyebrow = 'Decision time';
     headline = facts.admits ? `${facts.admits} admit${facts.admits === 1 ? '' : 's'} so far` : 'Results are coming in';

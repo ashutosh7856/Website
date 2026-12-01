@@ -12,7 +12,7 @@ import {
 import { useCounsellorRequests, type CounsellorTopic } from '@/api/mbaApplications';
 import { CatResultFields } from '@/components/mba/ProfileDetailsFields';
 import { formatDate } from '@/components/mba/format';
-import { catResultFrom, catYearOf, detailsDraftFrom, type DetailsErrors } from '@/lib/mbaProfileDetails';
+import { catResultFrom, catSeasonYear, detailsDraftFrom, isEarlierCat, type DetailsErrors } from '@/lib/mbaProfileDetails';
 import { trackEvent } from '@/lib/analytics';
 
 /**
@@ -188,14 +188,19 @@ export function CatResultCard({
 }) {
   const save = useUpdateMbaProfileDetails();
   // What was just saved shows at once, before the dashboard refetch brings the new profile.
-  const saved = (save.data ? save.data.catResult : profile?.catResult) ?? null;
+  const stored = (save.data ? save.data.catResult : profile?.catResult) ?? null;
+  // A result from an earlier CAT (a retake) is not this season's: ask for the new one, starting blank.
+  const earlier = isEarlierCat(stored, examDate) ? stored : null;
+  const saved = earlier ? null : stored;
   const [editing, setEditing] = useState(!saved);
-  const [draft, setDraft] = useState(() => detailsDraftFrom(profile));
+  const [draft, setDraft] = useState(() => detailsDraftFrom(earlier ? null : profile));
   const [errors, setErrors] = useState<DetailsErrors>({});
   const [done, setDone] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const { hash } = useLocation();
-  const year = catYearOf(profile, examDate);
+  // The CAT of this season (from the exam date: XAT in January means the CAT of the November before).
+  const seasonYear = catSeasonYear(examDate);
+  const year = saved?.year ?? seasonYear;
 
   useEffect(() => {
     if (hash === '#cat-result') ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -204,7 +209,7 @@ export function CatResultCard({
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setDone(false);
-    const { catResult, errors: found } = catResultFrom(draft, year);
+    const { catResult, errors: found } = catResultFrom(draft, seasonYear ?? stored?.year ?? null);
     if (!found.overall && !draft.overall.trim()) found.overall = 'Enter your overall percentile.';
     setErrors(found);
     if (Object.keys(found).length || !catResult) return;
@@ -253,6 +258,7 @@ export function CatResultCard({
                   ? `Results: ${result.expectedText.charAt(0).toLowerCase()}${result.expectedText.slice(1)}${result.tentative ? ' (tentative)' : ''}. When your scorecard is out, add it here once.`
                   : 'When your scorecard is out, add it here once.'}{' '}
               College checks, interview prep and your counsellor use it from then on.
+              {earlier && ` Your saved result is for CAT ${earlier.year}.`}
             </p>
           )}
         </div>

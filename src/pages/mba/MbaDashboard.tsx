@@ -25,6 +25,7 @@ import {
 import { useMbaShell } from '@/lib/mbaShellContext';
 import { climbFrom } from '@/lib/mbaLevels';
 import { isPostExam, resolvePhase } from '@/lib/mbaPhase';
+import { currentCatResult } from '@/lib/mbaProfileDetails';
 import { CatResultCard, CounsellorCard, SeasonStepper, UpcomingInterviews } from '@/components/mba/SeasonHome';
 
 /** Server-sent hrefs are only followed when they are in-app paths. */
@@ -132,9 +133,10 @@ export default function MbaDashboard() {
         examLabel={season.examLabel}
         result={data.result}
         facts={{
-          catOverall: (data.profile ?? profile)?.catResult?.overall ?? null,
+          catOverall: currentCatResult(data.profile ?? profile, season.examDate)?.overall ?? null,
           nextInterview: data.interviews?.[0] ?? null,
           admits: data.applications?.admits ?? 0,
+          interviewsToMark: data.applications?.interviewsToMark ?? 0,
         }}
       />
 

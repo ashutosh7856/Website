@@ -101,6 +101,41 @@ export function detailsFrom(draft: DetailsDraft, catYear: number | null): { deta
   };
 }
 
-/** Year of the CAT a result is for: the stored one, else the exam date's year. */
-export const catYearOf = (profile: MbaProfile | null | undefined, examDate?: string | null) =>
-  profile?.catResult?.year ?? (examDate || profile?.examDate ? Number((examDate || profile?.examDate || '').slice(0, 4)) || null : null);
+/**
+ * The CAT year of the admission season an exam date belongs to. CAT is written
+ * in November or December; the exams of January to June (XAT, CMAT, ...)
+ * belong to the previous year's CAT season. So a profile date of XAT on
+ * 2027-01-04 means CAT 2026. Mirrors `cat_season_year` in the API (phase.py).
+ */
+export function catSeasonYear(examDate: string | null | undefined): number | null {
+  const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(examDate ?? '');
+  if (!m) return null;
+  const year = Number(m[1]);
+  return Number(m[2]) >= 7 ? year : year - 1;
+}
+
+/** The stored result is for an earlier CAT than this season's (a retake). A result with no year counts as current. */
+export function isEarlierCat(result: CatResult | null | undefined, examDate: string | null | undefined): boolean {
+  const season = catSeasonYear(examDate);
+  return result?.year != null && season != null && result.year < season;
+}
+
+/** This season's CAT result: null when none is stored or the stored one is an earlier CAT's. */
+export const currentCatResult = (profile: MbaProfile | null | undefined, examDate: string | null | undefined) =>
+  profile?.catResult && !isEarlierCat(profile.catResult, examDate) ? profile.catResult : null;
+
+const sameNumber = (typed: string, stored: number | null | undefined) =>
+  typed.trim() === '' ? stored == null : stored != null && Number(typed.trim()) === stored;
+
+/**
+ * The CAT year to store with a result typed in the profile form: the stored
+ * year while the percentiles are unchanged (re-saving the profile never
+ * relabels an old result), else the CAT of the exam date's season.
+ */
+export function catYearFor(profile: MbaProfile | null | undefined, draft: DetailsDraft, examDate?: string | null): number | null {
+  const stored = profile?.catResult;
+  if (stored && sameNumber(draft.overall, stored.overall) && sameNumber(draft.varc, stored.varc)
+    && sameNumber(draft.dilr, stored.dilr) && sameNumber(draft.qa, stored.qa))
+    return stored.year ?? null;
+  return catSeasonYear(examDate || profile?.examDate) ?? stored?.year ?? null;
+}

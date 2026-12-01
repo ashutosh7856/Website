@@ -2,7 +2,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { MBA_EXAMS, mbaErrorMessage, useSaveMbaProfile, type ExamId, type MbaLevel, type MbaProfile, type MbaProfileInput } from '@/api/mba';
 import ProfileDetailsFields from '@/components/mba/ProfileDetailsFields';
-import { catYearOf, detailsDraftFrom, detailsFrom, type DetailsErrors } from '@/lib/mbaProfileDetails';
+import { catYearFor, detailsDraftFrom, detailsFrom, type DetailsErrors } from '@/lib/mbaProfileDetails';
 
 const LEVELS: { id: MbaLevel; label: string; detail: string }[] = [
   { id: 'beginner', label: 'Just starting', detail: 'New to CAT-style questions' },
@@ -68,7 +68,7 @@ export default function ProfileForm({
     if (pctNum !== undefined && (Number.isNaN(pctNum) || pctNum < 0 || pctNum > 100))
       return setError('Target percentile must be between 0 and 100.');
     if (days.length === 0) return setError('Pick at least one study day.');
-    const checked = detailsFrom(details, catYearOf(initial, examDate));
+    const checked = detailsFrom(details, catYearFor(initial, details, examDate));
     setDetailErrors(checked.errors);
     if (!checked.details) {
       setShowDetails(true);
