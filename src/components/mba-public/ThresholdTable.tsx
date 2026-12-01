@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import type { MbaCategory } from "@/api/mba";
-import { allThresholdRows, institutePath, pct, rowLabel } from "@/lib/mbaPublic";
+import { allThresholdRows, institutePath, pct, recordAudience, rowLabel } from "@/lib/mbaPublic";
 import { TableWrap, Td, Th } from "./MbaPublicUi";
 
 /**
@@ -72,10 +72,10 @@ export default function ThresholdTable({
           return (
             <Fragment key={key}>
               {row.records.map((r, i) => (
-                <tr key={`${key}-${r.gender ?? "all"}`}>
+                <tr key={`${key}-${r.gender ?? "all"}-${r.minWorkExMonths ?? 0}`}>
                   <Td>
                     {i === 0 ? name : <span className="sr-only">{rowLabel(row)}</span>}
-                    {r.gender && <span className="ml-1 text-[12px] text-slate-500">({r.gender})</span>}
+                    {r.gender && <span className="ml-1 text-[12px] text-slate-500">({recordAudience(r)})</span>}
                   </Td>
                   <Td>{r.policyBatch}</Td>
                   <Td className="text-right font-semibold tabular-nums">{pct(r.overall)}</Td>

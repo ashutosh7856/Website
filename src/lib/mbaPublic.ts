@@ -208,6 +208,12 @@ export function programsWithCutoffs(inst: InstituteDetail): string[] {
 
 const GENDER_ORDER = { Male: 0, Female: 1, Transgender: 2 } as const;
 
+/** Who a record applies to: "Male", "Male, 12+ months work-ex", "all genders". */
+export function recordAudience(r: Pick<Cutoff, "gender" | "minWorkExMonths">, all = "all genders"): string {
+  const who = r.gender ?? all;
+  return r.minWorkExMonths ? `${who}, ${r.minWorkExMonths}+ months work-ex` : who;
+}
+
 /**
  * The record(s) a (category, pwd) applicant is held to for each programme with
  * thresholds. Rows with no record for the category are still returned (empty
@@ -222,7 +228,11 @@ export function thresholdRows(
     const latest = latestRecords(inst, code);
     const records = latest
       .filter((c) => c.category === category && c.pwd === pwd)
-      .sort((a, b) => (a.gender ? GENDER_ORDER[a.gender] : -1) - (b.gender ? GENDER_ORDER[b.gender] : -1));
+      .sort(
+        (a, b) =>
+          (a.gender ? GENDER_ORDER[a.gender] : -1) - (b.gender ? GENDER_ORDER[b.gender] : -1) ||
+          (a.minWorkExMonths ?? 0) - (b.minWorkExMonths ?? 0),
+      );
     return {
       institute: inst,
       program: inst.programs.find((p) => p.code === code),
@@ -450,7 +460,7 @@ export function describeMinimum(records: Cutoff[]): string | null {
     return sectional ? `${r.overall} overall and ${sectional}` : `${r.overall} overall`;
   };
   if (records.length === 1 && !records[0].gender) return one(records[0]);
-  return records.map((r) => `${one(r)} (${r.gender ?? "all genders"})`).join("; ");
+  return records.map((r) => `${one(r)} (${recordAudience(r)})`).join("; ");
 }
 
 // ── Percentile bands ──────────────────────────────────────────────────────────

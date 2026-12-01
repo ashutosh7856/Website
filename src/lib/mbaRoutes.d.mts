@@ -75,6 +75,8 @@ export interface RoutableSnapshot {
   }[];
   capMeta?: { cityCounts: Record<string, number> } | null;
   pyqPapers?: { id: string }[];
+  /** Each IIM's shortlisting formula (composite/); only slug, status and parts are read here. */
+  composite?: { slug: string; status: string; parts: unknown[] }[];
   nirf?: { rankings: RoutableNirfRow[] } | null;
 }
 
@@ -93,6 +95,8 @@ export declare const MBA_PATHS: Readonly<{
   freeMocks: string;
   answerKey: string;
   percentilePredictor: string;
+  callPredictor: string;
+  shortlistingCriteria: string;
   pyqPapers: string;
   compare: string;
   roiCalculator: string;
@@ -103,6 +107,9 @@ export declare const MBA_PATHS: Readonly<{
 }>;
 
 export declare function collegePath(slug: string): string;
+export declare function shortlistingPath(slug: string): string;
+export declare function publishedShortlistingSlugs(snapshot: RoutableSnapshot): string[];
+export declare const MIN_SHORTLISTING_POLICIES: number;
 export declare function percentilePath(p: number): string;
 export declare function cityPath(slug: string): string;
 export declare function examPath(id: string): string;

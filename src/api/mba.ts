@@ -429,6 +429,8 @@ export interface Cutoff {
   pwd: boolean;
   /** null = all genders. */
   gender: MbaGender | null;
+  /** Applies only with at least this many months of relevant work experience (absent = everyone). */
+  minWorkExMonths?: number | null;
   overall: number | null;
   varc: number | null;
   dilr: number | null;
@@ -463,6 +465,8 @@ export interface EligibilityInput {
   category: MbaCategory;
   pwd?: boolean;
   gender?: MbaGender;
+  /** Relevant full-time months; only some minimums depend on it (IIM Sambalpur). */
+  workExMonths?: number;
   /** 0–100. */
   overall: number;
   varc?: number;

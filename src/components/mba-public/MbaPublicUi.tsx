@@ -21,6 +21,7 @@ import {
   formatDay,
   isPublished,
   pct,
+  recordAudience,
   type Crumb,
   type Faq,
   type HowToStep,
@@ -221,7 +222,7 @@ export function MinimumsCaveat({ children }: { children?: ReactNode }) {
 }
 
 /** Overall and sectional minimums for one record: "95 · 85 / 85 / 85". */
-type Figures = Pick<Cutoff, "overall" | "varc" | "dilr" | "qa" | "gender">;
+type Figures = Pick<Cutoff, "overall" | "varc" | "dilr" | "qa" | "gender" | "minWorkExMonths">;
 
 export function ThresholdFigures({ record }: { record: Figures }) {
   const sectional = [record.varc, record.dilr, record.qa];
@@ -248,7 +249,7 @@ export function ThresholdCell({ records }: { records: Figures[] }) {
       {records.map((r, i) => (
         // Several records can share a gender (e.g. a programme with two rows); the index keeps keys unique.
         <span key={`${r.gender ?? "all"}-${i}`} className="whitespace-nowrap">
-          <span className="mr-1 text-[11px] font-semibold uppercase text-slate-500">{r.gender ?? "All"}</span>
+          <span className="mr-1 text-[11px] font-semibold uppercase text-slate-500">{recordAudience(r, "All")}</span>
           <ThresholdFigures record={r} />
         </span>
       ))}
@@ -342,6 +343,7 @@ const RELATED = [
   { to: FREE_MOCKS_PATH, label: "Free CAT mock tests", detail: "Full-length and sectional, with solutions" },
   { to: ELIGIBILITY_TOOL_PATH, label: "CAT college predictor", detail: "Your percentile against IIM minimums" },
   { to: IIM_CUTOFFS_PATH, label: "IIM CAT cut-offs", detail: "Official minimums, every category" },
+  { to: MBA_PATHS.shortlistingCriteria, label: "IIM shortlisting criteria", detail: "Every IIM's composite score weights" },
   { to: "/mba-colleges", label: "Best MBA colleges in India", detail: "NIRF ranking and verified profiles" },
   { to: MBA_COUNSELLING_PATH, label: "MBA admission counselling", detail: "Talk to an MBA admissions counsellor" },
 ];
@@ -560,7 +562,7 @@ const TOOLS: LinkItem[] = [
  * route is live, so a link never 404s.
  */
 const AFTER_CAT: LinkItem[] = [
-  { to: "/iim-call-predictor", label: "IIM call predictor", detail: "Your composite score and likely calls, IIM by IIM" },
+  { to: MBA_PATHS.callPredictor, label: "IIM call predictor", detail: "Your composite score and official minimums, IIM by IIM" },
   { to: "/mba-resources/how-to-prepare-for-gdpi-after-cat", label: "GD-PI preparation plan", detail: "Week by week, from now to your interviews" },
   { to: MBA_PATHS.mockInterview, label: "Free AI mock interview", detail: "Practise with a three-member AI panel" },
   { to: "/mba-resources/mba-interview-preparation", label: "MBA interview preparation", detail: "WAT, GD and PI: what panels look for" },
