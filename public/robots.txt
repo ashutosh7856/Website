@@ -23,6 +23,14 @@ Disallow: /mba/daily
 Disallow: /mba/colleges
 Disallow: /mba/shortlist
 Disallow: /mba/profile
+Disallow: /mba/gdpi
+Disallow: /mba/pyq
+Disallow: /mba/learn
+Disallow: /mba/planner
+Disallow: /mba/insights
+Disallow: /mba/community
+Disallow: /mba/coach
+Disallow: /mba/help
 
 # Test / exam pages (session-based, no SEO value)
 Disallow: /take-test/

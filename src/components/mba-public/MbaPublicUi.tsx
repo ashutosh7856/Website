@@ -548,12 +548,35 @@ const TOOLS: LinkItem[] = [
   { to: MBA_PATHS.deadlines, label: "MBA admission deadlines", detail: "Official application and exam dates" },
 ];
 
+/**
+ * Post-CAT next steps, shown above the tools on every tool and guide page:
+ * post-exam traffic lands on the CAT tools, and these are where it should go
+ * next. Unpublished routes (pages still being built) are left out until their
+ * route is live, so a link never 404s.
+ */
+const AFTER_CAT: LinkItem[] = [
+  { to: "/iim-call-predictor", label: "IIM call predictor", detail: "Your composite score and likely calls, IIM by IIM" },
+  { to: "/mba-resources/how-to-prepare-for-gdpi-after-cat", label: "GD-PI preparation plan", detail: "Week by week, from now to your interviews" },
+  { to: "/mba-resources/mba-interview-preparation", label: "MBA interview preparation", detail: "WAT, GD and PI: what panels look for" },
+  { to: MBA_PATHS.iimCutoffs, label: "IIM cut-offs 2027", detail: "Official minimum percentiles by category" },
+];
+
 export function MbaToolsNav({ current, title = "Free MBA and CAT tools" }: { current?: string; title?: string }) {
   const items = TOOLS.filter((t) => t.to !== current && isPublished(t.to));
-  if (items.length === 0) return null;
+  const next = AFTER_CAT.filter((t) => t.to !== current && isPublished(t.to));
+  if (items.length === 0 && next.length === 0) return null;
   return (
-    <Section id="tools" title={title}>
-      <LinkCards label={title} items={items} />
-    </Section>
+    <>
+      {next.length > 0 && (
+        <Section id="after-cat" title="After CAT: what to do next">
+          <LinkCards label="After CAT: what to do next" items={next} />
+        </Section>
+      )}
+      {items.length > 0 && (
+        <Section id="tools" title={title}>
+          <LinkCards label={title} items={items} />
+        </Section>
+      )}
+    </>
   );
 }
