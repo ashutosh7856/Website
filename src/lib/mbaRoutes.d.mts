@@ -99,6 +99,7 @@ export declare const MBA_PATHS: Readonly<{
   deadlines: string;
   eligibility: string;
   courses: string;
+  mockInterview: string;
 }>;
 
 export declare function collegePath(slug: string): string;

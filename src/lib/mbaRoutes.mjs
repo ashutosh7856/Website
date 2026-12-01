@@ -34,6 +34,7 @@ export const MBA_PATHS = Object.freeze({
   deadlines: "/mba-admission-deadlines",
   eligibility: "/mba-eligibility",
   courses: "/mba-courses",
+  mockInterview: "/mba-mock-interview",
 });
 
 export const collegePath = (slug) => `/mba-colleges/${slug}`;
@@ -161,6 +162,11 @@ export const MBA_GUIDE_PATHS = [
   "/mba-resources/xat-preparation",
   "/mba-resources/snap-preparation",
   "/mba-resources/nmat-preparation",
+  // Interview guides (src/content/mbaInterviewGuides.ts).
+  "/mba-resources/how-to-prepare-for-gdpi-after-cat",
+  "/mba-resources/tell-me-about-yourself-mba-interview",
+  "/mba-resources/why-mba-interview-answer",
+  "/mba-resources/iim-calls-with-low-academics",
 ];
 
 // ── Helpers over the snapshot ────────────────────────────────────────────────
@@ -460,6 +466,8 @@ export function mbaPublishedRoutes(snapshot) {
     // Memory-based questions and our solutions (src/content/cat2026AnswerKey.ts); no data dependency.
     MBA_PATHS.answerKey,
     MBA_PATHS.percentilePredictor,
+    // Describes the app's AI mock interview (src/pages/mba/MbaLiveInterview.tsx); no data dependency.
+    MBA_PATHS.mockInterview,
     // Lists the actual CAT papers in content/ (identity and pattern only, never questions).
     ...((snapshot.pyqPapers ?? []).length > 0 ? [MBA_PATHS.pyqPapers] : []),
     // The ROI calculator prefills from official fees and medians.

@@ -79,7 +79,9 @@ export const EXAM_TOOLS: Record<ExamKey, ExamTool[]> = {
     { label: "Free CAT mocks", desc: "Full-length, timed (free sign-in)", to: "/free-cat-mock-test", free: true },
     { label: "CAT past papers", desc: "Previous years' papers, every slot", to: "/cat-previous-year-papers", free: true },
     { label: "IIM cut-offs", desc: "Official minimum percentiles", to: "/mba-colleges/iim-cutoffs", free: true },
-    { label: "Live AI mock interview", desc: "An AI panel that follows up, like the real one (free sign-in)", to: "/mba/gdpi/live", free: true, mbaApp: true },
+    // The public page explains the panel and starts it after a free login; a
+    // direct link to the app route was an empty page for search engines.
+    { label: "Live AI mock interview", desc: "An AI panel that follows up, like the real one (free sign-in)", to: "/mba-mock-interview", free: true },
   ],
   neet: [
     { label: "NEET college predictor", desc: "MBBS & BDS colleges for your rank", to: "/neet-college-predictor", free: true },
