@@ -562,6 +562,7 @@ const TOOLS: LinkItem[] = [
 const AFTER_CAT: LinkItem[] = [
   { to: "/iim-call-predictor", label: "IIM call predictor", detail: "Your composite score and likely calls, IIM by IIM" },
   { to: "/mba-resources/how-to-prepare-for-gdpi-after-cat", label: "GD-PI preparation plan", detail: "Week by week, from now to your interviews" },
+  { to: MBA_PATHS.mockInterview, label: "Free AI mock interview", detail: "Practise with a three-member AI panel" },
   { to: "/mba-resources/mba-interview-preparation", label: "MBA interview preparation", detail: "WAT, GD and PI: what panels look for" },
   { to: MBA_PATHS.iimCutoffs, label: "IIM cut-offs 2027", detail: "Official minimum percentiles by category" },
 ];
