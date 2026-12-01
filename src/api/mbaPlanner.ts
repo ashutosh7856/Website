@@ -19,7 +19,11 @@ export type PlanTaskType =
   | "revise_mistakes"
   | "daily_challenge"
   | "learn"
-  | "custom";
+  | "custom"
+  // Interview prep, planned after the exam date (planner-v2).
+  | "wat_practice"
+  | "pi_practice"
+  | "mock_interview";
 export type PlanTaskStatus = "pending" | "done" | "skipped";
 
 export interface PlanTask {
@@ -109,7 +113,9 @@ export type NotificationKind =
   | "counsellor_update"
   | "doubt_reply"
   | "support_reply"
-  | "exam_update";
+  | "exam_update"
+  /** One note the day after the exam: the result line and the switch to interview prep. */
+  | "exam_done";
 
 export interface MbaNotification {
   id: string;

@@ -25,6 +25,7 @@ const context: MbaShellContext = { profile, firstName: "Asha", phone: null };
 const dashboard: Dashboard = {
   profile,
   daysToExam: 18,
+  phase: "preparing",
   sections: [
     { id: "VARC", attempted: 20, correct: 12, accuracy: 0.6 },
     { id: "DILR", attempted: 8, correct: 3, accuracy: 0.375 },

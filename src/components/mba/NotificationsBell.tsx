@@ -23,6 +23,7 @@ const KIND_ICON: Record<NotificationKind, string> = {
   doubt_reply: '💬',
   support_reply: '🛟',
   exam_update: '📣',
+  exam_done: '🎯',
 };
 
 function relative(iso: string, now = Date.now()): string {
