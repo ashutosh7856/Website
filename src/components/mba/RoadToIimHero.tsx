@@ -367,12 +367,14 @@ function ExamDoneCard({
   examDate,
   result,
   facts,
+  children,
 }: {
   phase: MbaPhase;
   examLabel: string;
   examDate: string | null | undefined;
   result: ResultInfo | null | undefined;
   facts: SeasonFacts;
+  children?: React.ReactNode;
 }) {
   const when = formatDate(examDate);
   const name = upperFirst(examLabel);
@@ -520,25 +522,27 @@ export default function RoadToIimHero({
               student's to change, so it gets the instrument face. Once the
               exam is no longer ahead it gives way to what happens next. */}
           {!preparing ? (
-            <div className="mt-5 space-y-3">
-              <ExamDoneCard phase={phase} examLabel={examLabel} examDate={examDate} result={result} facts={facts} />
-              {phase !== 'exam_day' && (
-                <nav aria-label="Next steps after the exam">
-                  <ul className="flex flex-wrap gap-2">
-                    {(PHASE_ACTIONS[phase] ?? POST_EXAM_ACTIONS).map((a) => (
-                      <li key={a.to}>
-                        <Link
-                          to={a.to}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 font-[Poppins] text-[12.5px] font-semibold text-[#0B1636] hover:bg-white/90"
-                        >
-                          {a.label}
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
+            // The next steps sit inside the card, compact, so the copy stays clear of the ridge on wide screens.
+            <div className="mt-5">
+              <ExamDoneCard phase={phase} examLabel={examLabel} examDate={examDate} result={result} facts={facts}>
+                {phase !== 'exam_day' && (
+                  <nav aria-label="Next steps after the exam" className="mt-3 border-t border-white/15 pt-3">
+                    <ul className="space-y-1">
+                      {(PHASE_ACTIONS[phase] ?? POST_EXAM_ACTIONS).map((a) => (
+                        <li key={a.to}>
+                          <Link
+                            to={a.to}
+                            className="inline-flex min-h-[28px] items-center gap-1.5 font-[Poppins] text-[13px] font-semibold text-white underline-offset-2 hover:underline"
+                          >
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#FBBF24]" aria-hidden />
+                            {a.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
+              </ExamDoneCard>
             </div>
           ) : (
             <div className="mt-5 flex items-end gap-3">
