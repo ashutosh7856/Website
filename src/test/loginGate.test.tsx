@@ -106,15 +106,15 @@ describe("LoginGate", () => {
 });
 
 describe("CAT 2026 answer key", () => {
-  it("shows a few sample answers, locks the rest until login", () => {
+  it("locks every answer until login; questions stay readable", () => {
     renderPage(<Cat2026AnswerKey />);
-    // Sample answers stay open (Q1 of Number system: 22).
-    expect(screen.getByText("Answer: B. 22")).toBeInTheDocument();
-    // Later answers are not in the page at all while signed out.
-    expect(screen.queryByText("Answer: B. 702")).not.toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: "Log in free to see the answer and solution" }).length).toBeGreaterThan(10);
+    // Signed out: no answer is in the page at all, but the questions are.
+    expect(screen.queryByText(/^Answer:/)).not.toBeInTheDocument();
+    expect(screen.getByText(/four-digit natural number in which the digits 4 and 7/)).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Log in free to see the answer and solution" })).toHaveLength(25);
 
     act(() => useAuthStore.setState({ isAuthenticated: true }));
+    expect(screen.getByText("Answer: B. 22")).toBeInTheDocument();
     expect(screen.getByText("Answer: B. 702")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Log in free to see the answer and solution" })).not.toBeInTheDocument();
   });

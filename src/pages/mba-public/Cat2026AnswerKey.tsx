@@ -81,15 +81,14 @@ const FAQS: Faq[] = [
 ];
 
 /**
- * Answers open to everyone (and in the prerendered page) as a sample; the rest
- * need a free login, which makes every reader who wants the full key a lead.
+ * Every answer and solution needs a free login (questions stay open to read),
+ * so every reader who wants the key becomes a lead. Locked answers are not in
+ * the prerendered page at all.
  */
-const FREE_ANSWERS = new Set(["s1-va-01", "s1-qa-01", "s1-qa-02"]);
-
 function QuestionCard({ q, n }: { q: KeyQuestion; n: number }) {
   const signedIn = useSignedIn();
   const openLogin = useOpenLogin("cat_answer_key");
-  const locked = !signedIn && !FREE_ANSWERS.has(q.id);
+  const locked = !signedIn;
   return (
     <li id={q.id} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-2 text-[12px]">
@@ -262,7 +261,7 @@ export default function Cat2026AnswerKey() {
             title="CAT 2026 Slot 1 answer key with solutions"
             lead={
               <p>
-                Questions as candidates recalled them, with our answers. The first few answers are open; log in free with your mobile number to see every answer and solution.
+                Questions as candidates recalled them, with our answers. Log in free with your mobile number to see every answer and solution.
                 Candidates&rsquo; Slot 2 recollections largely repeat this list; the extra Slot 2 question is further down.
               </p>
             }
