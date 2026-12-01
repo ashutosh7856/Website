@@ -1,4 +1,5 @@
 import { Link, Navigate, useLocation } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import {
   Container,
@@ -44,7 +45,7 @@ function Guide({ g }: { g: MbaGuide }) {
       <PageShell>
         <Hero
           crumbs={crumbs}
-          eyebrow={g.group === "prep" ? "Exam preparation guide" : "MBA guide"}
+          eyebrow={g.group === "prep" ? "Exam preparation guide" : g.group === "interview" ? "Interview preparation guide" : "MBA guide"}
           title={g.h1}
           answer={<p>{g.answer}</p>}
           updated={formatDay(g.updated)}
@@ -66,6 +67,24 @@ function Guide({ g }: { g: MbaGuide }) {
             </aside>
           )}
 
+          {g.tool && (isPublished(g.tool.to) || GUIDE_TOOL_PATHS.includes(g.tool.to)) && (
+            <aside
+              aria-label="Free tool for this guide"
+              className="flex max-w-3xl flex-col gap-3 rounded-2xl border border-[#2F43F2]/25 bg-[#2F43F2]/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p className="text-[14px] leading-6 text-slate-700">
+                <span className="block font-[Poppins] text-[15px] font-semibold text-[#0E1629]">Try the free tool</span>
+                {g.tool.reason}
+              </p>
+              <Link
+                to={g.tool.to}
+                className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#2F43F2] px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#2335d0]"
+              >
+                {g.tool.label} <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden />
+              </Link>
+            </aside>
+          )}
+
           {g.sections.map((s) => {
             const links = (s.links ?? []).filter((l) => isPublished(l.to) || l.to === MBA_PATHS.counselling || GUIDE_TOOL_PATHS.includes(l.to));
             return (
@@ -73,6 +92,12 @@ function Guide({ g }: { g: MbaGuide }) {
                 <div className="max-w-3xl space-y-3 text-[14.5px] leading-7 text-slate-700">
                   {(s.paragraphs ?? []).map((p) => (
                     <p key={p.slice(0, 40)}>{p}</p>
+                  ))}
+                  {s.samples?.map((x) => (
+                    <figure key={x.label} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+                      <figcaption className="text-[12px] font-semibold uppercase tracking-wide text-[#2F43F2]">{x.label}</figcaption>
+                      <blockquote className="mt-2 text-[14.5px] leading-7 text-slate-800">&ldquo;{x.text}&rdquo;</blockquote>
+                    </figure>
                   ))}
                   {s.bullets && (
                     <ul className="list-disc space-y-1.5 pl-5">
@@ -104,6 +129,21 @@ function Guide({ g }: { g: MbaGuide }) {
                         ))}
                       </tbody>
                     </TableWrap>
+                  </div>
+                )}
+                {s.notes && s.notes.length > 0 && (
+                  <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5 text-[13.5px] leading-6 text-slate-600">
+                    {s.notes.map((n) => (
+                      <li key={n}>{n}</li>
+                    ))}
+                  </ul>
+                )}
+                {s.cards && (
+                  <div className="mt-4">
+                    <LinkCards
+                      label={s.h2}
+                      items={s.cards.filter((c) => isPublished(c.to) || GUIDE_TOOL_PATHS.includes(c.to) || c.to === MBA_PATHS.counselling)}
+                    />
                   </div>
                 )}
                 {links.length > 0 && (

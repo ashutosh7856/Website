@@ -505,6 +505,7 @@ export function routeToPriority(route) {
     route === "/cat-score-calculator" ||
     route === "/cat-2026-answer-key" ||
     route === "/cat-percentile-predictor" ||
+    route === "/mba-mock-interview" ||
     route === "/free-cat-mock-test" ||
     route === "/cat-previous-year-papers" ||
     route === "/mba-colleges" ||
@@ -558,9 +559,10 @@ export function routeToChangeFreq(route) {
   return "monthly";
 }
 
+// No <lastmod>: it used to be the build date on every URL, which Google learns
+// to ignore (and then distrusts for the whole sitemap). A lastmod belongs here
+// only once it is each page's real content date.
 export function buildSitemapXml(routes) {
-  const today = new Date().toISOString().slice(0, 10);
-
   const urls = routes
     .map((route) => {
       const cleanRoute = route.startsWith("/") ? route : `/${route}`;
@@ -573,7 +575,6 @@ export function buildSitemapXml(routes) {
       return [
         "  <url>",
         `    <loc>${loc}</loc>`,
-        `    <lastmod>${today}</lastmod>`,
         `    <changefreq>${changefreq}</changefreq>`,
         `    <priority>${priority}</priority>`,
         "  </url>",

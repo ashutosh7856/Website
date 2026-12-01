@@ -39,6 +39,7 @@ const TOOL_LINKS: { name: string; to: string }[] = [
   { name: "CAT Percentile Predictor", to: "/cat-percentile-predictor" },
   { name: "CAT Score Calculator", to: "/cat-score-calculator" },
   { name: "Free CAT Mock Tests", to: "/free-cat-mock-test" },
+  { name: "Free AI MBA Mock Interview", to: "/mba-mock-interview" },
   { name: "Compare MBA Colleges", to: "/mba-colleges/compare" },
   { name: "MBA Fees & ROI Calculator", to: "/mba-fees-roi-calculator" },
   { name: "MBA Admission Deadlines", to: "/mba-admission-deadlines" },
