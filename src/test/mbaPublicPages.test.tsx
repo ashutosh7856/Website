@@ -12,7 +12,11 @@ import CatScoreCalculator from "@/pages/mba-public/CatScoreCalculator";
 import FreeCatMockTest from "@/pages/mba-public/FreeCatMockTest";
 import Cat2026AnswerKey from "@/pages/mba-public/Cat2026AnswerKey";
 import CatPercentilePredictor from "@/pages/mba-public/CatPercentilePredictor";
+import MbaMockInterview from "@/pages/mba-public/MbaMockInterview";
 import CatPreviousYearPapers from "@/pages/mba-public/CatPreviousYearPapers";
+import IimCallPredictor from "@/pages/mba-public/IimCallPredictor";
+import IimShortlistingCriteria from "@/pages/mba-public/IimShortlistingCriteria";
+import IimShortlistingCollege from "@/pages/mba-public/IimShortlistingCollege";
 import IimCutoffs from "@/pages/mba-public/IimCutoffs";
 import MbaCollegeSlug from "@/pages/mba-public/MbaCollegeSlug";
 import MbaCollegesHub from "@/pages/mba-public/MbaCollegesHub";
@@ -67,11 +71,14 @@ function MbaRoutes() {
       <Route path="/free-cat-mock-test" element={<FreeCatMockTest />} />
       <Route path="/cat-2026-answer-key" element={<Cat2026AnswerKey />} />
       <Route path="/cat-percentile-predictor" element={<CatPercentilePredictor />} />
+      <Route path="/mba-mock-interview" element={<MbaMockInterview />} />
       <Route path="/cat-previous-year-papers" element={<CatPreviousYearPapers />} />
+      <Route path="/iim-call-predictor" element={<IimCallPredictor />} />
       <Route path="/mba-colleges" element={<MbaCollegesHub />} />
       <Route path="/mba-colleges/iim-cutoffs" element={<IimCutoffs />} />
       <Route path="/mba-colleges/compare" element={<MbaCompare />} />
       <Route path="/mba-colleges/:slug" element={<MbaCollegeSlug />} />
+      <Route path="/mba-colleges/:slug/shortlisting-criteria" element={<IimShortlistingCollege />} />
       <Route path="/mba-colleges-in/:city" element={<MbaCollegesInCity />} />
       <Route path="/mba-entrance-exams" element={<EntranceExamsHub />} />
       <Route path="/mba-entrance-exams/cat" element={<CatExamPattern />} />
@@ -81,6 +88,7 @@ function MbaRoutes() {
       <Route path="/mba-fees" element={<MbaFeesPlacements mode="fees" />} />
       <Route path="/mba-placements" element={<MbaFeesPlacements mode="placements" />} />
       <Route path="/mba-resources" element={<MbaResourcesHub />} />
+      <Route path="/mba-resources/iim-shortlisting-criteria" element={<IimShortlistingCriteria />} />
       <Route path="/mba-resources/:guide" element={<MbaGuidePage />} />
       <Route path="/mba-without-cat" element={<MbaGuidePage />} />
       <Route path="/mba-fees-roi-calculator" element={<MbaRoiCalculator />} />

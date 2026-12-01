@@ -1,5 +1,18 @@
 import type { MbaCategory, OfficialSource, Source } from "@/api/mba";
 import { CAT_PREP_GUIDES } from "@/content/mbaPrepGuides";
+import {
+  GDPI_PLAN_PATH,
+  IIMA_FINAL,
+  IIMA_POLICY,
+  IIMC_FINAL,
+  IIMC_POLICY,
+  INTERVIEW_CARDS,
+  INTERVIEW_GUIDES,
+  INTERVIEW_HUB_PATH,
+  LOW_ACADEMICS_PATH,
+  TELL_ME_PATH,
+  WHY_MBA_PATH,
+} from "@/content/mbaInterviewGuides";
 import { MBA_SNAPSHOT } from "@/data/mbaSnapshot";
 import type { MbaCollege } from "@/data/mbaSnapshotTypes";
 import {
@@ -56,6 +69,12 @@ export interface GuideSection {
   table?: GuideTable;
   /** Internal links shown under the section (only published ones render). */
   links?: { to: string; label: string }[];
+  /** Larger link cards (hub pages); only published ones render. */
+  cards?: { to: string; label: string; detail?: string }[];
+  /** Notes on the table, shown under it. */
+  notes?: string[];
+  /** Worked example answers, shown as labelled cards after the paragraphs. */
+  samples?: { label: string; text: string }[];
 }
 
 export interface MbaGuide {
@@ -68,8 +87,13 @@ export interface MbaGuide {
   answer: string;
   cardDetail: string;
   updated: string;
-  /** "prep" for exam-preparation guides (mbaPrepGuides.ts); admission and decision guides leave it out. */
-  group?: "prep";
+  /**
+   * "prep" for exam-preparation guides (mbaPrepGuides.ts), "interview" for the
+   * WAT-GD-PI guides (mbaInterviewGuides.ts); admission and decision guides leave it out.
+   */
+  group?: "prep" | "interview";
+  /** The free tool this guide leads into, with a one-line reason, shown under the takeaways. */
+  tool?: { to: string; label: string; reason: string };
   /** Three or four one-line points shown in a "Key takeaways" box under the answer. */
   takeaways?: string[];
   /** Exam sent with leads from this guide (defaults to CAT). */
@@ -676,7 +700,10 @@ export const MBA_GUIDES: MbaGuide[] = [
           `Yes. The IIMs' admission policies give marks for work experience in their composite scores, but none of the ${IIM_COUNT} policies we track makes it compulsory for the flagship two-year MBA. Freshers make up a meaningful share of many batches.`,
           "Experience does count, though, and the way it counts differs: some institutes reward each month up to a cap, others score only experience above a minimum.",
         ],
-        links: [{ to: MBA_PATHS.iimCutoffs, label: "IIM admission policies and minimums" }],
+        links: [
+          { to: MBA_PATHS.iimCutoffs, label: "IIM admission policies and minimums" },
+          { to: LOW_ACADEMICS_PATH, label: "IIM calls without work experience or with low marks" },
+        ],
       },
       {
         h2: "How much does work experience weigh in selection?",
@@ -1393,6 +1420,7 @@ export const MBA_GUIDES: MbaGuide[] = [
           { to: FREE_CAT_MOCK_PATH, label: "Free CAT mock test" },
           { to: CAT_SCORE_CALCULATOR_PATH, label: "CAT score calculator" },
           { to: "/mba-resources/mba-interview-preparation", label: "MBA interview preparation" },
+          { to: LOW_ACADEMICS_PATH, label: "IIM calls with low academics" },
           { to: MBA_PATHS.counselling, label: "MBA counselling" },
         ],
       },
@@ -1635,28 +1663,45 @@ export const MBA_GUIDES: MbaGuide[] = [
   },
 
   {
-    path: "/mba-resources/mba-interview-preparation",
-    seoTitle: "MBA Interview Preparation: WAT, GD, PI",
+    path: INTERVIEW_HUB_PATH,
+    group: "interview",
+    seoTitle: "MBA Interview Preparation: WAT, GD, PI Hub",
     description:
-      "MBA interview preparation: what WAT, GD and PI involve, how much each counts in official selection formulas, other formats B-schools use, how to prepare.",
+      "MBA interview preparation after CAT: WAT, GD and PI, how much each counts in official formulas, answer guides, a GDPI plan and a free AI mock interview.",
     h1: "MBA Interview Preparation: WAT, GD and PI",
     answer:
-      "After shortlisting, most MBA institutes test you through some mix of a Written Ability Test (WAT), Group Discussion (GD) and Personal Interview (PI). Each publishes its own format and weights; at some, the interview counts as much as the entrance score. Prepare by knowing your own profile thoroughly, reading widely, and practising structured writing and speaking.",
-    cardDetail: "What each round tests, how much it counts, how to prepare",
-    updated: UPDATED,
+      "After shortlisting, most MBA institutes test you through some mix of a written test (WAT or AWT), a group discussion or exercise, and a personal interview. The interview often outweighs the entrance score at the final stage: IIM Ahmedabad gives it 50% and IIM Calcutta 48 of 100 points. Start with your own story, your degree subjects and the news, then practise with mock interviews.",
+    cardDetail: "Every interview guide and tool in one place",
+    updated: "2026-12-01",
+    takeaways: [
+      "Start preparing now, before CAT results: some institutes call candidates within days of the result.",
+      "Know your own form and story first; most interviews begin with 'tell me about yourself' and 'why MBA'.",
+      "Formats differ: AWT, WAT, GD, group exercise, extempore, PSA. Read each shortlisting institute's own policy.",
+      "Practise out loud and often — a free AI mock interview for frequency, a person for pressure.",
+    ],
+    tool: {
+      to: MBA_PATHS.mockInterview,
+      label: "Free AI mock interview",
+      reason: "A three-member AI panel asks one question at a time, follows up on your answers, and gives you a scored report at the end.",
+    },
     sections: [
+      {
+        h2: "Where should you start?",
+        paragraphs: ["Our interview guides and tools, in the order most students need them:"],
+        cards: INTERVIEW_CARDS,
+      },
       {
         h2: "What are WAT, GD and PI?",
         table: {
           caption: "MBA selection rounds",
           head: ["Round", "What happens", "What it tests"],
           rows: [
-            ["Written Ability Test (WAT)", "A short essay on a given topic, in a fixed time", "Structure, clarity and a reasoned point of view"],
-            ["Group Discussion (GD)", "A group discusses a topic or case under observation", "Contribution, listening, logic and composure"],
-            ["Personal Interview (PI)", "One-to-one or panel conversation", "Your goals, background, academics, work and awareness"],
+            ["Written Ability Test (WAT) or Analytical Writing Test (AWT)", "A short essay on a given topic, in a fixed time", "Structure, clarity and a reasoned point of view"],
+            ["Group Discussion (GD) or group exercise", "A group discusses a topic or case under observation", "Contribution, listening, logic and composure"],
+            ["Personal Interview (PI)", "A one-to-one or panel conversation", "Your goals, background, academics, work and awareness"],
           ],
         },
-        paragraphs: ["Not every institute uses all three; the IIMs, for example, each choose their own combination of a written test and interview."],
+        paragraphs: ["Not every institute uses all three; the IIMs each choose their own combination, and some add formats of their own (below)."],
         links: [
           { to: "/mba-resources/how-to-get-into-iim", label: "How to get into an IIM" },
           { to: "/mba-resources/mba-admission-process", label: "MBA admission process" },
@@ -1665,23 +1710,29 @@ export const MBA_GUIDES: MbaGuide[] = [
       {
         h2: "How much do the interview rounds count?",
         paragraphs: ["Institutes that publish their final weights show how much rests on these rounds:"],
-        table: FINAL_WEIGHTS.length
-          ? {
-              caption: "Final selection weights (from each institute's official admission document)",
-              head: ["Institute", "Rounds after shortlisting", "Published final weights"],
-              rows: FINAL_WEIGHTS.map((x) => [x.c.shortName, x.rounds, x.weights]),
-            }
-          : undefined,
-        links: FINAL_WEIGHTS.slice(0, 4).map((x) => ({ to: collegePath(x.c.slug), label: `${x.c.shortName} selection process` })),
+        table: {
+          caption: "Final selection weights (from each institute's official admission document)",
+          head: ["Institute", "Rounds after shortlisting", "Published final weights"],
+          rows: [
+            ["IIM Ahmedabad (2027-29)", "Analytical writing test and interview", `PI ${IIMA_FINAL.pi}%, AWT ${IIMA_FINAL.awt}%, shortlisting composite ${IIMA_FINAL.composite}%`],
+            ["IIM Calcutta (2027-29)", "Writing ability test and interview", `CAT ${IIMC_FINAL.cat}, PI ${IIMC_FINAL.pi}, WAT ${IIMC_FINAL.wat}, academic diversity ${IIMC_FINAL.academicDiversity}, work experience ${IIMC_FINAL.workEx} (of 100)`],
+            ...FINAL_WEIGHTS.map((x) => [x.c.shortName, x.rounds, x.weights]),
+          ],
+        },
+        links: [
+          { to: LOW_ACADEMICS_PATH, label: "How academics count before and after the interview" },
+          ...FINAL_WEIGHTS.slice(0, 3).map((x) => ({ to: collegePath(x.c.slug), label: `${x.c.shortName} selection process` })),
+        ],
       },
       {
         h2: "How do you prepare for the WAT?",
         bullets: [
-          "Practise writing to time: a clear opening position, two or three reasoned points, a counter-view and a conclusion.",
+          "Write two essays a week to a time limit: a clear opening position, two or three reasoned points with examples, a counter-view and a conclusion.",
           "Read an editorial page daily and summarise one argument in your own words.",
-          "Expect abstract topics as well as current affairs; structure matters more than knowing facts.",
-          "Write by hand if the institute's test is on paper; your speed changes.",
+          "Expect abstract topics as well as current affairs; structure matters more than facts.",
+          "Write by hand sometimes, if the institute's test is on paper; your speed changes.",
         ],
+        links: [{ to: GDPI_PLAN_PATH, label: "Week-by-week GDPI plan" }],
       },
       {
         h2: "How do you prepare for a group discussion?",
@@ -1696,32 +1747,40 @@ export const MBA_GUIDES: MbaGuide[] = [
         h2: "How do you prepare for the personal interview?",
         bullets: [
           "Know every line of your application form; interviewers read it closely.",
-          "Have a specific, honest answer to 'why an MBA, why now, why this institute'.",
-          "Revise the core subjects of your degree, and be ready to explain your work in plain terms.",
-          "Follow the main business and economic news of the past few months.",
-          "Take at least two mock interviews with people who will be critical.",
+          "Prepare a 60–90 second introduction and a specific, honest answer to 'why an MBA, why now, why this institute'.",
+          "Revise the core subjects of your degree, and be ready to explain your work in plain terms, with numbers.",
+          "Follow the main business and economic news, and have a view with reasons.",
+          "If your marks are low or you have a gap, prepare a short, honest explanation.",
+          "Take mock interviews: often with the AI panel, and at least twice with people who will be critical.",
         ],
-        links: [{ to: MBA_PATHS.counselling, label: "MBA counselling with interview preparation" }],
+        links: [
+          { to: TELL_ME_PATH, label: "Tell me about yourself" },
+          { to: WHY_MBA_PATH, label: "Why MBA answer" },
+          { to: MBA_PATHS.mockInterview, label: "Free AI mock interview" },
+          { to: MBA_PATHS.counselling, label: "MBA counselling with interview preparation" },
+        ],
       },
       {
         h2: "What other selection formats might you face?",
         paragraphs: OTHER_FORMATS.length
-          ? ["Several institutes replace or supplement WAT-GD-PI with formats of their own, as their official admission documents describe:"]
-          : ["Several institutes replace or supplement WAT-GD-PI with formats of their own; read each admission policy."],
+          ? ["Several institutes replace or add to WAT-GD-PI with formats of their own, as their official admission documents describe:"]
+          : ["Several institutes replace or add to WAT-GD-PI with formats of their own; read each admission policy."],
         bullets: OTHER_FORMATS.length ? OTHER_FORMATS : undefined,
       },
       {
         h2: "When are MBA interviews held?",
-        paragraphs: present([
-          "Most rounds run between January and April, after entrance results. Some published windows for 2027:",
-        ]),
+        paragraphs: ["Most rounds run between January and April, after entrance results. Some published dates for 2027:"],
         bullets: present([
-          MDI && stageDetail(MDI, /WAT-GD-PI between February and April 2027/) ? `${MDI.shortName}: WAT-GD-PI between February and April 2027.` : null,
+          "IIM Ahmedabad: shortlist emails for AWT and PI tentatively by the second week of January 2027.",
           IMT && stageDetail(IMT, /CTPI from 8 January 2027/) ? `${IMT.shortName}: CTPI from 8 January 2027.` : null,
           SCMHRD && stageDetail(SCMHRD, /GE-PI 30-31 Jan and 2-12 Feb 2027/) ? `${SCMHRD.shortName}: GE-PI on 30–31 January and 2–12 February 2027.` : null,
           SIBM && stageDetail(SIBM, /3-7 and 10-14 Feb 2027/) ? `${SIBM.shortName}: online GE-PI on 3–7 and 10–14 February 2027.` : null,
+          MDI && stageDetail(MDI, /WAT-GD-PI between February and April 2027/) ? `${MDI.shortName}: WAT-GD-PI between February and April 2027.` : null,
         ]),
-        links: [{ to: MBA_PATHS.hub, label: "MBA Admission Guide 2027" }],
+        links: [
+          { to: MBA_PATHS.deadlines, label: "MBA admission deadlines" },
+          { to: MBA_PATHS.hub, label: "MBA Admission Guide 2027" },
+        ],
       },
     ],
     faqs: [
@@ -1731,17 +1790,38 @@ export const MBA_GUIDES: MbaGuide[] = [
       },
       {
         q: "How long should I prepare for MBA interviews?",
-        a: "Start as soon as you have taken the entrance exam, before shortlists arrive. Four to six weeks of steady practice in writing, discussion and mock interviews is a reasonable plan.",
+        a: "Start as soon as you have taken the entrance exam, before shortlists arrive. Six to eight weeks of steady practice in writing, discussion and mock interviews before your first interview is a sensible plan.",
       },
       {
         q: "Do IIMs still hold group discussions?",
-        a: "It varies by IIM and by year. Several use a written test and a personal interview; check the current admission policy of each IIM that shortlists you.",
+        a: "It varies by IIM and year. IIM Ahmedabad's 2027-29 policy describes an analytical writing test and interview; IIM Calcutta's a writing ability test and interview. Check the current policy of each IIM that shortlists you.",
+      },
+      {
+        q: "Can I practise an MBA interview online for free?",
+        a: "Yes. ProCounsel's AI mock interview is free with a login: a three-member AI panel asks one question at a time, follows up on your answers, and gives a scored report. Use it alongside at least one mock with a person.",
+      },
+      {
+        q: "Which questions are asked in MBA interviews?",
+        a: "Most interviews cover you (introduction, why MBA, goals), your academics, your work or projects, current affairs, a situation or ethics question, and your interests. Formats and questions differ by institute and panel; no list is complete.",
       },
     ],
-    sources: present([...FINAL_WEIGHTS.map((x) => x.c.selectionSource), FMS?.selectionSource, IMT?.selectionSource, GREAT_LAKES?.selectionSource, IMI?.selectionSource, SPJIMR?.selectionSource, NMIMS?.selectionSource, SCMHRD?.selectionSource, MDI?.selectionSource]),
+    sources: present([
+      IIMA_POLICY,
+      IIMC_POLICY,
+      ...FINAL_WEIGHTS.map((x) => x.c.selectionSource),
+      FMS?.selectionSource,
+      IMT?.selectionSource,
+      GREAT_LAKES?.selectionSource,
+      IMI?.selectionSource,
+      SPJIMR?.selectionSource,
+      NMIMS?.selectionSource,
+      SCMHRD?.selectionSource,
+      SIBM?.selectionSource,
+      MDI?.selectionSource,
+    ]),
   },
-
   ...CAT_PREP_GUIDES,
+  ...INTERVIEW_GUIDES,
 ];
 
 export const getGuide = (path: string): MbaGuide | undefined => MBA_GUIDES.find((g) => g.path === path);

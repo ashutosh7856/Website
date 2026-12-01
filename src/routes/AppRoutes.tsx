@@ -112,7 +112,11 @@ const CatScoreCalculatorPage = lazy(() => import('@/pages/mba-public/CatScoreCal
 const FreeCatMockTestPage = lazy(() => import('@/pages/mba-public/FreeCatMockTest'));
 const Cat2026AnswerKeyPage = lazy(() => import('@/pages/mba-public/Cat2026AnswerKey'));
 const CatPercentilePredictorPage = lazy(() => import('@/pages/mba-public/CatPercentilePredictor'));
+const MbaMockInterviewPage = lazy(() => import('@/pages/mba-public/MbaMockInterview'));
 const CatPreviousYearPapersPage = lazy(() => import('@/pages/mba-public/CatPreviousYearPapers'));
+const IimCallPredictorPage = lazy(() => import('@/pages/mba-public/IimCallPredictor'));
+const IimShortlistingCriteriaPage = lazy(() => import('@/pages/mba-public/IimShortlistingCriteria'));
+const IimShortlistingCollegePage = lazy(() => import('@/pages/mba-public/IimShortlistingCollege'));
 const IimCutoffsPage = lazy(() => import('@/pages/mba-public/IimCutoffs'));
 const MbaCollegeSlugPage = lazy(() => import('@/pages/mba-public/MbaCollegeSlug'));
 const MbaCollegesHubPage = lazy(() => import('@/pages/mba-public/MbaCollegesHub'));
@@ -334,12 +338,16 @@ export default function AppRoutes() {
                         <Route path='/free-cat-mock-test' element={<FreeCatMockTestPage />} />
                         <Route path='/cat-2026-answer-key' element={<Cat2026AnswerKeyPage />} />
                         <Route path='/cat-percentile-predictor' element={<CatPercentilePredictorPage />} />
+                        <Route path='/mba-mock-interview' element={<MbaMockInterviewPage />} />
                         <Route path='/cat-previous-year-papers' element={<CatPreviousYearPapersPage />} />
+                        <Route path='/iim-call-predictor' element={<IimCallPredictorPage />} />
                         <Route path='/mba-colleges' element={<MbaCollegesHubPage />} />
                         <Route path='/mba-colleges/iim-cutoffs' element={<IimCutoffsPage />} />
                         <Route path='/mba-colleges/compare' element={<MbaComparePage />} />
                         {/* Institute profiles and mba-colleges-at-<N>-percentile pages share this flat namespace. */}
                         <Route path='/mba-colleges/:slug' element={<MbaCollegeSlugPage />} />
+                        {/* One IIM's interview-shortlisting formula, under its profile URL. */}
+                        <Route path='/mba-colleges/:slug/shortlisting-criteria' element={<IimShortlistingCollegePage />} />
                         <Route path='/mba-colleges-in/:city' element={<MbaCollegesInCityPage />} />
                         <Route path='/mba-entrance-exams' element={<EntranceExamsHubPage />} />
                         <Route path='/mba-entrance-exams/cat' element={<CatExamPatternPage />} />
@@ -349,6 +357,7 @@ export default function AppRoutes() {
                         <Route path='/mba-fees' element={<MbaFeesPlacementsPage mode="fees" />} />
                         <Route path='/mba-placements' element={<MbaFeesPlacementsPage mode="placements" />} />
                         <Route path='/mba-resources' element={<MbaResourcesHubPage />} />
+                        <Route path='/mba-resources/iim-shortlisting-criteria' element={<IimShortlistingCriteriaPage />} />
                         <Route path='/mba-resources/:guide' element={<MbaGuidePage />} />
                         <Route path='/mba-without-cat' element={<MbaGuidePage />} />
                         <Route path='/mba-fees-roi-calculator' element={<MbaRoiCalculatorPage />} />

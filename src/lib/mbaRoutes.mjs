@@ -28,12 +28,15 @@ export const MBA_PATHS = Object.freeze({
   freeMocks: "/free-cat-mock-test",
   answerKey: "/cat-2026-answer-key",
   percentilePredictor: "/cat-percentile-predictor",
+  callPredictor: "/iim-call-predictor",
+  shortlistingCriteria: "/mba-resources/iim-shortlisting-criteria",
   pyqPapers: "/cat-previous-year-papers",
   compare: "/mba-colleges/compare",
   roiCalculator: "/mba-fees-roi-calculator",
   deadlines: "/mba-admission-deadlines",
   eligibility: "/mba-eligibility",
   courses: "/mba-courses",
+  mockInterview: "/mba-mock-interview",
 });
 
 export const collegePath = (slug) => `/mba-colleges/${slug}`;
@@ -41,6 +44,8 @@ export const percentilePath = (p) => `/mba-colleges/mba-colleges-at-${p}-percent
 export const cityPath = (slug) => `/mba-colleges-in/${slug}`;
 export const examPath = (id) => `/mba-entrance-exams/${id}`;
 export const specialisationPath = (slug) => `/mba-specialisations/${slug}`;
+/** One IIM's interview-shortlisting formula, under its profile: /mba-colleges/iim-ahmedabad/shortlisting-criteria. */
+export const shortlistingPath = (slug) => `/mba-colleges/${slug}/shortlisting-criteria`;
 
 /** "mba-colleges-at-95-percentile" → 95; anything else → null. */
 export function percentileFromSlug(slug) {
@@ -161,6 +166,11 @@ export const MBA_GUIDE_PATHS = [
   "/mba-resources/xat-preparation",
   "/mba-resources/snap-preparation",
   "/mba-resources/nmat-preparation",
+  // Interview guides (src/content/mbaInterviewGuides.ts).
+  "/mba-resources/how-to-prepare-for-gdpi-after-cat",
+  "/mba-resources/tell-me-about-yourself-mba-interview",
+  "/mba-resources/why-mba-interview-answer",
+  "/mba-resources/iim-calls-with-low-academics",
 ];
 
 // ── Helpers over the snapshot ────────────────────────────────────────────────
@@ -440,6 +450,24 @@ export function publishedCollegeSlugs(snapshot) {
 
 const MIN_FIGURES_FOR_TABLE = 5;
 
+// ── IIM shortlisting formulas (composite/) ───────────────────────────────────
+
+/**
+ * IIMs whose official policy publishes a shortlisting formula (status published
+ * or previous_policy, with at least one part). An IIM whose policy names the
+ * factors but gives no weights (not_published) gets no page of its own; the hub
+ * lists it and says so.
+ */
+export function publishedShortlistingSlugs(snapshot) {
+  const iims = new Set((snapshot.institutes ?? []).map((i) => i.slug));
+  return (snapshot.composite ?? [])
+    .filter((c) => iims.has(c.slug) && c.status !== "not_published" && (c.parts ?? []).length > 0)
+    .map((c) => c.slug);
+}
+
+/** The hub and the call predictor need most IIMs covered to be worth a page. */
+export const MIN_SHORTLISTING_POLICIES = 10;
+
 /**
  * Every public MBA URL to prerender and list, in a stable order. /mba-counselling
  * is not here: it is a counselling category page and is listed with those.
@@ -451,6 +479,8 @@ export function mbaPublishedRoutes(snapshot) {
   const specs = publishedSpecialisations(snapshot);
   const withFee = colleges.filter((c) => c.programs?.some((p) => p.feeTotal !== null)).length;
   const withSalary = colleges.filter((c) => c.programs?.some((p) => p.medianSalary !== null)).length;
+  const shortlisting = publishedShortlistingSlugs(snapshot);
+  const shortlistingLive = shortlisting.length >= MIN_SHORTLISTING_POLICIES;
 
   return [
     MBA_PATHS.hub,
@@ -460,6 +490,10 @@ export function mbaPublishedRoutes(snapshot) {
     // Memory-based questions and our solutions (src/content/cat2026AnswerKey.ts); no data dependency.
     MBA_PATHS.answerKey,
     MBA_PATHS.percentilePredictor,
+    // Describes the app's AI mock interview (src/pages/mba/MbaLiveInterview.tsx); no data dependency.
+    MBA_PATHS.mockInterview,
+    // The call predictor and the formula pages read composite/ (each IIM's own shortlisting formula).
+    ...(shortlistingLive ? [MBA_PATHS.callPredictor] : []),
     // Lists the actual CAT papers in content/ (identity and pattern only, never questions).
     ...((snapshot.pyqPapers ?? []).length > 0 ? [MBA_PATHS.pyqPapers] : []),
     // The ROI calculator prefills from official fees and medians.
@@ -472,6 +506,7 @@ export function mbaPublishedRoutes(snapshot) {
     MBA_PATHS.iimCutoffs,
     ...publishedPercentiles(snapshot).map(percentilePath),
     ...publishedCollegeSlugs(snapshot).map(collegePath),
+    ...(shortlistingLive ? shortlisting.map(shortlistingPath) : []),
     ...publishedCities(snapshot).map(cityPath),
     MBA_PATHS.exams,
     ...exams.map(examPath),
@@ -479,6 +514,7 @@ export function mbaPublishedRoutes(snapshot) {
     ...(withFee >= MIN_FIGURES_FOR_TABLE ? [MBA_PATHS.fees] : []),
     ...(withSalary >= MIN_FIGURES_FOR_TABLE ? [MBA_PATHS.placements] : []),
     MBA_PATHS.resources,
+    ...(shortlistingLive ? [MBA_PATHS.shortlistingCriteria] : []),
     ...MBA_GUIDE_PATHS,
   ];
 }

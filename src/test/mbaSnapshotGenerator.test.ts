@@ -6,6 +6,7 @@ import {
   buildCapCutoffs,
   buildCatCutoffSet,
   buildCollege,
+  buildCompositePolicy,
   buildExamInfo,
   buildMbaSnapshot,
   buildPyqPaper,
@@ -413,5 +414,54 @@ describe("previous-year papers", () => {
   it("rejects a paper with a missing section or a non-official source", () => {
     expect(() => buildPyqPaper({ paper, counts: { VARC: 24, DILR: 22, QA: 0 } })).toThrow();
     expect(() => buildPyqPaper({ paper: { ...paper, source: { ...paper.source, kind: "original" } }, counts: { VARC: 1, DILR: 1, QA: 1 } })).toThrow();
+  });
+});
+
+describe("composite/ (IIM shortlisting formulas)", () => {
+  const policy = () => ({
+    slug: "iim-test",
+    shortName: "IIM Test",
+    policyBatch: "2027-29",
+    catYear: 2026,
+    stage: "shortlisting",
+    stageLabel: "Shortlist for PI",
+    status: "published",
+    statusReason: null,
+    commonProcess: null,
+    formulaSummary: "CAT 70% + Class 10 points 30%.",
+    parts: [
+      { id: "cat", label: "CAT", weight: 70, maxRaw: 100, poolNormalisation: null, combine: "sum",
+        components: [{ id: "cat", label: "CAT", input: "catOverall", maxPoints: 100, rule: { type: "linear", factor: 1 }, computable: true, note: null }] },
+      { id: "x", label: "Class 10", weight: 30, maxRaw: 10, poolNormalisation: null, combine: "sum",
+        components: [{ id: "x", label: "Class 10", input: "class10", maxPoints: 10, rule: { type: "bands", bands: [{ lt: 80, points: 0 }, { gte: 80, points: 10 }] }, computable: true, note: null }] },
+    ],
+    poolNormalisation: null,
+    workedExample: null,
+    conflicts: [],
+    source: { ...source("Admission policy 2027-29"), quotes: ["CAT 70% and Class 10 30%"] },
+    extraSources: [],
+  });
+
+  it("keeps the formula and the official source, and strips the verbatim quotes", () => {
+    const built = buildCompositePolicy(policy(), "iim-test");
+    expect(JSON.stringify(built)).not.toMatch(/"quotes?"/);
+    expect(built.source.url).toMatch(/^https:/);
+    expect(built.parts[1].components[0].rule).toEqual({ type: "bands", bands: [{ lt: 80, points: 0 }, { gte: 80, points: 10 }] });
+  });
+
+  it("rejects a source without quotes, an unknown rule called computable, and weights on a not_published policy", () => {
+    const noQuotes = policy();
+    noQuotes.source.quotes = [];
+    expect(() => buildCompositePolicy(noQuotes, "iim-test")).toThrow(/quotes/);
+    const unknown = policy();
+    (unknown.parts[1].components[0] as { rule: unknown }).rule = { type: "unknown", reason: "Board-wise normalisation." };
+    expect(() => buildCompositePolicy(unknown, "iim-test")).toThrow(/computable/);
+    const notPublished = { ...policy(), status: "not_published", statusReason: "No weights." };
+    expect(() => buildCompositePolicy(notPublished, "iim-test")).toThrow(/not_published/);
+  });
+
+  it("the committed snapshot has exactly one formula per IIM in programs/", () => {
+    const snap = MBA_SNAPSHOT;
+    expect(snap.composite.map((c) => c.slug)).toEqual(snap.institutes.map((i) => i.slug).sort());
   });
 });

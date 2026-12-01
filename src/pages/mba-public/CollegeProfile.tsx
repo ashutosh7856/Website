@@ -53,6 +53,7 @@ import {
   collegesOffering,
   examPath,
   percentilePath,
+  shortlistingPath,
   specialisationPath,
 } from "@/lib/mbaRoutes.mjs";
 
@@ -427,6 +428,25 @@ function Page({ inst }: { inst: MbaCollege }) {
                     Compare with every IIM in the{" "}
                     <Link to={IIM_CUTOFFS_PATH} className="font-medium text-[#2F43F2] underline">
                       IIM CAT cut-offs table
+                    </Link>
+                    .
+                  </p>
+                )}
+                {isIim && isPublished(MBA_PATHS.callPredictor) && (
+                  <p className="text-[13.5px] text-slate-600">
+                    Clearing the minimum gets you ranked on {inst.shortName}&rsquo;s composite score:{" "}
+                    {isPublished(shortlistingPath(inst.slug)) ? (
+                      <Link to={shortlistingPath(inst.slug)} className="font-medium text-[#2F43F2] underline">
+                        {inst.shortName} shortlisting criteria and weights
+                      </Link>
+                    ) : (
+                      <Link to={MBA_PATHS.shortlistingCriteria} className="font-medium text-[#2F43F2] underline">
+                        how each IIM shortlists
+                      </Link>
+                    )}
+                    . Estimate yours with the{" "}
+                    <Link to={MBA_PATHS.callPredictor} className="font-medium text-[#2F43F2] underline">
+                      IIM call predictor
                     </Link>
                     .
                   </p>

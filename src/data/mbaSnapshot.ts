@@ -6,9 +6,9 @@ import type { MbaSnapshot } from "@/data/mbaSnapshotTypes";
 export type { MbaSnapshot } from "@/data/mbaSnapshotTypes";
 
 export const MBA_SNAPSHOT: MbaSnapshot = {
-  "retrievedAt": "2026-11-13",
+  "retrievedAt": "2026-12-01",
   "dataFreshness": {
-    "retrievedAt": "2026-11-11",
+    "retrievedAt": "2026-12-01",
     "cutoffPolicyBatches": [
       "2026-28",
       "2027-29"
@@ -831,15 +831,15 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       ],
       "hasCutoffs": true,
       "dataFreshness": {
-        "retrievedAt": "2026-11-11",
+        "retrievedAt": "2026-12-01",
         "cutoffPolicyBatches": [
-          "2026-28"
+          "2027-29"
         ],
         "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
       },
       "cutoffs": [
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "General",
@@ -849,17 +849,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 80,
           "dilr": 75,
           "qa": 80,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "EWS",
@@ -869,17 +869,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 77,
           "dilr": 75,
           "qa": 80,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "NC-OBC",
@@ -889,17 +889,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 65,
           "dilr": 60,
           "qa": 65,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "SC",
@@ -909,17 +909,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 52,
           "dilr": 50,
           "qa": 55,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "ST",
@@ -929,17 +929,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 37,
           "dilr": 35,
           "qa": 40,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated).",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "General",
@@ -949,17 +949,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 37,
           "dilr": 35,
           "qa": 40,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "EWS",
@@ -969,17 +969,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 37,
           "dilr": 35,
           "qa": 40,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "NC-OBC",
@@ -989,17 +989,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 37,
           "dilr": 35,
           "qa": 40,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "SC",
@@ -1009,17 +1009,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 37,
           "dilr": 35,
           "qa": 40,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "MBA",
           "category": "ST",
@@ -1029,13 +1029,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 37,
           "dilr": 35,
           "qa": 40,
-          "notes": "Stage 1 first shortlist for PI (CAT 2025). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2025 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
+          "notes": "Stage 1 first shortlist for PI (CAT 2026). Table column order is QA, DILR, VARC, Overall. Candidates must also have a positive (>0) raw score in all CAT sections. Non-CAT: graduation % per CAT 2026 eligibility; Class X/XII and graduation are scoring parameters (no separate minimum stated). PwD row is published as a single category-agnostic row; recorded under General with pwd=true.",
           "source": {
             "kind": "official",
-            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+            "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
             "url": "https://iimamritsar.ac.in/academics/mba/admission",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         }
       ],
@@ -1057,10 +1057,10 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
-          "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+          "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
           "url": "https://iimamritsar.ac.in/academics/mba/admission",
-          "year": 2025,
-          "retrievedAt": "2026-11-11"
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
         }
       ],
       "group": "IIM",
@@ -1070,10 +1070,10 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       ],
       "acceptedExamsSource": {
         "kind": "official",
-        "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2026 (version dated 14-October-2025)",
+        "title": "IIM Amritsar - Admission Process for IIM Amritsar MBA Batch of 2027-2029 (CAT 2026), Table 1",
         "url": "https://iimamritsar.ac.in/academics/mba/admission",
-        "year": 2025,
-        "retrievedAt": "2026-11-11"
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
       },
       "specialisations": [],
       "facts": [],
@@ -2036,15 +2036,15 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       ],
       "hasCutoffs": true,
       "dataFreshness": {
-        "retrievedAt": "2026-11-11",
+        "retrievedAt": "2026-12-01",
         "cutoffPolicyBatches": [
-          "2026-28"
+          "2027-29"
         ],
         "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
       },
       "cutoffs": [
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "General",
@@ -2054,17 +2054,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 80,
           "dilr": 80,
           "qa": 80,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "EWS",
@@ -2074,17 +2074,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 80,
           "dilr": 80,
           "qa": 80,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "NC-OBC",
@@ -2094,17 +2094,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 70,
           "dilr": 70,
           "qa": 70,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "SC",
@@ -2114,17 +2114,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 55,
           "dilr": 55,
           "qa": 55,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "ST",
@@ -2134,17 +2134,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 40,
           "dilr": 40,
           "qa": 40,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "General",
@@ -2154,17 +2154,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 40,
           "dilr": 40,
           "qa": 40,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "EWS",
@@ -2174,17 +2174,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 40,
           "dilr": 40,
           "qa": 40,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "NC-OBC",
@@ -2194,17 +2194,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 40,
           "dilr": 40,
           "qa": 40,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "SC",
@@ -2214,17 +2214,17 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 40,
           "dilr": 40,
           "qa": 40,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         },
         {
-          "policyBatch": "2026-28",
+          "policyBatch": "2027-29",
           "stage": "shortlisting",
           "programCode": "PGP",
           "category": "ST",
@@ -2234,13 +2234,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "varc": 40,
           "dilr": 40,
           "qa": 40,
-          "notes": "From the 2026-28 policy (CAT 2025); the 2027-29 policy was not found on iimidr.ac.in on 2026-11-11.",
+          "notes": "From the 2027-29 policy (CAT 2026); the minimums are unchanged from the 2026-28 policy.",
           "source": {
             "kind": "official",
-            "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-            "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-            "year": 2025,
-            "retrievedAt": "2026-11-11"
+            "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-01"
           }
         }
       ],
@@ -2269,10 +2269,10 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
-          "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-          "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-          "year": 2025,
-          "retrievedAt": "2026-11-11"
+          "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+          "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
         }
       ],
       "group": "IIM",
@@ -2282,10 +2282,10 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       ],
       "acceptedExamsSource": {
         "kind": "official",
-        "title": "IIM Indore — Two-Year PGP 2026-28 Batch Admission Procedure for CAT 2025 Applicants, Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs",
-        "url": "https://iimidr.ac.in/wp-content/uploads/2025/12/Admissions-Procedure-PGP-2026-28-Batch.pdf",
-        "year": 2025,
-        "retrievedAt": "2026-11-11"
+        "title": "IIM Indore — Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants, Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs",
+        "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
       },
       "specialisations": [],
       "facts": [],
@@ -6054,6 +6054,47 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "programCode": "MBA",
           "category": "General",
           "pwd": false,
+          "gender": "Male",
+          "overall": 90,
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "notes": "Stage 1 CAT 2025 shortlist (overall percentile only): 'there will be no specific sectional percentile cut-off, only candidates obtaining a positive (greater than zero) scaled score in all the sections of CAT 2025 will be considered'. Policy says minimums may be changed later. Non-CAT: Class X/XII/graduation are Pre-PI scoring components (no minimum % beyond CAT eligibility). General minimum is 85 for female candidates and for male candidates with >=1 year relevant work experience. Female row (85).",
+          "source": {
+            "kind": "official",
+            "title": "IIM Sambalpur - Admission Policy for 12th Batch of MBA (2026-28) (revised Jan 2026 upload)",
+            "url": "https://iimsambalpur.ac.in/wp-content/uploads/2026/01/MBA-2026-28-Admission-Policy-1.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        },
+        {
+          "policyBatch": "2026-28",
+          "stage": "shortlisting",
+          "programCode": "MBA",
+          "category": "General",
+          "pwd": false,
+          "gender": "Male",
+          "minWorkExMonths": 12,
+          "overall": 85,
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "notes": "Stage 1 CAT 2025 shortlist (overall percentile only): 'there will be no specific sectional percentile cut-off, only candidates obtaining a positive (greater than zero) scaled score in all the sections of CAT 2025 will be considered'. Policy says minimums may be changed later. Non-CAT: Class X/XII/graduation are Pre-PI scoring components (no minimum % beyond CAT eligibility). General minimum is 85 for female candidates and for male candidates with >=1 year relevant work experience. Female row (85).",
+          "source": {
+            "kind": "official",
+            "title": "IIM Sambalpur - Admission Policy for 12th Batch of MBA (2026-28) (revised Jan 2026 upload)",
+            "url": "https://iimsambalpur.ac.in/wp-content/uploads/2026/01/MBA-2026-28-Admission-Policy-1.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        },
+        {
+          "policyBatch": "2026-28",
+          "stage": "shortlisting",
+          "programCode": "MBA",
+          "category": "General",
+          "pwd": false,
           "gender": "Female",
           "overall": 85,
           "varc": null,
@@ -6069,7 +6110,7 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           }
         }
       ],
-      "cutoffNotes": "IIM Sambalpur's General minimum is 90 overall for men, or 85 for men with at least 1 year of relevant work experience; work experience cannot be checked here, so General (Male) is shown as unknown.",
+      "cutoffNotes": "IIM Sambalpur's General minimum is 90 overall for men, lowered to 85 for men with at least one year (12 months) of relevant work experience (paid, full-time, after graduation; internships and articleship do not count) and for all women. The policy does not mention transgender candidates, so no General minimum is shown for them.",
       "sources": [
         {
           "kind": "official",
@@ -18471,6 +18512,2685 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "year": null,
         "retrievedAt": "2026-11-13"
       }
+    }
+  ],
+  "composite": [
+    {
+      "slug": "iim-ahmedabad",
+      "shortName": "IIM Ahmedabad",
+      "policyBatch": "2027-29",
+      "catYear": 2026,
+      "stage": "shortlisting",
+      "stageLabel": "Shortlist for the Analytical Writing Test (AWT) and Personal Interview (PI)",
+      "status": "published",
+      "statusReason": null,
+      "commonProcess": null,
+      "formulaSummary": "Raw composite = 0.65 x (CAT 2026 total percentile / 100) + 0.35 x normalised application rating (AR); AR = Class 10 + Class 12 + bachelor's points (up to 10 each) + work experience (up to 5) + gender diversity (3); the raw composite is then normalised within the undergraduate discipline.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2026 total percentile",
+          "weight": 65,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT total percentile",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "The policy multiplies the total CAT percentile by 65%."
+            }
+          ]
+        },
+        {
+          "id": "ar",
+          "label": "Application rating (AR)",
+          "weight": 35,
+          "maxRaw": 38,
+          "poolNormalisation": "Raw AR is divided by the average of the top 50 AR scores across the applicant pool.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class10",
+              "label": "Class 10 % (Rating Score A)",
+              "input": "class10",
+              "maxPoints": 10,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "lte": 55,
+                    "points": 1
+                  },
+                  {
+                    "gt": 55,
+                    "lte": 60,
+                    "points": 2
+                  },
+                  {
+                    "gt": 60,
+                    "lte": 70,
+                    "points": 3
+                  },
+                  {
+                    "gt": 70,
+                    "lte": 80,
+                    "points": 5
+                  },
+                  {
+                    "gt": 80,
+                    "lte": 90,
+                    "points": 8
+                  },
+                  {
+                    "gt": 90,
+                    "points": 10
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "All subjects on the marksheet count, regardless of the board's own aggregate rule."
+            },
+            {
+              "id": "class12",
+              "label": "Class 12 % (Rating Score B)",
+              "input": "class12",
+              "maxPoints": 10,
+              "rule": {
+                "type": "sameAs",
+                "component": "class10"
+              },
+              "computable": true,
+              "note": "Same Table 1 bands as Class 10."
+            },
+            {
+              "id": "graduation",
+              "label": "Bachelor's degree % (Rating Score C)",
+              "input": "graduation",
+              "maxPoints": 10,
+              "rule": {
+                "type": "sameAs",
+                "component": "class10"
+              },
+              "computable": true,
+              "note": "Same Table 1 bands. CA/CS/ICWA: (Inter % + Final %)/2 as entered in the CAT form."
+            },
+            {
+              "id": "workex",
+              "label": "Full-time work experience (Rating Score D)",
+              "input": "workexMonths",
+              "maxPoints": 5,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "lt": 12,
+                    "points": 0
+                  },
+                  {
+                    "gte": 12,
+                    "lte": 36,
+                    "slope": 0.2,
+                    "intercept": -2.2
+                  },
+                  {
+                    "gt": 36,
+                    "points": 5
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "MF x (months - 11) with MF = 0.20 for 12 to 36 months, i.e. 0.2 x months - 2.2."
+            },
+            {
+              "id": "gender",
+              "label": "Gender diversity (Rating Score E)",
+              "input": "gender",
+              "maxPoints": 3,
+              "rule": {
+                "type": "categorical",
+                "map": {
+                  "male": 0,
+                  "female": 3,
+                  "transgender": 3
+                }
+              },
+              "computable": true,
+              "note": "3 points for all non-male candidates."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": "The raw composite is normalised within the applicant's undergraduate discipline: divided by the average of the top 1% raw composite scores in that discipline (minimum 5, maximum 100 scores).",
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Ahmedabad - Admission Policy for PGP 2027-29 Batch (Domestic)",
+        "url": "https://www.iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_PGP_1109_2026.pdf",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-amritsar",
+      "shortName": "IIM Amritsar",
+      "policyBatch": "2027-29",
+      "catYear": 2026,
+      "stage": "shortlisting",
+      "stageLabel": "Stage 1: Pre-PI score, ranked to call candidates for the Personal Interview (PI)",
+      "status": "published",
+      "statusReason": null,
+      "commonProcess": null,
+      "formulaSummary": "Among candidates who clear the Table 1 sectional and total CAT 2026 percentile minimums (with a positive raw score in every section), the Pre-PI score = CAT score 50% + Class 10 10% + Class 12 10% + graduation 5% + gender diversity 10% + work experience 15%, with Class 10 and 12 percentages first divided by the 90th-percentile score of the candidate's board and graduation scored 0 to 5 by Table 2; candidates are called for PI in Pre-PI rank order. The policy does not give the scoring for CAT, gender or work experience.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT score",
+          "weight": 50,
+          "maxRaw": null,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_score",
+              "label": "CAT 2026 score",
+              "input": "other",
+              "maxPoints": null,
+              "rule": {
+                "type": "unknown",
+                "reason": "The policy says only 'CAT score = 50%' and elsewhere refers to the 'candidate's section wise scores in CAT'; it does not say whether percentile or scaled score is used, how sections are combined, or how the score is scaled to 50."
+              },
+              "computable": false,
+              "note": "Not stated whether overall/sectional percentile or scaled score; no normalisation given."
+            }
+          ]
+        },
+        {
+          "id": "class10",
+          "label": "Class 10 board",
+          "weight": 10,
+          "maxRaw": null,
+          "poolNormalisation": "Class 10 percentage is divided by the 90th percentile score obtained in the candidate's board.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class10",
+              "label": "Class 10 % / board 90th percentile",
+              "input": "class10",
+              "maxPoints": null,
+              "rule": {
+                "type": "unknown",
+                "reason": "Percentage divided by the 90th percentile score of the candidate's board; the board's 90th percentile and the conversion of this ratio into the 10% weight are not published."
+              },
+              "computable": false,
+              "note": "Needs the board's 90th-percentile score, which the student cannot know."
+            }
+          ]
+        },
+        {
+          "id": "class12",
+          "label": "Class 12 board",
+          "weight": 10,
+          "maxRaw": null,
+          "poolNormalisation": "Class 12 percentage is divided by the 90th percentile score obtained in the candidate's board.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class12",
+              "label": "Class 12 % / board 90th percentile",
+              "input": "class12",
+              "maxPoints": null,
+              "rule": {
+                "type": "unknown",
+                "reason": "Percentage divided by the 90th percentile score of the candidate's board; the board's 90th percentile and the conversion of this ratio into the 10% weight are not published."
+              },
+              "computable": false,
+              "note": "Needs the board's 90th-percentile score, which the student cannot know."
+            }
+          ]
+        },
+        {
+          "id": "graduation",
+          "label": "Graduation",
+          "weight": 5,
+          "maxRaw": 5,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "graduation",
+              "label": "Graduation score (Table 2)",
+              "input": "graduation",
+              "maxPoints": 5,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "lte": 55,
+                    "points": 0
+                  },
+                  {
+                    "gte": 55.01,
+                    "lte": 65,
+                    "points": 1
+                  },
+                  {
+                    "gte": 65.01,
+                    "lte": 70,
+                    "points": 2
+                  },
+                  {
+                    "gte": 70.01,
+                    "lte": 80,
+                    "points": 3
+                  },
+                  {
+                    "gte": 80.01,
+                    "lte": 90,
+                    "points": 4
+                  },
+                  {
+                    "gte": 90.01,
+                    "points": 5
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Table 2 bands as written (55.01 to 65 etc.). Final-year candidates: marks up to one year before the final examinations. CGPA converted per the university's norm, else CGPA as % of maximum. The policy does not state any further scaling of the 0-5 score to the 5% weight."
+            }
+          ]
+        },
+        {
+          "id": "gender",
+          "label": "Gender diversity",
+          "weight": 10,
+          "maxRaw": null,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "gender",
+              "label": "Gender diversity",
+              "input": "gender",
+              "maxPoints": null,
+              "rule": {
+                "type": "unknown",
+                "reason": "The policy gives Gender Diversity = 10% but not the points awarded to each gender."
+              },
+              "computable": false,
+              "note": "Weight only; scoring not published."
+            }
+          ]
+        },
+        {
+          "id": "workex",
+          "label": "Work experience",
+          "weight": 15,
+          "maxRaw": null,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "workex",
+              "label": "Work experience",
+              "input": "workexMonths",
+              "maxPoints": null,
+              "rule": {
+                "type": "unknown",
+                "reason": "The policy gives Work Experience = 15% and refers to 'quality of work experience' but publishes no month bands or scoring."
+              },
+              "computable": false,
+              "note": "Weight only; scoring not published."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Amritsar - Admission Policy for MBA Batch of 2027-29",
+        "url": "https://iimamritsar.ac.in/academics/mba/admission",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-bangalore",
+      "shortName": "IIM Bangalore",
+      "policyBatch": "2027-29",
+      "catYear": 2026,
+      "stage": "shortlisting",
+      "stageLabel": "Pre-PI score for the shortlist for Personal Interview (PI) and Written Ability Test (WAT)",
+      "status": "published",
+      "statusReason": null,
+      "commonProcess": null,
+      "formulaSummary": "Pre-PI score (out of 100) = CAT 55 (VARC 19 + DILR 21 + QA 15) + Class 10 score 10 + Class 12 score 10 + bachelor's score 10 + work experience / professional course 10 + gender diversity 5; academic (and professional-course) scores are standardised against the applicant pool as max[0, min{wt, wt/2 + ((val - mean)/sd) x wt/6}]; work experience = 10x/36 for 0 < x < 36 months and 10 for 36+ months (higher of work experience and professional-course score). Only candidates who clear the sectional/overall CAT percentile minimums and have a positive raw score in every CAT 2026 section are scored.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2026 (section-wise)",
+          "weight": 55,
+          "maxRaw": 55,
+          "poolNormalisation": "The policy says the standardized score for 'all components mentioned above' is Max [0, min {wt, wt/2 + ((val-mean) / sd) * wt / 6}] (val = raw score, mean/sd over candidates); it does not say explicitly whether the CAT section scores are standardized this way or what CAT measure (raw/scaled/percentile) is used.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_varc",
+              "label": "CAT VARC",
+              "input": "catVarc",
+              "maxPoints": 19,
+              "rule": {
+                "type": "unknown",
+                "reason": "Policy gives the 19-point weight but not how a VARC score is converted to points (pool-based standardisation likely)."
+              },
+              "computable": false,
+              "note": "Points scale with the applicant pool (mean/sd), which students cannot know."
+            },
+            {
+              "id": "cat_dilr",
+              "label": "CAT DILR",
+              "input": "catDilr",
+              "maxPoints": 21,
+              "rule": {
+                "type": "unknown",
+                "reason": "Policy gives the 21-point weight but not how a DILR score is converted to points (pool-based standardisation likely)."
+              },
+              "computable": false,
+              "note": "Points scale with the applicant pool (mean/sd), which students cannot know."
+            },
+            {
+              "id": "cat_qa",
+              "label": "CAT QA",
+              "input": "catQa",
+              "maxPoints": 15,
+              "rule": {
+                "type": "unknown",
+                "reason": "Policy gives the 15-point weight but not how a QA score is converted to points (pool-based standardisation likely)."
+              },
+              "computable": false,
+              "note": "Points scale with the applicant pool (mean/sd), which students cannot know."
+            }
+          ]
+        },
+        {
+          "id": "academics",
+          "label": "Class 10, Class 12 and bachelor's scores",
+          "weight": 30,
+          "maxRaw": 30,
+          "poolNormalisation": "Each score is standardized: Max [0, min {wt, wt/2 + ((val-mean) / sd) * wt / 6}], where val is the raw score and mean/sd are over the candidate pool.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class10",
+              "label": "10th board score",
+              "input": "class10",
+              "maxPoints": 10,
+              "rule": {
+                "type": "unknown",
+                "reason": "Standardized: Max [0, min {wt, wt/2 + ((val-mean) / sd) * wt / 6}]; mean and sd not published."
+              },
+              "computable": false,
+              "note": "Standardized against the pool. If no Class 10 marks (COVID), the weight is redistributed to other components."
+            },
+            {
+              "id": "class12",
+              "label": "12th board score",
+              "input": "class12",
+              "maxPoints": 10,
+              "rule": {
+                "type": "unknown",
+                "reason": "Standardized: Max [0, min {wt, wt/2 + ((val-mean) / sd) * wt / 6}]; mean and sd not published."
+              },
+              "computable": false,
+              "note": "Standardized against the pool. If no Class 12 marks (COVID), the weight is redistributed to other components."
+            },
+            {
+              "id": "graduation",
+              "label": "Bachelor's score",
+              "input": "graduation",
+              "maxPoints": 10,
+              "rule": {
+                "type": "unknown",
+                "reason": "Standardized: Max [0, min {wt, wt/2 + ((val-mean) / sd) * wt / 6}]; mean and sd not published."
+              },
+              "computable": false,
+              "note": "Standardized against the pool. Intermediate scores used only if the final score is pending."
+            }
+          ]
+        },
+        {
+          "id": "workex",
+          "label": "Work experience / professional course",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "workex",
+              "label": "Work experience (months up to July 2026)",
+              "input": "workexMonths",
+              "maxPoints": 10,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "gt": 0,
+                    "lt": 36,
+                    "slope": 0.2777777778,
+                    "intercept": 0
+                  },
+                  {
+                    "gte": 36,
+                    "points": 10
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Policy formula: 10x/36 if 0 < x < 36, 10 if x >= 36 (x = months up to July 2026; internships/articleship/unpaid work excluded). CA/ICWA/CS holders (final completed) get a standardized professional-course score instead if higher - the higher of the two counts, and that score is not computable. The policy does not state whether this work-experience score is itself standardized."
+            }
+          ]
+        },
+        {
+          "id": "gender",
+          "label": "Gender diversity",
+          "weight": 5,
+          "maxRaw": 5,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "gender",
+              "label": "Gender diversity",
+              "input": "gender",
+              "maxPoints": 5,
+              "rule": {
+                "type": "unknown",
+                "reason": "Policy gives 'Gender diversity = 5' but does not say which candidates receive the points."
+              },
+              "computable": false,
+              "note": "Used only in the pre-PI score, not in the final (post-PI) score."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": "Standardization against the applicant pool (see parts). In addition, the top ten candidates (within the first shortlist) by CAT total score, by adjusted bachelor's score in each of commerce, arts and science, and by professional (CA/ICWA/CS) score automatically qualify for PI. Shortlisting is category-wise on the pre-PI score.",
+      "conflicts": [
+        "IIMB also hosts an earlier copy at https://www.iimb.ac.in/sites/default/files/inline-files/pgp-admissions-process-2027.pdf (PDF dated 3 Aug 2026) that says 'normalized' where the 27 Aug 2026 version used here says 'standardized'; weights and formulas are otherwise identical."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Bangalore - Post Graduate Programme in Management (PGP) (MBA) 2027-29 Admission Procedure",
+        "url": "https://www.iimb.ac.in/sites/default/files/inline-files/PGP-admissions-process_2027.pdf",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-bodh-gaya",
+      "shortName": "IIM Bodh Gaya",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Shortlist for the common CAP Personal Interview (PI)",
+      "status": "previous_policy",
+      "statusReason": "No IIM Bodh Gaya MBA Admission Policy 2027-29 found on 2026-12-01: the newest MBA policy among iimbg.ac.in uploads (WordPress media search for '2027', 'Admission-Policy' and 'CAP'; latest PDF uploads to 28 Oct 2026) is IIMBG_MBA_Admission-Policy_2026-28.pdf, and no CAP 2027 notice exists (cap2027.iimj.ac.in does not resolve). Under CAP 2026 the PI shortlist uses no multi-factor composite: sectional + total CAT percentile cut-offs, then CAT percentile against intake slots (see cap-2026). Academics (15%) and work experience (10%) enter only the final merit list (CAT 50%, PI 25%, profile 25%).",
+      "commonProcess": "CAP 2026",
+      "formulaSummary": "Shortlisting score = CAT 2025 percentile (100%) through CAP 2026: candidates must meet the category-wise VARC, DILR, QA and total percentile cut-offs (General 65/65/65/90 gender-neutral, 85 total for the supernumerary-girls list) and are then ranked on CAT percentile against intake slots; the final merit list (not this stage) is CAT scaled score 50%, PI 25%, profile 25% (academics 15%, work experience 10%).",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2025 percentile (CAP 2026 shortlist)",
+          "weight": 100,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT 2025 percentile",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "IIM Bodh Gaya's own policy only says there will be sectional and total percentile cut-offs for shortlisting to PI through CAP; the ranking basis ('Based on the CAT 2025 percentile and the number of intake slots') comes from the common CAP 2026 notice. Separate cut-offs apply to the Gender-Neutral (GN) and Super-Numerary Girls (SNG) lists; MBA (DBM) and MBA (HHM) have their own cut-offs."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [
+        "The IIM Bodh Gaya 2026-28 policy lists provisional 'for reference only' CAP cut-offs (GEN 75/75/75/95, EWS 55/55/55/81, NC-OBC 52/52/52/81, SC 45/45/45/66, ST and PwD 25/25/30/42); the final cut-offs used (EOI notice of 21/01/2026, matching the common CAP 2026 notice) were lower: General 65/65/65/90 (GN) and 85 total (SNG).",
+        "The EOI notice labels the lower-total list 'Super-Numerary Girls (SNG)', while the common CAP 2026 notice labels the same numbers 'Female & Transgender'."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Bodh Gaya - MBA Admission Policy 2026-28 Batch",
+        "url": "https://iimbg.ac.in/wp-content/uploads/2026/04/IIMBG_MBA_Admission-Policy_2026-28.pdf",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": [
+        {
+          "kind": "official",
+          "title": "IIM Bodh Gaya - EOI Percentile Cut-offs for CAP 2026 (MBA, MBA (DBM), MBA (HHM) 2026-28), 21/01/2026",
+          "url": "https://iimbg.ac.in/wp-content/uploads/2026/04/EOI-Percentile-Cut-offs-for-CAP-2026_IIM-Bodh-Gaya.pdf",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "title": "CAP 2026 - Cut-off percentile for PI of Common Admission Process 2026 (linked from the IIM Jammu MBA Admission Policy page)",
+          "url": "https://drive.google.com/file/d/18yXx3AiYHVPpiwwSLIM0FBgOuWGFWL8g/view?usp=sharing",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "iim-calcutta",
+      "shortName": "IIM Calcutta",
+      "policyBatch": "2027-29",
+      "catYear": 2026,
+      "stage": "shortlisting",
+      "stageLabel": "Stage II: Shortlisting for Personal Interview (PI) and Writing Ability Test (WAT)",
+      "status": "published",
+      "statusReason": null,
+      "commonProcess": null,
+      "formulaSummary": "Composite (out of 85) = 56 x (CAT 2026 total scaled score / maximum possible CAT 2026 total scaled score) + Class 10 points (up to 10) + Class 12 points (up to 15) + 4 points for female and transgender candidates; only candidates meeting the Table 1 sectional and overall percentile minimums with non-negative raw scores in all sections are scored, and composite cut-offs are set per category.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2026 total overall scaled score",
+          "weight": 56,
+          "maxRaw": 56,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_scaled",
+              "label": "CAT 2026 total overall scaled score",
+              "input": "catScaledOverall",
+              "maxPoints": 56,
+              "rule": {
+                "type": "unknown",
+                "reason": "(A/B) x 56, where A = candidate's CAT 2026 total overall scaled score and B = maximum possible CAT 2026 total overall scaled score; B is not published."
+              },
+              "computable": false,
+              "note": "Uses the scaled score, not the percentile. A student can compute it only if the maximum possible scaled score (B) is known."
+            }
+          ]
+        },
+        {
+          "id": "academics",
+          "label": "Class 10 and Class 12 marks",
+          "weight": 25,
+          "maxRaw": 25,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class10",
+              "label": "Class 10 marks (%)",
+              "input": "class10",
+              "maxPoints": 10,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "gte": 80,
+                    "points": 10
+                  },
+                  {
+                    "gte": 75,
+                    "lt": 80,
+                    "points": 8
+                  },
+                  {
+                    "gte": 70,
+                    "lt": 75,
+                    "points": 6
+                  },
+                  {
+                    "gte": 65,
+                    "lt": 70,
+                    "points": 4
+                  },
+                  {
+                    "gte": 60,
+                    "lt": 65,
+                    "points": 2
+                  },
+                  {
+                    "lt": 60,
+                    "points": 0
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Aggregate of all subjects on the mark sheet, whether or not the board counts them."
+            },
+            {
+              "id": "class12",
+              "label": "Class 12 marks (%)",
+              "input": "class12",
+              "maxPoints": 15,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "gte": 80,
+                    "points": 15
+                  },
+                  {
+                    "gte": 75,
+                    "lt": 80,
+                    "points": 12
+                  },
+                  {
+                    "gte": 70,
+                    "lt": 75,
+                    "points": 9
+                  },
+                  {
+                    "gte": 65,
+                    "lt": 70,
+                    "points": 6
+                  },
+                  {
+                    "gte": 60,
+                    "lt": 65,
+                    "points": 3
+                  },
+                  {
+                    "lt": 60,
+                    "points": 0
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Aggregate of all subjects on the mark sheet, whether or not the board counts them."
+            }
+          ]
+        },
+        {
+          "id": "gender",
+          "label": "Gender diversity factor",
+          "weight": 4,
+          "maxRaw": 4,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "gender",
+              "label": "Gender diversity factor",
+              "input": "gender",
+              "maxPoints": 4,
+              "rule": {
+                "type": "categorical",
+                "map": {
+                  "male": 0,
+                  "female": 4,
+                  "transgender": 4
+                }
+              },
+              "computable": true,
+              "note": "4 points for female and transgender candidates only."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Calcutta - Admission Policy for the MBA Programme (Batch 2027-29), Admission Procedure for Domestic Candidates",
+        "url": "https://www.iimcal.ac.in/programs/pgp/admission/admission-policy/admission-procedure-for-domestic-candidates",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-indore",
+      "shortName": "IIM Indore",
+      "policyBatch": "2027-29",
+      "catYear": 2026,
+      "stage": "shortlisting",
+      "stageLabel": "Stage-II: Shortlist for Personal Interview (PI)",
+      "status": "published",
+      "statusReason": null,
+      "commonProcess": null,
+      "formulaSummary": "Composite Score (out of 100) = 10 x normalised Class 10 score + 25 x normalised Class 12 score [(Z candidate - Z min)/(Z max - Z min)] + 16 x (VARC score / highest VARC score) + 16 x (DILR score / highest DILR score) + 23 x (QA score / highest QA score) + Diversity Factor (7) + Work Experience (0-3); category-wise merit lists after the Table 1 percentile cut-offs.",
+      "parts": [
+        {
+          "id": "academics",
+          "label": "Class 10 and Class 12 scores (normalised)",
+          "weight": 35,
+          "maxRaw": 35,
+          "poolNormalisation": "Each of Class 10 and Class 12 is scored as weight x (Z candidate - Z min)/(Z max - Z min); Z candidate, Z min and Z max are 'computed using the normalisation process', which the policy does not describe further (board/pool-dependent).",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class10",
+              "label": "10th Standard / SSC score",
+              "input": "class10",
+              "maxPoints": 10,
+              "rule": {
+                "type": "unknown",
+                "reason": "10 x (Z candidate - Z min)/(Z max - Z min); the Z normalisation process and the pool minimum/maximum are not published."
+              },
+              "computable": false,
+              "note": "Needs the normalised Z values of the applicant pool. All subjects on the marksheet count. If no Class 10 marks (COVID-19), its 10% is split pro rata between CAT sectional scores and Class 12."
+            },
+            {
+              "id": "class12",
+              "label": "12th Standard / HSC score",
+              "input": "class12",
+              "maxPoints": 25,
+              "rule": {
+                "type": "unknown",
+                "reason": "25 x (Z candidate - Z min)/(Z max - Z min); the Z normalisation process and the pool minimum/maximum are not published."
+              },
+              "computable": false,
+              "note": "Needs the normalised Z values of the applicant pool. All subjects on the marksheet count. If no Class 12 marks (COVID-19), its 25% is split pro rata between CAT sectional scores and Class 10."
+            }
+          ]
+        },
+        {
+          "id": "cat",
+          "label": "CAT 2026 sectional scores",
+          "weight": 55,
+          "maxRaw": 55,
+          "poolNormalisation": "Each section uses the candidate's score divided by the highest score in that section (Candidate's Score in VARC / Highest Score in VARC, etc.).",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_varc",
+              "label": "CAT VARC score",
+              "input": "catScaledVarc",
+              "maxPoints": 16,
+              "rule": {
+                "type": "unknown",
+                "reason": "16 x (candidate's VARC score / highest score in VARC); the highest VARC score is not known to the student."
+              },
+              "computable": false,
+              "note": "The policy uses the sectional score, not the percentile."
+            },
+            {
+              "id": "cat_dilr",
+              "label": "CAT DILR score",
+              "input": "catScaledDilr",
+              "maxPoints": 16,
+              "rule": {
+                "type": "unknown",
+                "reason": "16 x (candidate's DILR score / highest score in DILR); the highest DILR score is not known to the student."
+              },
+              "computable": false,
+              "note": "The policy uses the sectional score, not the percentile."
+            },
+            {
+              "id": "cat_qa",
+              "label": "CAT QA score",
+              "input": "catScaledQa",
+              "maxPoints": 23,
+              "rule": {
+                "type": "unknown",
+                "reason": "23 x (candidate's QA score / highest score in QA); the highest QA score is not known to the student."
+              },
+              "computable": false,
+              "note": "The policy uses the sectional score, not the percentile."
+            }
+          ]
+        },
+        {
+          "id": "diversity",
+          "label": "Diversity Factor (DF)",
+          "weight": 7,
+          "maxRaw": 7,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "diversity_factor",
+              "label": "Diversity Factor (DF)",
+              "input": "other",
+              "maxPoints": 7,
+              "rule": {
+                "type": "unknown",
+                "reason": "Table 2 lists 'Diversity Factor (DF) 7' but does not say which diversity (gender, academic or other) earns the points or how they are awarded."
+              },
+              "computable": false,
+              "note": "Only the maximum of 7 is published."
+            }
+          ]
+        },
+        {
+          "id": "workex",
+          "label": "Work Experience (WE)",
+          "weight": 3,
+          "maxRaw": 3,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "workex",
+              "label": "Work Experience (WE)",
+              "input": "workexMonths",
+              "maxPoints": 3,
+              "rule": {
+                "type": "unknown",
+                "reason": "Table 2 gives 'Work Experience (WE) 0-3' with no month bands or formula."
+              },
+              "computable": false,
+              "note": "Only the 0-3 range is published."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Indore - Two-Year PGP 2027-29 Batch Admission Procedure for CAT 2026 Applicants",
+        "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-jammu",
+      "shortName": "IIM Jammu",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Shortlist for the common CAP Personal Interview (PI)",
+      "status": "previous_policy",
+      "statusReason": "No IIM Jammu MBA admission policy for 2027-29 found on 2026-12-01: https://www.iimj.ac.in/programs/post-graduate-program-pgp/admission-policy.php still describes the MBA Batch 2026-28 (CAT 2025), its sidebar links only 'CAP 2026 - PI shortlisting criteria', and cap2027.iimj.ac.in does not resolve. PI shortlisting uses no multi-factor composite: sectional + total CAT percentile cut-offs, then candidates are called 'strictly based on order of merit' (the CAP 2026 notice says on CAT 2025 percentile against intake slots). Academics, work experience and gender enter only the final merit list (CAT 42, PI 30, profile 28).",
+      "commonProcess": "CAP 2026",
+      "formulaSummary": "Shortlisting score = CAT 2025 percentile (100%) through CAP 2026: candidates must meet the category-wise VARC, DILR, QA and total percentile cut-offs (final CAP 2026 values: General 65/65/65/90, 85 total for female and transgender) and are then called in order of CAT percentile against intake slots; the final merit list (not this stage) is 0.42 x CAT percentile (42) + PI (30) + profile (28: academics 10, work experience 10, gender 8).",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2025 percentile (CAP 2026 shortlist)",
+          "weight": 100,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT 2025 percentile",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "IIM Jammu's page says the PI list is decided 'strictly based on order of merit' among candidates clearing the cut-offs, without defining merit; the common CAP 2026 notice says shortlisting is 'Based on the CAT 2025 percentile and the number of intake slots'. The Admission Committee may raise or lower the overall and sectional minimums to get the desired number of candidates."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [
+        "IIM Jammu's page lists provisional cut-offs (General male 72/72/72/91, female and transgender 71/71/71/89, and similar per category) and a separate note saying General female candidates need total >= 85 with sectional 75; the final common CAP 2026 notice (20 Jan 2026) used General 65/65/65/90 and 65/65/65/85 for female and transgender. The page itself says cut-offs could change after the CAT 2025 result."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Jammu - MBA Admission Policy (MBA Batch 2026-28)",
+        "url": "https://www.iimj.ac.in/programs/post-graduate-program-pgp/admission-policy.php",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": [
+        {
+          "kind": "official",
+          "title": "CAP 2026 - Cut-off percentile for PI of Common Admission Process 2026, CAP 2026 Coordinator, Admission Office, IIM Jammu, 20 Jan 2026 (linked as 'CAP 2026 - PI shortlisting criteria' from the page above)",
+          "url": "https://drive.google.com/file/d/18yXx3AiYHVPpiwwSLIM0FBgOuWGFWL8g/view?usp=sharing",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "iim-kashipur",
+      "shortName": "IIM Kashipur",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Stage 1: Shortlisting of candidates for Personal Interview (PI), via the common JAP 2026 process",
+      "status": "previous_policy",
+      "statusReason": "IIM Kashipur's MBA admission page (https://www.iimkashipur.ac.in/academics/mba/mba-admission, 'Page Last Updated on: 1 December 2026') still links only the MBA 2026-28 policy; the JAP 2027 portal (https://jap2027.iimtrichy.ac.in/) has no policy yet; no 2027-29 policy found on 2026-12-01. IIM Kashipur's own 2026-28 policy gives only CAT cut-offs for Stage 1; PI shortlisting follows the common JAP 2026 policy (CAT score only).",
+      "commonProcess": "JAP 2026",
+      "formulaSummary": "PI shortlisting is on CAT 2025 score alone (100% CAT), category-wise, among candidates who meet the JAP 2026 registration minimums and IIM Kashipur's sectional/total CAT cut-offs; IIM Kashipur's own weighted table (CAT, Class 10/12, graduation, CA/CS/ICWA, work experience, diversity = 75, plus PI 25) is used only for the post-PI merit list.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2025 score (category-wise ranking)",
+          "weight": 100,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT 2025 overall percentile",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "From the common JAP 2026 policy ('based on the CAT 2025 scores'); it does not say percentile vs scaled score, which rank identically. Category-wise cut-offs depend on the number of PI calls."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [
+        "IIM Kashipur's own 2026-28 policy and MBA page still show the CAT-2024 PI cut-off table (marked 'will be updated soon in accordance with JAP 2026 guidelines'); the JAP 2026 registration minimums are the operative 2026-28 gates.",
+        "IIM Kashipur's Stage 2b table ends with a row labelled 'Shortlist Total (2b)' (75 marks), but the policy places it under 'Stage 2: Generation of Merit List' and applies Stage 2 only to candidates already shortlisted, so it is not encoded as the PI-shortlisting formula."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Kashipur - Admission Policy for Master of Business Administration (MBA) Batch 2026-28",
+        "url": "https://www.iimkashipur.ac.in/admin/pdf/173372323875.pdf",
+        "year": 2025,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": [
+        {
+          "kind": "official",
+          "title": "Joint Admission Process 2026 (JAP 2026) - JAP 2026 Policy (copy hosted by IIM Kashipur; identical to IIM Raipur's v25.12.2025)",
+          "url": "https://www.iimkashipur.ac.in/admin/pdf/176694001586.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "title": "Joint Admission Process (JAP) 2027 portal (IIM Tiruchirappalli) - welcome page, no policy yet",
+          "url": "https://jap2027.iimtrichy.ac.in/",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "title": "IIM Kashipur - MBA Admission page",
+          "url": "https://www.iimkashipur.ac.in/academics/mba/mba-admission",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "iim-kozhikode",
+      "shortName": "IIM Kozhikode",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Stage 2: Aggregate Index Score (AIS) for the shortlist for Written Ability Test (WAT) and Personal Interview (PI)",
+      "status": "previous_policy",
+      "statusReason": "No 2027-29 (CAT 2026) PGP admissions policy found on iimk.ac.in on 2026-12-01: the PGP admission pages (/academic-programmes/pgp, /academic-programmes/pgp/admission, /academic-programmes/pgp/admission-pgp) still link only 'PGP Admissions Policy 26-28' (uploaded 9 Dec 2025, i.e. after CAT 2025), and a web search found no 2027-29 document.",
+      "commonProcess": null,
+      "formulaSummary": "Aggregate Index Score (out of 100) = CAT Index Score 50 (from the three CAT section scaled scores, equally weighted) + Class X 15 x (your % / highest % of your board) + Class XII 20 x (your % / highest % in your board and stream) + diversity (10 for female/transgender or 5 for a non-engineering bachelor's, only one of the two) + work experience up to 5 (table by completed months, peak 5.00 at 35-36 months); only candidates meeting the Stage 1 CAT/Class X/XII minimums with positive scaled scores in all sections are scored, and the shortlist is made per category.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2025 Index Score",
+          "weight": 50,
+          "maxRaw": 50,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_index",
+              "label": "CAT Index Score (section scaled scores, equal weightage)",
+              "input": "catScaledOverall",
+              "maxPoints": 50,
+              "rule": {
+                "type": "unknown",
+                "reason": "Policy says the CAT Index Score is computed from the scaled scores of the three sections with equal weightage and carries 50%, but does not say how scaled scores are converted to the 50 points."
+              },
+              "computable": false,
+              "note": "Uses CAT scaled scores (VARC, DILR, QA equally weighted), not percentiles."
+            }
+          ]
+        },
+        {
+          "id": "class10",
+          "label": "SSC / Class X percentage score",
+          "weight": 15,
+          "maxRaw": 15,
+          "poolNormalisation": "Class X % is divided by the highest % of the candidate's board (from three years of CAT applicants' data, including the current year), then multiplied by 15.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class10",
+              "label": "Class X %",
+              "input": "class10",
+              "maxPoints": 15,
+              "rule": {
+                "type": "unknown",
+                "reason": "15 x (candidate's Class X % / highest Class X % of that board among CAT applicants over the past three years); board maxima are not published."
+              },
+              "computable": false,
+              "note": "Aggregate of all subjects on the mark sheet. If no Class X marks (COVID), the 15% is split proportionately between CAT and Class XII."
+            }
+          ]
+        },
+        {
+          "id": "class12",
+          "label": "HSC / Class XII percentage score",
+          "weight": 20,
+          "maxRaw": 20,
+          "poolNormalisation": "Class XII % is divided by the highest % in the candidate's stream of that board (from three years of CAT applicants' data, including the current year), then multiplied by 20.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class12",
+              "label": "Class XII %",
+              "input": "class12",
+              "maxPoints": 20,
+              "rule": {
+                "type": "unknown",
+                "reason": "20 x (candidate's Class XII % / highest Class XII % in that stream of that board among CAT applicants over the past three years); board/stream maxima are not published."
+              },
+              "computable": false,
+              "note": "Aggregate of all subjects on the mark sheet. If no Class XII marks (COVID), the 20% is split proportionately between CAT and Class X."
+            }
+          ]
+        },
+        {
+          "id": "diversity",
+          "label": "Gender / academic diversity score",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": null,
+          "combine": "oneOf",
+          "components": [
+            {
+              "id": "gender",
+              "label": "Gender diversity",
+              "input": "gender",
+              "maxPoints": 10,
+              "rule": {
+                "type": "categorical",
+                "map": {
+                  "male": 0,
+                  "female": 10,
+                  "transgender": 10
+                }
+              },
+              "computable": true,
+              "note": "Only female and transgender candidates get 10. A candidate may receive only one of the gender or academic diversity scores, not both, so this part never exceeds 10."
+            },
+            {
+              "id": "academic_diversity",
+              "label": "Academic diversity",
+              "input": "discipline",
+              "maxPoints": 5,
+              "rule": {
+                "type": "categorical",
+                "map": {
+                  "engineering": 0,
+                  "non-engineering": 5
+                }
+              },
+              "computable": true,
+              "note": "5 for a bachelor's degree (held or pursuing) outside engineering/technology; an engineering graduate who also holds a non-engineering bachelor's with an aggregate of 60% also gets 5. Not added to the gender score - only one of the two applies (the policy does not say which one is chosen when both apply)."
+            }
+          ]
+        },
+        {
+          "id": "workex",
+          "label": "Work experience score",
+          "weight": 5,
+          "maxRaw": 5,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "workex",
+              "label": "Work experience (completed months as of 31 Dec 2025)",
+              "input": "workexMonths",
+              "maxPoints": 5,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "lt": 6,
+                    "points": 0
+                  },
+                  {
+                    "gte": 6,
+                    "lt": 7,
+                    "points": 0.17
+                  },
+                  {
+                    "gte": 7,
+                    "lt": 8,
+                    "points": 0.33
+                  },
+                  {
+                    "gte": 8,
+                    "lt": 9,
+                    "points": 0.5
+                  },
+                  {
+                    "gte": 9,
+                    "lt": 10,
+                    "points": 0.67
+                  },
+                  {
+                    "gte": 10,
+                    "lt": 11,
+                    "points": 0.83
+                  },
+                  {
+                    "gte": 11,
+                    "lt": 12,
+                    "points": 1
+                  },
+                  {
+                    "gte": 12,
+                    "lt": 13,
+                    "points": 1.17
+                  },
+                  {
+                    "gte": 13,
+                    "lt": 14,
+                    "points": 1.33
+                  },
+                  {
+                    "gte": 14,
+                    "lt": 15,
+                    "points": 1.5
+                  },
+                  {
+                    "gte": 15,
+                    "lt": 16,
+                    "points": 1.67
+                  },
+                  {
+                    "gte": 16,
+                    "lt": 17,
+                    "points": 1.83
+                  },
+                  {
+                    "gte": 17,
+                    "lt": 18,
+                    "points": 2
+                  },
+                  {
+                    "gte": 18,
+                    "lt": 19,
+                    "points": 2.17
+                  },
+                  {
+                    "gte": 19,
+                    "lt": 20,
+                    "points": 2.33
+                  },
+                  {
+                    "gte": 20,
+                    "lt": 21,
+                    "points": 2.5
+                  },
+                  {
+                    "gte": 21,
+                    "lt": 22,
+                    "points": 2.67
+                  },
+                  {
+                    "gte": 22,
+                    "lt": 23,
+                    "points": 2.83
+                  },
+                  {
+                    "gte": 23,
+                    "lt": 24,
+                    "points": 3
+                  },
+                  {
+                    "gte": 24,
+                    "lt": 25,
+                    "points": 3.17
+                  },
+                  {
+                    "gte": 25,
+                    "lt": 26,
+                    "points": 3.33
+                  },
+                  {
+                    "gte": 26,
+                    "lt": 27,
+                    "points": 3.5
+                  },
+                  {
+                    "gte": 27,
+                    "lt": 28,
+                    "points": 3.67
+                  },
+                  {
+                    "gte": 28,
+                    "lt": 29,
+                    "points": 3.83
+                  },
+                  {
+                    "gte": 29,
+                    "lt": 30,
+                    "points": 4
+                  },
+                  {
+                    "gte": 30,
+                    "lt": 31,
+                    "points": 4.17
+                  },
+                  {
+                    "gte": 31,
+                    "lt": 32,
+                    "points": 4.33
+                  },
+                  {
+                    "gte": 32,
+                    "lt": 33,
+                    "points": 4.5
+                  },
+                  {
+                    "gte": 33,
+                    "lt": 34,
+                    "points": 4.67
+                  },
+                  {
+                    "gte": 34,
+                    "lt": 35,
+                    "points": 4.83
+                  },
+                  {
+                    "gte": 35,
+                    "lt": 37,
+                    "points": 5
+                  },
+                  {
+                    "gte": 37,
+                    "lt": 38,
+                    "points": 4.8
+                  },
+                  {
+                    "gte": 38,
+                    "lt": 39,
+                    "points": 4.6
+                  },
+                  {
+                    "gte": 39,
+                    "lt": 40,
+                    "points": 4.4
+                  },
+                  {
+                    "gte": 40,
+                    "lt": 41,
+                    "points": 4.2
+                  },
+                  {
+                    "gte": 41,
+                    "lt": 42,
+                    "points": 4
+                  },
+                  {
+                    "gte": 42,
+                    "lt": 43,
+                    "points": 3.8
+                  },
+                  {
+                    "gte": 43,
+                    "lt": 44,
+                    "points": 3.6
+                  },
+                  {
+                    "gte": 44,
+                    "lt": 45,
+                    "points": 3.4
+                  },
+                  {
+                    "gte": 45,
+                    "lt": 46,
+                    "points": 3.2
+                  },
+                  {
+                    "gte": 46,
+                    "lt": 47,
+                    "points": 3
+                  },
+                  {
+                    "gte": 47,
+                    "lt": 48,
+                    "points": 2.8
+                  },
+                  {
+                    "gte": 48,
+                    "lt": 49,
+                    "points": 2.6
+                  },
+                  {
+                    "gte": 49,
+                    "lt": 50,
+                    "points": 2.4
+                  },
+                  {
+                    "gte": 50,
+                    "lt": 51,
+                    "points": 2.2
+                  },
+                  {
+                    "gte": 51,
+                    "lt": 52,
+                    "points": 2
+                  },
+                  {
+                    "gte": 52,
+                    "lt": 53,
+                    "points": 1.8
+                  },
+                  {
+                    "gte": 53,
+                    "lt": 54,
+                    "points": 1.6
+                  },
+                  {
+                    "gte": 54,
+                    "lt": 55,
+                    "points": 1.4
+                  },
+                  {
+                    "gte": 55,
+                    "lt": 56,
+                    "points": 1.2
+                  },
+                  {
+                    "gte": 56,
+                    "lt": 57,
+                    "points": 1
+                  },
+                  {
+                    "gte": 57,
+                    "lt": 58,
+                    "points": 0.8
+                  },
+                  {
+                    "gte": 58,
+                    "lt": 59,
+                    "points": 0.6
+                  },
+                  {
+                    "gte": 59,
+                    "lt": 60,
+                    "points": 0.4
+                  },
+                  {
+                    "gte": 60,
+                    "lt": 61,
+                    "points": 0.2
+                  },
+                  {
+                    "gte": 61,
+                    "points": 0
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Annexure 1 table (completed months): 0 below 6 months, rising to 5.00 at 35-36 months, then falling to 0.00 at 61+ months. Full-time remunerative experience after graduation (or CA/CMA/CS) only."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Kozhikode - PGP Admissions Policy and Procedure for 2026-2028 Batch",
+        "url": "https://iimk.ac.in/uploads/programsmenu/PGP%20Admissions%20Policy%2026-28_20251209102809.pdf",
+        "year": 2025,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-lucknow",
+      "shortName": "IIM Lucknow",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Stage 1b: Composite score for shortlisting for the Writing Ability Test (WAT) - Personal Interview (PI) stage (MBA programme)",
+      "status": "previous_policy",
+      "statusReason": "No 2027-29 (CAT 2026) admission policy found on iiml.ac.in on 2026-12-01: the /admissions, /admissions-guidelines, /master-business-administration, MBA-ABM and MBA-SM pages still link only 'IIML Admission Policy Batch 2026-2028.pdf' (identical file to the URL used here), and a web search found no 2027-29 policy. Encoded for the MBA programme only; MBA-ABM and MBA-SM use different work-experience and diversity rules.",
+      "commonProcess": null,
+      "formulaSummary": "MBA composite (out of 100) = 60 x (candidate's CAT score / highest CAT 2025 score) + Class 12 score 10 x [max(P, 80) - 80]/20 (P = Class 12 percentile among CAT applicants of the same board and discipline over five years) + graduation score up to 10 (normalised within academic discipline using mean and SD) + work experience min{(x - 6) x 0.5, 10} for x > 6 months + 5 for a non-engineering bachelor's degree + 5 for female candidates; only candidates clearing the sectional and total percentile minimums are scored.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "Scaled CAT score (CS)",
+          "weight": 60,
+          "maxRaw": 60,
+          "poolNormalisation": "Candidate's CAT score divided by the highest CAT score of the year, times 60.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_scaled",
+              "label": "CAT score relative to highest CAT score",
+              "input": "catScaledOverall",
+              "maxPoints": 60,
+              "rule": {
+                "type": "unknown",
+                "reason": "CS = (Candidate's CAT score / Highest CAT score of 2025) x 60; the highest CAT score is not published."
+              },
+              "computable": false,
+              "note": "The component is called 'Scaled CAT score'; the formula says 'Candidate's CAT score' without specifying raw/scaled/percentile."
+            }
+          ]
+        },
+        {
+          "id": "class12",
+          "label": "HSC (Class 12) marks (12M)",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": "P is the candidate's Class 12 percentile computed from five years of CAT applicants' data for the same board and discipline.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class12",
+              "label": "Class 12 (12M)",
+              "input": "class12",
+              "maxPoints": 10,
+              "rule": {
+                "type": "unknown",
+                "reason": "12M = [{Max (P, 80) - 80}/20] x 10, where P is the Class 12 percentile within the board and discipline among CAT applicants over the past five years (not the Class 12 percentage)."
+              },
+              "computable": false,
+              "note": "Students know their Class 12 %, not P. Aggregate % uses all subjects on the mark sheet."
+            }
+          ]
+        },
+        {
+          "id": "graduation",
+          "label": "Graduation marks (GM)",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": "Normalised within academic discipline (Engineering, Science, Commerce, Arts, Others) using the discipline mean and standard deviation; clipped to 0-10.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "graduation",
+              "label": "Graduation marks (GM)",
+              "input": "graduation",
+              "maxPoints": 10,
+              "rule": {
+                "type": "unknown",
+                "reason": "GM = [{((Candidate's Grad.% Score - mean)/SD) x (50/3)} + 50] x 10/100, clipped to 0-10, with mean and SD of the candidate's academic discipline (formula read from the rendered PDF; the equation does not extract as text)."
+              },
+              "computable": false,
+              "note": "Discipline mean and SD are not published. Final-year candidates: marks up to one year before the final examinations."
+            }
+          ]
+        },
+        {
+          "id": "workex",
+          "label": "Work experience (WE)",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "workex",
+              "label": "Work experience (completed months as of 31 July 2025)",
+              "input": "workexMonths",
+              "maxPoints": 10,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "gt": 6,
+                    "lte": 26,
+                    "slope": 0.5,
+                    "intercept": -3
+                  },
+                  {
+                    "gt": 26,
+                    "points": 10
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "MBA: IF x > 6, WE = min{(x - 6) x 0.50, 10}. The policy states no MBA formula for x <= 6 (presumably 0, but not stated). Full-time post-graduation experience only. MBA-ABM gets 0; MBA-SM uses min{(x - 24) x 0.50, 10} for x > 24."
+            }
+          ]
+        },
+        {
+          "id": "diversity",
+          "label": "Diversity factors (DFa academic + DFb gender)",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "academic_diversity",
+              "label": "DFa: academic discipline",
+              "input": "discipline",
+              "maxPoints": 5,
+              "rule": {
+                "type": "categorical",
+                "map": {
+                  "engineering": 0,
+                  "non-engineering": 5
+                }
+              },
+              "computable": true,
+              "note": "MBA/MBA-SM: 5 if the bachelor-level degree is non-engineering. (MBA-ABM: 20 for Table 3 disciplines, with DFa + DFb capped at 20.)"
+            },
+            {
+              "id": "gender",
+              "label": "DFb: gender",
+              "input": "gender",
+              "maxPoints": 5,
+              "rule": {
+                "type": "categorical",
+                "map": {
+                  "male": 0,
+                  "female": 5,
+                  "transgender": 0
+                }
+              },
+              "computable": true,
+              "note": "Policy: 'Gender = Female' gets 5, ELSE 0; it does not mention transgender candidates, so they are mapped to 0 per the literal text."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Lucknow - Admission Policy for the MBA, MBA-ABM, and MBA-SM, Academic Year 2026-28 (CAT-2025)",
+        "url": "https://www.iiml.ac.in/sites/default/files/2025-07/IIML%20Admission%20Policy%20Batch%202026-2028.pdf",
+        "year": 2025,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-mumbai",
+      "shortName": "IIM Mumbai",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Stage II: Shortlisting for Personal Interview (PI)",
+      "status": "previous_policy",
+      "statusReason": "No 2027-29 (CAT 2026) MBA admission policy found on 2026-12-01: the iimmumbai.ac.in/admissions page still links only admission-policy-2026-MBA.pdf (and older 2024/2025 files); guessed URLs admission-policy-2027-MBA.pdf under /admissions/assets/ and /admission-2027/assets/ return 404. Using the 2026-28 (CAT 2025) policy.",
+      "commonProcess": null,
+      "formulaSummary": "After the Stage I minimum sectional and overall CAT percentiles, PI calls are made on CAT score alone (100%), category-wise; academics and work experience (APWE) count only in final selection (CAT 60, PI 20, APWE 20).",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2025 score",
+          "weight": 100,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT overall (score)",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "The policy says shortlisting is 'based on their CAT 2025 score' without saying scaled score or percentile. Overall percentile is a monotonic function of the overall scaled score, so ranking by percentile gives the same order; percentile is used here as the input. Ranking is within the reservation category, after the Table 1 sectional/overall minimums."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Mumbai - Admission Policy for the MBA Programme (Batch 2026-2028)",
+        "url": "https://iimmumbai.ac.in/admissions/assets/admission-policy-2026-MBA.pdf",
+        "year": 2025,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-nagpur",
+      "shortName": "IIM Nagpur",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Stage 2: Shortlisting Score (SS) for the Personal Interview (PI) process",
+      "status": "not_published",
+      "statusReason": "No 2027-29 (CAT 2026) MBA policy found on 2026-12-01 (iimnagpur.ac.in/admissions/mba/admissions-policy/ still describes MBA 2026-28, last updated 8 Jun 2026; admission-updates and FAQ pages have nothing newer). The 2026-28 policy says Stage 2 computes a 'Shortlisting Score (SS)' based on 'CAT 2025 score and profile (profile includes 10th, 12th, graduation, work experience and gender diversity details)' but publishes no weights or scoring for SS. Weights are published only for the post-PI Final Score: 45% CAT score (total CAT score / max total CAT score among eligible candidates x 10) + 25% PI + 6% PAP + 9% work experience + 5% academic diversity + 10% gender diversity.",
+      "commonProcess": null,
+      "formulaSummary": "Shortlisting weights not published: IIM Nagpur shortlists for PI on CAT score plus profile (Class 10, Class 12, graduation, work experience, gender diversity) without stating how they are combined.",
+      "parts": [],
+      "poolNormalisation": null,
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Nagpur - MBA Admissions Policy (MBA 2026-28)",
+        "url": "https://www.iimnagpur.ac.in/admissions/mba/admissions-policy/",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-raipur",
+      "shortName": "IIM Raipur",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Shortlisting of candidates for the Personal Interview (PI), common JAP 2026 process",
+      "status": "previous_policy",
+      "statusReason": "IIM Raipur's admission policy page (https://iimraipur.ac.in/admission-policy-4/) still shows the MBA 2026-28 policy; the JAP 2027 portal (https://jap2027.iimtrichy.ac.in/) has no policy yet; no 2027-29 policy found on 2026-12-01. IIM Raipur states PI shortlisting is the common JAP process, which uses CAT score only.",
+      "commonProcess": "JAP 2026",
+      "formulaSummary": "PI shortlisting is common to all four JAP IIMs and is on CAT 2025 score alone (100% CAT), category-wise, among candidates who meet the JAP 2026 registration minimums; IIM Raipur's 150-mark Final Score (CAT index 50, PI 40, Class 10 15, Class 12 15, work experience 15, gender diversity 8, profile 5, academic diversity 2) is used only for the post-PI merit list.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2025 score (category-wise ranking)",
+          "weight": 100,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT 2025 overall percentile",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "From the common JAP 2026 policy ('based on the CAT 2025 scores'); it does not say percentile vs scaled score, which rank identically. Category-wise cut-offs depend on the number of PI calls."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Raipur - MBA Admission Policy and Procedure (Batch 2026-28)",
+        "url": "https://iimraipur.ac.in/admission-policy-4/",
+        "year": 2025,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": [
+        {
+          "kind": "official",
+          "title": "Joint Admission Process 2026 (JAP 2026) - JAP 2026 Policy (common MBA admission policy, v25.12.2025)",
+          "url": "https://iimraipur.ac.in/wp-content/uploads/2025/12/JAP-2026-MBA-Admission-Policy-Common-v25.12.2025.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "title": "Joint Admission Process (JAP) 2027 portal (IIM Tiruchirappalli) - welcome page, no policy yet",
+          "url": "https://jap2027.iimtrichy.ac.in/",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "iim-ranchi",
+      "shortName": "IIM Ranchi",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Initial Shortlisting for PI Process (JAP 2026)",
+      "status": "previous_policy",
+      "statusReason": "IIM Ranchi's admissions page (https://iimranchi.ac.in/admissions/) still links 'Admission-Criteria-2026.pdf' (MBA/MBA-BA/MBA-HRM 2026-28 through JAP); the JAP 2027 portal (https://jap2027.iimtrichy.ac.in/) has no policy yet; no 2027-29 policy found on 2026-12-01. IIM Ranchi's initial shortlist ranks candidates within category on the CAT criteria of its Table 1, and the shortlists of all JAP IIMs are merged.",
+      "commonProcess": "JAP 2026",
+      "formulaSummary": "PI shortlisting ranks candidates within their category (General, EWS, NC-OBC, SC, ST, DAP) on CAT 2025 alone (100% CAT), subject to a positive scaled score and minimum sectional/total percentiles (Table 1); the 65% CAT / 20% profile / 15% PI Consolidated Merit List applies only after the PI.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2025 (category-wise ranking on Table 1 criteria)",
+          "weight": 100,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT 2025 overall percentile",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "The policy says the Table 1 criteria (scaled score >0 in each section, sectional and total percentiles) 'will be used to rank the candidates'; it does not spell out the ranking key, so ranking on total percentile is the reading taken here. Table 1 (2026-28) gates: General 75/75/75 sectional, total 95.25; EWS 60/60/60, 89; NC-OBC 60/60/60, 88.5; SC 45/45/45, 75; ST 25/25/25, 44; PwD 25/25/25, 30 (read from a column-scrambled extraction, matching IIM Tiruchirappalli's identical table)."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [
+        "IIM Ranchi's Table 1 (and IIM Tiruchirappalli's) PI cut-offs are higher than the JAP 2026 registration minimums (e.g. General total 95.25 vs 90; EWS 89 and NC-OBC 88.5 vs 75; SC 75 vs 50; ST 44 vs 30) - these appear to be the actual 2026-28 PI cut-offs, while the JAP table is the registration gate."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Ranchi - Common Admission Criteria for Two-Year PGP in Management (MBA, MBA-BA, MBA-HRM) 2026-28 for admission through JAP",
+        "url": "https://iimranchi.ac.in/media/2026/04/Admission-Criteria-2026.pdf",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": [
+        {
+          "kind": "official",
+          "title": "Joint Admission Process 2026 (JAP 2026) - JAP 2026 Policy (common MBA admission policy, v25.12.2025)",
+          "url": "https://iimraipur.ac.in/wp-content/uploads/2025/12/JAP-2026-MBA-Admission-Policy-Common-v25.12.2025.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "title": "Joint Admission Process (JAP) 2027 portal (IIM Tiruchirappalli) - welcome page, no policy yet",
+          "url": "https://jap2027.iimtrichy.ac.in/",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "iim-rohtak",
+      "shortName": "IIM Rohtak",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Shortlist for the Personal Interview (PI)",
+      "status": "not_published",
+      "statusReason": "No 2027-29 (CAT 2026) PGP admission policy was found on 2026-12-01: iimrohtak.ac.in/pgp.php and the admission portal (admission.iimrohtak.ac.in/SignIn/pgp-2027-29, which still links only the 2025-27 and 2026-28 documents) list only pgpadmissionpolicy2026-28.pdf, and .../admission-policy/pgpadmissionpolicy2027-29.pdf returns 404. The latest (2026-28, CAT 2025) policy publishes no shortlisting composite: registration requires a minimum CAT 2025 aggregate percentile (General 97, EWS 93, NC-OBC 83, SC 60, ST 50, DAP-General 87, DAP-EWS 83, DAP-NC-OBC 73, DAP-SC 50, DAP-ST 40), meeting it 'does not ensure' a PI shortlist, and the 2026-28 timeline says only that shortlisted candidates are intimated 'on the basis of the CAT score'. The only weights published are for the final merit list after PI: CAT percentile 60%, PI 20%, academic and gender diversity 20% combined (no split or scoring given).",
+      "commonProcess": null,
+      "formulaSummary": "No PI-shortlisting formula is published: candidates above the CAT overall-percentile minimum (General 97) register and are shortlisted 'on the basis of the CAT score'; the final merit list (after PI) is 60% CAT percentile + 20% PI + 20% academic and gender diversity.",
+      "parts": [],
+      "poolNormalisation": null,
+      "conflicts": [
+        "The policy's Stage III lists only CAT, PI and academic/gender diversity, while the FAQ says relevant work experience carries weightage within the Personal Interview round; no work-experience scoring is published."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Rohtak - Admission Process for PGP Batch 17 (Session 2026-28)",
+        "url": "https://www.iimrohtak.ac.in/panel/assets/images/admission-policy/pgpadmissionpolicy2026-28.pdf",
+        "year": 2025,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": [
+        {
+          "kind": "official",
+          "title": "IIM Rohtak - PGP Batch 17 (Session 2026-28) Important Timelines (Tentative)",
+          "url": "https://admission.iimrohtak.ac.in/public/Admission_Activities_Timeline_2026-28.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "title": "IIM Rohtak - PGP Batch 17 (Session 2026-28) Frequently Asked Questions (FAQs)",
+          "url": "https://admission.iimrohtak.ac.in/public/FAQ_Admission_2026-28.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "iim-sambalpur",
+      "shortName": "IIM Sambalpur",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Pre-PI score (Stage 2) for the Personal Interview shortlist",
+      "status": "previous_policy",
+      "statusReason": "No 2027-29 (CAT 2026) MBA admission policy was found on 2026-12-01: iimsambalpur.ac.in/programmes/mba/admission, /admissions/mba-mba-ba and the home-page notices link only the MBA 2026-28 policy (revised upload 2026/01/MBA-2026-28-Admission-Policy-1.pdf). This file encodes the 2026-28 (CAT 2025) policy.",
+      "commonProcess": null,
+      "formulaSummary": "Pre-PI score out of 75 = CAT score (0.31 x overall percentile + 0.03 x each of VARC, DILR and QA percentiles; max 40) + Class X (up to 3) + Class XII (up to 3) + graduation (up to 4) + work experience (up to 20, peaking at 30 months) + gender diversity (5 for female and transgender candidates); only candidates above the Stage-1 CAT overall-percentile minimum (General 90, or 85 for women and men with 1+ year relevant work experience) with a positive scaled score in every section are scored.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT score",
+          "weight": 40,
+          "maxRaw": 40,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_overall",
+              "label": "CAT overall percentile",
+              "input": "catOverall",
+              "maxPoints": 31,
+              "rule": {
+                "type": "linear",
+                "factor": 0.31,
+                "cap": null
+              },
+              "computable": true,
+              "note": "Stage-1 gate (2026-28): overall percentile minimum General 90 (85 for male candidates with at least one year of relevant work experience and for all female candidates), EWS 80, NC-OBC 75, SC 55, ST 40, DAP 40, and a positive scaled score in all sections."
+            },
+            {
+              "id": "cat_varc",
+              "label": "CAT VARC percentile",
+              "input": "catVarc",
+              "maxPoints": 3,
+              "rule": {
+                "type": "linear",
+                "factor": 0.03,
+                "cap": null
+              },
+              "computable": true,
+              "note": null
+            },
+            {
+              "id": "cat_dilr",
+              "label": "CAT DILR percentile",
+              "input": "catDilr",
+              "maxPoints": 3,
+              "rule": {
+                "type": "linear",
+                "factor": 0.03,
+                "cap": null
+              },
+              "computable": true,
+              "note": null
+            },
+            {
+              "id": "cat_qa",
+              "label": "CAT QA percentile",
+              "input": "catQa",
+              "maxPoints": 3,
+              "rule": {
+                "type": "linear",
+                "factor": 0.03,
+                "cap": null
+              },
+              "computable": true,
+              "note": null
+            }
+          ]
+        },
+        {
+          "id": "academics",
+          "label": "Prior academic performance",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class10",
+              "label": "Class X %",
+              "input": "class10",
+              "maxPoints": 3,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "lt": 75,
+                    "points": 0
+                  },
+                  {
+                    "gte": 75,
+                    "lt": 80,
+                    "points": 0.75
+                  },
+                  {
+                    "gte": 80,
+                    "lt": 85,
+                    "points": 1.5
+                  },
+                  {
+                    "gte": 85,
+                    "lt": 90,
+                    "points": 2.25
+                  },
+                  {
+                    "gte": 90,
+                    "points": 3
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Aggregate of all subjects on the marksheet, irrespective of the board's own rule. Table 2 verified against the rendered PDF table."
+            },
+            {
+              "id": "class12",
+              "label": "Class XII %",
+              "input": "class12",
+              "maxPoints": 3,
+              "rule": {
+                "type": "sameAs",
+                "component": "class10"
+              },
+              "computable": true,
+              "note": "Same Table 2 bands as Class X."
+            },
+            {
+              "id": "graduation",
+              "label": "Graduation %",
+              "input": "graduation",
+              "maxPoints": 4,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "lt": 75,
+                    "points": 0
+                  },
+                  {
+                    "gte": 75,
+                    "lt": 80,
+                    "points": 1
+                  },
+                  {
+                    "gte": 80,
+                    "lt": 85,
+                    "points": 2
+                  },
+                  {
+                    "gte": 85,
+                    "lt": 90,
+                    "points": 3
+                  },
+                  {
+                    "gte": 90,
+                    "points": 4
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "CA/ICWA/CS without a bachelor's degree: average of Inter and Final %. Final-year students: % for completed years/semesters as entered in the CAT form. CGPA converted per the university's formula, else CGPA as % of maximum."
+            }
+          ]
+        },
+        {
+          "id": "workex",
+          "label": "Work experience",
+          "weight": 20,
+          "maxRaw": 20,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "workex",
+              "label": "Relevant full-time work experience (completed months)",
+              "input": "workexMonths",
+              "maxPoints": 20,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "lt": 12,
+                    "points": 0
+                  },
+                  {
+                    "gte": 12,
+                    "lte": 30,
+                    "slope": 0.8333333333,
+                    "intercept": -5
+                  },
+                  {
+                    "gt": 30,
+                    "lte": 48,
+                    "slope": -0.8333333333,
+                    "intercept": 45
+                  },
+                  {
+                    "gt": 48,
+                    "points": 0
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Table 3: 12 m = 5, 18 m = 10, 24 m = 15, 30 m = 20, 36 m = 15, 42 m = 10, 48 m = 5, <12 or >48 m = 0, linearly interpolated between the listed months. Completed months as of 31 December 2025 in the 2026-28 policy; only paid post-graduation work counts (no internships, articleship, or cash/UPI salary)."
+            }
+          ]
+        },
+        {
+          "id": "gender",
+          "label": "Gender diversity",
+          "weight": 5,
+          "maxRaw": 5,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "gender",
+              "label": "Gender diversity",
+              "input": "gender",
+              "maxPoints": 5,
+              "rule": {
+                "type": "categorical",
+                "map": {
+                  "male": 0,
+                  "female": 5,
+                  "transgender": 5
+                }
+              },
+              "computable": true,
+              "note": "5 marks to female and transgender candidates only."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [
+        "An earlier upload of the same 2026-28 policy (wp-content/uploads/2025/12/MBA-2026-28-Admission-Policy.pdf) required a positive 'raw score' in all sections; the revised January 2026 upload encoded here says positive 'scaled score'. The Pre-PI formula is identical in both."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Sambalpur - Admission Policy for 12th Batch of MBA (2026-28)",
+        "url": "https://iimsambalpur.ac.in/wp-content/uploads/2026/01/MBA-2026-28-Admission-Policy-1.pdf",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-shillong",
+      "shortName": "IIM Shillong",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Phase 1: Shortlisting for Personal Interview (PI)",
+      "status": "previous_policy",
+      "statusReason": "No PGP 2027-29 (CAT 2026) admission process found on 2026-12-01: the official PGP admission-process page (iimshillong.ac.in/pgp/admission-process) links only PGP-2026-28-Admission-Process.pdf (2025/12 and 2026/01 uploads) and the 2026-28 overseas document; guessed 2027-29 upload URLs return 404. Using the 2026-28 (CAT 2025) document (2026/01 upload).",
+      "commonProcess": null,
+      "formulaSummary": "Composite Score = 65% x total CAT 2025 percentile + 35% x NARS, where NARS = ARS / average of the top 50 ARS among applicants and ARS = Class 10 (up to 10) + Class 12 (up to 10) + graduation (up to 10) + work experience (up to 14); candidates are then ranked within academic-discipline x category x gender quotas.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "Total CAT 2025 percentile",
+          "weight": 65,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT total percentile",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "65% weightage on the total CAT percentile. The policy does not state whether the percentile is divided by 100 before weighting; ProCounsel's estimate scales it to 0-1 (as IIM Ahmedabad's policy does explicitly) so that it is comparable with NARS."
+            }
+          ]
+        },
+        {
+          "id": "nars",
+          "label": "Normalized Application Rating Score (NARS)",
+          "weight": 35,
+          "maxRaw": 44,
+          "poolNormalisation": "ARS is divided by the average of the top 50 ARS from the applicants' pool (candidates who appear for CAT 2025 and apply to IIM Shillong).",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class10",
+              "label": "Class X percentage (A)",
+              "input": "class10",
+              "maxPoints": 10,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "gte": 95,
+                    "lte": 100,
+                    "points": 10
+                  },
+                  {
+                    "gte": 90,
+                    "lte": 94.99,
+                    "points": 9
+                  },
+                  {
+                    "gte": 85,
+                    "lte": 89.99,
+                    "points": 8
+                  },
+                  {
+                    "gte": 80,
+                    "lte": 84.99,
+                    "points": 5
+                  },
+                  {
+                    "gte": 75,
+                    "lte": 79.99,
+                    "points": 2
+                  },
+                  {
+                    "lt": 74.99,
+                    "points": 0
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Bands as printed (95-100, 90-94.99, ..., <74.99). All subjects on the marksheet count."
+            },
+            {
+              "id": "class12",
+              "label": "Class XII percentage, all streams (B)",
+              "input": "class12",
+              "maxPoints": 10,
+              "rule": {
+                "type": "sameAs",
+                "component": "class10"
+              },
+              "computable": true,
+              "note": "Class XII (All Streams) table is identical to Class X."
+            },
+            {
+              "id": "graduation",
+              "label": "Graduation percentage, all streams (C)",
+              "input": "graduation",
+              "maxPoints": 10,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "gte": 95,
+                    "lte": 100,
+                    "points": 10
+                  },
+                  {
+                    "gte": 90,
+                    "lte": 94.99,
+                    "points": 9
+                  },
+                  {
+                    "gte": 85,
+                    "lte": 89.99,
+                    "points": 8
+                  },
+                  {
+                    "gte": 80,
+                    "lte": 84.99,
+                    "points": 6
+                  },
+                  {
+                    "gte": 75,
+                    "lte": 79.99,
+                    "points": 4
+                  },
+                  {
+                    "gte": 70,
+                    "lte": 74.99,
+                    "points": 2
+                  },
+                  {
+                    "lt": 69.99,
+                    "points": 0
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Bands as printed (95-100 ... 70-74.99, <69.99)."
+            },
+            {
+              "id": "workex",
+              "label": "Work experience in months (D)",
+              "input": "workexMonths",
+              "maxPoints": 14,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "lt": 7,
+                    "points": 0
+                  },
+                  {
+                    "gte": 7,
+                    "lt": 12,
+                    "points": 6
+                  },
+                  {
+                    "gte": 12,
+                    "lt": 18,
+                    "points": 12
+                  },
+                  {
+                    "gte": 18,
+                    "lt": 24,
+                    "points": 14
+                  },
+                  {
+                    "gte": 24,
+                    "lt": 30,
+                    "points": 10
+                  },
+                  {
+                    "gte": 30,
+                    "lt": 36,
+                    "points": 6
+                  },
+                  {
+                    "gte": 36,
+                    "lt": 42,
+                    "points": 2
+                  },
+                  {
+                    "gte": 42,
+                    "points": 0
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "Peaks at 14 points for 18 to <24 months. Only documented (verifiable) employment periods count at final selection."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": "Not a single merit list: the PI shortlist (X candidates) is split by social category (EWS 10%, ST 7.5%, SC 15%, OT 67.5% of X, with 5% DA), then by academic discipline (AC1-AC6) in proportion to applicants per discipline, then by gender proportion in CAT 2025; within each cell candidates are ranked by Composite Score.",
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Shillong - PGP (2026-28) Admissions Process",
+        "url": "https://www.iimshillong.ac.in/wp-content/uploads/2026/01/PGP-2026-28-Admission-Process.pdf",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-sirmaur",
+      "shortName": "IIM Sirmaur",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Phase 1: Shortlist for the common CAP Personal Interview (PI)",
+      "status": "previous_policy",
+      "statusReason": "No IIM Sirmaur MBA admissions policy for 2027-29 found on 2026-12-01: the admissions portal (https://admissions.iimsirmaur.ac.in/) links only *-2026 policies, https://admissions.iimsirmaur.ac.in/mba-admissions-policy-2027 returns 404, and cap2027.iimj.ac.in does not resolve. Phase 1 (PI shortlist) uses no multi-factor composite: candidates meeting category-wise cut-offs are shortlisted, with the cut-off and number of PI calls decided at the CAP Directors' meeting (the CAP 2026 notice says on CAT 2025 percentile against intake slots). The Table 1 composite (scaled CAT 35, PI 20, academics 15, work experience 20, gender 5, Trailblazer 5) is for the Phase 2 final merit list only.",
+      "commonProcess": "CAP 2026",
+      "formulaSummary": "Shortlisting score = CAT 2025 percentile (100%) through CAP 2026: candidates must meet the category-wise VARC, DILR, QA and total percentile cut-offs (General 65/65/65/90 male, 85 total female) and are then shortlisted on CAT percentile against intake slots; the final merit list (not this stage) is scaled CAT 35 + PI 20 + academics 15 + work experience 20 + gender diversity 5 + Trailblazer (discipline) 5.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2025 percentile (CAP 2026 shortlist)",
+          "weight": 100,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT 2025 percentile",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "IIM Sirmaur's own policy says only that candidates who meet the cut-off criteria are shortlisted and that the cut-off and number of PI calls are decided at the CAP Directors' meeting; the ranking basis ('Based on the CAT 2025 percentile and the number of intake slots') comes from the common CAP 2026 notice."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [
+        "IIM Sirmaur's cut-off table labels the lower-total columns 'Female', while the common CAP 2026 notice labels the same numbers 'Female & Transgender'; the numbers themselves match."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Sirmaur - MBA Admission Policy (AY 2026-28)",
+        "url": "https://admissions.iimsirmaur.ac.in/mba-admissions-policy-2026",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": [
+        {
+          "kind": "official",
+          "title": "CAP 2026 - Cut-off percentile for PI of Common Admission Process 2026 (linked from the IIM Jammu MBA Admission Policy page)",
+          "url": "https://drive.google.com/file/d/18yXx3AiYHVPpiwwSLIM0FBgOuWGFWL8g/view?usp=sharing",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "iim-tiruchirappalli",
+      "shortName": "IIM Tiruchirappalli",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Criteria for Shortlisting for PI & WAT (JAP 2026)",
+      "status": "previous_policy",
+      "statusReason": "IIM Tiruchirappalli coordinates JAP 2027, but its portal (https://jap2027.iimtrichy.ac.in/) carries only a welcome note and the PGPM admission-criteria page (https://www.iimtrichy.ac.in/en/pgpm-admin-criteria) still shows 'MBA Admission Policy: PGPM 2026-28 Batch'; no 2027-29 policy found on 2026-12-01.",
+      "commonProcess": "JAP 2026",
+      "formulaSummary": "IIM Tiruchirappalli shortlists for the PI on CAT percentile alone (100% CAT), subject to minimum sectional and overall percentiles by category; the 52% CAT / 20% PI / 10% work experience / 2% Class 10 / 3% Class 12 / 5% UG / 6% gender / 2% academic diversity composite is for final admission only.",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT 2025 percentile",
+          "weight": 100,
+          "maxRaw": 100,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_total",
+              "label": "CAT 2025 overall percentile",
+              "input": "catOverall",
+              "maxPoints": 100,
+              "rule": {
+                "type": "linear",
+                "factor": 1,
+                "cap": null
+              },
+              "computable": true,
+              "note": "The page says 'CAT percentile'; meeting the cut-offs is 'necessary but not sufficient'. 2026-28 cut-offs (sectional / total): GEN 75/75/75, 95.25; EWS 60/60/60, 89; NC-OBC 60/60/60, 88.5; SC 45/45/45, 75; ST 25/25/25, 44; DAP (PwD) 25/25/25, 30."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [
+        "The cut-off table has two header rows in different column orders ('VARC DILR QA Total' and 'QA (Section 1), DILR (Section 2), VARC (Section 3), Total'); harmless for 2026-28 because all three sectional values are equal in every row."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Tiruchirappalli - MBA Admission Policy: PGPM 2026-28 Batch",
+        "url": "https://www.iimtrichy.ac.in/en/pgpm-admin-criteria",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": [
+        {
+          "kind": "official",
+          "title": "Joint Admission Process 2026 (JAP 2026) - JAP 2026 Policy (common MBA admission policy, v25.12.2025)",
+          "url": "https://iimraipur.ac.in/wp-content/uploads/2025/12/JAP-2026-MBA-Admission-Policy-Common-v25.12.2025.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "title": "Joint Admission Process (JAP) 2027 portal (IIM Tiruchirappalli) - welcome page, no policy yet",
+          "url": "https://jap2027.iimtrichy.ac.in/",
+          "year": 2026,
+          "retrievedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "iim-udaipur",
+      "shortName": "IIM Udaipur",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Step-2: Short listing candidates for Personal Interview (PI) process",
+      "status": "not_published",
+      "statusReason": "No 2027-29 (CAT 2026) MBA admission policy found on 2026-12-01: mba.iimu.ac.in/admissions/ (last modified 2026-01-08) still describes the 16th MBA Batch (2026-28); a WordPress search of mba.iimu.ac.in shows only a 2027-29 fee-structure page. The 2026-28 policy says PI shortlisting is 'based on the candidate's CAT 2025 score and profile (profile includes 10th, 12th, graduation, work experience and gender diversity details)' with no weights. Weights are published only for the post-PI final merit list: 55% normalised CAT score (CAT score / max CAT score among applicants who attended PI; score, not percentile) + 25% PI + 20% profile (academic 6, work experience 6, diversity 8).",
+      "commonProcess": null,
+      "formulaSummary": "Shortlisting weights not published: IIM Udaipur shortlists for PI on CAT score plus profile (Class 10, Class 12, graduation, work experience, gender diversity) without stating how they are combined.",
+      "parts": [],
+      "poolNormalisation": null,
+      "conflicts": [],
+      "source": {
+        "kind": "official",
+        "title": "IIM Udaipur - MBA Admission Policy (16th MBA Batch 2026-28)",
+        "url": "https://mba.iimu.ac.in/admissions/",
+        "year": 2026,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
+    },
+    {
+      "slug": "iim-visakhapatnam",
+      "shortName": "IIM Visakhapatnam",
+      "policyBatch": "2026-28",
+      "catYear": 2025,
+      "stage": "shortlisting",
+      "stageLabel": "Phase-2 pre-PI rank list (second shortlist for Personal Interview)",
+      "status": "previous_policy",
+      "statusReason": "No PGP 2027-29 (CAT 2026) admission process was found on 2026-12-01: the official Admission Process / Criteria page (iimv.ac.in/programs/pgp/admissions/pgp-adms-adm-prcs-crtra), Important Dates, Admission Phases and Admissions FAQ pages all still describe PGP 2026-28 / CAT 2025; the only 2027-29 material on iimv.ac.in is for the separate PGPMCI programme. This file encodes the 2026-28 policy.",
+      "commonProcess": null,
+      "formulaSummary": "Phase-2 pre-PI score out of 100 = CAT 50 (VARC 18 + DILR 14 + QA 18) + Class 10 (10) + Class 12 (10) + bachelor's (10) + gender diversity (10, female and transgender) + work experience or professional course (10); each component is standardised against the Phase-1 shortlist as max[0, min{wt, wt/2 + ((val-mean)/sd) x wt/6}], so only the work-experience and gender points can be computed by a student; Phase 1 is a CAT 2025 sectional and overall percentile cut-off (General 70/70/70, overall 82).",
+      "parts": [
+        {
+          "id": "cat",
+          "label": "CAT (sectional performance)",
+          "weight": 50,
+          "maxRaw": 50,
+          "poolNormalisation": "Standardised against the qualifying first shortlist: max[0, min{wt, wt/2 + ((val-mean)/sd) x wt/6}].",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "cat_varc",
+              "label": "CAT VARC",
+              "input": "catVarc",
+              "maxPoints": 18,
+              "rule": {
+                "type": "unknown",
+                "reason": "Points are derived from sectional 'performance' and standardised using the mean and SD of the Phase-1 shortlist; the policy does not say whether percentile or scaled score is used, and the pool statistics are not published."
+              },
+              "computable": false,
+              "note": "Input assumed to be the VARC section result; the policy only says 'performance in each of the three sections'."
+            },
+            {
+              "id": "cat_dilr",
+              "label": "CAT DILR",
+              "input": "catDilr",
+              "maxPoints": 14,
+              "rule": {
+                "type": "unknown",
+                "reason": "Standardised against the Phase-1 shortlist mean and SD (not published); raw measure not specified."
+              },
+              "computable": false,
+              "note": null
+            },
+            {
+              "id": "cat_qa",
+              "label": "CAT QA",
+              "input": "catQa",
+              "maxPoints": 18,
+              "rule": {
+                "type": "unknown",
+                "reason": "Standardised against the Phase-1 shortlist mean and SD (not published); raw measure not specified."
+              },
+              "computable": false,
+              "note": null
+            }
+          ]
+        },
+        {
+          "id": "class10",
+          "label": "10th Board",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": "Percentage divided by the 90th-percentile score of that Board (from two years of CAT applicants), then standardised against the first shortlist.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class10",
+              "label": "Class 10 % (board-adjusted)",
+              "input": "class10",
+              "maxPoints": 10,
+              "rule": {
+                "type": "unknown",
+                "reason": "Needs the board's 90th-percentile score and the shortlist mean and SD, none of which are published."
+              },
+              "computable": false,
+              "note": "If no 10th score exists due to COVID, its weight is redistributed proportionately to the other components."
+            }
+          ]
+        },
+        {
+          "id": "class12",
+          "label": "12th Board",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": "Percentage divided by the 90th-percentile score of that Board (from two years of CAT applicants), then standardised against the first shortlist.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "class12",
+              "label": "Class 12 % (board-adjusted)",
+              "input": "class12",
+              "maxPoints": 10,
+              "rule": {
+                "type": "unknown",
+                "reason": "Needs the board's 90th-percentile score and the shortlist mean and SD, none of which are published."
+              },
+              "computable": false,
+              "note": "If no 12th score exists due to COVID, its weight is redistributed proportionately to the other components."
+            }
+          ]
+        },
+        {
+          "id": "graduation",
+          "label": "Bachelor's",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": "Graduation scores are adjusted within their respective streams, then standardised against the first shortlist.",
+          "combine": "sum",
+          "components": [
+            {
+              "id": "graduation",
+              "label": "Bachelor's degree % (stream-adjusted)",
+              "input": "graduation",
+              "maxPoints": 10,
+              "rule": {
+                "type": "unknown",
+                "reason": "Stream-wise adjustment and shortlist mean/SD are not published."
+              },
+              "computable": false,
+              "note": "Final-year students: incomplete graduation score as at CAT registration."
+            }
+          ]
+        },
+        {
+          "id": "gender",
+          "label": "Diversity (gender)",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "gender",
+              "label": "Gender diversity (female and transgender)",
+              "input": "gender",
+              "maxPoints": 10,
+              "rule": {
+                "type": "categorical",
+                "map": {
+                  "male": 0,
+                  "female": 10,
+                  "transgender": 10
+                }
+              },
+              "computable": true,
+              "note": "Policy states 'Diversity = 10 {Gender (Female & Transgender)}'. The general standardisation clause ('normalization or standardization in any component') could in principle also apply; the policy gives no separate scoring, so full weight is assumed for female/transgender candidates."
+            }
+          ]
+        },
+        {
+          "id": "workex",
+          "label": "Work experience or professional course",
+          "weight": 10,
+          "maxRaw": 10,
+          "poolNormalisation": null,
+          "combine": "sum",
+          "components": [
+            {
+              "id": "workex",
+              "label": "Full-time paid post-graduation work experience (months)",
+              "input": "workexMonths",
+              "maxPoints": 10,
+              "rule": {
+                "type": "bands",
+                "bands": [
+                  {
+                    "lt": 12,
+                    "points": 0
+                  },
+                  {
+                    "gte": 12,
+                    "lte": 24,
+                    "slope": 0.625,
+                    "intercept": -5
+                  },
+                  {
+                    "gt": 24,
+                    "lte": 36,
+                    "points": 10
+                  },
+                  {
+                    "gt": 36,
+                    "lte": 48,
+                    "slope": -0.625,
+                    "intercept": 32.5
+                  },
+                  {
+                    "gt": 48,
+                    "points": 2.5
+                  }
+                ]
+              },
+              "computable": true,
+              "note": "10 - 0.625(24 - x) for 12-24 months and 10 - 0.625(x - 36) for 36-48 months, i.e. 2.5 at 12 m, 10 at 24-36 m, 2.5 above 48 m. Months up to 31 December 2025 in the 2026-28 policy. CA/ICWA/CS/FIAI holders get the higher of this and a standardised professional-course score (not computable)."
+            }
+          ]
+        }
+      ],
+      "poolNormalisation": null,
+      "conflicts": [
+        "The Phase-2 standardisation sentence is placed after the interview-consent step and refers to 'Phase-2 shortlisted candidates', while the pre-PI rank list is built from 'Qualified Confirmed Candidates'; the order in which standardisation and the pre-PI ranking happen is not explicit."
+      ],
+      "source": {
+        "kind": "official",
+        "title": "IIM Visakhapatnam - Admission Process for PGP Batch 2026-28",
+        "url": "https://www.iimv.ac.in/programs/pgp/admissions/pgp-adms-adm-prcs-crtra",
+        "year": 2025,
+        "retrievedAt": "2026-12-01"
+      },
+      "extraSources": []
     }
   ],
   "nirf": {

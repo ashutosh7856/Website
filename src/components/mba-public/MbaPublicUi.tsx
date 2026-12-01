@@ -21,6 +21,7 @@ import {
   formatDay,
   isPublished,
   pct,
+  recordAudience,
   type Crumb,
   type Faq,
   type HowToStep,
@@ -221,7 +222,7 @@ export function MinimumsCaveat({ children }: { children?: ReactNode }) {
 }
 
 /** Overall and sectional minimums for one record: "95 · 85 / 85 / 85". */
-type Figures = Pick<Cutoff, "overall" | "varc" | "dilr" | "qa" | "gender">;
+type Figures = Pick<Cutoff, "overall" | "varc" | "dilr" | "qa" | "gender" | "minWorkExMonths">;
 
 export function ThresholdFigures({ record }: { record: Figures }) {
   const sectional = [record.varc, record.dilr, record.qa];
@@ -245,9 +246,10 @@ export function ThresholdCell({ records }: { records: Figures[] }) {
   if (records.length === 1 && !records[0].gender) return <ThresholdFigures record={records[0]} />;
   return (
     <span className="flex flex-col gap-0.5">
-      {records.map((r) => (
-        <span key={`${r.gender ?? "all"}`} className="whitespace-nowrap">
-          <span className="mr-1 text-[11px] font-semibold uppercase text-slate-500">{r.gender ?? "All"}</span>
+      {records.map((r, i) => (
+        // Several records can share a gender (e.g. a programme with two rows); the index keeps keys unique.
+        <span key={`${r.gender ?? "all"}-${i}`} className="whitespace-nowrap">
+          <span className="mr-1 text-[11px] font-semibold uppercase text-slate-500">{recordAudience(r, "All")}</span>
           <ThresholdFigures record={r} />
         </span>
       ))}
@@ -277,9 +279,12 @@ export function StartCatPrepButton({
   className = "",
   label = "Start free CAT prep",
   studentTo,
+  switchHeading = "Free CAT prep is for MBA accounts",
 }: {
   className?: string;
   label?: string;
+  /** Heading of the "switch to MBA" dialog a signed-in non-MBA account sees. */
+  switchHeading?: string;
   /** Where a signed-in MBA student goes on click (e.g. "/mba/mocks"); otherwise nowhere. */
   studentTo?: string;
 }) {
@@ -312,7 +317,7 @@ export function StartCatPrepButton({
       <SwitchToMbaDialog
         to={studentTo ?? "/mba/dashboard"}
         tool={label}
-        heading="Free CAT prep is for MBA accounts"
+        heading={switchHeading}
         location={pathname}
         onClose={() => setOfferSwitch(false)}
       />
@@ -338,6 +343,7 @@ const RELATED = [
   { to: FREE_MOCKS_PATH, label: "Free CAT mock tests", detail: "Full-length and sectional, with solutions" },
   { to: ELIGIBILITY_TOOL_PATH, label: "CAT college predictor", detail: "Your percentile against IIM minimums" },
   { to: IIM_CUTOFFS_PATH, label: "IIM CAT cut-offs", detail: "Official minimums, every category" },
+  { to: MBA_PATHS.shortlistingCriteria, label: "IIM shortlisting criteria", detail: "Every IIM's composite score weights" },
   { to: "/mba-colleges", label: "Best MBA colleges in India", detail: "NIRF ranking and verified profiles" },
   { to: MBA_COUNSELLING_PATH, label: "MBA admission counselling", detail: "Talk to an MBA admissions counsellor" },
 ];
@@ -542,18 +548,43 @@ const TOOLS: LinkItem[] = [
   { to: MBA_PATHS.iimCutoffs, label: "IIM cut-offs", detail: "Official minimum percentiles by category" },
   { to: percentilePath(90), label: "Colleges by CAT percentile", detail: "Which programmes' published figures your percentile clears" },
   { to: MBA_PATHS.freeMocks, label: "Free CAT mock tests", detail: "Full-length and sectional, timed, with solutions" },
+  { to: MBA_PATHS.mockInterview, label: "Free AI mock interview", detail: "A three-member AI panel with follow-ups and a scored report" },
   { to: MBA_PATHS.pyqPapers, label: "CAT previous year papers", detail: "Actual papers as free timed tests in the app" },
   { to: MBA_PATHS.compare, label: "Compare MBA colleges", detail: "Fees, median salary and CAT figures side by side" },
   { to: MBA_PATHS.roiCalculator, label: "MBA fees and ROI calculator", detail: "EMI, total cost and payback" },
   { to: MBA_PATHS.deadlines, label: "MBA admission deadlines", detail: "Official application and exam dates" },
 ];
 
+/**
+ * Post-CAT next steps, shown above the tools on every tool and guide page:
+ * post-exam traffic lands on the CAT tools, and these are where it should go
+ * next. Unpublished routes (pages still being built) are left out until their
+ * route is live, so a link never 404s.
+ */
+const AFTER_CAT: LinkItem[] = [
+  { to: MBA_PATHS.callPredictor, label: "IIM call predictor", detail: "Your composite score and official minimums, IIM by IIM" },
+  { to: "/mba-resources/how-to-prepare-for-gdpi-after-cat", label: "GD-PI preparation plan", detail: "Week by week, from now to your interviews" },
+  { to: MBA_PATHS.mockInterview, label: "Free AI mock interview", detail: "Practise with a three-member AI panel" },
+  { to: "/mba-resources/mba-interview-preparation", label: "MBA interview preparation", detail: "WAT, GD and PI: what panels look for" },
+  { to: MBA_PATHS.iimCutoffs, label: "IIM cut-offs 2027", detail: "Official minimum percentiles by category" },
+];
+
 export function MbaToolsNav({ current, title = "Free MBA and CAT tools" }: { current?: string; title?: string }) {
   const items = TOOLS.filter((t) => t.to !== current && isPublished(t.to));
-  if (items.length === 0) return null;
+  const next = AFTER_CAT.filter((t) => t.to !== current && isPublished(t.to));
+  if (items.length === 0 && next.length === 0) return null;
   return (
-    <Section id="tools" title={title}>
-      <LinkCards label={title} items={items} />
-    </Section>
+    <>
+      {next.length > 0 && (
+        <Section id="after-cat" title="After CAT: what to do next">
+          <LinkCards label="After CAT: what to do next" items={next} />
+        </Section>
+      )}
+      {items.length > 0 && (
+        <Section id="tools" title={title}>
+          <LinkCards label={title} items={items} />
+        </Section>
+      )}
+    </>
   );
 }
