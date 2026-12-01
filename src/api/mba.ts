@@ -258,10 +258,37 @@ export type PriorityKind =
   | "review_mistakes"
   | "practice_weak_section"
   | "take_diagnostic"
-  | "daily_challenge";
+  | "daily_challenge"
+  // From exam day on (href may be a public site path such as /cat-percentile-predictor).
+  | "check_percentile"
+  | "explore_colleges"
+  | "interview_prep";
+/** Where the student is in the season, derived on the server from the exam date (no manual toggle). */
+export type MbaPhase = "preparing" | "exam_day" | "awaiting_result";
+/** The exam's result line as the official bulletin states it (CAT only) — never an invented date. */
+export interface ResultInfo {
+  /** Verbatim, e.g. "Likely by the first week of January 2027". */
+  expectedText: string;
+  tentative: boolean;
+  sourceTitle: string | null;
+  sourceUrl: string | null;
+  /** An official "result" exam update was published after the exam. */
+  declared: boolean;
+  declaredSourceUrl: string | null;
+}
 export interface MbaDashboard {
   profile: MbaProfile | null;
+  /** From the profile's examDate: 0 on exam day, null once it is over (or unset). */
   daysToExam: number | null;
+  /** Absent from older API versions: derive it with `resolvePhase` (lib/mbaPhase). */
+  phase?: MbaPhase;
+  /** Profile examDate, else the official CAT date. */
+  examDate?: string | null;
+  examDateSource?: "profile" | "official" | null;
+  /** "CAT", or "your exam" for a profile date that is not the official CAT date. */
+  examLabel?: string | null;
+  daysSinceExam?: number | null;
+  result?: ResultInfo | null;
   sections: { id: SectionId; attempted: number; correct: number; accuracy: number | null }[];
   totals: {
     questionsAttempted: number;

@@ -189,7 +189,7 @@ function DayCard({ day, today }: { day: PlanDay; today: string }) {
       </header>
 
       {day.examDay && (
-        <p className="mt-2 rounded-xl bg-[var(--gold-50)] px-3 py-2 font-[Poppins] text-[12px] font-semibold text-[#92400E]">CAT day. All the best.</p>
+        <p className="mt-2 rounded-xl bg-[var(--gold-50)] px-3 py-2 font-[Poppins] text-[12px] font-semibold text-[#92400E]">Exam day. All the best.</p>
       )}
       {day.tasks.length > 0 ? (
         <ul className="mt-2 space-y-2">
@@ -398,8 +398,17 @@ export default function MbaPlanner() {
               <div className="min-w-0 flex-1">
                 <h2 className="ss-display text-[17px] text-[var(--ink)]">{isThisWeek ? "Plan this week" : 'Plan this week ahead'}</h2>
                 <p className="font-[Poppins] text-[13px] text-[var(--neutral-500)]">
-                  About {formatMinutes(plan.basis.minutesPerStudyDay)} on each study day, {plan.basis.mocksThisWeek} mock
-                  {plan.basis.mocksThisWeek === 1 ? '' : 's'}, more time where your accuracy is lowest. You can change anything after.
+                  {plan.basis.examDate && plan.basis.examDate < plan.weekStart ? (
+                    <>
+                      Your exam is done, so this week is interview prep: timed WAT essays, PI practice and an AI mock
+                      interview, up to an hour on each study day. You can change anything after.
+                    </>
+                  ) : (
+                    <>
+                      About {formatMinutes(plan.basis.minutesPerStudyDay)} on each study day, {plan.basis.mocksThisWeek} mock
+                      {plan.basis.mocksThisWeek === 1 ? '' : 's'}, more time where your accuracy is lowest. You can change anything after.
+                    </>
+                  )}
                 </p>
               </div>
               <button type="button" onClick={build} disabled={generate.isPending} className="btn-primary cursor-pointer px-5 py-2.5 font-[Poppins] text-[13px] font-semibold disabled:opacity-50">

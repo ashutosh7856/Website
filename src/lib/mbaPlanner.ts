@@ -16,6 +16,9 @@ export const TASK_TYPE_LABEL: Record<PlanTaskType, string> = {
   daily_challenge: 'Daily challenge',
   learn: 'Learn',
   custom: 'Your task',
+  wat_practice: 'WAT',
+  pi_practice: 'PI practice',
+  mock_interview: 'Mock interview',
 };
 
 /** Accent per task type, from the shell's palette. */
@@ -27,6 +30,9 @@ export const TASK_TYPE_TONE: Record<PlanTaskType, string> = {
   daily_challenge: 'var(--green-600)',
   learn: '#2F43F2',
   custom: 'var(--neutral-500)',
+  wat_practice: '#0E7490',
+  pi_practice: 'var(--brand-purple-500)',
+  mock_interview: 'var(--gold-600)',
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
