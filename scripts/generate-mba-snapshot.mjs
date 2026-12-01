@@ -17,6 +17,8 @@
 //   ../procounsel-neet-api/data/mba/nirf-management.json     (optional; NIRF Management ranking)
 //   ../procounsel-neet-api/data/mba/specialisations.json     (optional; which institutes offer which
 //                                                             specialisation, each with an official source)
+//   ../procounsel-neet-api/data/mba/composite/<slug>.json    (optional; each IIM's interview-shortlisting
+//                                                             composite formula, with verbatim `quotes`)
 // (override the directory with MBA_DATA_DIR). Every figure in those files carries
 // an official source. Each source also has a verbatim `quote` kept for audit;
 // quotes are stripped here and never shipped to the browser.
@@ -943,6 +945,130 @@ export const EXCLUDED_CUTOFF_SETS = new Map([
   ["tezpur-university", 'its notice gives "cut-off marks" with no unit, so it is not verifiably a CAT percentile'],
 ]);
 
+// ── IIM shortlisting composite formulas (composite/<slug>.json) ─────────────
+//
+// The authoritative validator is procounsel-neet-api api/mba/composite_models.py
+// (python -m scripts.mba.validate_composite). This re-checks the shape the pages
+// rely on, so a malformed file is left out rather than shipped, and strips the
+// verbatim `quotes` like every other source here.
+
+const COMPOSITE_STATUSES = new Set(["published", "previous_policy", "not_published"]);
+const COMPOSITE_INPUTS = new Set([
+  "catOverall", "catVarc", "catDilr", "catQa", "catScaledOverall", "catScaledVarc", "catScaledDilr", "catScaledQa",
+  "class10", "class12", "graduation", "workexMonths", "gender", "discipline", "class12Stream", "category",
+  "postGraduation", "other",
+]);
+
+function compositeRule(rule, where) {
+  if (!rule || typeof rule !== "object") throw new Error(`${where}: rule missing`);
+  switch (rule.type) {
+    case "linear":
+      if (typeof rule.factor !== "number" || !(rule.factor > 0)) throw new Error(`${where}: linear rule needs a factor`);
+      return { type: "linear", factor: rule.factor, cap: numOrNull(rule.cap) };
+    case "bands": {
+      if (!Array.isArray(rule.bands) || rule.bands.length === 0) throw new Error(`${where}: bands rule needs bands`);
+      const bands = rule.bands.map((b, i) => {
+        const fixed = typeof b?.points === "number";
+        const line = typeof b?.slope === "number" && typeof b?.intercept === "number";
+        if (fixed === line) throw new Error(`${where}: band ${i} needs points or slope+intercept`);
+        const out = {};
+        for (const k of ["gt", "gte", "lt", "lte", "points", "slope", "intercept"]) if (typeof b[k] === "number") out[k] = b[k];
+        return out;
+      });
+      return { type: "bands", bands };
+    }
+    case "categorical": {
+      const entries = Object.entries(rule.map ?? {});
+      if (entries.length === 0 || entries.some(([, v]) => typeof v !== "number")) throw new Error(`${where}: categorical rule needs a numeric map`);
+      return { type: "categorical", map: Object.fromEntries(entries) };
+    }
+    case "byGroup": {
+      if (!COMPOSITE_INPUTS.has(rule.groupInput)) throw new Error(`${where}: unknown groupInput ${rule.groupInput}`);
+      const groups = Object.fromEntries(Object.entries(rule.groups ?? {}).map(([k, r]) => [k, compositeRule(r, `${where}/${k}`)]));
+      if (Object.keys(groups).length === 0) throw new Error(`${where}: byGroup rule needs groups`);
+      return { type: "byGroup", groupInput: rule.groupInput, groups };
+    }
+    case "sameAs":
+      if (!strOrNull(rule.component)) throw new Error(`${where}: sameAs needs a component`);
+      return { type: "sameAs", component: rule.component };
+    case "unknown":
+      return { type: "unknown", reason: strOrNull(rule.reason) ?? "" };
+    default:
+      throw new Error(`${where}: unknown rule type ${rule.type}`);
+  }
+}
+
+/** composite/<slug>.json → a CompositePolicy (quotes stripped); throws when incomplete. */
+export function buildCompositePolicy(raw, expectedSlug) {
+  const where = `composite/${expectedSlug ?? raw?.slug ?? "?"}`;
+  if (!raw || typeof raw !== "object") throw new Error(`${where}: not an object`);
+  if (expectedSlug && raw.slug !== expectedSlug) throw new Error(`${where}: slug "${raw.slug}" does not match the file name`);
+  if (!COMPOSITE_STATUSES.has(raw.status)) throw new Error(`${where}: unknown status ${raw.status}`);
+  for (const key of ["shortName", "policyBatch", "stageLabel", "formulaSummary"]) {
+    if (!strOrNull(raw[key])) throw new Error(`${where}: missing ${key}`);
+  }
+  const withQuotes = (src, at) => {
+    if (!Array.isArray(src?.quotes) || src.quotes.length === 0) throw new Error(`${at}: source has no verbatim quotes`);
+    const out = officialSource(stripQuotes(src), at);
+    if (!out) throw new Error(`${at}: missing source`);
+    return out;
+  };
+  const source = withQuotes(raw.source, `${where} source`);
+  const extraSources = (Array.isArray(raw.extraSources) ? raw.extraSources : []).map((s, i) => withQuotes(s, `${where} extraSources[${i}]`));
+  if (!Array.isArray(raw.parts)) throw new Error(`${where}: parts must be an array`);
+  if (raw.status === "not_published" ? raw.parts.length > 0 : raw.parts.length === 0) {
+    throw new Error(`${where}: ${raw.status} with ${raw.parts.length} parts`);
+  }
+  if (raw.status !== "published" && !strOrNull(raw.statusReason)) throw new Error(`${where}: ${raw.status} needs a statusReason`);
+  const parts = raw.parts.map((p, i) => {
+    const at = `${where} part ${p?.id ?? i}`;
+    if (!strOrNull(p?.id) || !strOrNull(p?.label) || !(typeof p.weight === "number" && p.weight > 0)) throw new Error(`${at}: needs id, label and weight`);
+    if (!Array.isArray(p.components) || p.components.length === 0) throw new Error(`${at}: needs components`);
+    return {
+      id: p.id,
+      label: p.label,
+      weight: p.weight,
+      maxRaw: numOrNull(p.maxRaw),
+      poolNormalisation: strOrNull(p.poolNormalisation),
+      combine: p.combine === "oneOf" ? "oneOf" : "sum",
+      components: p.components.map((c, j) => {
+        const cat = `${at} component ${c?.id ?? j}`;
+        if (!strOrNull(c?.id) || !strOrNull(c?.label)) throw new Error(`${cat}: needs id and label`);
+        if (!COMPOSITE_INPUTS.has(c.input)) throw new Error(`${cat}: unknown input ${c.input}`);
+        const rule = compositeRule(c.rule, cat);
+        const computable = c.computable === true;
+        if (computable && (rule.type === "unknown" || numOrNull(c.maxPoints) === null)) {
+          throw new Error(`${cat}: computable needs a known rule and maxPoints`);
+        }
+        return { id: c.id, label: c.label, input: c.input, maxPoints: numOrNull(c.maxPoints), rule, computable, note: strOrNull(c.note) };
+      }),
+    };
+  });
+  const ids = new Set(parts.flatMap((p) => p.components.map((c) => c.id)));
+  for (const p of parts) {
+    for (const c of p.components) {
+      if (c.rule.type === "sameAs" && !ids.has(c.rule.component)) throw new Error(`${where}: ${c.id} sameAs unknown ${c.rule.component}`);
+    }
+  }
+  return {
+    slug: raw.slug,
+    shortName: raw.shortName,
+    policyBatch: raw.policyBatch,
+    catYear: numOrNull(raw.catYear),
+    stage: "shortlisting",
+    stageLabel: raw.stageLabel,
+    status: raw.status,
+    statusReason: strOrNull(raw.statusReason),
+    commonProcess: strOrNull(raw.commonProcess),
+    formulaSummary: raw.formulaSummary,
+    parts,
+    poolNormalisation: strOrNull(raw.poolNormalisation),
+    conflicts: (Array.isArray(raw.conflicts) ? raw.conflicts : []).filter((x) => strOrNull(x)),
+    source,
+    extraSources,
+  };
+}
+
 /** Run `build` over each entry, keeping the ones that validate. */
 function keepValid(entries, build, label) {
   const out = [];
@@ -1114,6 +1240,7 @@ export function buildMbaSnapshot({
   capCutoffs = null,
   specialisations = null,
   pyqPapers = [],
+  composite = [],
 }) {
   const extraFor = new Map();
   const otherColleges = [];
@@ -1196,6 +1323,14 @@ export function buildMbaSnapshot({
   }
 
   const pyq = keepValid(pyqPapers, buildPyqPaper, "content").sort((a, b) => b.year - a.year || a.slot - b.slot);
+  // One formula per IIM; the common CAP/JAP files are cited from the institutes' own files.
+  // Their dates stay out of retrievedAt: the shortlisting pages show their own.
+  const iimSlugs = new Set(institutes.map((i) => i.slug));
+  const compositePolicies = keepValid(
+    composite.filter(({ slug }) => iimSlugs.has(slug)),
+    buildCompositePolicy,
+    "composite",
+  ).sort((a, b) => a.slug.localeCompare(b.slug));
 
   const allDates = [
     dataFreshness.retrievedAt,
@@ -1218,6 +1353,7 @@ export function buildMbaSnapshot({
     catCutoffNotPublished,
     specialisationListings,
     pyqPapers: pyq,
+    composite: compositePolicies,
     nirf: nirfTable,
     capMeta: cap ? { ...cap.meta, cityCounts: capCityCounts(cap, citySlugFor), rows: cap.rows.length } : null,
     // Not part of the bundled snapshot: written to its own module by main().
@@ -1297,6 +1433,7 @@ export async function loadMbaData(dataDir) {
     }),
     nirf,
     pyqPapers: await readPyqPapers(path.join(dataDir, "content")),
+    composite: await readFolder(path.join(dataDir, "composite")),
   };
 }
 
@@ -1387,6 +1524,7 @@ export async function main({ dataDir = process.env.MBA_DATA_DIR || DEFAULT_DATA_
     `[mba-snapshot] ${snapshot.institutes.length} IIMs, ${snapshot.colleges.length} other colleges, ` +
       `${snapshot.exams.length} exam files, ${snapshot.catCutoffs.length} cut-off sets, ` +
       `${snapshot.specialisationListings.length} specialisation listings, ${snapshot.pyqPapers.length} previous-year papers, ` +
+      `${snapshot.composite.length} shortlisting formulas, ` +
       `NIRF ${snapshot.nirf ? `${snapshot.nirf.year} (${snapshot.nirf.rankings.length} rows)` : "none"}; ` +
       `${routes.length} public routes; CAT versions ${snapshot.catExam.versions.map((v) => v.year).join("/")}, ` +
       `retrieved ${snapshot.retrievedAt}${previous === moduleText ? " (unchanged)" : ""}.`,

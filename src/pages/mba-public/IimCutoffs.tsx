@@ -278,6 +278,20 @@ export default function IimCutoffs() {
                 </Link>{" "}
                 checks your percentile against every row at once.
               </li>
+              {isPublished(MBA_PATHS.shortlistingCriteria) && (
+                <li>
+                  <strong className="font-semibold">Then the composite.</strong> Candidates who clear a row are ranked on
+                  that IIM&rsquo;s composite score; the{" "}
+                  <Link to={MBA_PATHS.shortlistingCriteria} className="font-medium text-[#2F43F2] underline">
+                    IIM shortlisting criteria
+                  </Link>{" "}
+                  compare the weights, and the{" "}
+                  <Link to={MBA_PATHS.callPredictor} className="font-medium text-[#2F43F2] underline">
+                    IIM call predictor
+                  </Link>{" "}
+                  works out yours.
+                </li>
+              )}
             </ul>
           </Section>
 

@@ -187,6 +187,80 @@ export interface PyqPaper {
   source: OfficialSource;
 }
 
+// ── IIM shortlisting composite formulas (composite/<slug>.json) ─────────────
+
+/** What a composite component is scored on. */
+export type CompositeInput =
+  | "catOverall" | "catVarc" | "catDilr" | "catQa"
+  | "catScaledOverall" | "catScaledVarc" | "catScaledDilr" | "catScaledQa"
+  | "class10" | "class12" | "graduation" | "workexMonths" | "gender" | "discipline" | "class12Stream"
+  | "category" | "postGraduation" | "other";
+
+/** One row of a points table, bounds exactly as the policy prints them (> vs >=). */
+export interface CompositeBand {
+  gt?: number | null;
+  gte?: number | null;
+  lt?: number | null;
+  lte?: number | null;
+  /** Fixed points, or a straight line inside the band (slope × value + intercept). */
+  points?: number | null;
+  slope?: number | null;
+  intercept?: number | null;
+}
+
+export type CompositeRule =
+  | { type: "linear"; factor: number; cap?: number | null }
+  | { type: "bands"; bands: CompositeBand[] }
+  | { type: "categorical"; map: Record<string, number> }
+  | { type: "byGroup"; groupInput: CompositeInput; groups: Record<string, CompositeRule> }
+  | { type: "sameAs"; component: string }
+  | { type: "unknown"; reason: string };
+
+export interface CompositeComponent {
+  id: string;
+  label: string;
+  input: CompositeInput;
+  maxPoints: number | null;
+  rule: CompositeRule;
+  /** False when it needs something a student cannot know (a top score, board-wise normalisation, pool statistics). */
+  computable: boolean;
+  note: string | null;
+}
+
+export interface CompositePart {
+  id: string;
+  label: string;
+  /** The part's maximum contribution on the institute's own scale (65 for "65%", 56 for "56 points"). */
+  weight: number;
+  /** Maximum of the components' raw points; null when the policy gives no scoring. */
+  maxRaw: number | null;
+  /** How the institute normalises the part against the applicant pool, if it does. */
+  poolNormalisation: string | null;
+  /** "oneOf": only one component counts (the policy does not always say which). */
+  combine: "sum" | "oneOf";
+  components: CompositeComponent[];
+}
+
+/** One IIM's first-stage (interview-shortlisting) composite formula, from its own admission policy. */
+export interface CompositePolicy {
+  slug: string;
+  shortName: string;
+  policyBatch: string;
+  catYear: number;
+  stage: "shortlisting";
+  stageLabel: string;
+  /** published = the 2027-29 policy; previous_policy = the 2026-28 one, labelled; not_published = no weights. */
+  status: "published" | "previous_policy" | "not_published";
+  statusReason: string | null;
+  commonProcess: string | null;
+  formulaSummary: string;
+  parts: CompositePart[];
+  poolNormalisation: string | null;
+  conflicts: string[];
+  source: OfficialSource;
+  extraSources: OfficialSource[];
+}
+
 export interface MbaSnapshot {
   /** Latest source retrieval date across all data, YYYY-MM-DD. */
   retrievedAt: string | null;
@@ -204,6 +278,8 @@ export interface MbaSnapshot {
   specialisationListings: SpecialisationListing[];
   /** Actual previous-year CAT papers offered as timed tests (identity and counts only), newest first. */
   pyqPapers: PyqPaper[];
+  /** Each IIM's interview-shortlisting composite formula (composite/), sorted by slug. */
+  composite: CompositePolicy[];
   nirf: NirfRanking | null;
   /** The CAP list's metadata; its rows live in src/data/mahCapCutoffs.ts. */
   capMeta: (CapMeta & { cityCounts: Record<string, number>; rows: number }) | null;
