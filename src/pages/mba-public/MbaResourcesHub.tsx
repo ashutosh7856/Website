@@ -8,7 +8,7 @@ const PATH = MBA_PATHS.resources;
 const CRUMBS = mbaCrumbs({ name: "Resources" });
 const TITLE = "MBA Resources: Guides to Exams, Colleges and Admission";
 const DESCRIPTION =
-  "Free MBA and CAT guides: CAT preparation, syllabus, VARC, DILR and Quant, XAT, SNAP and NMAT, MBA vs PGDM, choosing a college and admission.";
+  "Free MBA and CAT guides: CAT, XAT, SNAP and NMAT preparation, GDPI and interview answers, MBA vs PGDM, choosing a college and admission.";
 
 const DATA_PAGES = [
   { to: MBA_PATHS.hub, label: "MBA Admission Guide 2027", detail: "Exams, dates, colleges and the process" },
@@ -34,7 +34,8 @@ const DATA_PAGES = [
 export default function MbaResourcesHub() {
   const guides = MBA_GUIDES.filter((g) => isPublished(g.path));
   const prep = guides.filter((g) => g.group === "prep");
-  const admission = guides.filter((g) => g.group !== "prep");
+  const interview = guides.filter((g) => g.group === "interview");
+  const admission = guides.filter((g) => g.group !== "prep" && g.group !== "interview");
   const data = DATA_PAGES.filter((d) => isPublished(d.to));
   return (
     <>
@@ -66,6 +67,19 @@ export default function MbaResourcesHub() {
           {prep.length > 0 && (
             <Section id="preparation" title="How do you prepare for CAT and other MBA exams?">
               <LinkCards label="Exam preparation guides" items={prep.map((g) => ({ to: g.path, label: g.h1, detail: g.cardDetail }))} />
+            </Section>
+          )}
+          {interview.length > 0 && (
+            <Section id="interview" title="How do you prepare for WAT, GD and the interview?">
+              <LinkCards
+                label="Interview preparation guides"
+                items={[
+                  ...interview.map((g) => ({ to: g.path, label: g.h1, detail: g.cardDetail })),
+                  ...(isPublished(MBA_PATHS.mockInterview)
+                    ? [{ to: MBA_PATHS.mockInterview, label: "Free AI MBA mock interview", detail: "Three-member AI panel, follow-ups and a scored report" }]
+                    : []),
+                ]}
+              />
             </Section>
           )}
           <Section id="guides" title="Which MBA questions do these guides answer?">

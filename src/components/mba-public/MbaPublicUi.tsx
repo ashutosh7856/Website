@@ -245,8 +245,9 @@ export function ThresholdCell({ records }: { records: Figures[] }) {
   if (records.length === 1 && !records[0].gender) return <ThresholdFigures record={records[0]} />;
   return (
     <span className="flex flex-col gap-0.5">
-      {records.map((r) => (
-        <span key={`${r.gender ?? "all"}`} className="whitespace-nowrap">
+      {records.map((r, i) => (
+        // Several records can share a gender (e.g. a programme with two rows); the index keeps keys unique.
+        <span key={`${r.gender ?? "all"}-${i}`} className="whitespace-nowrap">
           <span className="mr-1 text-[11px] font-semibold uppercase text-slate-500">{r.gender ?? "All"}</span>
           <ThresholdFigures record={r} />
         </span>
@@ -277,9 +278,12 @@ export function StartCatPrepButton({
   className = "",
   label = "Start free CAT prep",
   studentTo,
+  switchHeading = "Free CAT prep is for MBA accounts",
 }: {
   className?: string;
   label?: string;
+  /** Heading of the "switch to MBA" dialog a signed-in non-MBA account sees. */
+  switchHeading?: string;
   /** Where a signed-in MBA student goes on click (e.g. "/mba/mocks"); otherwise nowhere. */
   studentTo?: string;
 }) {
@@ -312,7 +316,7 @@ export function StartCatPrepButton({
       <SwitchToMbaDialog
         to={studentTo ?? "/mba/dashboard"}
         tool={label}
-        heading="Free CAT prep is for MBA accounts"
+        heading={switchHeading}
         location={pathname}
         onClose={() => setOfferSwitch(false)}
       />
@@ -542,6 +546,7 @@ const TOOLS: LinkItem[] = [
   { to: MBA_PATHS.iimCutoffs, label: "IIM cut-offs", detail: "Official minimum percentiles by category" },
   { to: percentilePath(90), label: "Colleges by CAT percentile", detail: "Which programmes' published figures your percentile clears" },
   { to: MBA_PATHS.freeMocks, label: "Free CAT mock tests", detail: "Full-length and sectional, timed, with solutions" },
+  { to: MBA_PATHS.mockInterview, label: "Free AI mock interview", detail: "A three-member AI panel with follow-ups and a scored report" },
   { to: MBA_PATHS.pyqPapers, label: "CAT previous year papers", detail: "Actual papers as free timed tests in the app" },
   { to: MBA_PATHS.compare, label: "Compare MBA colleges", detail: "Fees, median salary and CAT figures side by side" },
   { to: MBA_PATHS.roiCalculator, label: "MBA fees and ROI calculator", detail: "EMI, total cost and payback" },

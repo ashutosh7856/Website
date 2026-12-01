@@ -20,13 +20,13 @@ import {
 import { MBA_CATEGORIES, type MbaCategory } from "@/api/mba";
 import {
   CAT_PATTERN_PATH,
-  ELIGIBILITY_TOOL_PATH,
   IIM_CUTOFFS_PATH,
   MBA_INSTITUTES,
   MBA_SNAPSHOT_NOT_PUBLISHED,
   bandStatus,
   breadcrumbJsonLd,
   faqJsonLd,
+  formatDay,
   institutePath,
   isPublished,
   itemListJsonLd,
@@ -38,6 +38,7 @@ import {
   type PercentileRow,
 } from "@/lib/mbaPublic";
 import { MBA_PATHS, MBA_PERCENTILES, percentilePath } from "@/lib/mbaRoutes.mjs";
+import { CALL_PREDICTOR, GDPI_PLAN_PATH, LOW_ACADEMICS_PATH } from "@/content/mbaInterviewGuides";
 
 const KIND_LABEL = CUTOFF_KIND_LABEL;
 
@@ -87,6 +88,8 @@ function BandTable({ rows, caption }: { rows: PercentileRow[]; caption: string }
 }
 
 const pctWord = (p: number) => `${p} percentile`;
+/** When this page's copy last changed (the figures carry their own verified date). */
+const CONTENT_UPDATED = "2026-12-01";
 
 export default function PercentileColleges({ p }: { p: number }) {
   const path = percentilePath(p);
@@ -108,11 +111,42 @@ export default function PercentileColleges({ p }: { p: number }) {
     return { category: c.label, total: rows.length, ok };
   });
 
+  /** IIMs (not other programmes) whose minimum for each reserved category is at or below p. */
+  const iimByCategory = MBA_CATEGORIES.filter((c) => c.id !== "General").map((c) => {
+    const ok = percentileRows(c.id as MbaCategory).filter((r) => r.isIim && bandStatus(r, p) === "meets");
+    return { category: c.label, count: new Set(ok.map((r) => r.slug ?? r.name)).size };
+  });
+  const iimsWithOverall = new Set(general.filter((r) => r.isIim && bandStatus(r, p) !== "no-overall").map((r) => r.slug ?? r.name)).size;
+  const sectionalOnlyIims = [...new Set(noOverall.filter((r) => r.isIim).map((r) => r.name.replace(/ \(.*\)$/, "")))];
+  const reservedHits = iimByCategory.filter((c) => c.count > 0);
+  const reservedLine = reservedHits.length
+    ? joinNames(
+        reservedHits.map((c, i) =>
+          i === 0
+            ? `an ${c.category} candidate clears the published overall minimum at ${c.count} IIM${c.count === 1 ? "" : "s"}`
+            : `an ${c.category} candidate at ${c.count}`,
+        ),
+      )
+    : "";
+  const verdict =
+    iimNames.length === 0
+      ? `Not in the General category: no IIM publishes a General overall minimum at or below ${p}.${reservedLine ? ` Reserved-category minimums are lower: at ${p}, ${reservedLine}.` : ""}`
+      : iimNames.length >= Math.ceil(iimsWithOverall * 0.75)
+        ? `Yes, you can be considered: as a General-category candidate, ${p} percentile clears the published overall minimum at ${iimNames.length} of the ${iimCount} IIMs, if your sectional percentiles clear too.`
+        : `Possibly, at some IIMs: as a General-category candidate, ${p} percentile clears the published overall minimum at ${iimNames.length} of the ${iimCount} IIMs${iimNames.length <= 6 ? ` (${joinNames(iimNames)})` : ""}, if your sectional percentiles clear too.`;
+  const notACall =
+    "A minimum is not a call: each IIM ranks eligible applicants on a composite of CAT, academics, work experience and diversity, and the percentile at which calls go out is usually higher.";
+
   const siblings = MBA_PERCENTILES.filter((x) => x !== p && isPublished(percentilePath(x)));
   const sources = [...meets, ...below, ...noOverall].map((r) => r.source);
 
   const answer = (
+    <>
     <p>
+      <strong className="font-semibold text-[#0E1629]">Can you get an IIM with {pctWord(p)}?</strong> {verdict}
+      {sectionalOnlyIims.length > 0 ? ` ${joinNames(sectionalOnlyIims)} ${sectionalOnlyIims.length > 1 ? "set" : "sets"} sectional minimums only, with no overall figure.` : ""} {notACall}
+    </p>
+    <p className="mt-3">
       At {pctWord(p)} in CAT, a General-category, non-PwD candidate is at or above the published overall minimum of{" "}
       {iimMeets.length === 0 ? "none" : `${iimNames.length}`} of the {iimCount} IIMs
       {iimNames.length > 0 && iimNames.length <= 6 ? ` (${joinNames(iimNames)})` : ""}
@@ -120,15 +154,23 @@ export default function PercentileColleges({ p }: { p: number }) {
       — {institutesMeeting} institutes in all. Sectional minimums still apply, and a published minimum or shortlisting
       figure is not admission: final selection uses a composite of academics, work experience and WAT/PI.
     </p>
+    </>
   );
 
   const faqs: Faq[] = [
     {
-      q: `Can I get into an IIM with ${pctWord(p)}?`,
-      a:
-        iimMeets.length > 0
-          ? `${pctWord(p)} clears the General overall minimum at ${iimNames.length} IIMs (${joinNames(iimNames)}), provided you also meet their sectional minimums. Clearing a minimum only makes you eligible to be considered; each IIM then ranks applicants on a composite of CAT, academics, work experience and diversity, and the percentile at which calls actually go out is usually higher.`
-          : `No IIM's published General overall minimum is at or below ${pctWord(p)}. Reserved-category minimums are lower — see the category table on this page — and other MBA colleges and exams may suit a ${p} percentile better.`,
+      q: `Can I get an IIM with ${pctWord(p)}?`,
+      a: `${verdict}${iimNames.length > 0 && iimNames.length <= 12 ? ` The IIMs: ${joinNames(iimNames)}.` : ""} ${notACall} Check your overall and sectional percentiles and category in the ${CALL_PREDICTOR.label}.`,
+    },
+    {
+      q: `Can I get an IIM call with ${pctWord(p)} in the EWS, NC-OBC, SC or ST category?`,
+      a: reservedLine
+        ? `Reserved-category minimums are lower. At ${p}, the number of IIMs whose published overall minimum a non-PwD candidate clears is: ${iimByCategory.map((c) => `${c.category} ${c.count}`).join(", ")}. PwD minimums are lower still. Sectional minimums and composite scores still apply.`
+        : `At ${p}, no IIM's published overall minimum is cleared in any category in our data. Check the full category tables on the IIM cut-offs page.`,
+    },
+    {
+      q: `Can I get an IIM with ${pctWord(p)} and low 10th or 12th marks?`,
+      a: "It depends on the IIM. Some set hard minimums for Class 10 and 12 marks; others score them in the shortlist, so lower marks cost points that a higher CAT score must make up; a few state no Class 10 or 12 minimum. Our guide to IIM calls with low academics sets out each policy.",
     },
     {
       q: `Is ${pctWord(p)} a good CAT score?`,
@@ -150,7 +192,7 @@ export default function PercentileColleges({ p }: { p: number }) {
     },
   ];
 
-  const description = `MBA colleges accepting ${pctWord(p)} in CAT: which IIMs' and other colleges' official figures ${p} clears, by category, with sources.`;
+  const description = `Can you get an IIM with ${pctWord(p)} in CAT? Which IIMs' and other MBA colleges' official minimums ${p} clears, by category, with sources.`;
 
   return (
     <>
@@ -168,14 +210,21 @@ export default function PercentileColleges({ p }: { p: number }) {
         ]}
       />
       <PageShell>
-        <Hero crumbs={crumbs} eyebrow="CAT percentile · college options" title={`MBA Colleges Accepting ${p} Percentile in CAT`} answer={answer}>
-          <div className="mt-6 flex flex-wrap gap-3">
+        <Hero
+          crumbs={crumbs}
+          eyebrow="CAT percentile · college options"
+          title={`MBA Colleges Accepting ${p} Percentile in CAT`}
+          answer={answer}
+          updated={formatDay(CONTENT_UPDATED)}
+        >
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
-              to={ELIGIBILITY_TOOL_PATH}
+              to={CALL_PREDICTOR.to}
               className="inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
             >
-              Check your exact percentile and sectionals
+              Check your IIM chances: {CALL_PREDICTOR.label}
             </Link>
+            <span className="text-[12.5px] text-slate-500">Your exact overall and sectional percentiles and category, against every IIM.</span>
           </div>
         </Hero>
 
@@ -306,6 +355,18 @@ export default function PercentileColleges({ p }: { p: number }) {
             <div className="mt-4">
               <MinimumsCaveat />
             </div>
+          </Section>
+
+          <Section id="next-steps" title="What should you do next at this percentile?">
+            <LinkChips
+              label="Next steps after CAT"
+              items={[
+                { to: CALL_PREDICTOR.to, label: `Check every IIM: ${CALL_PREDICTOR.label}` },
+                { to: LOW_ACADEMICS_PATH, label: "IIM calls with low 10th/12th marks or no work experience" },
+                { to: GDPI_PLAN_PATH, label: "How to prepare for GDPI after CAT" },
+                { to: MBA_PATHS.mockInterview, label: "Free AI mock interview" },
+              ].filter((x) => isPublished(x.to))}
+            />
           </Section>
 
           <Section id="other-percentiles" title="What about other percentiles?">
