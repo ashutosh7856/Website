@@ -24,6 +24,8 @@ const KIND_ICON: Record<NotificationKind, string> = {
   support_reply: '🛟',
   exam_update: '📣',
   exam_done: '🎯',
+  result_entry: '🏆',
+  interview_upcoming: '🎤',
 };
 
 function relative(iso: string, now = Date.now()): string {
@@ -41,7 +43,7 @@ function Item({ item, onOpen, onDismiss }: { item: MbaNotification; onOpen: () =
   const body = (
     <>
       <span className="text-[18px] leading-none" aria-hidden>
-        {KIND_ICON[item.kind]}
+        {KIND_ICON[item.kind] ?? '🔔'}
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5 font-[Poppins] text-[13px] font-semibold text-[var(--ink)]">

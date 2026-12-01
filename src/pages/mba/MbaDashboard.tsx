@@ -234,8 +234,10 @@ function PostExamHome({
 }) {
   const profile = data.profile ?? fallbackProfile;
   const otherExams = (profile?.targetExams ?? []).filter((e) => e !== 'cat');
-  // The result prompt: while waiting and until it is entered; then a summary card that can be edited.
-  const showResult = phase === 'awaiting_result' || phase === 'calls' || !!profile?.catResult;
+  // The result prompt: while waiting, and in any phase once results are out and it is not entered yet (the
+  // "add your percentile" notification links here); then a summary card that can be edited.
+  const showResult =
+    phase === 'awaiting_result' || phase === 'calls' || !!profile?.catResult || !!data.result?.declared;
   const showInterviews = phase === 'interviews' || (data.interviews?.length ?? 0) > 0;
   return (
     <>

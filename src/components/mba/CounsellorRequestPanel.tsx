@@ -21,6 +21,8 @@ import { trackEvent } from '@/lib/analytics';
 const PREFERRED_MAX = 120;
 const NOTE_MAX = 1000;
 const SHARE_LABEL = 'Let my counsellor see my MBA profile, shortlist and mock scores';
+// Category, gender and PwD have their own consent in Profile (shareCategoryWithCounsellor).
+const SENSITIVE_NOTE = 'Category, gender and PwD only if you allow it in your profile.';
 
 const STATUS_INFO: Record<CounsellorRequestStatus, { label: string; tone: string }> = {
   new: { label: 'Waiting for a counsellor', tone: '#D97706' },
@@ -130,7 +132,8 @@ function ShareToggle({ req }: { req: CounsellorRequest }) {
           <span className="block text-[11px] text-[var(--neutral-500)]">
             {req.shareWithCounsellor
               ? 'Shared. Untick to stop sharing.'
-              : 'Not shared. Your notes on colleges are never shared.'}
+              : 'Not shared. Your notes on colleges are never shared.'}{' '}
+            {SENSITIVE_NOTE}
           </span>
         </span>
       </label>
@@ -392,7 +395,7 @@ export default function CounsellorRequestPanel({ institutes }: { institutes: Sho
             <span>
               {SHARE_LABEL} (optional)
               <span className="block text-[11px] text-[var(--neutral-500)]">
-                Helps them prepare for the call. You can change this later.
+                Helps them prepare for the call. You can change this later. {SENSITIVE_NOTE}
               </span>
             </span>
           </label>

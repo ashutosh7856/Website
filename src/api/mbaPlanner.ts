@@ -115,7 +115,11 @@ export type NotificationKind =
   | "support_reply"
   | "exam_update"
   /** One note the day after the exam: the result line and the switch to interview prep. */
-  | "exam_done";
+  | "exam_done"
+  /** Once the CAT result is officially out, until the student enters it. */
+  | "result_entry"
+  /** An interview dated in the next 7 days (from the shortlist's interview dates). */
+  | "interview_upcoming";
 
 export interface MbaNotification {
   id: string;

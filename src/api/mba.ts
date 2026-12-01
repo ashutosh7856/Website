@@ -169,6 +169,11 @@ export interface MbaProfileDetails {
   category?: MbaCategory | null;
   gender?: MbaGender | null;
   pwd?: boolean | null;
+  /**
+   * Consent for category, gender and PwD: a counsellor the student shares
+   * their profile with sees them only when true. Never sent to the AI.
+   */
+  shareCategoryWithCounsellor?: boolean | null;
 }
 export interface MbaProfileInput extends MbaProfileDetails {
   targetExam: "cat";

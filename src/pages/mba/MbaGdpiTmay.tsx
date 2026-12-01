@@ -159,6 +159,8 @@ function Builder({ set, guide, remaining, profileReady }: { set: AnswerSet; guid
       { kind: set.kind, text, basedOn },
       {
         onSuccess: (fresh) => {
+          // The server tidies spacing; show exactly what was stored so the editor is not "unsaved" again.
+          if (fresh.versions[0]) setText(fresh.versions[0].text);
           setBasedOn(fresh.versions[0]?.id ?? null);
           setMessage('Saved as a new version.');
         },

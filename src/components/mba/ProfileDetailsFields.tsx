@@ -163,6 +163,24 @@ export default function ProfileDetailsFields({
             </label>
           </div>
         </div>
+        <p className="font-[Poppins] text-[11px] leading-relaxed text-[var(--neutral-500)]">
+          Category, gender and PwD are optional. They are used only to compare your percentiles with each IIM&rsquo;s
+          minimums for your category. The AI never sees them.
+        </p>
+        <label className="flex cursor-pointer items-start gap-2 font-[Poppins] text-[12px] text-[var(--neutral-700)]">
+          <input
+            type="checkbox"
+            checked={draft.shareCategory}
+            onChange={(e) => set('shareCategory')(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--brand-purple-500)]"
+          />
+          <span>
+            Let my counsellor see my category, gender and PwD status
+            <span className="block text-[11px] text-[var(--neutral-500)]">
+              Only when you also share your profile on a counsellor request. Off by default.
+            </span>
+          </span>
+        </label>
       </fieldset>
     </div>
   );

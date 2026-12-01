@@ -158,6 +158,11 @@ describe("post-exam home by phase", () => {
     expect(screen.getByText("1 admit so far")).toBeInTheDocument();
   });
 
+  it("once results are out, the result card shows in any phase until it is entered", async () => {
+    renderDashboard({ ...base, phase: "interviews", result: { ...RESULT, declared: true } });
+    expect(await screen.findByRole("heading", { name: "CAT results are out: add yours" })).toBeInTheDocument();
+  });
+
   it("students also writing other exams keep their practice numbers below", async () => {
     const multi = { ...profile, targetExams: ["cat" as const, "xat" as const] };
     renderDashboard({ ...base, profile: multi }, { profile: multi, firstName: null, phone: null });
@@ -224,6 +229,21 @@ describe("Profile 2.0 helpers", () => {
     await user.click(screen.getByRole("button", { name: "Save changes" }));
     await waitFor(() => expect(put).toHaveBeenCalled());
     expect(put.mock.calls[0][0]).toMatchObject({ currentLevel: "intermediate", workExMonths: 26, graduationDiscipline: "engineering", catResult: null });
+    // Category, gender and PwD go to a counsellor only with their own tick, off by default.
+    expect(put.mock.calls[0][0]).toMatchObject({ shareCategoryWithCounsellor: false });
+  });
+
+  it("asks separately before a counsellor may see category, gender and PwD", async () => {
+    const put = vi.spyOn(mbaApi, "putProfile").mockImplementation(async (b) => ({ ...profile, ...b }) as MbaProfile);
+    wrap("/p", <Route path="/p" element={<ProfileForm initial={profile} submitLabel="Save changes" detailsOpen />} />);
+    const user = userEvent.setup();
+    expect(screen.getByText(/The AI never sees them/)).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText("Category"), "EWS");
+    await user.click(screen.getByRole("checkbox", { name: /Let my counsellor see my category, gender and PwD/ }));
+    await user.click(screen.getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(put).toHaveBeenCalled());
+    expect(put.mock.calls[0][0]).toMatchObject({ category: "EWS", shareCategoryWithCounsellor: true });
+    expect(detailsDraftFrom({ ...profile, shareCategoryWithCounsellor: true }).shareCategory).toBe(true);
   });
 });
 

@@ -505,7 +505,11 @@ export default function RoadToIimHero({
         className="absolute inset-0 hidden h-full w-full @3xl:block"
       />
       <div className={`relative ${preparing ? '@3xl:min-h-[380px]' : '@3xl:min-h-[540px]'}`}>
-        <div className="relative z-10 p-5 sm:p-7 @3xl:max-w-[24rem]">
+        {/* After the exam the card is tall, and the first camps (with the "You" label) sit right under the copy
+            column. The drawing is bottom-aligned and never scales past width / 760, so camps 1-3 and their label
+            stay within 144/760 of the band's width (19cqw) of its bottom: reserving that below the card keeps
+            them clear of it at every width. */}
+        <div className={`relative z-10 p-5 sm:p-7 @3xl:max-w-[24rem] ${preparing ? '' : '@3xl:pb-[calc(19cqw+16px)]'}`}>
           <h1 id="road-heading" className="ss-display text-[30px] leading-[1.02] text-white sm:text-[38px]">
             Road to IIM
           </h1>

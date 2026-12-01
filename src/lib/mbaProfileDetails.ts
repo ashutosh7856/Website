@@ -18,6 +18,8 @@ export interface DetailsDraft {
   category: MbaCategory | '';
   gender: MbaGender | '';
   pwd: '' | 'yes' | 'no';
+  /** Let a counsellor (when the profile is shared) see category, gender and PwD. */
+  shareCategory: boolean;
 }
 export type DetailsErrors = Partial<Record<keyof DetailsDraft, string>>;
 
@@ -38,6 +40,7 @@ export function detailsDraftFrom(profile: MbaProfile | null | undefined): Detail
     category: profile?.category ?? '',
     gender: profile?.gender ?? '',
     pwd: profile?.pwd === true ? 'yes' : profile?.pwd === false ? 'no' : '',
+    shareCategory: profile?.shareCategoryWithCounsellor === true,
   };
 }
 
@@ -92,6 +95,7 @@ export function detailsFrom(draft: DetailsDraft, catYear: number | null): { deta
       category: draft.category || null,
       gender: draft.gender || null,
       pwd: draft.pwd === '' ? null : draft.pwd === 'yes',
+      shareCategoryWithCounsellor: draft.shareCategory,
     },
     errors,
   };
