@@ -23,6 +23,8 @@ import {
   type PiGroup,
   type SessionAnswer,
 } from '@/api/mbaGdpi';
+import { interviewBackground } from '@/lib/mbaCandidateProfile';
+import { useMbaShell, type MbaShellContext } from '@/lib/mbaShellContext';
 
 function BackLink() {
   return (
@@ -36,7 +38,9 @@ function BackLink() {
 }
 
 function Setup({ onStarted }: { onStarted: (id: string) => void }) {
-  const [background, setBackground] = useState<Background | undefined>();
+  // The degree from Profile 2.0 picks the academics questions, unless the student changes it here.
+  const profile = (useMbaShell() as MbaShellContext | undefined)?.profile ?? null;
+  const [background, setBackground] = useState<Background | undefined>(() => interviewBackground(profile?.graduationDiscipline));
   const [focus, setFocus] = useState<PiGroup | undefined>();
   const create = useCreateGdpiSession();
 

@@ -134,7 +134,48 @@ export interface QuestionReveal {
 
 // ── Profile ───────────────────────────────────────────────────────────────────
 export type MbaLevel = "beginner" | "intermediate" | "advanced";
-export interface MbaProfileInput {
+export type GraduationDiscipline =
+  | "engineering"
+  | "commerce"
+  | "science"
+  | "arts"
+  | "management"
+  | "medicine"
+  | "law"
+  | "other";
+/** Official CAT percentiles from the scorecard: same names and ranges as EligibilityInput. */
+export interface CatResult {
+  overall: number;
+  varc?: number | null;
+  dilr?: number | null;
+  qa?: number | null;
+  /** The CAT year the scorecard is for. */
+  year?: number | null;
+}
+/**
+ * Profile 2.0 — entered once, reused (dashboard phase, interview prefill, TMAY
+ * drafts, eligibility and call-predictor prefill). All optional; null = not given.
+ * PUT /me/profile keeps any of these it is not sent; PATCH /me/profile changes only these.
+ */
+export interface MbaProfileDetails {
+  catResult?: CatResult | null;
+  /** 0–100. */
+  class10Percent?: number | null;
+  class12Percent?: number | null;
+  graduationPercent?: number | null;
+  graduationDiscipline?: GraduationDiscipline | null;
+  /** Full-time months, 0–240. */
+  workExMonths?: number | null;
+  category?: MbaCategory | null;
+  gender?: MbaGender | null;
+  pwd?: boolean | null;
+  /**
+   * Consent for category, gender and PwD: a counsellor the student shares
+   * their profile with sees them only when true. Never sent to the AI.
+   */
+  shareCategoryWithCounsellor?: boolean | null;
+}
+export interface MbaProfileInput extends MbaProfileDetails {
   targetExam: "cat";
   examDate?: string | null;
   targetPercentile?: number | null;
@@ -262,9 +303,24 @@ export type PriorityKind =
   // From exam day on (href may be a public site path such as /cat-percentile-predictor).
   | "check_percentile"
   | "explore_colleges"
-  | "interview_prep";
-/** Where the student is in the season, derived on the server from the exam date (no manual toggle). */
-export type MbaPhase = "preparing" | "exam_day" | "awaiting_result";
+  | "interview_prep"
+  | "enter_result"
+  | "check_eligibility"
+  | "tmay"
+  | "track_applications"
+  | "next_interview"
+  | "add_interview_dates"
+  | "live_mock"
+  | "wat_practice"
+  | "decide_offer"
+  | "log_results"
+  | "compare_offers"
+  | "mark_interview_done";
+/**
+ * Where the student is in the season, derived on the server (no manual toggle):
+ * the exam date, then the CAT result in the profile and the shortlist outcomes.
+ */
+export type MbaPhase = "preparing" | "exam_day" | "awaiting_result" | "calls" | "interviews" | "decisions";
 /** The exam's result line as the official bulletin states it (CAT only) — never an invented date. */
 export interface ResultInfo {
   /** Verbatim, e.g. "Likely by the first week of January 2027". */
@@ -289,6 +345,18 @@ export interface MbaDashboard {
   examLabel?: string | null;
   daysSinceExam?: number | null;
   result?: ResultInfo | null;
+  /** Pending interviews dated today or later, soonest first (≤ 5). */
+  interviews?: { slug: string; name: string; date: string; daysLeft: number }[];
+  applications?: {
+    shortlisted: number;
+    applied: number;
+    calls: number;
+    interviewsDone: number;
+    admits: number;
+    waitlists: number;
+    /** Calls whose interview date has passed, not yet marked done or given a result (absent from older APIs). */
+    interviewsToMark?: number;
+  } | null;
   sections: { id: SectionId; attempted: number; correct: number; accuracy: number | null }[];
   totals: {
     questionsAttempted: number;
@@ -598,6 +666,9 @@ export const mbaApi = {
   },
   putProfile: (body: MbaProfileInput) =>
     procounselApi.put<MbaProfile>(`${MBA}/me/profile`, body).then((r) => r.data),
+  /** Profile 2.0 fields only; the ones sent change, null clears. */
+  patchProfile: (body: MbaProfileDetails) =>
+    procounselApi.patch<MbaProfile>(`${MBA}/me/profile`, body).then((r) => r.data),
   getDashboard: () => procounselApi.get<MbaDashboard>(`${MBA}/me/dashboard`).then((r) => r.data),
 
   getQuestions: (q: QuestionQuery) =>
@@ -719,6 +790,17 @@ export const useSaveMbaProfile = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: mbaApi.putProfile,
+    onSuccess: (profile) => {
+      qc.setQueryData(mbaKeys.profile, profile);
+      void qc.invalidateQueries({ queryKey: mbaKeys.dashboard });
+    },
+  });
+};
+
+export const useUpdateMbaProfileDetails = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: mbaApi.patchProfile,
     onSuccess: (profile) => {
       qc.setQueryData(mbaKeys.profile, profile);
       void qc.invalidateQueries({ queryKey: mbaKeys.dashboard });

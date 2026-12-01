@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Icon } from '@/components/school-student/assets';
 import type { MbaPhase, ResultInfo } from '@/api/mba';
 import { campProgressLabel, type ClimbView, type CampState } from '@/lib/mbaLevels';
-import { POST_EXAM_ACTIONS } from '@/lib/mbaPhase';
+import { PHASE_ACTIONS, POST_EXAM_ACTIONS } from '@/lib/mbaPhase';
 import { formatDate } from './format';
 
 /**
@@ -353,17 +353,29 @@ const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
  * the wait for results (the bulletin's own wording, never a made-up date),
  * then "results are out" when an official update says so.
  */
+/** What the hero says once the exam is behind the student: calls, interviews, decisions. */
+export interface SeasonFacts {
+  /** Entered CAT overall percentile. */
+  catOverall?: number | null;
+  nextInterview?: { name: string; date: string; daysLeft: number } | null;
+  admits?: number;
+  /** Calls whose interview date has passed, not yet marked done or given a result. */
+  interviewsToMark?: number;
+}
+
 function ExamDoneCard({
   phase,
   examLabel,
   examDate,
   result,
+  facts,
   children,
 }: {
   phase: MbaPhase;
   examLabel: string;
   examDate: string | null | undefined;
   result: ResultInfo | null | undefined;
+  facts: SeasonFacts;
   children?: React.ReactNode;
 }) {
   const when = formatDate(examDate);
@@ -371,7 +383,34 @@ function ExamDoneCard({
   let eyebrow: string;
   let headline: string;
   let detail: React.ReactNode;
-  if (phase === 'exam_day') {
+  const done = `${name} done${when ? ` · ${when}` : ''}`;
+  const next = facts.nextInterview;
+  if (phase === 'calls') {
+    eyebrow = done;
+    headline = facts.catOverall != null ? `${facts.catOverall} percentile` : 'Calls are coming in';
+    detail =
+      facts.catOverall != null
+        ? 'Your CAT result. Log each WAT / PI call and its date on your shortlist as it arrives.'
+        : 'Log each WAT / PI call and its interview date on your shortlist.';
+  } else if (phase === 'interviews') {
+    eyebrow = 'Interview season';
+    const toMark = facts.interviewsToMark ?? 0;
+    if (next) {
+      headline = `${next.name}: ${next.daysLeft === 0 ? 'today' : next.daysLeft === 1 ? 'tomorrow' : `in ${next.daysLeft} days`}`;
+      detail = `Your next interview is on ${formatDate(next.date)}. Rehearse your answers and take a live AI mock before it.`;
+    } else if (toMark > 0) {
+      // The date is already in; what is missing is how it went.
+      headline = toMark === 1 ? 'How did your interview go?' : `${toMark} interviews to log`;
+      detail = 'Mark each finished interview done, or log its result, on your shortlist.';
+    } else {
+      headline = 'Interviews ahead';
+      detail = 'Add each interview date on your shortlist to see what is next.';
+    }
+  } else if (phase === 'decisions') {
+    eyebrow = 'Decision time';
+    headline = facts.admits ? `${facts.admits} admit${facts.admits === 1 ? '' : 's'} so far` : 'Results are coming in';
+    detail = 'Record each result and your decision on your shortlist.';
+  } else if (phase === 'exam_day') {
     eyebrow = when ? `Today, ${when}` : 'Today';
     headline = `${name} is today`;
     detail = 'All the best. Read every question fully and keep an eye on the section timer.';
@@ -428,6 +467,7 @@ export default function RoadToIimHero({
   phase = 'preparing',
   examLabel = 'CAT',
   result = null,
+  facts = {},
 }: {
   climb: ClimbView;
   firstName: string | null;
@@ -439,6 +479,7 @@ export default function RoadToIimHero({
   phase?: MbaPhase;
   examLabel?: string;
   result?: ResultInfo | null;
+  facts?: SeasonFacts;
 }) {
   const { current, next } = climb;
   const total = climb.camps.length;
@@ -472,7 +513,11 @@ export default function RoadToIimHero({
         className="absolute inset-0 hidden h-full w-full @3xl:block"
       />
       <div className={`relative ${preparing ? '@3xl:min-h-[380px]' : '@3xl:min-h-[540px]'}`}>
-        <div className="relative z-10 p-5 sm:p-7 @3xl:max-w-[24rem]">
+        {/* After the exam the card is tall, and the first camps (with the "You" label) sit right under the copy
+            column. The drawing is bottom-aligned and never scales past width / 760, so camps 1-3 and their label
+            stay within 144/760 of the band's width (19cqw) of its bottom: reserving that below the card keeps
+            them clear of it at every width. */}
+        <div className={`relative z-10 p-5 sm:p-7 @3xl:max-w-[24rem] ${preparing ? '' : '@3xl:pb-[calc(19cqw+16px)]'}`}>
           <h1 id="road-heading" className="ss-display text-[30px] leading-[1.02] text-white sm:text-[38px]">
             Road to IIM
           </h1>
@@ -491,11 +536,11 @@ export default function RoadToIimHero({
           {!preparing ? (
             // The next steps sit inside the card, compact, so the copy stays clear of the ridge on wide screens.
             <div className="mt-5">
-              <ExamDoneCard phase={phase} examLabel={examLabel} examDate={examDate} result={result}>
+              <ExamDoneCard phase={phase} examLabel={examLabel} examDate={examDate} result={result} facts={facts}>
                 {phase !== 'exam_day' && (
                   <nav aria-label="Next steps after the exam" className="mt-3 border-t border-white/15 pt-3">
                     <ul className="space-y-1">
-                      {POST_EXAM_ACTIONS.map((a) => (
+                      {(PHASE_ACTIONS[phase] ?? POST_EXAM_ACTIONS).map((a) => (
                         <li key={a.to}>
                           <Link
                             to={a.to}

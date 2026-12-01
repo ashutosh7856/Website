@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { X } from 'lucide-react';
 import SkyBanner from '@/components/school-student/SkyBanner';
 import ProfileForm from '@/components/mba/ProfileForm';
@@ -91,10 +91,15 @@ export default function MbaProfile() {
   const logout = useAuthStore((s) => s.logout);
   const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(' ');
   const [deleting, setDeleting] = useState(false);
+  const { hash } = useLocation();
+  // The dashboard, interview setup and TMAY builder link to /mba/profile#background.
+  useEffect(() => {
+    if (hash === '#background') document.getElementById('background')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [hash]);
 
   return (
     <div className="mx-auto max-w-[920px] space-y-5">
-      <SkyBanner eyebrow="Profile" title={firstName ? `${firstName}'s plan` : 'Your plan'} lead="Your CAT goals and weekly rhythm." />
+      <SkyBanner eyebrow="Profile" title={firstName ? `${firstName}'s plan` : 'Your plan'} lead="Your CAT goals, weekly rhythm and background." />
 
       <section className="ss-panel flex flex-wrap items-center justify-between gap-3 p-5">
         <div>
@@ -114,7 +119,12 @@ export default function MbaProfile() {
       <section className="ss-panel p-5 md:p-7">
         <h2 className="ss-display text-[18px] text-[var(--ink)]">Preparation details</h2>
         <div className="mt-4">
-          <ProfileForm initial={profile} submitLabel="Save changes" />
+          <ProfileForm
+            initial={profile}
+            submitLabel="Save changes"
+            // Open when linked to (#background) or once there is something in it.
+            detailsOpen={hash === '#background' || !!(profile?.catResult || profile?.graduationDiscipline || profile?.workExMonths != null)}
+          />
         </div>
       </section>
 

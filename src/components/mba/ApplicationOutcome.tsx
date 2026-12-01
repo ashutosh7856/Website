@@ -28,8 +28,10 @@ const DECISIONS: { id: OutcomeDecision; label: string }[] = [
   { id: 'declined', label: 'I declined the offer' },
 ];
 
-/** Today in India time, as YYYY-MM-DD (the server rejects dates after it). */
+/** Today in India time, as YYYY-MM-DD (the server rejects stage dates after it). */
 const todayIst = () => new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10);
+/** The interview day may be upcoming: the server accepts anything within a year of today. */
+const istDayOffset = (days: number) => new Date(Date.now() + 5.5 * 3_600_000 + days * 86_400_000).toISOString().slice(0, 10);
 
 const fieldCls =
   'mt-1 block w-full rounded-xl border border-[var(--borders-default)] bg-white px-3 py-2 text-[13px] font-normal text-[var(--ink)]';
@@ -43,6 +45,8 @@ function strip(app: Application): Outcome {
 function statusLine(o: Outcome): string {
   if (o.decision) return o.decision.value === 'accepted' ? 'Offer accepted' : 'Offer declined';
   if (o.result) return `Result: ${RESULTS.find((r) => r.id === o.result?.value)?.label}`;
+  const upcoming = o.shortlisted?.interviewDate;
+  if (!o.interviewDone && upcoming && upcoming >= todayIst()) return `Interview on ${formatDate(upcoming)}`;
   const last = [...STAGES].reverse().find((s) => o[s.id]);
   if (!last) return 'Not started';
   const date = o[last.id]?.date;
@@ -81,7 +85,10 @@ export default function ApplicationOutcome({ app }: { app: Application }) {
     if (!on && id === 'shortlisted') next.interviewDone = null;
     update(next);
   };
-  const setStageDate = (id: Stage, date: string) => update({ ...draft, [id]: { date: date || null } });
+  // Keeps the call's interview date when the call date changes.
+  const setStageDate = (id: Stage, date: string) => update({ ...draft, [id]: { ...draft[id], date: date || null } });
+  const setInterviewDate = (date: string) =>
+    draft.shortlisted && update({ ...draft, shortlisted: { ...draft.shortlisted, interviewDate: date || null } });
 
   const submit = () => {
     setError(null);
@@ -151,6 +158,19 @@ export default function ApplicationOutcome({ app }: { app: Application }) {
                       onChange={(e) => setStageDate(stage.id, e.target.value)}
                       className="rounded-xl border border-[var(--borders-default)] bg-white px-2.5 py-1.5 font-[Poppins] text-[12.5px] text-[var(--ink)]"
                     />
+                  )}
+                  {stage.id === 'shortlisted' && draft.shortlisted && (
+                    <label className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 pl-6 font-[Poppins] text-[12.5px] text-[var(--neutral-600)]">
+                      <span className="min-w-[176px] flex-1">Interview date (can be upcoming)</span>
+                      <input
+                        type="date"
+                        value={draft.shortlisted.interviewDate ?? ''}
+                        min={draft.shortlisted.date ?? istDayOffset(-366)}
+                        max={istDayOffset(366)}
+                        onChange={(e) => setInterviewDate(e.target.value)}
+                        className="rounded-xl border border-[var(--borders-default)] bg-white px-2.5 py-1.5 font-[Poppins] text-[12.5px] text-[var(--ink)]"
+                      />
+                    </label>
                   )}
                 </li>
               );

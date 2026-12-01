@@ -92,6 +92,7 @@ const MbaGdpi = lazy(() => import('@/pages/mba/MbaGdpi'));
 const MbaGdpiInterview = lazy(() => import('@/pages/mba/MbaGdpiInterview'));
 const MbaLiveInterview = lazy(() => import('@/pages/mba/MbaLiveInterview'));
 const MbaGdpiWat = lazy(() => import('@/pages/mba/MbaGdpiWat'));
+const MbaGdpiTmay = lazy(() => import('@/pages/mba/MbaGdpiTmay'));
 const MbaPlanner = lazy(() => import('@/pages/mba/MbaPlanner'));
 const MbaLearn = lazy(() => import('@/pages/mba/MbaLearn'));
 const MbaCoach = lazy(() => import('@/pages/mba/MbaCoach'));
@@ -264,6 +265,7 @@ export default function AppRoutes() {
                         {/* Live AI interview: follow-up questions from an AI panel, report at the end. */}
                         <Route path="/mba/gdpi/live" element={<MbaLiveInterview />} />
                         <Route path="/mba/gdpi/wat" element={<MbaGdpiWat />} />
+                        <Route path="/mba/gdpi/tmay" element={<MbaGdpiTmay />} />
                         <Route path="/mba/learn" element={<MbaLearn />} />
                         <Route path="/mba/coach" element={<MbaCoach />} />
                         <Route path="/mba/learn/:courseId" element={<MbaCoursePage />} />

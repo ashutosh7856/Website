@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Headset, MessagesSquare, PenLine, Search, Users } from 'lucide-react';
+import { Headset, MessagesSquare, Mic, PenLine, Search, Users } from 'lucide-react';
 import SkyBanner from '@/components/school-student/SkyBanner';
 import { Skeleton, StateBlock } from '@/components/mba/ui';
 import { GroupChip, ItemCard, Pill } from '@/components/mba/GdpiFeedback';
@@ -224,6 +224,19 @@ export default function MbaGdpi() {
           <span className="mt-1 block font-[Poppins] text-[12px] leading-relaxed text-white/75">
             The closest thing to a real panel: questions read aloud, follow-ups on what you actually say, no feedback
             until the end — then a full report.
+          </span>
+        </span>
+      </Link>
+
+      <Link to="/mba/gdpi/tmay" className="ss-panel flex items-start gap-3 p-4 hover:opacity-80 md:p-5">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--brand-purple-50)] text-[var(--brand-purple-600)]">
+          <Mic className="h-5 w-5" aria-hidden />
+        </span>
+        <span>
+          <span className="ss-display block text-[16px] text-[var(--ink)]">Tell me about yourself &amp; Why MBA</span>
+          <span className="mt-1 block font-[Poppins] text-[12px] leading-relaxed text-[var(--neutral-500)]">
+            The two answers every panel asks for. Draft them with AI from your profile, keep them to 60–90 seconds and
+            rehearse them aloud.
           </span>
         </span>
       </Link>
