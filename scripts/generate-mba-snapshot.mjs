@@ -154,6 +154,8 @@ export function buildInstitute(raw, expectedSlug) {
       category: c.category,
       pwd: c.pwd === true,
       gender: c.gender ?? null,
+      // Only on records that apply from some months of relevant work experience (IIM Sambalpur).
+      ...(Number.isInteger(c.minWorkExMonths) && c.minWorkExMonths > 0 ? { minWorkExMonths: c.minWorkExMonths } : {}),
       overall: numOrNull(c.overall),
       varc: numOrNull(c.varc),
       dilr: numOrNull(c.dilr),

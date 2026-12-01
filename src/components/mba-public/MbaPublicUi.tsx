@@ -21,6 +21,7 @@ import {
   formatDay,
   isPublished,
   pct,
+  recordAudience,
   type Crumb,
   type Faq,
   type HowToStep,
@@ -221,7 +222,7 @@ export function MinimumsCaveat({ children }: { children?: ReactNode }) {
 }
 
 /** Overall and sectional minimums for one record: "95 · 85 / 85 / 85". */
-type Figures = Pick<Cutoff, "overall" | "varc" | "dilr" | "qa" | "gender">;
+type Figures = Pick<Cutoff, "overall" | "varc" | "dilr" | "qa" | "gender" | "minWorkExMonths">;
 
 export function ThresholdFigures({ record }: { record: Figures }) {
   const sectional = [record.varc, record.dilr, record.qa];
@@ -248,7 +249,7 @@ export function ThresholdCell({ records }: { records: Figures[] }) {
       {records.map((r, i) => (
         // Several records can share a gender (e.g. a programme with two rows); the index keeps keys unique.
         <span key={`${r.gender ?? "all"}-${i}`} className="whitespace-nowrap">
-          <span className="mr-1 text-[11px] font-semibold uppercase text-slate-500">{r.gender ?? "All"}</span>
+          <span className="mr-1 text-[11px] font-semibold uppercase text-slate-500">{recordAudience(r, "All")}</span>
           <ThresholdFigures record={r} />
         </span>
       ))}

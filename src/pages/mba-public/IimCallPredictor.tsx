@@ -28,6 +28,7 @@ import {
   IIM_CUTOFFS_PATH,
   LAST_VERIFIED_ISO,
   MBA_INSTITUTES,
+  NIRF,
   breadcrumbJsonLd,
   faqJsonLd,
   howToJsonLd,
@@ -84,7 +85,7 @@ const STEPS: HowToStep[] = [
   },
   {
     name: "See every IIM side by side",
-    text: `For each of the ${COUNT} IIMs: whether you clear its official minimum percentiles, by how much, and your composite score under its own formula where it can be computed.`,
+    text: `For each of the ${COUNT} IIMs, in NIRF rank order: whether you clear its official minimum percentiles (or which section falls short), and your composite score under its own formula where it can be computed.`,
   },
   {
     name: "Read the formula behind it",
@@ -174,7 +175,7 @@ function pointsList(scores: ComponentScore[]) {
 }
 
 function ResultRow({ row }: { row: IimPrediction }) {
-  const { inst, minimum, composite, margin } = row;
+  const { inst, minimum, composite, nirfRank } = row;
   const pill = STATUS_PILL[minimum.status];
   const criteria = shortlistingPath(inst.slug);
   const to = isPublished(criteria) ? criteria : collegePath(inst.slug);
@@ -182,12 +183,24 @@ function ResultRow({ row }: { row: IimPrediction }) {
   return (
     <li className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <Link to={to} className="font-[Poppins] text-[16px] font-semibold text-slate-900 hover:text-[#2F43F2]">
-          {inst.shortName}
-        </Link>
+        <div>
+          <Link to={to} className="font-[Poppins] text-[16px] font-semibold text-slate-900 hover:text-[#2F43F2]">
+            {inst.shortName}
+          </Link>
+          {nirfRank !== null && NIRF && (
+            <span className="ml-2 text-[12px] text-slate-500">
+              NIRF {NIRF.year} rank {nirfRank}
+            </span>
+          )}
+        </div>
         <span className={`rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${pill.cls}`}>
           {pill.text}
-          {minimum.status === "below" && minimum.failedOn.length > 0 ? ` (${minimum.failedOn.join(", ")})` : ""}
+          {minimum.status === "below" && minimum.failedOn.length > 0 ? `: ${minimum.failedOn.join(", ")}` : ""}
+          {minimum.status === "unknown"
+            ? minimum.notChecked.length > 0
+              ? `: needs ${minimum.notChecked.join(", ")} percentile`
+              : ": no published minimum for you"
+            : ""}
         </span>
       </div>
       <p className="mt-2 text-[13.5px] leading-6 text-slate-700">
@@ -202,12 +215,11 @@ function ResultRow({ row }: { row: IimPrediction }) {
               </>
             )}{" "}
             ({minimum.policyBatch} policy).
-            {margin !== null && (
-              <>
-                {" "}
-                You are <strong>{margin >= 0 ? `+${fmt(margin)}` : fmt(margin)}</strong> percentile points above the overall
-                minimum.
-              </>
+            {minimum.record.minWorkExMonths != null && (
+              <> This is the minimum for candidates with {minimum.record.minWorkExMonths}+ months of relevant work experience.</>
+            )}
+            {minimum.status === "below" && (
+              <> Your {minimum.failedOn.join(", ")} percentile is under it.</>
             )}
             {minimum.status === "unknown" && minimum.notChecked.length > 0 && (
               <> Add your {minimum.notChecked.join(", ")} percentile to check the sectional minimums.</>
@@ -359,7 +371,7 @@ export default function IimCallPredictor() {
           answer={
             <p>
               Enter your CAT percentiles, category, academics and work experience. For each of the {COUNT} IIMs you see
-              whether you clear its official minimum percentiles, by how much, and your composite score under the
+              whether you clear its official minimum percentiles (and if not, on which section), and your composite score under the
               shortlisting formula in its own admission policy. It is an estimate: IIMs do not publish the composite at
               which calls stop.
             </p>
@@ -439,7 +451,7 @@ export default function IimCallPredictor() {
                     ))}
                   </select>
                 </Field>
-                <Field id={`${uid}-workexMonths`} label="Work experience" hint="full-time months" error={errors.workexMonths}>
+                <Field id={`${uid}-workexMonths`} label="Work experience" hint="paid, full-time months after graduation" error={errors.workexMonths}>
                   <input id={`${uid}-workexMonths`} inputMode="numeric" placeholder="0 if none" value={draft.workexMonths} onChange={(e) => set("workexMonths", e.target.value.replace(/\D/g, "").slice(0, 3))} className={fieldClass} {...describe("workexMonths")} />
                 </Field>
               </fieldset>
@@ -479,7 +491,7 @@ export default function IimCallPredictor() {
                     </li>
                   </ul>
                   <p className="mt-3 max-w-3xl text-[12.5px] leading-6 text-slate-500">
-                    Sorted by how far you are above each overall minimum. Clearing a minimum makes you eligible to be ranked;
+                    IIMs are listed in NIRF {NIRF?.year} Management rank order, not by your chances. Clearing a minimum makes you eligible to be ranked;
                     actual calls usually go to candidates well above it. All figures are estimates.
                   </p>
                   <WhatsAppShare summary={shareSummary(rows)} path={PATH} predictor="iim_call_predictor" className="my-4" />
@@ -524,8 +536,9 @@ export default function IimCallPredictor() {
                 </li>
                 <li>
                   <strong>A transparent band, not a probability.</strong> IIMs do not publish the composite at which calls
-                  stopped. So each IIM is labelled only as clearing its minimum, below it, or can&rsquo;t tell, with your margin
-                  in percentile points over the overall minimum. IIMs you clear by the most come first.
+                  stopped. So each IIM is labelled only as clearing its official minimums, below them (naming the section), or
+                  can&rsquo;t tell (naming what is missing). IIMs are listed in NIRF Management rank order, not by how far you
+                  clear a minimum: a lower minimum is not a better chance of a call.
                 </li>
               </ol>
             </Card>

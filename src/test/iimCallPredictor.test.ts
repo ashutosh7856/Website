@@ -179,6 +179,18 @@ describe("minimum check (mirrors the API's POST /eligibility)", () => {
     expect(checkMinimum(jammu, { ...BASE, gender: "Male" }).record?.gender).toBe("Male");
   });
 
+  it("IIM Sambalpur: General men need 85 with 12+ months of relevant work experience, else 90 (same rule as the API)", () => {
+    const s = inst("iim-sambalpur");
+    const at = (overall: number, workexMonths: number, gender: Profile["gender"] = "Male") =>
+      checkMinimum(s, { ...BASE, overall, workexMonths, gender });
+    expect(at(86, 12)).toMatchObject({ status: "meets", record: { overall: 85, minWorkExMonths: 12 } });
+    expect(at(86, 11)).toMatchObject({ status: "below", failedOn: ["overall"], record: { overall: 90 } });
+    expect(at(90, 0).status).toBe("meets");
+    expect(at(85, 0, "Female")).toMatchObject({ status: "meets", record: { overall: 85, gender: "Female" } });
+    // The policy's wording covers men and women only.
+    expect(at(99, 24, "Transgender").status).toBe("unknown");
+  });
+
   it("says can't tell where the policy has no row for the category", () => {
     const r = checkMinimum(inst("iim-shillong"), { ...BASE, category: "NC-OBC" });
     expect(r.status).toBe("unknown");
@@ -187,13 +199,15 @@ describe("minimum check (mirrors the API's POST /eligibility)", () => {
 });
 
 describe("prediction", () => {
-  it("lists every IIM: cleared minimums first by margin, then can't tell, then below", () => {
+  it("lists every IIM in NIRF Management rank order, never by how far a minimum is cleared", () => {
     const rows = predictCalls({ ...BASE, overall: 97 });
     expect(rows).toHaveLength(21);
-    const order = rows.map((r) => r.minimum.status);
-    expect(order).toEqual([...order].sort((a, b) => ["meets", "unknown", "below"].indexOf(a) - ["meets", "unknown", "below"].indexOf(b)));
-    const margins = rows.filter((r) => r.minimum.status === "meets").map((r) => r.margin!);
-    expect(margins).toEqual([...margins].sort((a, b) => b - a));
+    const ranks = rows.map((r) => r.nirfRank ?? Infinity);
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+    expect(rows[0].inst.slug).toBe("iim-ahmedabad");
+    // IIM Visakhapatnam's minimum (82) is far below IIM Ahmedabad's (95); it still comes after it.
+    const at = (slug: string) => rows.findIndex((r) => r.inst.slug === slug);
+    expect(at("iim-ahmedabad")).toBeLessThan(at("iim-visakhapatnam"));
     const c = countByStatus(rows);
     expect(c.meets + c.unknown + c.below).toBe(21);
   });

@@ -86,6 +86,11 @@ describe("IIM call predictor", () => {
     expect(screen.getByText("87.93 / 100")).toBeInTheDocument();
     expect(screen.getAllByText(/Not computable from your figures/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/publishes no weights/).length).toBe(3);
+    // NIRF order, each with its rank; never sorted by the margin over a minimum.
+    const names = Array.from(document.querySelectorAll("#result ol > li > div:first-child a")).map((a) => a.textContent);
+    expect(names.slice(0, 3)).toEqual(["IIM Ahmedabad", "IIM Bangalore", "IIM Kozhikode"]);
+    expect(screen.getByText(/NIRF 2025 rank 1$/)).toBeInTheDocument();
+    expect(screen.getByText(/IIMs are listed in NIRF 2025 Management rank order, not by your chances/)).toBeInTheDocument();
   }, 30_000);
 });
 

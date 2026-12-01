@@ -54,7 +54,9 @@ function faqsFor(inst: MbaCollege, policy: CompositePolicy): Faq[] {
   const name = inst.shortName;
   const batch = policy.policyBatch;
   const workex = usesInput(policy, "workexMonths");
-  const general = thresholdRows(inst, "General", false)[0]?.records.find((r) => !r.gender || r.gender === "Male");
+  const general = thresholdRows(inst, "General", false)[0]?.records.find(
+    (r) => (!r.gender || r.gender === "Male") && r.minWorkExMonths == null,
+  );
   const blocked = policy.parts.flatMap((p) => p.components).filter((c) => !c.computable);
   return [
     { q: `What is the ${name} shortlisting formula?`, a: policy.formulaSummary },

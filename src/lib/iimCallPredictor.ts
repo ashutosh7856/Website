@@ -9,7 +9,7 @@ import type {
   CompositeRule,
   MbaCollege,
 } from "@/data/mbaSnapshotTypes";
-import { MBA_INSTITUTES, programsWithCutoffs } from "@/lib/mbaPublic";
+import { MBA_INSTITUTES, nirfFor, programsWithCutoffs } from "@/lib/mbaPublic";
 
 /**
  * The IIM call predictor and the shortlisting-criteria pages.
@@ -26,8 +26,10 @@ import { MBA_INSTITUTES, programsWithCutoffs } from "@/lib/mbaPublic";
  *   the part's maximum possible points instead. That is the one assumption, it is
  *   stated wherever a score is shown, and it makes the estimate an upper bound.
  * - IIMs publish minimums, not the composite at which calls stopped, so the
- *   result never says "likely". It says which minimums a profile clears and by
- *   how much, and gives the composite where the formula allows.
+ *   result never says "likely". It says which minimums a profile clears (or which
+ *   section falls short, or what is missing to tell), and gives the composite
+ *   where the formula allows. IIMs are listed in NIRF Management rank order, never
+ *   by how far a profile clears a minimum (a low minimum is not a better chance).
  */
 
 export const COMPOSITE_POLICIES: CompositePolicy[] = MBA_SNAPSHOT.composite ?? [];
@@ -245,6 +247,20 @@ const SECTIONS: [keyof Pick<Cutoff, "overall" | "varc" | "dilr" | "qa">, string]
   ["qa", "QA"],
 ];
 
+/**
+ * Among one (category, PwD, gender) group, the record for this work experience: a
+ * record with minWorkExMonths (IIM Sambalpur's General men: 85 with 12+ months of
+ * relevant experience) applies when the student has that much, otherwise the
+ * unconditional one. Same rule as the API's _by_work_ex.
+ */
+export function pickByWorkEx(group: Cutoff[], workexMonths: number): Cutoff | null {
+  const base = group.find((r) => r.minWorkExMonths == null) ?? group[0] ?? null;
+  const conditional = group
+    .filter((r) => r.minWorkExMonths != null)
+    .sort((a, b) => (b.minWorkExMonths ?? 0) - (a.minWorkExMonths ?? 0));
+  return conditional.find((r) => workexMonths >= (r.minWorkExMonths ?? Infinity)) ?? base;
+}
+
 /** The flagship programme's latest minimums for this profile, the way POST /eligibility checks them. */
 export function checkMinimum(inst: MbaCollege, p: Profile): MinimumCheck {
   const code = programsWithCutoffs(inst)[0] ?? null;
@@ -257,7 +273,9 @@ export function checkMinimum(inst: MbaCollege, p: Profile): MinimumCheck {
   const latest = forProgram.filter((c) => c.policyBatch === batch);
   const label = `${p.category}${p.pwd ? " (PwD)" : ""}`;
   const rows = latest.filter((c) => c.category === p.category && c.pwd === p.pwd);
-  const record = rows.find((r) => r.gender === p.gender) ?? rows.find((r) => r.gender === null) ?? null;
+  const exact = rows.filter((r) => r.gender === p.gender);
+  const group = exact.length ? exact : rows.filter((r) => r.gender === null);
+  const record = pickByWorkEx(group, p.workexMonths);
   if (!record) {
     const why = rows.length
       ? `The ${batch} policy publishes no minimum for ${label} (${p.gender}).`
@@ -291,29 +309,26 @@ export interface IimPrediction {
   inst: MbaCollege;
   minimum: MinimumCheck;
   composite: CompositeResult;
-  /** Overall percentile points above the overall minimum, when the minimum is met. */
-  margin: number | null;
+  /** NIRF Management rank (latest year in the snapshot); null when unranked. */
+  nirfRank: number | null;
 }
 
-const STATUS_ORDER: Record<MinimumStatus, number> = { meets: 0, unknown: 1, below: 2 };
-
 /**
- * Every IIM for this profile. Order: IIMs whose minimums you clear (largest
- * margin over the overall minimum first), then "can't tell", then below.
+ * Every IIM for this profile, in NIRF Management rank order (unranked last, by
+ * name). Deliberately not by status or by how far a minimum is cleared: an IIM
+ * with a low minimum is not a better chance of a call.
  */
 export function predictCalls(profile: Profile, institutes: MbaCollege[] = MBA_INSTITUTES): IimPrediction[] {
   return institutes
-    .map((inst) => {
-      const minimum = checkMinimum(inst, profile);
-      const overallMin = minimum.record?.overall ?? null;
-      const margin = minimum.status === "meets" && overallMin !== null ? round2(profile.overall - overallMin) : null;
-      return { inst, minimum, composite: evaluateComposite(compositeFor(inst.slug), profile), margin };
-    })
+    .map((inst) => ({
+      inst,
+      minimum: checkMinimum(inst, profile),
+      composite: evaluateComposite(compositeFor(inst.slug), profile),
+      nirfRank: nirfFor(inst)?.rank ?? null,
+    }))
     .sort(
       (a, b) =>
-        STATUS_ORDER[a.minimum.status] - STATUS_ORDER[b.minimum.status] ||
-        (b.margin ?? -Infinity) - (a.margin ?? -Infinity) ||
-        a.inst.shortName.localeCompare(b.inst.shortName),
+        (a.nirfRank ?? Infinity) - (b.nirfRank ?? Infinity) || a.inst.shortName.localeCompare(b.inst.shortName),
     );
 }
 

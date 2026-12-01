@@ -6054,6 +6054,47 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "programCode": "MBA",
           "category": "General",
           "pwd": false,
+          "gender": "Male",
+          "overall": 90,
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "notes": "Stage 1 CAT 2025 shortlist (overall percentile only): 'there will be no specific sectional percentile cut-off, only candidates obtaining a positive (greater than zero) scaled score in all the sections of CAT 2025 will be considered'. Policy says minimums may be changed later. Non-CAT: Class X/XII/graduation are Pre-PI scoring components (no minimum % beyond CAT eligibility). General minimum is 85 for female candidates and for male candidates with >=1 year relevant work experience. Female row (85).",
+          "source": {
+            "kind": "official",
+            "title": "IIM Sambalpur - Admission Policy for 12th Batch of MBA (2026-28) (revised Jan 2026 upload)",
+            "url": "https://iimsambalpur.ac.in/wp-content/uploads/2026/01/MBA-2026-28-Admission-Policy-1.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        },
+        {
+          "policyBatch": "2026-28",
+          "stage": "shortlisting",
+          "programCode": "MBA",
+          "category": "General",
+          "pwd": false,
+          "gender": "Male",
+          "minWorkExMonths": 12,
+          "overall": 85,
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "notes": "Stage 1 CAT 2025 shortlist (overall percentile only): 'there will be no specific sectional percentile cut-off, only candidates obtaining a positive (greater than zero) scaled score in all the sections of CAT 2025 will be considered'. Policy says minimums may be changed later. Non-CAT: Class X/XII/graduation are Pre-PI scoring components (no minimum % beyond CAT eligibility). General minimum is 85 for female candidates and for male candidates with >=1 year relevant work experience. Female row (85).",
+          "source": {
+            "kind": "official",
+            "title": "IIM Sambalpur - Admission Policy for 12th Batch of MBA (2026-28) (revised Jan 2026 upload)",
+            "url": "https://iimsambalpur.ac.in/wp-content/uploads/2026/01/MBA-2026-28-Admission-Policy-1.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        },
+        {
+          "policyBatch": "2026-28",
+          "stage": "shortlisting",
+          "programCode": "MBA",
+          "category": "General",
+          "pwd": false,
           "gender": "Female",
           "overall": 85,
           "varc": null,
@@ -6069,7 +6110,7 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           }
         }
       ],
-      "cutoffNotes": "IIM Sambalpur's General minimum is 90 overall for men, or 85 for men with at least 1 year of relevant work experience; work experience cannot be checked here, so General (Male) is shown as unknown.",
+      "cutoffNotes": "IIM Sambalpur's General minimum is 90 overall for men, lowered to 85 for men with at least one year (12 months) of relevant work experience (paid, full-time, after graduation; internships and articleship do not count) and for all women. The policy does not mention transgender candidates, so no General minimum is shown for them.",
       "sources": [
         {
           "kind": "official",
