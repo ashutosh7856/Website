@@ -86,7 +86,14 @@ export default function ProfileForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={label}>
           CAT exam date <span className="font-normal text-[var(--neutral-400)]">(optional)</span>
-          <input type="date" min={todayIso()} value={examDate} onChange={(e) => setExamDate(e.target.value)} className={input} />
+          {/* A date already behind the student (the exam they just wrote) stays valid; new dates are from today on. */}
+          <input
+            type="date"
+            min={examDate && examDate < todayIso() ? undefined : todayIso()}
+            value={examDate}
+            onChange={(e) => setExamDate(e.target.value)}
+            className={input}
+          />
         </label>
         <label className={label}>
           Target percentile <span className="font-normal text-[var(--neutral-400)]">(optional)</span>

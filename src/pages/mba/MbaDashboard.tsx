@@ -16,6 +16,7 @@ import { accuracyOf, formatDate } from '@/components/mba/format';
 import { mbaErrorMessage, useMbaDashboard, type AttemptSummary, type MbaDashboard as Dashboard } from '@/api/mba';
 import { useMbaShell } from '@/lib/mbaShellContext';
 import { climbFrom } from '@/lib/mbaLevels';
+import { resolvePhase } from '@/lib/mbaPhase';
 
 /** Server-sent hrefs are only followed when they are in-app paths. */
 const isAppPath = (href: string) => href.startsWith('/') && !href.startsWith('//');
@@ -105,6 +106,7 @@ export default function MbaDashboard() {
     );
 
   const { totals } = data;
+  const season = resolvePhase({ ...data, profile: data.profile ?? profile });
   const overall = accuracyOf(totals.correct, totals.questionsAttempted);
   const target = data.profile?.targetPercentile ?? profile?.targetPercentile;
 
@@ -114,9 +116,12 @@ export default function MbaDashboard() {
         climb={climb}
         firstName={firstName}
         daysToExam={data.daysToExam}
-        examDate={data.profile?.examDate ?? profile?.examDate}
+        examDate={season.examDate}
         streakDays={data.streak.current}
         targetPercentile={target}
+        phase={season.phase}
+        examLabel={season.examLabel}
+        result={data.result}
       />
 
       {data.inProgressAttempt && (
