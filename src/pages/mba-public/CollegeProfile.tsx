@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink, Handshake } from "lucide-react";
-import { partnerFor, type PartnerApplyLink } from "@/data/partnerColleges";
+import type { PartnerApplyLink } from "@/data/partnerColleges";
+import { usePartner } from "@/lib/partnerLinks";
 import { trackEvent } from "@/lib/analytics";
 import PageSEO from "@/components/SEO/PageSEO";
 import {
@@ -325,7 +326,7 @@ function PartnerApplyButton({
 function Page({ inst }: { inst: MbaCollege }) {
   const path = institutePath(inst.slug);
   const isIim = inst.group === "IIM";
-  const partner = partnerFor(inst.slug);
+  const partner = usePartner(inst.slug);
   const crumbs = mbaCrumbs({ name: "MBA colleges", to: MBA_PATHS.colleges }, { name: inst.shortName });
   const codes = programsWithCutoffs(inst);
   const main = flagship(inst);
