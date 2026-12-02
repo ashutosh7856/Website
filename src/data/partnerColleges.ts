@@ -24,6 +24,7 @@ export interface PartnerCollege {
 
 export const PARTNER_COLLEGES: Record<string, PartnerCollege> = {
   "indira-school-of-business-pune": { applyLinks: [] },
+  "indira-isbs-pune": { applyLinks: [] },
   "iims-pune": { applyLinks: [] },
   "isme-atlas-mumbai": { applyLinks: [] },
   "dpu-gbsrc-pune": { applyLinks: [] },

@@ -7927,6 +7927,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
+          "title": "Fees Regulating Authority 2025-26, Mumbai - approved format for computation of fees, MBA stream, Akemi Business School (scanned PDF; transcribed)",
+          "url": "https://akemi.edu.in/businessschool/wp-content/uploads/2025/04/FRA-fee-2025-26.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
           "title": "Akemi Business School - Eligibility MBA (MBA Admission 2026)",
           "url": "https://akemi.edu.in/businessschool/eligibility-mba/",
           "year": null,
@@ -7988,6 +7995,32 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
             "url": "https://mba2026.mahacet.org.in/mba_26/home",
             "year": 2026,
             "retrievedAt": "2026-11-11"
+          }
+        },
+        {
+          "label": "AICTE approval",
+          "value": "MBA (180 seats) approved by AICTE for 2025-26; affiliated to Savitribai Phule Pune University",
+          "note": "The 2025-26 letter is the latest one on the institute's site.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2025-26 - Akemi Business School (F.No. Western/1-44641275095/2025/EOA)",
+            "url": "https://akemi.edu.in/businessschool/wp-content/uploads/2025/07/EOA-Report-2025-26.PDF.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "NAAC grade",
+          "value": "B",
+          "note": "As recorded in the institute's Fees Regulating Authority 2025-26 fee computation sheet.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "Fees Regulating Authority 2025-26, Mumbai - approved format for computation of fees, MBA stream, Akemi Business School (scanned PDF; transcribed)",
+            "url": "https://akemi.edu.in/businessschool/wp-content/uploads/2025/04/FRA-fee-2025-26.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
           }
         }
       ],
@@ -8252,6 +8285,20 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
+          "title": "UGC letter on establishment of ALARD University, Pune (18 Sep 2024; scanned PDF, transcribed)",
+          "url": "https://alarduniversity.edu.in/wp-content/uploads/2026/03/UGC-Letter-of-Establishment.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "ALARD University - Mandatory Self Disclosure (UGC format)",
+          "url": "https://alarduniversity.edu.in/wp-content/uploads/2026/03/Mandatory-Self-Disclosure.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
           "title": "ALARD University - MBA programme page",
           "url": "https://alarduniversity.edu.in/mba/",
           "year": null,
@@ -8270,7 +8317,34 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "Digital Marketing",
         "Business Analytics"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "University status",
+          "value": "ALARD University is a state private university (Maharashtra, from 15 Feb 2024), included in UGC's list of universities under Section 2(f) of the UGC Act",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "UGC letter on establishment of ALARD University, Pune (18 Sep 2024; scanned PDF, transcribed)",
+            "url": "https://alarduniversity.edu.in/wp-content/uploads/2026/03/UGC-Letter-of-Establishment.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "NAAC / NBA / NIRF status",
+          "value": "Not applicable, per the university's own disclosure",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "ALARD University - Mandatory Self Disclosure (UGC format)",
+            "url": "https://alarduniversity.edu.in/wp-content/uploads/2026/03/Mandatory-Self-Disclosure.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
       "establishedYear": null,
       "selectionProcess": [
         {
@@ -8389,6 +8463,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
+          "title": "UGC: State-wise List of State (Private) Universities as on 17.01.2024",
+          "url": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
           "title": "ATLAS ISME MBA Admissions page",
           "url": "https://atlasuniversity.edu.in/schools/isme/admissions/postgraduate/admissions-mba-master-of-business-administration",
           "year": null,
@@ -8421,7 +8502,21 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "FinTech",
         "Investment Banking"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "University status",
+          "value": "ATLAS SkillTech University is in UGC's list of state private universities (Maharashtra, notified 4 Aug 2021)",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "UGC: State-wise List of State (Private) Universities as on 17.01.2024",
+            "url": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
       "establishedYear": null,
       "selectionProcess": [
         {
@@ -8679,6 +8774,19 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
             "kind": "official",
             "title": "BVDU Post Graduate Programmes Common Entrance Test Schedule 2027-28 (27 Oct 2026)",
             "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "AICTE approval",
+          "value": "MBA (180 seats) and MBA-HR (60 seats) approved by AICTE for 2026-27; affiliated to Bharati Vidyapeeth (Deemed to be University), Pune",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - Institute of Management & Entrepreneurship Development (F.No. Western/1-46268544511/2026/EOA)",
+            "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/15471imguf_EOA_Report_2026_27_290426.pdf",
             "year": null,
             "retrievedAt": "2026-12-02"
           }
@@ -9113,6 +9221,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "url": "https://gbsrc.dpu.edu.in/document/aicte-letter/aicte-approval2026-2027.pdf",
           "year": null,
           "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "DPU GBSRC - site footer (Vidyapeeth NAAC accreditation)",
+          "url": "https://gbsrc.dpu.edu.in/accreditation.aspx",
+          "year": null,
+          "retrievedAt": "2026-12-02"
         }
       ],
       "group": "Other",
@@ -9150,6 +9265,32 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
             "kind": "official",
             "title": "DPU GBSRC - Admissions 2027 (programme fee, eligibility, entrance test dates, admission process)",
             "url": "https://gbsrc.dpu.edu.in/admissions.aspx",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "AICTE approval",
+          "value": "MBA (240 seats) approved by AICTE for 2026-27 under Dr. D. Y. Patil Vidyapeeth, Pune (Extension of Approval dated 3 Apr 2026)",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - Dr. D. Y. Patil Vidyapeeth, Pune (PDF on gbsrc.dpu.edu.in)",
+            "url": "https://gbsrc.dpu.edu.in/document/aicte-letter/aicte-approval2026-2027.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "University accreditation",
+          "value": "Dr. D. Y. Patil Vidyapeeth is accredited by NAAC (3rd cycle) at 'A++' grade with a CGPA of 3.64",
+          "note": "The university's accreditation as it states it, not a separate accreditation of GBSRC.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "DPU GBSRC - site footer (Vidyapeeth NAAC accreditation)",
+            "url": "https://gbsrc.dpu.edu.in/accreditation.aspx",
             "year": null,
             "retrievedAt": "2026-12-02"
           }
@@ -10258,6 +10399,32 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
             "year": null,
             "retrievedAt": "2026-12-02"
           }
+        },
+        {
+          "label": "AICTE approval",
+          "value": "PGDM approved by AICTE for 2025-26, under the institution name 'Indus Business School'",
+          "note": "The 2025-26 letter is the latest one on the institute's site.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2025-26 - Indus Business School (F.No. Western/1-44638795336/2025/EOA)",
+            "url": "https://iiebm.com/wp-content/uploads/2026/03/EOA-Report-2025-26.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "NBA accreditation",
+          "value": "In process (institute's Mandatory Disclosure, March 2026)",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "IIEBM Mandatory Disclosure (uploaded March 2026)",
+            "url": "https://iiebm.com/wp-content/uploads/2026/03/IIEBM-Mandatory-Disclosure.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
         }
       ],
       "establishedYear": null,
@@ -10612,6 +10779,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
+          "title": "IIMHRD home page",
+          "url": "https://iimhrd.edu.in/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
           "title": "IIMHRD How to apply (MBA)",
           "url": "https://iimhrd.edu.in/admissions/how-to-apply/",
           "year": null,
@@ -10635,7 +10809,21 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "specialisations": [],
-      "facts": [],
+      "facts": [
+        {
+          "label": "Approvals (institute's statement)",
+          "value": "AICTE-approved MBA for women, affiliated to Savitribai Phule Pune University and accredited by NAAC",
+          "note": "The institute's own statement; grade and validity are not stated on its pages.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "IIMHRD home page",
+            "url": "https://iimhrd.edu.in/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
       "establishedYear": null,
       "selectionProcess": [
         {
@@ -10816,6 +11004,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
+          "title": "IIMS Pune - Prospectus 2026 (PDF)",
+          "url": "https://iimspune.edu.in/wp-content/uploads/2025/01/IIMS-PROSPECTUS-2026.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
           "title": "IIMS Pune - How To Apply (intake, eligibility, weightage, admission steps)",
           "url": "https://iimspune.edu.in/how-to-apply/",
           "year": null,
@@ -10849,7 +11044,34 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "Banking, Financial Services and Insurance",
         "Agri Business Management"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "AICTE approval",
+          "value": "PGDM approved by AICTE for 2026-27 (Extension of Approval dated 2 Apr 2026)",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - International Institute of Management Studies (PDF on iimspune.edu.in)",
+            "url": "https://iimspune.edu.in/wp-content/uploads/2026/05/IIMS-AICTE-EOA-Letter-26-27.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "Accreditation (institute's statement)",
+          "value": "PGDM accredited by NBA and granted equivalence to an MBA by AIU",
+          "note": "The institute's own statement; not checked against the accrediting body's records.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "IIMS Pune - Prospectus 2026 (PDF)",
+            "url": "https://iimspune.edu.in/wp-content/uploads/2025/01/IIMS-PROSPECTUS-2026.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
       "establishedYear": null,
       "selectionProcess": [
         {
@@ -11952,6 +12174,266 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       "keyDates": null
     },
     {
+      "slug": "indira-isbs-pune",
+      "name": "Indira School of Business Studies PGDM (ISBS PGDM), Pune",
+      "shortName": "Indira ISBS",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://indiraisbs.ac.in/",
+      "programs": [
+        {
+          "code": "PGDM-GEN",
+          "name": "Post Graduate Diploma in Management (PGDM General)",
+          "durationYears": 2,
+          "feeTotal": 950000,
+          "intake": 120,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2025-27 batch. 'ISBS PGDM Fee for Batch 2025 – 2027': Year 1 tuition Rs 5,00,000 + development fund Rs 50,000 = Rs 5,50,000; Year 2 tuition Rs 3,60,000 + development fund Rs 40,000 = Rs 4,00,000 (due by 30 June 2026); total Rs 9,50,000. The separate fee-structure page applies the same table to 'All Programs'. Year-1 schedule on the course page: Rs 1,50,000 on admission confirmation, then Rs 1,50,000 (31 Aug 2025), Rs 1,50,000 (30 Sep 2025), Rs 1,00,000 (31 Oct 2025); the fee-structure page instead shows Rs 1,00,000 on confirmation, which does not add up to Rs 5,50,000. Hostel not listed. No fee for a 2026-28 or 2027-29 batch is published on the ISBS site. ICAP application form charge Rs 1,000.",
+          "feeSource": {
+            "kind": "official",
+            "title": "ISBS PGDM - PGDM course page (programmes, seats, specialisations, eligibility, 'Fee for Batch 2025 – 2027', placement tiles)",
+            "url": "https://indiraisbs.ac.in/pgdm-course-in-pune",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2024-25 (latest on the site): PGDM (General) 120. The course page also says 'PGDM GENERAL (120 Seats)'. Intake for 2025-26 onward not found.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE approval letters 2006 to 2024-25 (compiled PDF on ISBS site), incl. EoA 2024-25 F.No. Western/1-43659440025/2024/EOA",
+            "url": "https://indiraisbs.ac.in/assets/images/pdf/Approval-Letter-2006-To-2024-2025.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No batch-labelled median or average is published. The PGDM course page shows undated tiles (the institute states: highest CTC 16.3 LPA, average CTC 7.6 LPA, median CTC 6.78 LPA, 350+ recruiters) without naming the batch; median left null because the year is not stated. The final-placement page lists student-wise top placements for batch 2023-25 (highest listed Rs 21 lakh), which does not match the 16.3 LPA tile. The latest NIRF data on the site is the NIRF 2021 submission (graduating year 2019-20, median Rs 4,50,000 for all PG two-year programmes), which is too old to use.",
+          "salarySource": null
+        },
+        {
+          "code": "PGDM-MKT",
+          "name": "Post Graduate Diploma in Management (PGDM Marketing)",
+          "durationYears": 2,
+          "feeTotal": 950000,
+          "intake": 60,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2025-27 batch. Same 'Fee for Batch 2025 – 2027' table (Rs 5,50,000 + Rs 4,00,000 = Rs 9,50,000), stated on the fee-structure page to apply to all PGDM programmes. Specialisations listed are the 'Super Specialization' options on the course page. No later batch fee published.",
+          "feeSource": {
+            "kind": "official",
+            "title": "ISBS PGDM - Fee structure page",
+            "url": "https://indiraisbs.ac.in/fee-structure",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2024-25: PGDM (Marketing) 60; course page: 'PGDM MARKETING (60 Seats)'.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE approval letters 2006 to 2024-25 (compiled PDF on ISBS site), incl. EoA 2024-25 F.No. Western/1-43659440025/2024/EOA",
+            "url": "https://indiraisbs.ac.in/assets/images/pdf/Approval-Letter-2006-To-2024-2025.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No programme-specific median or average published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGDM-EBM",
+          "name": "Post Graduate Diploma in Management (PGDM E-Business Management)",
+          "durationYears": 2,
+          "feeTotal": 950000,
+          "intake": 120,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2025-27 batch. Same all-programme 'Fee for Batch 2025 – 2027' table (Rs 9,50,000 total). The course page lists majors Finance, Marketing, HRM and Operations & Supply Chain Management (operations only for engineering graduates or bachelor's in operations & SCM) with minor 'E-Business & Business Analytics'. No later batch fee published.",
+          "feeSource": {
+            "kind": "official",
+            "title": "ISBS PGDM - Fee structure page",
+            "url": "https://indiraisbs.ac.in/fee-structure",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2024-25: PGDM (E-Business Management) 120 (plus a separate 30-seat working-professional intake); course page: 'PGDM E-BUSINESS MANAGEMENT (120 Seats)'.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE approval letters 2006 to 2024-25 (compiled PDF on ISBS site), incl. EoA 2024-25 F.No. Western/1-43659440025/2024/EOA",
+            "url": "https://indiraisbs.ac.in/assets/images/pdf/Approval-Letter-2006-To-2024-2025.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No programme-specific median or average published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGDM",
+          "name": "Post Graduate Diploma in Management (PGDM)",
+          "durationYears": 2,
+          "feeTotal": 950000,
+          "intake": 180,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2025-27 batch. Same all-programme 'Fee for Batch 2025 – 2027' table (Rs 9,50,000 total). Major plus a different minor from Finance, Marketing, HRM, Operations & SCM. No later batch fee published.",
+          "feeSource": {
+            "kind": "official",
+            "title": "ISBS PGDM - Fee structure page",
+            "url": "https://indiraisbs.ac.in/fee-structure",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2024-25: Post Graduate Diploma in Management 180; course page: 'PGDM (180 Intake)'. The 2024-25 merit-list notice states a total sanctioned intake of 480 across programmes, 20% filled through management quota.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE approval letters 2006 to 2024-25 (compiled PDF on ISBS site), incl. EoA 2024-25 F.No. Western/1-43659440025/2024/EOA",
+            "url": "https://indiraisbs.ac.in/assets/images/pdf/Approval-Letter-2006-To-2024-2025.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No programme-specific median or average published.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "ISBS PGDM - PGDM course page (programmes, seats, specialisations, eligibility, 'Fee for Batch 2025 – 2027', placement tiles)",
+          "url": "https://indiraisbs.ac.in/pgdm-course-in-pune",
+          "year": 2025,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "AICTE approval letters 2006 to 2024-25 (compiled PDF on ISBS site), incl. EoA 2024-25 F.No. Western/1-43659440025/2024/EOA",
+          "url": "https://indiraisbs.ac.in/assets/images/pdf/Approval-Letter-2006-To-2024-2025.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "ISBS PGDM - Fee structure page",
+          "url": "https://indiraisbs.ac.in/fee-structure",
+          "year": 2025,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "NBA accreditation letter F.No. 28-641-2021-NBA dated 06-09-2022 (image on ISBS NBA page)",
+          "url": "https://indiraisbs.ac.in/assets/images/NBA_certificate_2.jpg",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "ISBS PGDM - Eligibility page (ICAP selection weightage)",
+          "url": "https://indiraisbs.ac.in/eligibility",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "xat",
+        "mat",
+        "cmat",
+        "gmat",
+        "mah-mba-cet"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "ISBS PGDM - Eligibility page (ICAP selection weightage)",
+        "url": "https://indiraisbs.ac.in/eligibility",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Finance",
+        "Marketing",
+        "Human Resource Management",
+        "Operations & Supply Chain Management",
+        "Digital Marketing",
+        "International Business Marketing",
+        "E-Business & Business Analytics"
+      ],
+      "facts": [
+        {
+          "label": "Institute notice",
+          "value": "The institute's PGDM page states: 'Indira School of Business Studies PGDM Is Now Indira School of Business'",
+          "note": "Several of its PGDM course pages now lead to Indira University's MBA page. Confirm which institute admits you before applying.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "ISBS PGDM - PGDM course page (programmes, seats, specialisations, eligibility, 'Fee for Batch 2025 – 2027', placement tiles)",
+            "url": "https://indiraisbs.ac.in/pgdm-course-in-pune",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "AICTE approval",
+          "value": "PGDM (480 seats) approved by AICTE for 2024-25 (Extension of Approval dated 21 May 2024)",
+          "note": "The latest approval letter on the institute's site; no 2025-26 or 2026-27 letter was found there.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "AICTE approval letters 2006 to 2024-25 (compiled PDF on ISBS site), incl. EoA 2024-25 F.No. Western/1-43659440025/2024/EOA",
+            "url": "https://indiraisbs.ac.in/assets/images/pdf/Approval-Letter-2006-To-2024-2025.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "NBA accreditation",
+          "value": "PGDM (General) and PGDM (Marketing) accredited for academic years 2022-23 to 2024-25",
+          "note": "No renewal was found on the institute's site.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "NBA accreditation letter F.No. 28-641-2021-NBA dated 06-09-2022 (image on ISBS NBA page)",
+            "url": "https://indiraisbs.ac.in/assets/images/NBA_certificate_2.jpg",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Eligibility and ICAP registration",
+          "weightage": null,
+          "detail": "Bachelor's degree from a recognised university with at least 50% marks (45% for reserved categories); final-year students may apply with a certificate. A score in CAT, XAT, MAT, CMAT, ATMA, GMAT or MAH-CET. Register online for the Indira Common Admission Process (ICAP); form charge Rs 1,000. 20% of sanctioned seats are institute-level (management quota) seats."
+        },
+        {
+          "stage": 2,
+          "name": "GD / PI and counselling (ICAP)",
+          "weightage": "45% (GD & PI)",
+          "detail": "Group discussion, personal interview and counselling in the candidate's chosen ICAP city (Pune, Nagpur, Indore, Lucknow, Jaipur, Ahmedabad, Patna, Ranchi, Kolkata, Bhubaneswar and others listed by the institute)."
+        },
+        {
+          "stage": 3,
+          "name": "Merit list and admission confirmation",
+          "weightage": null,
+          "detail": "Composite merit (entrance 35%, academics 15%, GD & PI 45%, sports/extra-curricular/diversity 5%); merit and waiting lists posted on the website, then a vacant-seat round. In 2024 the first list was on 19 June, the second on 26 June and the vacant-seat process on 3 July 2024."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "ISBS PGDM - Eligibility page (ICAP selection weightage)",
+        "url": "https://indiraisbs.ac.in/eligibility",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
+    },
+    {
       "slug": "indira-school-of-business-pune",
       "name": "School of Business, Indira University, Pune",
       "shortName": "Indira University School of Business",
@@ -12059,6 +12541,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
           "year": null,
           "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Indira University - Public Self-Disclosure by Higher Education Institution (PDF)",
+          "url": "https://www.indirauniversity.edu.in/lp/UGC-Issued-letter-dated-05.06.2025-related-to-Indira-University-Pune.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
         }
       ],
       "group": "Other",
@@ -12107,6 +12596,19 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
             "kind": "official",
             "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
             "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "University status",
+          "value": "State private university established in 2025 under the Maharashtra Private Universities (Establishment and Regulation) (Second Amendment) Act, 2023 (Mah. Act No. XV of 2025)",
+          "note": "The university's public self-disclosure lists its accreditation and ranking status as 'NA'.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "Indira University - Public Self-Disclosure by Higher Education Institution (PDF)",
+            "url": "https://www.indirauniversity.edu.in/lp/UGC-Issued-letter-dated-05.06.2025-related-to-Indira-University-Pune.pdf",
             "year": null,
             "retrievedAt": "2026-12-02"
           }
@@ -12996,7 +13498,21 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "Marketing & Finance",
         "Research and Business Analytics"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "AICTE approval",
+          "value": "PGDM approved by AICTE for 2026-27 (Extension of Approval dated 4 May 2026): Business Management 180, Marketing & Finance 180, Research & Business Analytics 60 seats",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - Lexicon Management Institute of Leadership and Excellence (on institute site)",
+            "url": "https://www.lexiconmile.com/assets/EOA-Report-2026-2027.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
       "establishedYear": null,
       "selectionProcess": [
         {
@@ -13409,7 +13925,21 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       "specialisations": [
         "Human Resources & Organisation Strategy"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "Registration (institute's statement)",
+          "value": "Registered with the National Skill Development Corporation (NSDC) as a training partner",
+          "note": "Stated on its fee pages. The programmes are diplomas and certificates; the official pages do not describe them as AICTE-approved or as university degrees.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "MasterCamp – Strategic Business Management: Admission & Fees",
+            "url": "https://mastercamp.org/strategic-business-management-admission",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
       "establishedYear": null,
       "selectionProcess": [
         {
@@ -14107,6 +14637,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
+          "title": "PIBM - Homepage (approvals, accreditation statements, admissions announcements)",
+          "url": "https://www.pibm.in/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
           "title": "PIBM - MBA and PGDM admissions (eligibility and selection)",
           "url": "https://www.pibm.in/mba-and-pgdm-admissions.html",
           "year": null,
@@ -14137,7 +14674,21 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "Analytics (Minor)",
         "Agribusiness (Minor)"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "Approvals (institute's statement)",
+          "value": "AICTE-approved PGDM; MBA affiliated to Savitribai Phule Pune University; accredited by NBA and by NAAC ('A')",
+          "note": "The institute's own statement; no AICTE approval letter or NBA/NAAC certificate was found on its site.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "PIBM - Homepage (approvals, accreditation statements, admissions announcements)",
+            "url": "https://www.pibm.in/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
       "establishedYear": null,
       "selectionProcess": [
         {
@@ -14625,6 +15176,32 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
             "year": 2025,
             "retrievedAt": "2026-12-02"
           }
+        },
+        {
+          "label": "AICTE approval",
+          "value": "PGDM (360 seats) approved by AICTE for 2026-27",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - Ramachandran International Institute of Management (F.No. Western/1-46209467294/2026/EOA)",
+            "url": "https://adm.riimpune.edu.in/uploads/EOA_2026_27_294821280b.PDF",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "NBA accreditation",
+          "value": "Not yet accredited; Self-Assessment Report submitted (Mandatory Disclosure 2025-26)",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "RIIM Mandatory Disclosure 2025-26 (dated 05-06-2026, revised)",
+            "url": "https://adm.riimpune.edu.in/uploads/Mandatory_Disclosure_RIIM_2025_26_Final_Dtd_05_06_2026_Revised_1_839ae2bd2a.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
         }
       ],
       "establishedYear": null,
@@ -14719,6 +15296,20 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
+          "title": "SBIIMS home page",
+          "url": "https://sbiims.edu.in/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "SBIIMS Mandatory Disclosure",
+          "url": "https://sbiims.edu.in/wp-content/uploads/2026/08/mandatory_disclosure.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
           "title": "SBIIMS Admissions page",
           "url": "https://sbiims.edu.in/admissions/",
           "year": null,
@@ -14750,7 +15341,34 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "Agri-Business Management",
         "Pharma & Healthcare Management"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "Approvals (institute's statement)",
+          "value": "Approved by AICTE; permanently affiliated to Savitribai Phule Pune University",
+          "note": "The institute's own statement; not checked against the accrediting body's records.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "SBIIMS home page",
+            "url": "https://sbiims.edu.in/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "NAAC accreditation",
+          "value": "Accredited for A.Y. 2019 to 2024",
+          "note": "The home page states 'NAAC A'; the Mandatory Disclosure gives the validity as 2019 to 2024, and current status was not confirmed.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "SBIIMS Mandatory Disclosure",
+            "url": "https://sbiims.edu.in/wp-content/uploads/2026/08/mandatory_disclosure.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
       "establishedYear": null,
       "selectionProcess": [
         {
@@ -16334,6 +16952,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
+          "title": "UGC: State-wise List of State (Private) Universities as on 17.01.2024",
+          "url": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
           "title": "Universal AI University – MBA Single Specialisation / MBA with AI page",
           "url": "https://www.universalai.in/mba-single-eu-cert/",
           "year": null,
@@ -16362,7 +16987,21 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "Operations & Supply Chain",
         "International Business"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "University status",
+          "value": "Universal Ai University is in UGC's list of state private universities (Maharashtra, notified 25 Jan 2023)",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "UGC: State-wise List of State (Private) Universities as on 17.01.2024",
+            "url": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
       "establishedYear": null,
       "selectionProcess": [
         {

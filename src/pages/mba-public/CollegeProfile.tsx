@@ -35,6 +35,7 @@ import {
   educationalOrganizationJsonLd,
   faqJsonLd,
   flagship,
+  formatDay,
   formatDuration,
   formatInr,
   formatLakh,
@@ -42,6 +43,7 @@ import {
   isPublished,
   mbaCrumbs,
   nirfFor,
+  programmesJsonLd,
   programsWithCutoffs,
   thresholdRows,
   type Faq,
@@ -136,7 +138,53 @@ function profileTitle(short: string, acceptsCat: boolean): string {
   return options.find((t) => t.length <= 47) ?? short;
 }
 
-function buildFaqs(inst: MbaCollege): Faq[] {
+/** Approval and accreditation facts (approvalFacts in the research data), in data order. */
+const APPROVAL_LABEL = /^(AICTE approval|University status|University accreditation|Approvals|Accreditation|NBA accreditation|NAAC|Registration)/i;
+
+/** "MBA", "PGDM", "PGPM" or "PG Diploma": what the programmes are called, for the meta description. */
+function degreeKind(name: string): string | null {
+  if (/\bPGDM\b|Post Graduate Diploma in Management/i.test(name)) return "PGDM";
+  if (/\bPGPM\b|Post Graduate Program(me)? in Management/i.test(name)) return "PGPM";
+  if (/\bMBA\b|Master of Business Administration/i.test(name)) return "MBA";
+  if (/\bMMS\b/i.test(name)) return "MMS";
+  if (/\bPG (Diploma|Certificate|Programme)\b|\bPGD\b|\bPGC\b/i.test(name)) return "PG Diploma";
+  return null;
+}
+
+function degreeKinds(inst: MbaCollege): string {
+  const kinds = new Set(inst.programs.map((p) => degreeKind(p.name)).filter((k): k is string => k !== null));
+  return kinds.size ? [...kinds].join("/") : "MBA";
+}
+
+/**
+ * How copy names a programme: the IIMs' own codes (PGP, MBA-PGP) are what
+ * students search for; elsewhere our generated codes ("P1", "PGDM-GEN") are
+ * internal, so the degree is named instead.
+ */
+function programmeLabel(inst: MbaCollege, p: { code: string; name: string } | undefined): string {
+  if (!p) return "MBA";
+  if (inst.group === "IIM") return p.code;
+  return degreeKind(p.name) ?? "programme";
+}
+
+/** "22 Dec 2026", or "Dec 2026" when the institute publishes only the month. */
+function dayOrMonth(value: string): string {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return formatDay(value);
+  const [y, m] = value.split("-").map(Number);
+  return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${y}`;
+}
+
+function sentence(text: string): string {
+  const t = text.trim();
+  return /[.!?]$/.test(t) ? t : `${t}.`;
+}
+
+/** "CAT, XAT and MAT" (or "CAT, XAT or MAT"). */
+function listJoin(items: string[], conjunction: "and" | "or" = "and"): string {
+  return items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} ${conjunction} ${items[items.length - 1]}`;
+}
+
+function buildFaqs(inst: MbaCollege, isPartner = false): Faq[] {
   const main = flagship(inst);
   const general = programsWithCutoffs(inst).length ? thresholdRows(inst, "General", false)[0] : undefined;
   const generalText = general && general.records.length ? describeMinimum(general.records) : null;
@@ -153,13 +201,71 @@ function buildFaqs(inst: MbaCollege): Faq[] {
   if (inst.acceptedExams.length) {
     faqs.push({
       q: `Which entrance exams does ${inst.shortName} accept?`,
-      a: `${inst.shortName}'s official admission documents list ${inst.acceptedExams.map(examShort).join(" and ")} for its ${main?.code ?? "MBA"} admissions. Check the current year's admission policy before applying, as accepted exams can change.`,
+      a: `${inst.shortName}'s official admission documents list ${listJoin(inst.acceptedExams.map(examShort))} for its ${programmeLabel(inst, main)} admissions. Check the current year's admission policy before applying, as accepted exams can change.`,
     });
   }
   if (main?.feeTotal) {
     faqs.push({
-      q: `What is the fee for the ${main.code} at ${inst.shortName}?`,
-      a: `${inst.shortName} states a total programme fee of ${formatInr(main.feeTotal)} (${formatLakh(main.feeTotal)}).${main.feeNote ? ` ${main.feeNote}` : ""}`,
+      q: `What is the fee for the ${programmeLabel(inst, main)} at ${inst.shortName}?`,
+      a: `${inst.shortName} states a total programme fee of ${formatInr(main.feeTotal)} (${formatLakh(main.feeTotal)})${
+        inst.programs.length > 1 ? ` for its ${main.name}` : ""
+      }.${main.feeNote ? ` ${main.feeNote}` : ""}`,
+    });
+  }
+  if (inst.programs.length > 1) {
+    const list = inst.programs.map((p) => {
+      const dur = formatDuration(p.durationYears);
+      return dur ? `${p.name} (${dur})` : p.name;
+    });
+    faqs.push({
+      q: `Which programmes does ${inst.shortName} offer?`,
+      a: `${inst.shortName}'s official documents list ${inst.programs.length} programmes: ${list.join("; ")}. Fees, seats and outcomes for each are in the table on this page.`,
+    });
+  }
+  const seated = inst.programs.filter((p) => p.intake !== null && p.intakeSource);
+  if (seated.length) {
+    const total = seated.reduce((sum, p) => sum + (p.intake ?? 0), 0);
+    faqs.push({
+      q: `How many seats does ${inst.shortName} have?`,
+      a:
+        seated.length === 1
+          ? `${inst.shortName} publishes an intake of ${total} seats for its ${seated[0].name}.`
+          : `${inst.shortName} publishes ${total} seats across ${seated.length} programmes: ${seated.map((p) => `${p.name}, ${p.intake}`).join("; ")}.`,
+    });
+  }
+  if (inst.selectionProcess.length) {
+    const stages = inst.selectionProcess.map((s) => `${s.name}${s.weightage ? ` (${s.weightage})` : ""}`);
+    faqs.push({
+      q: `What is the admission process at ${inst.shortName}?`,
+      a: `As ${inst.shortName} publishes it, selection runs in ${stages.length} ${stages.length === 1 ? "step" : "steps"}: ${stages
+        .map((s, i) => `${i + 1}. ${s}`)
+        .join("; ")}.`,
+    });
+  }
+  const kd = inst.keyDates;
+  if (kd && (kd.applicationDeadline || kd.applicationOpens)) {
+    const parts = [
+      kd.applicationOpens ? `applications open on ${dayOrMonth(kd.applicationOpens)}` : null,
+      kd.applicationDeadline ? `the last date to apply is ${dayOrMonth(kd.applicationDeadline)}` : null,
+    ].filter(Boolean);
+    faqs.push({
+      q: `What is the last date to apply to ${inst.shortName}?`,
+      a: `According to ${inst.shortName}'s admission page, ${parts.join(" and ")}${kd.tentative ? " (tentative)" : ""}. Institutes can extend or add rounds, so confirm on the official site.`,
+    });
+  }
+  const approvals = inst.facts.filter((f) => APPROVAL_LABEL.test(f.label));
+  if (approvals.length) {
+    const aicte = approvals.find((f) => /^AICTE approval/i.test(f.label));
+    const rest = approvals.filter((f) => f !== aicte);
+    faqs.push({
+      q: aicte ? `Is ${inst.shortName} approved by AICTE?` : `What approvals and accreditation does ${inst.shortName} have?`,
+      a: [
+        aicte ? sentence(aicte.value) : null,
+        aicte?.note ? sentence(aicte.note) : null,
+        ...rest.map((f) => `${f.label}: ${sentence(f.value)}${f.note ? ` ${sentence(f.note)}` : ""}`),
+      ]
+        .filter(Boolean)
+        .join(" "),
     });
   }
   if (main?.medianSalary) {
@@ -172,6 +278,12 @@ function buildFaqs(inst: MbaCollege): Faq[] {
     faqs.push({
       q: `What is ${inst.shortName}'s NIRF ranking?`,
       a: `${inst.shortName} is ranked ${nirf.rank} in the NIRF ${NIRF.year} Management ranking (${NIRF.edition ?? "India Rankings"}, Ministry of Education)${nirf.score !== null ? ` with a score of ${nirf.score} out of 100` : ""}.`,
+    });
+  }
+  if (isPartner) {
+    faqs.push({
+      q: `Can ProCounsel help me apply to ${inst.shortName}?`,
+      a: `Yes. ${inst.shortName} is a ProCounsel partner institute. A ProCounsel counsellor can check your eligibility, help you choose a programme and guide you through the application and selection rounds. Leave your number on this page and a counsellor will call you.`,
     });
   }
   return faqs;
@@ -222,7 +334,7 @@ function Page({ inst }: { inst: MbaCollege }) {
   const generalOverall = general ? Math.min(...general.records.map((r) => r.overall ?? Infinity)) : null;
   const band = bandFor(Number.isFinite(generalOverall ?? NaN) ? generalOverall : null);
   const nirf = nirfFor(inst);
-  const faqs = buildFaqs(inst);
+  const faqs = buildFaqs(inst, partner !== null);
   const batch = general?.policyBatch ?? inst.cutoffs[0]?.policyBatch;
   const citySlug = citySlugFor(inst.city);
   const cityLive = citySlug && isPublished(cityPath(citySlug)) ? citySlug : null;
@@ -240,10 +352,10 @@ function Page({ inst }: { inst: MbaCollege }) {
           non-PwD candidates.{" "}
         </>
       ) : inst.acceptedExams.length ? (
-        <>{inst.shortName} admits students to its {main?.code ?? "MBA"} through {inst.acceptedExams.map(examShort).join(" or ")}. </>
+        <>{inst.shortName} admits students to its {programmeLabel(inst, main)} through {listJoin(inst.acceptedExams.map(examShort), "or")}. </>
       ) : null}
       {nirf && NIRF ? `It is ranked ${nirf.rank} in the NIRF ${NIRF.year} Management ranking. ` : ""}
-      {main?.feeTotal ? `Its ${main.code} fee is ${formatInr(main.feeTotal)} for the whole programme. ` : ""}
+      {main?.feeTotal ? `Its ${programmeLabel(inst, main)} fee is ${formatInr(main.feeTotal)} for the whole programme. ` : ""}
       {main?.medianSalary
         ? `The reported median salary${main.medianSalaryYear ? ` for the ${main.medianSalaryYear} graduating class` : ""} was ${formatInr(main.medianSalary)} a year. `
         : ""}
@@ -251,8 +363,12 @@ function Page({ inst }: { inst: MbaCollege }) {
     </p>
   );
 
+  const place = inst.city && !inst.shortName.includes(inst.city) ? `, ${inst.city}` : "";
+  const examList = inst.acceptedExams.slice(0, 4).map(examShort).join(", ");
   const description = [
-    generalText ? `${inst.shortName} CAT cut-off (${batch}, General minimum): ${generalText}.` : `${inst.shortName} admission, fees and placements.`,
+    generalText
+      ? `${inst.shortName} CAT cut-off (${batch}, General minimum): ${generalText}.`
+      : `${inst.shortName}${place}: ${degreeKinds(inst)} admission${examList ? ` via ${examList}` : ", fees and placements"}.`,
     main?.feeTotal ? `Fee ${formatInr(main.feeTotal)}.` : "",
     main?.medianSalary ? `Median salary ${formatInr(main.medianSalary)}.` : "",
     `Official sources.`,
@@ -270,7 +386,12 @@ function Page({ inst }: { inst: MbaCollege }) {
         title={profileTitle(inst.shortName, acceptsCat)}
         description={description.length > 155 ? `${description.slice(0, 152)}…` : description}
         canonical={path}
-        jsonLd={[educationalOrganizationJsonLd(inst), breadcrumbJsonLd(crumbs, path), ...(faqs.length ? [faqJsonLd(faqs)] : [])]}
+        jsonLd={[
+          educationalOrganizationJsonLd(inst),
+          ...programmesJsonLd(inst),
+          breadcrumbJsonLd(crumbs, path),
+          ...(faqs.length ? [faqJsonLd(faqs)] : []),
+        ]}
       />
       <PageShell>
         <Hero
