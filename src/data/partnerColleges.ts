@@ -1,0 +1,89 @@
+/**
+ * ProCounsel's tie-up (partner) institutes and their application links.
+ *
+ * Kept apart from the official data (src/data/mbaSnapshot.ts, generated from
+ * procounsel-neet-api/data/mba): every fact on a college page still comes from
+ * the institute's own documents; this file only adds the commercial part — the
+ * "ProCounsel partner institute" label and the institute's own application
+ * links (with the tracking parameters the institute gave us, so applications
+ * are credited to ProCounsel). Links are rendered rel="sponsored".
+ *
+ * To add or change a link, edit this file only. A slug here that has no
+ * published college page is ignored (the page itself needs verified data).
+ */
+
+export interface PartnerApplyLink {
+  /** Button text, e.g. "Apply to the MBA" or the programme's official name. */
+  label: string;
+  url: string;
+}
+
+export interface PartnerCollege {
+  applyLinks: PartnerApplyLink[];
+}
+
+export const PARTNER_COLLEGES: Record<string, PartnerCollege> = {
+  "indira-school-of-business-pune": { applyLinks: [] },
+  "iims-pune": { applyLinks: [] },
+  "isme-atlas-mumbai": { applyLinks: [] },
+  "dpu-gbsrc-pune": { applyLinks: [] },
+  "pibm-pune": { applyLinks: [] },
+  "iiebm-pune": { applyLinks: [] },
+  "bvdu-imed-pune": { applyLinks: [] },
+  "asbm-alard-pune": { applyLinks: [] },
+  "akemi-business-school-pune": { applyLinks: [] },
+  "riim-pune": { applyLinks: [] },
+  "sbiims-pune": { applyLinks: [] },
+  "lexicon-mile-pune": { applyLinks: [] },
+  "iimhrd-pune": { applyLinks: [] },
+  "ibs-mumbai": { applyLinks: [] },
+  "ibs-pune": { applyLinks: [] },
+  "universal-ai-university": { applyLinks: [] },
+  // Course-wise links from Masters' Union (Dec 2026). Two had malformed tracking
+  // parameters ("…mastersunion.org/utm_source=…" with no "?", and
+  // "utm_medium-consultant"); they are corrected here so the credit survives.
+  "masters-union-gurugram": {
+    applyLinks: [
+      {
+        label: "PG Diploma: Rise General Management",
+        url: "https://mastersunion.org/pgp-rise-general-management-apply-now?utm_source=offline&utm_medium=affiliate&utm_campaign=ProCounsel",
+      },
+      {
+        label: "PG Diploma: Strategic Business Management (MasterCamp)",
+        url: "https://mastercamp.org/strategic-business-management?utm_source=offline&utm_medium=consultant&utm_campaign=ProCounsel",
+      },
+      {
+        label: "PG Diploma: Capital Markets & Trading",
+        url: "https://mastersunion.org/trading-landing?utm_source=offline&utm_medium=consultant&utm_campaign=ProCounsel",
+      },
+      {
+        label: "PG Programme: Entrepreneurship & Business Acceleration",
+        url: "https://mastersunion.org/pgp-in-entrepreneurship-business-acceleration-apply-now?utm_source=offline&utm_medium=consultant&utm_campaign=ProCounsel",
+      },
+      {
+        label: "PG Diploma: Owners & Promoters Management",
+        url: "https://mastersunion.org/pgp-rise-opm-apply-now?utm_source=offline&utm_medium=StudyIn&utm_campaign=ProCounsel",
+      },
+      {
+        label: "PG Certificate: Bharat",
+        url: "https://mastersunion.org/pgp-bharat-apply-now?utm_source=offline&utm_medium=consultant&utm_campaign=ProCounsel",
+      },
+      {
+        label: "PG Diploma: HR & Organisation Strategy",
+        url: "https://mastersunion.org/pgp-human-resources-organisation-strategy?utm_source=offline&utm_medium=consultant&utm_campaign=ProCounsel",
+      },
+      {
+        label: "PG Diploma: Four Nations",
+        url: "https://fournationsmba.mastersunion.org/?utm_source=offline&utm_medium=consultant&utm_campaign=ProCounsel",
+      },
+      {
+        label: "PG Diploma: Sports Management & Gaming",
+        url: "https://mastersunion.org/pgp-sports-management-gaming-immersions?utm_source=offline&utm_medium=consultant&utm_campaign=ProCounsel",
+      },
+    ],
+  },
+};
+
+export function partnerFor(slug: string): PartnerCollege | null {
+  return PARTNER_COLLEGES[slug] ?? null;
+}

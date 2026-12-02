@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink, Handshake } from "lucide-react";
+import { partnerFor, type PartnerApplyLink } from "@/data/partnerColleges";
+import { trackEvent } from "@/lib/analytics";
 import PageSEO from "@/components/SEO/PageSEO";
 import {
   Cite,
@@ -33,6 +35,7 @@ import {
   educationalOrganizationJsonLd,
   faqJsonLd,
   flagship,
+  formatDuration,
   formatInr,
   formatLakh,
   institutePath,
@@ -95,7 +98,7 @@ function ProgramFacts({ program }: { program: ProgramDetail }) {
         <tbody>
           <FactRow
             label="Duration"
-            value={program.durationYears ? `${program.durationYears} years` : "Not published"}
+            value={formatDuration(program.durationYears) ?? "Not published"}
             note={null}
             source={null}
           />
@@ -174,9 +177,43 @@ function buildFaqs(inst: MbaCollege): Faq[] {
   return faqs;
 }
 
+/**
+ * A partner institute's own application link. rel="sponsored": it is a
+ * commercial relationship (Google's guidance for paid/affiliate links).
+ */
+function PartnerApplyButton({
+  college,
+  link,
+  label,
+  primary = false,
+}: {
+  college: string;
+  link: PartnerApplyLink;
+  label: string;
+  primary?: boolean;
+}) {
+  return (
+    <a
+      href={link.url}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      onClick={() => trackEvent("partner_apply_click", { college, programme: link.label })}
+      className={
+        primary
+          ? "inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
+          : "inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#2F43F2] px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[#2335d0]"
+      }
+    >
+      {label}
+      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+    </a>
+  );
+}
+
 function Page({ inst }: { inst: MbaCollege }) {
   const path = institutePath(inst.slug);
   const isIim = inst.group === "IIM";
+  const partner = partnerFor(inst.slug);
   const crumbs = mbaCrumbs({ name: "MBA colleges", to: MBA_PATHS.colleges }, { name: inst.shortName });
   const codes = programsWithCutoffs(inst);
   const main = flagship(inst);
@@ -242,7 +279,28 @@ function Page({ inst }: { inst: MbaCollege }) {
           title={`${inst.shortName}: ${acceptsCat ? "CAT Cut-off" : "Admission"}, Fees and Placements`}
           answer={answer}
         >
+          {partner && (
+            <p className="mt-4 inline-flex max-w-3xl items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[13px] leading-6 text-emerald-900">
+              <Handshake className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              <span>
+                <strong className="font-semibold">ProCounsel partner institute.</strong> We work with {inst.shortName} and can
+                help you apply. The facts on this page still come only from the institute&rsquo;s own documents.
+              </span>
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap gap-3">
+            {partner && partner.applyLinks.length === 1 && (
+              <PartnerApplyButton college={inst.slug} link={partner.applyLinks[0]} label={`Apply to ${inst.shortName}`} primary />
+            )}
+            {partner && partner.applyLinks.length > 1 && (
+              <a
+                href="#apply"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
+              >
+                Apply to a {inst.shortName} programme
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
+            )}
             {isIim && (
               <Link
                 to={ELIGIBILITY_TOOL_PATH}
@@ -280,6 +338,27 @@ function Page({ inst }: { inst: MbaCollege }) {
         </Hero>
 
         <Container className="mt-8 space-y-12">
+          {partner && partner.applyLinks.length > 1 && (
+            <Section
+              id="apply"
+              title={`How do you apply to ${inst.shortName}?`}
+              lead={
+                <p>
+                  Each programme has its own application form on {inst.shortName}&rsquo;s website. Pick the programme you want;
+                  the link opens the official form. Check each programme&rsquo;s eligibility and fee below before you apply.
+                </p>
+              }
+            >
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {partner.applyLinks.map((l) => (
+                  <li key={l.url} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+                    <span className="font-[Poppins] text-[14px] font-semibold text-slate-900">{l.label}</span>
+                    <PartnerApplyButton college={inst.slug} link={l} label="Apply" />
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
           <Section
             id="overview"
             title={`What should you know about ${inst.shortName} at a glance?`}

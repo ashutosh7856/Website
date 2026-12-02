@@ -215,7 +215,15 @@ describe("specialisations.json sidecar (snapshot.specialisationListings)", () =>
 
   it("counts sourced listings toward the gate: linked to profiles, or listed without one", () => {
     const src = { kind: "official" as const, title: "Programme page", url: "https://x.ac.in", year: null, retrievedAt: "" };
-    const base = { ...MBA_SNAPSHOT, specialisationListings: [] };
+    // Start from a snapshot where no profiled college offers it (since Dec 2026 partner
+    // colleges such as IIMS Pune do, which publishes the page on its own).
+    const noListings = { ...MBA_SNAPSHOT, specialisationListings: [] };
+    const offering = new Set(collegesOffering(noListings, "agribusiness-management").map((c) => c.slug));
+    const base = {
+      ...noListings,
+      institutes: MBA_SNAPSHOT.institutes.filter((c) => !offering.has(c.slug)),
+      colleges: (MBA_SNAPSHOT.colleges ?? []).filter((c) => !offering.has(c.slug)),
+    };
     expect(publishedSpecialisations(base)).not.toContain("agribusiness-management");
     const withListings = {
       ...base,

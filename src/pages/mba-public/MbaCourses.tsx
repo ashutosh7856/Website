@@ -22,6 +22,7 @@ import {
   articleJsonLd,
   breadcrumbJsonLd,
   faqJsonLd,
+  formatDuration,
   formatLakh,
   institutePath,
   isPublished,
@@ -240,7 +241,7 @@ function Page() {
                     </Td>
                     <Td className="max-w-[360px] text-[13px]">{e.program.name}</Td>
                     <Td className="text-[13px]">{e.kind}</Td>
-                    <Td className="whitespace-nowrap text-right tabular-nums">{e.program.durationYears ? `${e.program.durationYears} years` : "—"}</Td>
+                    <Td className="whitespace-nowrap text-right tabular-nums">{formatDuration(e.program.durationYears) ?? "—"}</Td>
                     <Td className="whitespace-nowrap text-right tabular-nums">
                       {e.program.feeTotal !== null && e.program.feeSource ? formatLakh(e.program.feeTotal) : "—"}
                     </Td>

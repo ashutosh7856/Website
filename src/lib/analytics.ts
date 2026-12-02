@@ -21,6 +21,7 @@ export type EventParams = Record<string, Param>;
 export interface AnalyticsEvents {
   generate_lead: { form_id: string; page_path: string; course?: string; exam?: string; lead_source?: string };
   share: { method: "whatsapp" | "copy_link" | "whatsapp_parents" | "story_image"; content_type: string; item_id: string };
+  partner_apply_click: { college: string; programme: string };
   home_exam_selected: { exam: string; location: string };
   home_tool_click: { exam: string; tool: string; location: string };
   home_quick_check: { exam: string; has_score: boolean };

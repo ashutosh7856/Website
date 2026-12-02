@@ -6,7 +6,7 @@ import type { MbaSnapshot } from "@/data/mbaSnapshotTypes";
 export type { MbaSnapshot } from "@/data/mbaSnapshotTypes";
 
 export const MBA_SNAPSHOT: MbaSnapshot = {
-  "retrievedAt": "2026-12-01",
+  "retrievedAt": "2026-12-02",
   "dataFreshness": {
     "retrievedAt": "2026-12-01",
     "cutoffPolicyBatches": [
@@ -7818,6 +7818,211 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
   ],
   "colleges": [
     {
+      "slug": "akemi-business-school-pune",
+      "name": "Akemi Business School, Pune",
+      "shortName": "Akemi Business School",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://akemi.edu.in/businessschool/",
+      "programs": [
+        {
+          "code": "MBA",
+          "name": "Master of Business Administration (MBA)",
+          "durationYears": 2,
+          "feeTotal": 300000,
+          "intake": 180,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the not stated on the page (page retrieved 2026-12-02) batch. Programme comparison page: 'Program Fee (Rs.) - 3 Lakhs' for MBA, payable in two instalments (30 September and before 31 December); the page does not state the academic year. The institute's Fees Regulating Authority (Maharashtra) 2025-26 computation sheet for the MBA stream shows previously approved total fees per year of Rs 57,000 (2023-24 and 2024-25) and a proposed fee for 2025-26 of Rs 1,16,000 (computed total Rs 1,15,971); the final FRA-approved 2025-26 figure is not legible in the posted documents. Treat the 3-lakh figure as the institute's own programme fee statement.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Akemi Business School - Programme comparison (MBA, MBA+BLP, MBA+MDP)",
+            "url": "https://akemi.edu.in/businessschool/program-comparison/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2025-26: MBA 180 (also 180 in 2024-25). About page: 'The institute offers 180 MBA seats'. State CET Cell vacancy list (AY 2025-26) shows 72 vacant CAP seats after the CAP rounds. No 2026-27 AICTE letter posted.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2025-26 - Akemi Business School (F.No. Western/1-44641275095/2025/EOA)",
+            "url": "https://akemi.edu.in/businessschool/wp-content/uploads/2025/07/EOA-Report-2025-26.PDF.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No batch-wise median or audited placement report found. The programme comparison page states for MBA 'Salary (Max) - ₹6.5 Lakhs', 'Salary (Avg) - ₹3.5–₹4.5 Lakhs', 'Salary (Min) - ₹2.5 Lakhs' (no batch/year). The placement statistics page states 'CTC ranging from Rs 4.5 LPA to 18 LPA' and a sector-wise total of 482* placements (no year).",
+          "salarySource": null
+        },
+        {
+          "code": "MBA+BLP",
+          "name": "MBA + Business Leadership Program (MBA+BLP)",
+          "durationYears": 2,
+          "feeTotal": 550000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the not stated on the page (page retrieved 2026-12-02) batch. Programme comparison page: 'Program Fee (Rs.) - 5.5 Lakhs' for MBA+BLP (year not stated). BLP is described as an initiative of Akemi Group of Institutes delivered alongside the SPPU MBA; admission to the MBA itself is through the State CET Cell process.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Akemi Business School - Programme comparison (MBA, MBA+BLP, MBA+MDP)",
+            "url": "https://akemi.edu.in/businessschool/program-comparison/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "No separate BLP intake published; the MBA's AICTE intake is 180.",
+          "intakeSource": null,
+          "salaryNote": "The institute states for BLP: 'Average Placement Package: ₹6 LPA | Minimum Package: ₹5 LPA' and, on the career outcomes page, highest package 15 LPA; the programme comparison page gives MBA+BLP 'Salary (Avg) - ₹7.5 Lakhs'. No batch/year or audit stated, so not used as figures.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA+MDP",
+          "name": "MBA + Management Development Program (MBA+MDP)",
+          "durationYears": 2,
+          "feeTotal": 590000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the not stated on the page (page retrieved 2026-12-02) batch. Programme comparison page: 'Program Fee (Rs.) - 5.9 Lakhs' for MBA+MDP (year not stated). The page lists specialisations HR, Finance, Marketing, BA, Pharma, OSCM. The expansion of 'MDP' is not spelled out on the page.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Akemi Business School - Programme comparison (MBA, MBA+BLP, MBA+MDP)",
+            "url": "https://akemi.edu.in/businessschool/program-comparison/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "No separate intake published.",
+          "intakeSource": null,
+          "salaryNote": "The comparison page states 'Salary (Max) - 18 Lakhs', 'Salary (Avg) - 7.5 Lakhs', 'Salary (Min) - 4.5 Lakhs' for MBA+MDP (no batch/year); not used as figures.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Akemi Business School - Programme comparison (MBA, MBA+BLP, MBA+MDP)",
+          "url": "https://akemi.edu.in/businessschool/program-comparison/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "AICTE Extension of Approval 2025-26 - Akemi Business School (F.No. Western/1-44641275095/2025/EOA)",
+          "url": "https://akemi.edu.in/businessschool/wp-content/uploads/2025/07/EOA-Report-2025-26.PDF.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Maharashtra State CET Cell MBA/MMS 2026 CAP portal - Cut Off Merit for Maharashtra & Minority Seats, CAP Round I, AY 2026-27",
+          "url": "https://mba2026.mahacet.org.in/mba_26/home",
+          "year": 2026,
+          "retrievedAt": "2026-11-11"
+        },
+        {
+          "kind": "official",
+          "title": "Akemi Business School - Eligibility MBA (MBA Admission 2026)",
+          "url": "https://akemi.edu.in/businessschool/eligibility-mba/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private (unaided)",
+      "acceptedExams": [
+        "mah-mba-cet",
+        "cat",
+        "cmat",
+        "gmat",
+        "mat"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "Akemi Business School - Eligibility MBA (MBA Admission 2026)",
+        "url": "https://akemi.edu.in/businessschool/eligibility-mba/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [],
+      "facts": [
+        {
+          "label": "Closing Maharashtra MBA/MMS CAP (merit score) figure, OPEN (General) - Home University seats (2026-28)",
+          "value": "0.779187",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing merit score (percentile-based CAP merit score) and State General Merit No. for Maharashtra-candidature seats, published by State CET Cell, Maharashtra, AY 2026-27 (6773 - Akemi Business School, Mulsi, Pune; choice code 0677310110). Taken from the shared parse of the official CAP Round I PDF (retrieved 2026-11-11).",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "Maharashtra State CET Cell MBA/MMS 2026 CAP portal - Cut Off Merit for Maharashtra & Minority Seats, CAP Round I, AY 2026-27",
+            "url": "https://mba2026.mahacet.org.in/mba_26/home",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        },
+        {
+          "label": "Closing Maharashtra MBA/MMS CAP (merit score) figure, OPEN (General) - Other Than Home University seats (2026-28)",
+          "value": "43.4227011",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing merit score and State General Merit No., State CET Cell CAP Round I, AY 2026-27; choice code 0677310110.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "Maharashtra State CET Cell MBA/MMS 2026 CAP portal - Cut Off Merit for Maharashtra & Minority Seats, CAP Round I, AY 2026-27",
+            "url": "https://mba2026.mahacet.org.in/mba_26/home",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        },
+        {
+          "label": "Closing Maharashtra MBA/MMS CAP (merit score) figure, TFWS - State level (2026-28)",
+          "value": "48.616943",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing merit score and State General Merit No., State CET Cell CAP Round I, AY 2026-27; choice code 0677310110.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "Maharashtra State CET Cell MBA/MMS 2026 CAP portal - Cut Off Merit for Maharashtra & Minority Seats, CAP Round I, AY 2026-27",
+            "url": "https://mba2026.mahacet.org.in/mba_26/home",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        }
+      ],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "MAH-MBA/MMS CET (State CET Cell, Maharashtra)",
+          "weightage": null,
+          "detail": "The institute states MBA admission 'is conducted and monitored by competent authorities, the CET Cell of the Government of Maharashtra'. Eligibility: 3-year bachelor's degree with at least 50% (45% for backward class/EWS/PwD candidates of Maharashtra). Candidates with MBA MH-CET/GMAT/CAT/CMAT/ATMA/MAT scores valid for the year are also eligible."
+        },
+        {
+          "stage": 2,
+          "name": "Maharashtra CAP rounds (institute code 6773)",
+          "weightage": null,
+          "detail": "Seats allotted through the State CET Cell Centralised Admission Process (choice code 0677310110 for M.B.A.)."
+        },
+        {
+          "stage": 3,
+          "name": "Institute-level admission to vacant seats after CAP",
+          "weightage": null,
+          "detail": "For AY 2025-26 the institute notified direct reporting for seats vacant after CAP (application 07-09/09/2025, merit list 10/09/2025, reporting 10-13/09/2025), following State CET Cell / DTE rules."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "Akemi Business School - Eligibility MBA (MBA Admission 2026)",
+        "url": "https://akemi.edu.in/businessschool/eligibility-mba/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
+    },
+    {
       "slug": "amsom-ahmedabad-university",
       "name": "Amrut Mody School of Management, Ahmedabad University",
       "shortName": "AMSOM (Ahmedabad University)",
@@ -7966,6 +8171,308 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       }
     },
     {
+      "slug": "asbm-alard-pune",
+      "name": "ALARD School of Business Management (ASBM), ALARD University, Pune",
+      "shortName": "ASBM, ALARD University",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://alarduniversity.edu.in/alard-school-of-business-management/",
+      "programs": [
+        {
+          "code": "MBA",
+          "name": "Master of Business Administration (MBA) - Human Resource / Finance / International Business / Operational Management",
+          "durationYears": 2,
+          "feeTotal": 810000,
+          "intake": 60,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2027-29 (admissions for AY 2027-28) batch. ALARD University admissions page ('Admissions Opened For Academic Year 2027-28') lists this MBA at Rs 4,05,000 'Fees Per Year' for 2 years; feeTotal is 2 x the per-year figure (a separate second-year amount is not published). The university's earlier fee notification for students admitted in AY 2026-27 (Notification No. AUP/RO/Fees Structure/2025/123, 08/12/2025) listed tuition Rs 1,75,000 + other fees Rs 75,000 = academic fees Rs 2,50,000 (examination fees excluded); that notice does not say 'per annum' explicitly.",
+          "feeSource": {
+            "kind": "official",
+            "title": "ALARD University - Admissions (Academic Year 2027-28), PG programme fee table",
+            "url": "https://alarduniversity.edu.in/admissions/",
+            "year": 2027,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Intake 60 per the university's 'Programwise Intake, Fees Structure For the A.Y. 2026-27' (Annexure A). No AY 2027-28 intake published; the MBA page says 'INTAKE As announced by the university'.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "ALARD University fee notification AY 2026-27 with Annexure A 'Programwise Intake, Fees Structure For the A.Y. 2026-27' (scanned PDF; transcribed)",
+            "url": "https://alarduniversity.edu.in/wp-content/uploads/2026/03/Fee-Structure-2026-27.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No MBA- or ASBM-specific placement figures found on official pages. University placement page and 2026-27 brochure give group-level claims ('10,000+ Students Placed*', '50 LPA Highest Package*', brochure footnote '*Data from AGI', i.e. ALARD Group of Institutes); these are not MBA batch figures and are not used.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-DM-BA",
+          "name": "Master of Business Administration (MBA) - Digital Marketing / Business Analytics",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": 60,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2027-28 (conflicting official figures) batch. Official pages conflict: the admissions page (AY 2027-28) lists Rs 4,05,000 'Fees Per Year', while the programme page (mba-digital-marketing) shows 'INR 2,50,000 per year'. The AY 2026-27 fee notification lists academic fees Rs 2,50,000 (tuition 1,75,000 + other 75,000). Left null until the university confirms.",
+          "feeSource": null,
+          "intakeNote": "Intake 60 per the AY 2026-27 'Programwise Intake, Fees Structure' (Annexure A).",
+          "intakeSource": {
+            "kind": "official",
+            "title": "ALARD University fee notification AY 2026-27 with Annexure A 'Programwise Intake, Fees Structure For the A.Y. 2026-27' (scanned PDF; transcribed)",
+            "url": "https://alarduniversity.edu.in/wp-content/uploads/2026/03/Fee-Structure-2026-27.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "ALARD University - Admissions (Academic Year 2027-28), PG programme fee table",
+          "url": "https://alarduniversity.edu.in/admissions/",
+          "year": 2027,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "ALARD University fee notification AY 2026-27 with Annexure A 'Programwise Intake, Fees Structure For the A.Y. 2026-27' (scanned PDF; transcribed)",
+          "url": "https://alarduniversity.edu.in/wp-content/uploads/2026/03/Fee-Structure-2026-27.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "ALARD University - MBA programme page",
+          "url": "https://alarduniversity.edu.in/mba/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private university (state private university)",
+      "acceptedExams": [],
+      "acceptedExamsSource": null,
+      "specialisations": [
+        "Human Resource Management",
+        "Finance",
+        "International Business",
+        "Operations Management",
+        "Digital Marketing",
+        "Business Analytics"
+      ],
+      "facts": [],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Eligibility and entrance score",
+          "weightage": null,
+          "detail": "Indian citizen; minimum 3-year bachelor's degree in any discipline from a UGC/AIU-recognised university with 50% (45% for Reserved/EWS/PwD, Maharashtra State only); 'Obtained non-zero score in CET conducted by the Competent Authority' (Maharashtra State, All India and J&K/Ladakh migrant candidature). The official pages do not name the specific test or describe GD/PI rounds."
+        },
+        {
+          "stage": 2,
+          "name": "Application through the university admissions portal",
+          "weightage": null,
+          "detail": "Applications via admissions.alarduniversity.edu.in for AY 2027-28. Lateral entry to MBA second year is offered to holders of 4-year B.E./B.Tech./BBA/BMS degrees."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "ALARD University - MBA programme page",
+        "url": "https://alarduniversity.edu.in/mba/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
+    },
+    {
+      "slug": "isme-atlas-mumbai",
+      "name": "ISME School of Management & Entrepreneurship, ATLAS SkillTech University, Mumbai",
+      "shortName": "ATLAS ISME",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "website": "https://atlasuniversity.edu.in/schools/isme",
+      "programs": [
+        {
+          "code": "MBA",
+          "name": "Master of Business Administration (MBA)",
+          "durationYears": 2,
+          "feeTotal": 1262800,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2027-29 batch. Official MBA fee structure ('Postgraduate Degree Program 2027-2029', embedded at atlasuniversity.edu.in/fee-structure/mba/): one-time fee at enrolment INR 50,000 + annual tuition INR 6,06,400 in Year I and INR 6,06,400 in Year II; total shown = 50,000 + 2 x 6,06,400. Excludes the non-refundable application fee of INR 1,500 and housing. The admissions page marks fees '*Indicative & subject to change'. The degree is awarded by ATLAS SkillTech University (a university MBA, not an AICTE PGDM). The programme page markets it as 'MBA for an AI World' with hyper or dual specialisation.",
+          "feeSource": {
+            "kind": "official",
+            "title": "ATLAS SkillTech University MBA fee structure, Postgraduate Degree Program 2027-2029 (flipbook embedded on atlasuniversity.edu.in)",
+            "url": "https://atlasuniversity.edu.in/fee-structure/mba/",
+            "year": 2027,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Seat count not published on the official MBA pages. Next intake July 2027; the programme page states 'Session begins from 17th July 2027'.",
+          "intakeSource": null,
+          "salaryNote": "No MBA-specific placement figures (median/average CTC) published on the official site. The school's placements page gives only school-wide counts (e.g. 'Internship & Placement Offered 1500+'), not split by programme or batch.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-FINTECH",
+          "name": "MBA in FinTech",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "The MBA in FinTech page's 'Fee Structure' link points to the same general MBA fee document (2027-2029: INR 50,000 at enrolment + INR 6,06,400 per year); no separate FinTech fee is published, so no total is recorded here.",
+          "feeSource": null,
+          "intakeNote": "Seat count not published. Page: 'Next Intake July 2027'; eligibility '50% and above (Graduate from any discipline)'.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-IB",
+          "name": "MBA in Investment Banking",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "The MBA in Investment Banking page's 'Fee Structure' link points to the same general MBA fee document (2027-2029: INR 50,000 at enrolment + INR 6,06,400 per year); no separate fee is published, so no total is recorded here. The page's description of the programme as 'India's first industry-endorsed program' is the school's own claim.",
+          "feeSource": null,
+          "intakeNote": "Seat count not published. Page: 'Next Intake July 2027'; eligibility '50% and above (Graduate from any discipline)'.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-FPAF",
+          "name": "MBA – Financial Planning & Applied Finance (integrated with CFP certification)",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "The page's 'Fee Structure' link points to the same general MBA fee document (2027-2029: INR 50,000 at enrolment + INR 6,06,400 per year); no separate fee is published, and the page does not say whether CFP (FPSB) certification/exam costs are included. The school states the programme is 'fully integrated with the CFP® Global Certification'.",
+          "feeSource": null,
+          "intakeNote": "Seat count not published. Page: '2-Year Full Time', 'Next Intake July 2027'.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "ATLAS SkillTech University MBA fee structure, Postgraduate Degree Program 2027-2029 (flipbook embedded on atlasuniversity.edu.in)",
+          "url": "https://atlasuniversity.edu.in/fee-structure/mba/",
+          "year": 2027,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "ATLAS ISME MBA Admissions page",
+          "url": "https://atlasuniversity.edu.in/schools/isme/admissions/postgraduate/admissions-mba-master-of-business-administration",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private university",
+      "acceptedExams": [
+        "gmat",
+        "cat",
+        "nmat",
+        "xat",
+        "mat",
+        "cmat"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "ATLAS ISME MBA Admissions page",
+        "url": "https://atlasuniversity.edu.in/schools/isme/admissions/postgraduate/admissions-mba-master-of-business-administration",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Marketing",
+        "Finance",
+        "Entrepreneurship",
+        "Business Analytics",
+        "Digital Marketing & Advertising",
+        "FinTech",
+        "Investment Banking"
+      ],
+      "facts": [],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Application form",
+          "weightage": null,
+          "detail": "Online application for the July 2027 intake; one-time non-refundable application fee INR 1,500. Eligibility: pursuing or completed a minimum three-year graduate programme in any discipline with at least 50% aggregate from an AIU-recognised university; final-year students may apply if they have no live backlogs (ATKTs)."
+        },
+        {
+          "stage": 2,
+          "name": "ATLAS Aptitude Test (AAT)",
+          "weightage": null,
+          "detail": "School's own aptitude test (sample paper on the admissions page). Preference is given to candidates who have appeared for GMAT, CAT, NMAT, XAT, MAT, CMAT, ATMA or state CETs; suggested cut-offs: CAT/XAT minimum 70 percentile, NMAT minimum 200 marks, CET minimum 80 percentile. An entrance score is stated as a preference, not a requirement."
+        },
+        {
+          "stage": 3,
+          "name": "Group Discussion",
+          "weightage": null,
+          "detail": "Sample GD topics are published on the admissions page."
+        },
+        {
+          "stage": 4,
+          "name": "Personal Interview",
+          "weightage": null,
+          "detail": "Final stage; stage weightages are not published."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "ATLAS ISME MBA Admissions page",
+        "url": "https://atlasuniversity.edu.in/schools/isme/admissions/postgraduate/admissions-mba-master-of-business-administration",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": {
+        "applicationOpens": "2026-09",
+        "applicationDeadline": "2026-12",
+        "examDate": null,
+        "notes": "MBA July 2027 intake, as shown on the admissions page (month only): Applications Start Sep 2026; Application Deadline Dec 2026; Group Discussion and Personal Interview Dec 2026; Result Announcement Dec 2026; Acceptance Deadline Dec 2026; Annual Fee Payment Deadline Jan 2027.",
+        "tentative": false,
+        "source": {
+          "kind": "official",
+          "title": "ATLAS ISME MBA Admissions page",
+          "url": "https://atlasuniversity.edu.in/schools/isme/admissions/postgraduate/admissions-mba-master-of-business-administration",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      }
+    },
+    {
       "slug": "bk-school-ahmedabad",
       "name": "B.K. School of Professional and Management Studies, Gujarat University",
       "shortName": "B.K. School (BKSPMS)",
@@ -8061,6 +8568,165 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       },
       "nirfInstituteId": null,
       "keyDates": null
+    },
+    {
+      "slug": "bvdu-imed-pune",
+      "name": "Bharati Vidyapeeth (Deemed to be University) Institute of Management and Entrepreneurship Development (IMED), Pune",
+      "shortName": "BVDU IMED Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://www.bvuniversity.edu.in/imed/",
+      "programs": [
+        {
+          "code": "MBA",
+          "name": "Master of Business Administration (MBA)",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": 180,
+          "medianSalary": 765000,
+          "medianSalaryYear": 2024,
+          "feeNote": "Fee for the 2026-27 batch. BVDU MBA (BMAT 2026) information brochure, 'Fee structure only for 2026-27', IMED Pune: Rs 4,00,000 per annum (regular merit category); Rs 5,60,000 per annum (institutional quota); US $8,800 per annum (Foreign/NRI/PIO/OCI). The brochure adds that 'The fees shall be revised upwards @ 5% per annum' plus a dress code fee Rs 3,000 and alumni registration Rs 500 for IMED Pune; books, university examination fees, industrial visits etc. are extra. A whole-programme total is not published (and whether the 5% revision applies to a running batch's second year is not stated), so feeTotal is left null. 2027-28 fees not yet published.",
+          "feeSource": null,
+          "intakeNote": "AICTE EoA 2026-27 and BMAT 2026 brochure: MBA 180 (plus MBA (HR) 60, listed separately). Brochure: 15% of seats are under the Foreign/NRI/PIO/OCI/Institutional Quota Merit category.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - Institute of Management & Entrepreneurship Development (F.No. Western/1-46268544511/2026/EOA)",
+            "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/15471imguf_EOA_Report_2026_27_290426.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "2022-24 batch (graduated 2023-24), NIRF 2025 data. IMED's NIRF 2025 submitted data (all 2-year PG programmes, i.e. MBA and MBA-HR together): graduating 2023-24: 231 students, 230 placed, median Rs 7,65,000; 2022-23: 236 graduating, 115 placed, median Rs 5,50,000; 2021-22: 232 graduating, 227 placed, median Rs 7,40,000. The IMED placement page separately states 'Placement Highlights 2023-24 ... Average Salary Rs.7.4 LPA' (highest domestic Rs 13 LPA, international Rs 12 LPA) and, under 'Placement Highlights (Last 3 years)', an average of Rs 7.60 LPA and a median of Rs 8.50 LPA without naming the batches; those undated figures are not used.",
+          "salarySource": {
+            "kind": "official",
+            "title": "IMED NIRF 2025 submitted data (Management)",
+            "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/11709imguf_NIRF2025_BVDU_IMED.pdf",
+            "year": 2024,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "code": "MBA-HR",
+          "name": "Master of Business Administration - Human Resource (MBA-HR)",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": 60,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2026-27 batch. The BMAT 2026 brochure fee table gives one per-annum fee for 'the MBA Programme' at IMED Pune (Rs 4,00,000 regular merit); it does not list MBA (HR) separately.",
+          "feeSource": null,
+          "intakeNote": "AICTE EoA 2026-27: MBA (Human Resource Management) intake 60 (also 60 in 2025-26). BMAT 2026 brochure lists 'MBA(HR) 60' at IMED Pune.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - Institute of Management & Entrepreneurship Development (F.No. Western/1-46268544511/2026/EOA)",
+            "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/15471imguf_EOA_Report_2026_27_290426.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No separate MBA-HR placement figures published; NIRF data combines all 2-year PG programmes.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "AICTE Extension of Approval 2026-27 - Institute of Management & Entrepreneurship Development (F.No. Western/1-46268544511/2026/EOA)",
+          "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/15471imguf_EOA_Report_2026_27_290426.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IMED NIRF 2025 submitted data (Management)",
+          "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/11709imguf_NIRF2025_BVDU_IMED.pdf",
+          "year": 2024,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "BVDU Post Graduate Programmes Common Entrance Test Schedule 2027-28 (27 Oct 2026)",
+          "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "BVDU BMAT (MBA) 2026 Information Brochure - entrance test, eligibility and fees 2026-27 (linked from IMED 'Information Brochure' page)",
+          "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/14591imguf_Information_Brochure_BVDU_MBA_BMAT_2026_New_FINAL_100226.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "deemed university (constituent institute)",
+      "acceptedExams": [],
+      "acceptedExamsSource": null,
+      "specialisations": [],
+      "facts": [
+        {
+          "label": "Application deadline",
+          "value": "12 Apr 2027",
+          "note": "BVDU PG Common Entrance Test Schedule 2027-28 (27 Oct 2026), BMAT-2027 for MBA/MCA/MBA (Healthcare & Hospital Mgt.): last date to apply 12 April 2027, exam 18 April 2027, result 24 April 2027, admission and counselling 3 May 2027.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "BVDU Post Graduate Programmes Common Entrance Test Schedule 2027-28 (27 Oct 2026)",
+            "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "BMAT entrance test (Bharati Vidyapeeth Deemed University)",
+          "weightage": null,
+          "detail": "Compulsory university entrance test: 200 multiple-choice questions, 200 marks, 180 minutes, no negative marking (Numerical Ability, Logical Reasoning, English & Comprehension, Management Skills - 50 each). Test fee Rs 2,000. Eligibility: 3-year bachelor's degree with at least 50% (45% SC/ST)."
+        },
+        {
+          "stage": 2,
+          "name": "Merit list, counselling and on-the-spot admission",
+          "weightage": null,
+          "detail": "Admission by rank in the BMAT merit list and seat availability at the chosen institute at counselling; original documents and full fee payment on the admission day. Ties broken by HSC %, then SSC %, then random number."
+        },
+        {
+          "stage": 3,
+          "name": "Foreign/NRI/PIO/OCI/Institutional Quota (15% of seats)",
+          "weightage": null,
+          "detail": "Separate application to the Registrar (form fee Rs 1,000); separate merit list on BMAT marks."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "BVDU BMAT (MBA) 2026 Information Brochure - entrance test, eligibility and fees 2026-27 (linked from IMED 'Information Brochure' page)",
+        "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/14591imguf_Information_Brochure_BVDU_MBA_BMAT_2026_New_FINAL_100226.pdf",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": {
+        "applicationOpens": null,
+        "applicationDeadline": "2027-04-12",
+        "examDate": "2027-04-18",
+        "notes": "BVDU PG Common Entrance Test Schedule 2027-28 (27 Oct 2026), BMAT-2027 for MBA/MCA/MBA (Healthcare & Hospital Mgt.): last date to apply 12 April 2027, exam 18 April 2027, result 24 April 2027, admission and counselling 3 May 2027.",
+        "tentative": false,
+        "source": {
+          "kind": "official",
+          "title": "BVDU Post Graduate Programmes Common Entrance Test Schedule 2027-28 (27 Oct 2026)",
+          "url": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      }
     },
     {
       "slug": "calcutta-business-school",
@@ -8386,6 +9052,162 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "url": "https://dms.iitd.ac.in/admission-mba/",
           "year": null,
           "retrievedAt": "2026-11-11"
+        }
+      }
+    },
+    {
+      "slug": "dpu-gbsrc-pune",
+      "name": "Global Business School & Research Centre (GBSRC), Dr. D. Y. Patil Vidyapeeth, Pune",
+      "shortName": "DPU GBSRC",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://gbsrc.dpu.edu.in/",
+      "programs": [
+        {
+          "code": "MBA",
+          "name": "Master of Business Administration (MBA)",
+          "durationYears": 2,
+          "feeTotal": 1050000,
+          "intake": 240,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2027-29 batch. Admissions 2027 page (programme offerings for Batch 2027): MBA programme fee Rs. 10,50,000 for 2 years. The MBA information brochure 2026-27 (2026-28 batch) gives the same total as 1st year Rs. 6,00,000* + 2nd year Rs. 4,50,000* (NRI/PIO/FN: US$ 6,620 + US$ 4,950), plus a one-time, non-refundable University Eligibility & Registration Fee of 15% of the first-year fee, paid separately. Hostel fees are notified separately on dpu.edu.in. Application fee Rs. 1,000.",
+          "feeSource": {
+            "kind": "official",
+            "title": "DPU GBSRC - Admissions 2027 (programme fee, eligibility, entrance test dates, admission process)",
+            "url": "https://gbsrc.dpu.edu.in/admissions.aspx",
+            "year": 2027,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2026-27: MBA intake 240. The 2026-27 brochure splits 240 seats into 204 General (85%) and 36 NRI/PIO/FN (15%).",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - Dr. D. Y. Patil Vidyapeeth, Pune (PDF on gbsrc.dpu.edu.in)",
+            "url": "https://gbsrc.dpu.edu.in/document/aicte-letter/aicte-approval2026-2027.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "The GBSRC placements page states highest CTC 21 LPA and average CTC 7 LPA, and '120+ Recruiters', without naming the batch or year, so no salary figure is recorded here. No median or audited placement report found on the official site.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "DPU GBSRC - Admissions 2027 (programme fee, eligibility, entrance test dates, admission process)",
+          "url": "https://gbsrc.dpu.edu.in/admissions.aspx",
+          "year": 2027,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "AICTE Extension of Approval 2026-27 - Dr. D. Y. Patil Vidyapeeth, Pune (PDF on gbsrc.dpu.edu.in)",
+          "url": "https://gbsrc.dpu.edu.in/document/aicte-letter/aicte-approval2026-2027.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "deemed university (private) - constituent school",
+      "acceptedExams": [
+        "cat",
+        "cmat",
+        "mat",
+        "xat",
+        "mah-mba-cet"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "DPU GBSRC - Admissions 2027 (programme fee, eligibility, entrance test dates, admission process)",
+        "url": "https://gbsrc.dpu.edu.in/admissions.aspx",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Marketing Management",
+        "Financial Management",
+        "Human Resources Management",
+        "Hospital and Healthcare Management",
+        "Agribusiness Management",
+        "Operations & Supply Chain Management",
+        "Business Analytics"
+      ],
+      "facts": [
+        {
+          "label": "Application deadline",
+          "value": "28 Feb 2027",
+          "note": "Admissions 2027: DPU All India Entrance Test 2027 (online proctored aptitude test) - last date to apply 28 Feb 2027; test date 11 Apr 2027.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "DPU GBSRC - Admissions 2027 (programme fee, eligibility, entrance test dates, admission process)",
+            "url": "https://gbsrc.dpu.edu.in/admissions.aspx",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Online application",
+          "weightage": null,
+          "detail": "Online registration on the admission portal (application fee Rs. 1,000). The Admissions 2027 page gives PG eligibility as 10+2+3 with at least 45% (open) / 40% (other categories); the MBA page and the 2026-27 brochure state a minimum of 50% (45% reserved). Extra subject eligibility applies to the Hospital & Healthcare and Agribusiness specialisations."
+        },
+        {
+          "stage": 2,
+          "name": "Aptitude test score",
+          "weightage": null,
+          "detail": "DPU All India Entrance Test (online proctored aptitude test), or a valid CAT / CMAT / MAT / ATMA / XAT / other state or national entrance score."
+        },
+        {
+          "stage": 3,
+          "name": "Group Discussion (GD)",
+          "weightage": null,
+          "detail": null
+        },
+        {
+          "stage": 4,
+          "name": "Personal Interview (PI)",
+          "weightage": null,
+          "detail": "Interview with panellists."
+        },
+        {
+          "stage": 5,
+          "name": "Letter of Intent for provisional admission",
+          "weightage": null,
+          "detail": "Offer letter to selected candidates. The 2026-27 brochure states general-category admission is on inter-se merit based on entrance test score; a provisional admission (registration) amount of Rs. 1,00,000 is adjusted against the annual fee. Weightages are not published."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "DPU GBSRC - Admissions 2027 (programme fee, eligibility, entrance test dates, admission process)",
+        "url": "https://gbsrc.dpu.edu.in/admissions.aspx",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": {
+        "applicationOpens": null,
+        "applicationDeadline": "2027-02-28",
+        "examDate": "2027-04-11",
+        "notes": "Admissions 2027: DPU All India Entrance Test 2027 (online proctored aptitude test) - last date to apply 28 Feb 2027; test date 11 Apr 2027.",
+        "tentative": false,
+        "source": {
+          "kind": "official",
+          "title": "DPU GBSRC - Admissions 2027 (programme fee, eligibility, entrance test dates, admission process)",
+          "url": "https://gbsrc.dpu.edu.in/admissions.aspx",
+          "year": null,
+          "retrievedAt": "2026-12-02"
         }
       }
     },
@@ -9028,6 +9850,461 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       }
     },
     {
+      "slug": "ibs-mumbai",
+      "name": "ICFAI Business School (IBS), Mumbai",
+      "shortName": "IBS Mumbai",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "website": "https://ibsindia.org/ibs-mumbai/",
+      "programs": [
+        {
+          "code": "PGPM",
+          "name": "Post Graduate Program in Management (PGPM)",
+          "durationYears": 2,
+          "feeTotal": 909000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": 2026,
+          "feeNote": "Fee for the 2026-28 batch. Campus group fee (same for IBS Ahmedabad, Gurgaon, Kolkata, Mumbai and Pune): IBS Fee Details page lists PGPM Program (2026-2028) fee for 2 years Rs 9,09,000. The admissions page for the 2027-29 cycle states the PGPM fee at these campuses is Rs 4.545 lakh per annum (the same 2-year total). Excludes the refundable caution deposit Rs 10,000 (paid with the 1st instalment) and living expenses.",
+          "feeSource": {
+            "kind": "official",
+            "title": "IBS Fee Details (programme fee for 2 years, 2026-2028)",
+            "url": "https://ibsindia.org/fee-details/",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Not published on the IBS pages used.",
+          "intakeSource": null,
+          "salaryNote": "Class of 2026 final placements. Campus-specific. IBS Mumbai campus page and the IBS Final Placements page, Class of 2026: 95% students placed, highest salary Rs 32.50 lakh, average of top 10% Rs 14.89 lakh, average of top 25% Rs 10.68 lakh ('Rs. In lakhs'). Batch-wide average and median not published, so both are null.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "IBS Fee Details (programme fee for 2 years, 2026-2028)",
+          "url": "https://ibsindia.org/fee-details/",
+          "year": 2026,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+          "url": "https://ibsindia.org/admissions/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "nmat",
+        "gmat",
+        "xat"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+        "url": "https://ibsindia.org/admissions/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [],
+      "facts": [
+        {
+          "label": "Applications open",
+          "value": "1 Jul 2026",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+            "url": "https://ibsindia.org/admissions/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "Application deadline",
+          "value": "22 Dec 2026",
+          "note": "Common to all IBS campuses: IBSAT 2026 applications 1 Jul - 22 Dec 2026 (deadline per test pair: 1, 8, 15 and 22 Dec 2026); eight remote-proctored IBSAT test dates on 5-6, 12-13, 19-20 and 26-27 Dec 2026 (examDate = first test date); selection briefings January 2027 (tentative); selection process 2nd-3rd week of February 2027 (tentative).",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+            "url": "https://ibsindia.org/admissions/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "IBSAT 2026 / CAT / NMAT / GMAT / XAT score and common IBS application",
+          "weightage": null,
+          "detail": "Common application (fee Rs 1,800) for MBA/PGPM 2027-29 at all nine IBS campuses. Eligibility: graduation in any discipline with 50% and above, English medium of instruction (otherwise TOEFL/NELT/IELTS by 31 May 2027), minimum 15 years of education; final-year students eligible if graduation requirements are completed before 31 May 2027."
+        },
+        {
+          "stage": 2,
+          "name": "Micro Presentation and Personal Interview",
+          "weightage": null,
+          "detail": "Final selection on past academic record and performance in Micro Presentation and Personal Interview. The admissions page shows the selection process as 2nd-3rd week of February 2027 at IBS Hyderabad Campus (tentative) and also says selection process dates will be announced soon. Weights not published."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+        "url": "https://ibsindia.org/admissions/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": {
+        "applicationOpens": "2026-07-01",
+        "applicationDeadline": "2026-12-22",
+        "examDate": "2026-12-05",
+        "notes": "Common to all IBS campuses: IBSAT 2026 applications 1 Jul - 22 Dec 2026 (deadline per test pair: 1, 8, 15 and 22 Dec 2026); eight remote-proctored IBSAT test dates on 5-6, 12-13, 19-20 and 26-27 Dec 2026 (examDate = first test date); selection briefings January 2027 (tentative); selection process 2nd-3rd week of February 2027 (tentative).",
+        "tentative": true,
+        "source": {
+          "kind": "official",
+          "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+          "url": "https://ibsindia.org/admissions/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      }
+    },
+    {
+      "slug": "ibs-pune",
+      "name": "ICFAI Business School (IBS), Pune",
+      "shortName": "IBS Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://ibsindia.org/ibs-pune/",
+      "programs": [
+        {
+          "code": "PGPM",
+          "name": "Post Graduate Program in Management (PGPM)",
+          "durationYears": 2,
+          "feeTotal": 909000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": 2026,
+          "feeNote": "Fee for the 2026-28 batch. Campus group fee (same for IBS Ahmedabad, Gurgaon, Kolkata, Mumbai and Pune): IBS Fee Details page lists PGPM Program (2026-2028) fee for 2 years Rs 9,09,000. The admissions page for the 2027-29 cycle states the PGPM fee at these campuses is Rs 4.545 lakh per annum (the same 2-year total). Excludes the refundable caution deposit Rs 10,000 (paid with the 1st instalment) and living expenses.",
+          "feeSource": {
+            "kind": "official",
+            "title": "IBS Fee Details (programme fee for 2 years, 2026-2028)",
+            "url": "https://ibsindia.org/fee-details/",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Not published on the IBS pages used.",
+          "intakeSource": null,
+          "salaryNote": "Class of 2026 final placements. Campus-specific. IBS Pune campus page and the IBS Final Placements page, Class of 2026: 99% students placed, highest salary Rs 17.22 lakh, average of top 10% Rs 10.82 lakh, average of top 25% Rs 9.78 lakh ('Rs. In lakhs'). Batch-wide average and median not published, so both are null.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "IBS Fee Details (programme fee for 2 years, 2026-2028)",
+          "url": "https://ibsindia.org/fee-details/",
+          "year": 2026,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+          "url": "https://ibsindia.org/admissions/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "nmat",
+        "gmat",
+        "xat"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+        "url": "https://ibsindia.org/admissions/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [],
+      "facts": [
+        {
+          "label": "Applications open",
+          "value": "1 Jul 2026",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+            "url": "https://ibsindia.org/admissions/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "Application deadline",
+          "value": "22 Dec 2026",
+          "note": "Common to all IBS campuses: IBSAT 2026 applications 1 Jul - 22 Dec 2026 (deadline per test pair: 1, 8, 15 and 22 Dec 2026); eight remote-proctored IBSAT test dates on 5-6, 12-13, 19-20 and 26-27 Dec 2026 (examDate = first test date); selection briefings January 2027 (tentative); selection process 2nd-3rd week of February 2027 (tentative).",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+            "url": "https://ibsindia.org/admissions/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "IBSAT 2026 / CAT / NMAT / GMAT / XAT score and common IBS application",
+          "weightage": null,
+          "detail": "Common application (fee Rs 1,800) for MBA/PGPM 2027-29 at all nine IBS campuses. Eligibility: graduation in any discipline with 50% and above, English medium of instruction (otherwise TOEFL/NELT/IELTS by 31 May 2027), minimum 15 years of education; final-year students eligible if graduation requirements are completed before 31 May 2027."
+        },
+        {
+          "stage": 2,
+          "name": "Micro Presentation and Personal Interview",
+          "weightage": null,
+          "detail": "Final selection on past academic record and performance in Micro Presentation and Personal Interview. The admissions page shows the selection process as 2nd-3rd week of February 2027 at IBS Hyderabad Campus (tentative) and also says selection process dates will be announced soon. Weights not published."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+        "url": "https://ibsindia.org/admissions/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": {
+        "applicationOpens": "2026-07-01",
+        "applicationDeadline": "2026-12-22",
+        "examDate": "2026-12-05",
+        "notes": "Common to all IBS campuses: IBSAT 2026 applications 1 Jul - 22 Dec 2026 (deadline per test pair: 1, 8, 15 and 22 Dec 2026); eight remote-proctored IBSAT test dates on 5-6, 12-13, 19-20 and 26-27 Dec 2026 (examDate = first test date); selection briefings January 2027 (tentative); selection process 2nd-3rd week of February 2027 (tentative).",
+        "tentative": true,
+        "source": {
+          "kind": "official",
+          "title": "IBS admissions page (IBSAT 2026, MBA/PGPM 2027-29)",
+          "url": "https://ibsindia.org/admissions/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      }
+    },
+    {
+      "slug": "iiebm-pune",
+      "name": "IIEBM, Indus Business School, Pune",
+      "shortName": "IIEBM Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://iiebm.com/",
+      "programs": [
+        {
+          "code": "PGDM",
+          "name": "Post Graduate Diploma in Management (PGDM)",
+          "durationYears": 2,
+          "feeTotal": 1190000,
+          "intake": 360,
+          "medianSalary": 1000000,
+          "medianSalaryYear": 2025,
+          "feeNote": "Fee for the 2027-29 batch. IIEBM admission portal (PGDM Batch 2027-29): 'Program Fee Rs 11,90,000/- Academic tuition and comprehensive training fee.' Hostel is extra (admission FAQ: 'Hostel Fees are additional'). Earlier batches per the institute's Mandatory Disclosure (fees for two years): 2023-25 Rs 8,05,000; 2024-26 Rs 8,05,000; 2025-2027 Rs 9,05,000. Application fee Rs 1,800 (admission calendar).",
+          "feeSource": {
+            "kind": "official",
+            "title": "IIEBM admission portal - PGDM Batch 2027-29 (fee, eligibility, exams, process, specialisations)",
+            "url": "https://admission.iiebm.com/",
+            "year": 2027,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE Extension of Approval 2025-26: PGDM intake 300 approved for 2024-25 and 360 for 2025-26. Mandatory Disclosure: 'Number of seats : 360'; admitted 300 (2023-25), 300 (2024-26), 360 (2025-27). No 2026-27 AICTE letter found on the site.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2025-26 - Indus Business School (F.No. Western/1-44638795336/2025/EOA)",
+            "url": "https://iiebm.com/wp-content/uploads/2026/03/EOA-Report-2025-26.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "2023-25 batch (graduated 2024-25), NIRF 2026 data. NIRF 2026 data submitted by the institute (PDF on iiebm.com): 2024-25 graduating batch 300, placed 300, median salary Rs 10,00,000; 2023-24: 300 placed, median Rs 10,00,000; 2022-23: 300 placed, median Rs 8,00,000. The admission FAQ states 'The average package offered is 7.50 Lakh PA and highest up to 30 LPA' (no batch stated), so the average is not used as a figure here. No audited placement report found.",
+          "salarySource": {
+            "kind": "official",
+            "title": "IIEBM NIRF 2026 submitted data (Management)",
+            "url": "https://iiebm.com/wp-content/uploads/2026/05/NIRF-IIEBM-Indus-Business-School.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "IIEBM admission portal - PGDM Batch 2027-29 (fee, eligibility, exams, process, specialisations)",
+          "url": "https://admission.iiebm.com/",
+          "year": 2027,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "AICTE Extension of Approval 2025-26 - Indus Business School (F.No. Western/1-44638795336/2025/EOA)",
+          "url": "https://iiebm.com/wp-content/uploads/2026/03/EOA-Report-2025-26.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IIEBM NIRF 2026 submitted data (Management)",
+          "url": "https://iiebm.com/wp-content/uploads/2026/05/NIRF-IIEBM-Indus-Business-School.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IIEBM Admission Calendar",
+          "url": "https://iiebm.com/admission-calendar/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IIEBM Mandatory Disclosure (uploaded March 2026)",
+          "url": "https://iiebm.com/wp-content/uploads/2026/03/IIEBM-Mandatory-Disclosure.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "xat",
+        "mat",
+        "cmat",
+        "mah-mba-cet",
+        "gmat"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "IIEBM admission portal - PGDM Batch 2027-29 (fee, eligibility, exams, process, specialisations)",
+        "url": "https://admission.iiebm.com/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Marketing",
+        "Human Resource Management",
+        "Finance",
+        "Supply Chain Management",
+        "Business Analytics"
+      ],
+      "facts": [
+        {
+          "label": "Applications open",
+          "value": "14 Sep 2026",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "IIEBM Admission Calendar",
+            "url": "https://iiebm.com/admission-calendar/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "Application deadline",
+          "value": "30 Jan 2027",
+          "note": "Site-wide banner: 'APPLICATIONS ARE OPEN FOR THE ACADEMIC YEAR 2027-29 | Application Deadline is 30th January 2027'. The admission calendar on the same page lists 'Application Forms Close: NA'. Programme commencement June 2027.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "IIEBM Admission Calendar",
+            "url": "https://iiebm.com/admission-calendar/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Entrance test score and application",
+          "weightage": "35%",
+          "detail": "Any one of CAT / XAT / MAT / CMAT / MH-CET / GMAT (or another AICTE-approved test; the FAQ also lists ATMA). Bachelor's degree in any discipline with minimum 60% marks. Online application at admission.iiebm.com (application fee Rs 1,800)."
+        },
+        {
+          "stage": 2,
+          "name": "Online aptitude test, written analysis, GD and PI",
+          "weightage": "50%",
+          "detail": "Admission portal: '10th/12th/Graduation + Online Aptitude + WA + GD + PI.' Mandatory Disclosure describes an institute aptitude test and GD-PI (AI-based PI and one-on-one faculty/industry expert PI)."
+        },
+        {
+          "stage": 3,
+          "name": "Merit on overall score",
+          "weightage": null,
+          "detail": "Academic performance carries 15%. The institute states admission is 'not given simply on Cut Off percentile but on overall score and performance of the student.'"
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "IIEBM Mandatory Disclosure (uploaded March 2026)",
+        "url": "https://iiebm.com/wp-content/uploads/2026/03/IIEBM-Mandatory-Disclosure.pdf",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": {
+        "applicationOpens": "2026-09-14",
+        "applicationDeadline": "2027-01-30",
+        "examDate": null,
+        "notes": "Site-wide banner: 'APPLICATIONS ARE OPEN FOR THE ACADEMIC YEAR 2027-29 | Application Deadline is 30th January 2027'. The admission calendar on the same page lists 'Application Forms Close: NA'. Programme commencement June 2027.",
+        "tentative": false,
+        "source": {
+          "kind": "official",
+          "title": "IIEBM Admission Calendar",
+          "url": "https://iiebm.com/admission-calendar/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      }
+    },
+    {
       "slug": "iiest-shibpur-soms",
       "name": "School of Management Sciences, Indian Institute of Engineering Science and Technology, Shibpur",
       "shortName": "IIEST Shibpur SOMS",
@@ -9273,6 +10550,336 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "retrievedAt": "2026-11-11"
         }
       }
+    },
+    {
+      "slug": "iimhrd-pune",
+      "name": "International Institute of Management & Human Resource Development (IIMHRD) for Women, Pune",
+      "shortName": "IIMHRD Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://iimhrd.edu.in/",
+      "programs": [
+        {
+          "code": "P1",
+          "name": "Master of Business Administration (MBA), Savitribai Phule Pune University - women only",
+          "durationYears": 2,
+          "feeTotal": 216000,
+          "intake": 120,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2026-28 batch. Maharashtra Fees Regulation Authority (FRA) minutes of 28 April 2026 (copy published on the institute's site): MBA fee approved for AY 2026-27 of Rs 1,08,000 per student per year (code MB6366). FRA note 4 says the fee approved for students admitted in 2026-27 applies throughout the course duration, so the 2-year total for the 2026-28 batch is 2 x Rs 1,08,000. FRA note 1: the approved fee includes tuition, development and all other fees. For comparison, the FRA-approved fee for AY 2025-26 was Rs 98,000 (tuition Rs 87,501 + development Rs 10,499). Hostel and mess charges not stated on the pages used. Fee for the 2027-29 batch not yet published by FRA.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Maharashtra Fees Regulation Authority - minutes of meeting 28 April 2026 (fees approved for AY 2026-27), copy on IIMHRD site",
+            "url": "https://iimhrd.edu.in/wp-content/uploads/2026/06/IIMHRD-FRA-MB6366.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "PG Program page: 'MBA Intake 120'. DTE code 6366, CAP choice code 63660150. The same page lists five major specialisations as per the SPPU syllabus: Marketing Management, Financial Management, Human Resource Management, Business Analytics, Operations & Supply Chain Management.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "IIMHRD PG Program (MBA) page",
+            "url": "https://iimhrd.edu.in/academics/full-time-mba/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "The PG Program page states 'Highest Package (Domestic) ₹14.5 LPA' and 'Average Package ₹6.5 LPA' and, citing the Placement Director, a 100% placement record for the past three years; no batch or year is given and no median is published. The placement-records page lists named placements by batch (2020-22 to 2025-27) without package statistics. No audited placement report found.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Maharashtra Fees Regulation Authority - minutes of meeting 28 April 2026 (fees approved for AY 2026-27), copy on IIMHRD site",
+          "url": "https://iimhrd.edu.in/wp-content/uploads/2026/06/IIMHRD-FRA-MB6366.pdf",
+          "year": 2026,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IIMHRD PG Program (MBA) page",
+          "url": "https://iimhrd.edu.in/academics/full-time-mba/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IIMHRD How to apply (MBA)",
+          "url": "https://iimhrd.edu.in/admissions/how-to-apply/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "mah-mba-cet",
+        "cat",
+        "mat",
+        "cmat",
+        "xat"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "IIMHRD How to apply (MBA)",
+        "url": "https://iimhrd.edu.in/admissions/how-to-apply/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [],
+      "facts": [],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Maharashtra CAP (DTE / State CET Cell list)",
+          "weightage": null,
+          "detail": "Eligibility: graduation with minimum 50% aggregate (45% for reserved-category candidates from Maharashtra). The institute states admissions are primarily based on the list provided by DTE, with reservation as per university rules."
+        },
+        {
+          "stage": 2,
+          "name": "Remaining seats: entrance score plus GD/PI",
+          "weightage": null,
+          "detail": "Remaining seats are filled from candidates who qualified in CET or attempted CAT, MAT, XAT etc. and qualified a GD/PI. Weightages not published."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "IIMHRD How to apply (MBA)",
+        "url": "https://iimhrd.edu.in/admissions/how-to-apply/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
+    },
+    {
+      "slug": "iims-pune",
+      "name": "International Institute of Management Studies (IIMS), Pune",
+      "shortName": "IIMS Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://iimspune.edu.in/",
+      "programs": [
+        {
+          "code": "PGDM",
+          "name": "Post Graduate Diploma in Management (PGDM)",
+          "durationYears": 2,
+          "feeTotal": 972000,
+          "intake": 180,
+          "medianSalary": 650000,
+          "medianSalaryYear": 2025,
+          "feeNote": "Fee for the 2026-28 batch. Fees Structure: Batch 2026-28, PGDM (Equivalent to MBA) total 2 years fees Rs. 9,72,000 in five instalments (Rs. 99,000 at admission; Rs. 4,00,500 on 1 Jul 2026; Rs. 1,80,000 on 1 Feb 2027; Rs. 1,80,000 on 1 Jul 2027; Rs. 1,12,500 on 1 Jan 2028). Year-1 hostel Rs. 72,000 + mess Rs. 54,000 = Rs. 1,26,000, charged separately; the institute states first-year hostel stay is mandatory. 2027-29 fee not yet published (2025-27 batch: Rs. 9,63,000).",
+          "feeSource": {
+            "kind": "official",
+            "title": "IIMS Pune - Fee Structure (Batch 2026-28 and earlier batches)",
+            "url": "https://iimspune.edu.in/fee-structure/",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2026-27: PGDM intake 180 (same as 2025-26). The How To Apply page also lists PGDM (NBA-AIU) 180.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - International Institute of Management Studies (PDF on iimspune.edu.in)",
+            "url": "https://iimspune.edu.in/wp-content/uploads/2026/05/IIMS-AICTE-EOA-Letter-26-27.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "2023-25 batch (graduating year 2024-25). Median from the institute's NIRF 2026 data submission (PG 2-year programmes combined, not PGDM alone): 2024-25 graduating year, 238 graduated in minimum time, 233 placed, median salary Rs. 6,50,000 (2023-24: Rs. 5,25,000). Separately, the institute's PGDM Placements 2024-26 page states highest package Rs. 26.10 LPA and average package Rs. 7.50 LPA for the 2024-26 cycle, with '300+ campus placements' (averageSalary left null because it is a different batch from the median; no audit stated).",
+          "salarySource": {
+            "kind": "official",
+            "title": "IIMS Pune - NIRF 2026 submitted institute data (Management) (PDF)",
+            "url": "https://iimspune.edu.in/wp-content/uploads/2026/04/NIRF-Data-Year-2026.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "code": "PGDM-RETAIL",
+          "name": "PGDM (Retail & E-Commerce)",
+          "durationYears": 2,
+          "feeTotal": 909000,
+          "intake": 60,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2026-28 batch. Fees Structure: Batch 2026-28, PGDM (Retail & Ecommerce) Rs. 9,09,000 total for 2 years. Hostel and mess extra (Year 1 Rs. 1,26,000). The AICTE approval letter lists this course as 'PGDM (Retail Management)'. The prospectus describes a super specialisation in Retail & E-Commerce with majors in Marketing, Finance, HR, Supply Chain Management, Business Analytics.",
+          "feeSource": {
+            "kind": "official",
+            "title": "IIMS Pune - Fee Structure (Batch 2026-28 and earlier batches)",
+            "url": "https://iimspune.edu.in/fee-structure/",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2026-27: PGDM (Retail Management) intake 60.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - International Institute of Management Studies (PDF on iimspune.edu.in)",
+            "url": "https://iimspune.edu.in/wp-content/uploads/2026/05/IIMS-AICTE-EOA-Letter-26-27.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGDM-BFSI",
+          "name": "PGDM (Banking, Financial Services and Insurance)",
+          "durationYears": 2,
+          "feeTotal": 909000,
+          "intake": 60,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2026-28 batch. Fees Structure: Batch 2026-28, PGDM (BFSI) Rs. 9,09,000 total for 2 years. Hostel and mess extra (Year 1 Rs. 1,26,000). The AICTE approval letter lists this course as 'PGDM (Banking and Financial Services)'.",
+          "feeSource": {
+            "kind": "official",
+            "title": "IIMS Pune - Fee Structure (Batch 2026-28 and earlier batches)",
+            "url": "https://iimspune.edu.in/fee-structure/",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2026-27: PGDM (Banking and Financial Services) intake 60.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - International Institute of Management Studies (PDF on iimspune.edu.in)",
+            "url": "https://iimspune.edu.in/wp-content/uploads/2026/05/IIMS-AICTE-EOA-Letter-26-27.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGDM-ABM",
+          "name": "PGDM (Agri Business Management)",
+          "durationYears": 2,
+          "feeTotal": 909000,
+          "intake": 60,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2026-28 batch. Fees Structure: Batch 2026-28, PGDM (ABM) Rs. 9,09,000 total for 2 years. Hostel and mess extra (Year 1 Rs. 1,26,000). The AICTE approval letter lists this course as 'PGDM (Agricultural Export and Business Management)'.",
+          "feeSource": {
+            "kind": "official",
+            "title": "IIMS Pune - Fee Structure (Batch 2026-28 and earlier batches)",
+            "url": "https://iimspune.edu.in/fee-structure/",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2026-27: PGDM (Agricultural Export and Business Management) intake 60.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - International Institute of Management Studies (PDF on iimspune.edu.in)",
+            "url": "https://iimspune.edu.in/wp-content/uploads/2026/05/IIMS-AICTE-EOA-Letter-26-27.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "IIMS Pune - Fee Structure (Batch 2026-28 and earlier batches)",
+          "url": "https://iimspune.edu.in/fee-structure/",
+          "year": 2026,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "AICTE Extension of Approval 2026-27 - International Institute of Management Studies (PDF on iimspune.edu.in)",
+          "url": "https://iimspune.edu.in/wp-content/uploads/2026/05/IIMS-AICTE-EOA-Letter-26-27.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IIMS Pune - NIRF 2026 submitted institute data (Management) (PDF)",
+          "url": "https://iimspune.edu.in/wp-content/uploads/2026/04/NIRF-Data-Year-2026.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "IIMS Pune - How To Apply (intake, eligibility, weightage, admission steps)",
+          "url": "https://iimspune.edu.in/how-to-apply/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "xat",
+        "cmat",
+        "mat",
+        "gmat",
+        "mah-mba-cet"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "IIMS Pune - How To Apply (intake, eligibility, weightage, admission steps)",
+        "url": "https://iimspune.edu.in/how-to-apply/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Marketing",
+        "Finance",
+        "Human Resource",
+        "Supply Chain Management",
+        "Business Analytics",
+        "HR",
+        "Banking, Financial Services and Insurance",
+        "Agri Business Management"
+      ],
+      "facts": [],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Online application and document verification",
+          "weightage": null,
+          "detail": "Bachelor's degree with at least 60% marks (or equivalent CGPA) in any discipline; must have appeared in XAT / CAT / CMAT / MAT / MHCET. Final-year students may apply."
+        },
+        {
+          "stage": 2,
+          "name": "Group Discussion / Personal Interview",
+          "weightage": "35%",
+          "detail": "Eligible applicants receive an e-mail for PI; two rounds of interviews with admission panel members. GD-PI held online and at listed city centres."
+        },
+        {
+          "stage": 3,
+          "name": "Composite merit and selection letter",
+          "weightage": null,
+          "detail": "Entrance test score 40%, GD/PI 35%, past academic record (10th, 12th, graduation) 15%, sports/cultural/NCC/NSS merit 10%. Selected candidates receive a selection letter and pay the admission confirmation amount."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "IIMS Pune - How To Apply (intake, eligibility, weightage, admission steps)",
+        "url": "https://iimspune.edu.in/how-to-apply/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
     },
     {
       "slug": "iips-davv-indore",
@@ -10345,6 +11952,211 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       "keyDates": null
     },
     {
+      "slug": "indira-school-of-business-pune",
+      "name": "School of Business, Indira University, Pune",
+      "shortName": "Indira University School of Business",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://indirauniversity.edu.in/school/schoollisting/school-of-business",
+      "programs": [
+        {
+          "code": "MBA",
+          "name": "Master of Business Administration (MBA)",
+          "durationYears": 2,
+          "feeTotal": 1100000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Total programme fee of INR 11,00,000 (2 years) for each of the five core specialisations, from the table headed 'MBA Fee Structure at Indira University, Pune (2026)' on the MBA page that advertises MBA Admissions 2027. The page does not state which batch the table applies to. Hostel and other charges are not listed on that page.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+            "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "No MBA seat count found on an official Indira University page.",
+          "intakeSource": null,
+          "salaryNote": "The MBA page lists '650+ Recruiters Visited 2025 Campus Drive' and a highest placement package of 27 LPA (batch not stated). No median or average salary is published on the official site; the university placements page gives no figures.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-GF",
+          "name": "MBA – Global Finance (Global Immersion Program)",
+          "durationYears": 2,
+          "feeTotal": 1200000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Total programme fee INR 12,00,000 (2 years), same 'MBA Fee Structure ... (2026)' table; batch not stated.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+            "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Not published on an official page.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-DMAI",
+          "name": "MBA – Digital Marketing & AI",
+          "durationYears": 2,
+          "feeTotal": 1150000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Total programme fee INR 11,50,000 (2 years), same 'MBA Fee Structure ... (2026)' table; batch not stated.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+            "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Not published on an official page.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-PHM",
+          "name": "MBA – Pharmaceuticals & Healthcare Management",
+          "durationYears": 2,
+          "feeTotal": 1000000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Total programme fee shown as INR 10,00,000* (2 years) in the same table; the asterisk is not explained on the page, and the batch is not stated. The university's UGC 2(f) proforma lists 'MBA Pharmaceutical and Healthcare Management' under the School of Pharmacy.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+            "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Not published on an official page.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+          "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private university",
+      "acceptedExams": [
+        "cat",
+        "mat",
+        "xat",
+        "cmat",
+        "mah-mba-cet"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+        "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Marketing Management",
+        "Financial Management",
+        "Human Resource Management",
+        "Operations & Supply Chain Management",
+        "IT & Analytics"
+      ],
+      "facts": [
+        {
+          "label": "Applications open",
+          "value": "15 Jan 2027",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+            "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "Application deadline",
+          "value": "30 Apr 2027",
+          "note": "MBA page (MBA Admissions 2027): applications open 15 Jan 2027, last date to apply 30 Apr 2027, merit list published 20 May 2027.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+            "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Eligibility and application",
+          "weightage": null,
+          "detail": "Full-time bachelor's degree (3 or 4 years) with at least 50% aggregate from a UGC-approved university (45% for reserved-category candidates from Maharashtra), plus a valid non-zero score in Indira CET (PG), CAT, MAT, XAT, CMAT, ATMA, MAH MBA CET, CUET PG or any state-level CET. Fill the application form and pay the application fee."
+        },
+        {
+          "stage": 2,
+          "name": "Group Discussion and Personal Interview (GD/PI)",
+          "weightage": null,
+          "detail": "Weightages are not published."
+        },
+        {
+          "stage": 3,
+          "name": "Merit list, offer letter and confirmation",
+          "weightage": null,
+          "detail": "Merit list, admission offer letter, then acceptance and confirmation of admission. The 2027 merit list is scheduled for 20 May 2027."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+        "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": {
+        "applicationOpens": "2027-01-15",
+        "applicationDeadline": "2027-04-30",
+        "examDate": null,
+        "notes": "MBA page (MBA Admissions 2027): applications open 15 Jan 2027, last date to apply 30 Apr 2027, merit list published 20 May 2027.",
+        "tentative": false,
+        "source": {
+          "kind": "official",
+          "title": "Indira University - Master of Business Administration (MBA) page (fees, eligibility, admission process, MBA Admissions 2027 dates)",
+          "url": "https://indirauniversity.edu.in/course/mba-college-in-pune",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      }
+    },
+    {
       "slug": "ipe-hyderabad",
       "name": "Institute of Public Enterprise, Hyderabad",
       "shortName": "IPE Hyderabad",
@@ -11083,6 +12895,140 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       "keyDates": null
     },
     {
+      "slug": "lexicon-mile-pune",
+      "name": "Lexicon Management Institute of Leadership and Excellence (Lexicon MILE), Pune",
+      "shortName": "Lexicon MILE",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://www.lexiconmile.com/",
+      "programs": [
+        {
+          "code": "PGDM",
+          "name": "Post Graduate Diploma in Management (PGDM)",
+          "durationYears": 2,
+          "feeTotal": 695000,
+          "intake": 420,
+          "medianSalary": 700000,
+          "medianSalaryYear": 2026,
+          "feeNote": "Fee for the 2027-29 batch. PGDM fee page, batch 2027-29: Part A registration Rs 50,000 + first-year tuition Rs 2,00,000 + second-year tuition Rs 2,00,000; Part B development fees Rs 2,45,000; total Rs 6,95,000 + taxes as applicable. Excludes hostel and mess. The page does not say whether the fee differs between the three PGDM tracks.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Lexicon MILE - PGDM fee structure, batch 2027-29",
+            "url": "https://www.lexiconmile.com/fee/pgdm/",
+            "year": 2027,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Sum of the three AICTE-approved PGDM courses for AY 2026-27 in the AICTE Extension of Approval: PGDM (Business Management) 180 + PGDM (Marketing and Finance) 180 + PGDM (Research and Business Analytics) 60. The same letter also approves a new BBA (SPPU) with 60 seats.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - Lexicon Management Institute of Leadership and Excellence (on institute site)",
+            "url": "https://www.lexiconmile.com/assets/EOA-Report-2026-2027.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "2026 (year as labelled on the placement page; batch not stated). Placement page 'Packages, year by year' table, row 2026: highest 18 LPA, average 8.25 LPA, median 7 LPA (2025: highest 16, average 7.8, median 7 LPA). The page also states a 100% placement rate 'for five consecutive years', 200+ recruiting companies, a highest international package of Rs 49 LPA (Apple, batch 2023-25) and a highest domestic package of Rs 18 LPA. The table does not name the batch or programme, and no audited report is cited.",
+          "salarySource": {
+            "kind": "official",
+            "title": "Lexicon MILE - Placements page",
+            "url": "https://www.lexiconmile.com/placement/",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Lexicon MILE - PGDM fee structure, batch 2027-29",
+          "url": "https://www.lexiconmile.com/fee/pgdm/",
+          "year": 2027,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "AICTE Extension of Approval 2026-27 - Lexicon Management Institute of Leadership and Excellence (on institute site)",
+          "url": "https://www.lexiconmile.com/assets/EOA-Report-2026-2027.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Lexicon MILE - Placements page",
+          "url": "https://www.lexiconmile.com/placement/",
+          "year": 2026,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Lexicon MILE - Admissions (batch 2027-29)",
+          "url": "https://www.lexiconmile.com/admission/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "xat",
+        "cmat",
+        "mat",
+        "gmat",
+        "mah-mba-cet"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "Lexicon MILE - Admissions (batch 2027-29)",
+        "url": "https://www.lexiconmile.com/admission/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Business Management",
+        "Marketing & Finance",
+        "Research and Business Analytics"
+      ],
+      "facts": [],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Online application (3 phases)",
+          "weightage": null,
+          "detail": "Common online application for PGDM and MBA Global: register, pay the non-refundable Rs 1,000 admission-process fee, then submit academic details and an entrance scorecard (CAT, XAT, CMAT, MAT, GMAT, MH-CET or ATMA). Eligibility: bachelor's degree from a UGC/AIU-recognised university with minimum 50% aggregate; final-year students graduating by June 2027 may apply provisionally."
+        },
+        {
+          "stage": 2,
+          "name": "Personal Interview and Case Study",
+          "weightage": "30%",
+          "detail": "Interview details are sent by email after the application is complete."
+        },
+        {
+          "stage": 3,
+          "name": "Final evaluation",
+          "weightage": null,
+          "detail": "National entrance score 35%, personal interview and case study 30%, past academic consistency 20%, work experience and leadership 15%."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "Lexicon MILE - Admissions (batch 2027-29)",
+        "url": "https://www.lexiconmile.com/admission/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
+    },
+    {
       "slug": "manage-hyderabad",
       "name": "National Institute of Agricultural Extension Management (MANAGE), Hyderabad",
       "shortName": "MANAGE Hyderabad",
@@ -11195,6 +13141,311 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "retrievedAt": "2026-11-12"
         }
       }
+    },
+    {
+      "slug": "masters-union-gurugram",
+      "name": "Masters' Union, Gurugram",
+      "shortName": "Masters' Union",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "website": "https://mastersunion.org/",
+      "programs": [
+        {
+          "code": "PGD-HROS",
+          "name": "PG Diploma - HR and Organisation Strategy (16 months)",
+          "durationYears": 1.33,
+          "feeTotal": 3365384,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the Commencement June 2027 batch. Credential: PG Diploma ('A 16-month full-time PGD'). Full time, on campus (opt-in residential); commencement June 2027. Fees & financial support section: admission fee INR 90,000 + tuition INR 32,75,384 = total programme fee INR 33,65,384 (before scholarship; GST not charged, NSDC-registered). Early-bird benefit of 10% on post-scholarship tuition (deadline 18 November 2026). Hostel is optional and not included: single occupancy INR 5,25,000 and twin/double INR 3,35,000 per 12 months + INR 50,000 refundable deposit (food not included). Note: the page's round-wise fee table carries column headings ('All 4 Years in India', '3 years in India + 1 year in US') that do not match a 16-month programme; the amounts match the summary above.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Masters' Union – PGD HR and Organisation Strategy: Admission & Fees",
+            "url": "https://mastersunion.org/pgd-human-resources-organisation-strategy-admission-and-fees",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Cohort size not published. Eligibility: undergraduate degree (any); fresh graduates (0-11 months) and early professionals (1-5 years).",
+          "intakeSource": null,
+          "salaryNote": "The placement figures shown on this page are for the PGP TBM programme (Placement Report '25), not this diploma; no HR-programme placement data published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGD-SMG",
+          "name": "PG Diploma - Sports Management and Gaming (16 months)",
+          "durationYears": 1.33,
+          "feeTotal": null,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Credential: PG Diploma ('A 16-month full-time PGD that blends business strategy and growth with sports & gaming'); full time, on campus (opt-in residential); commencement June 2027. Fee not recorded because the official admissions & fees page shows two different totals: a round-wise fee table (admission INR 50,000 + tuition INR 18,50,000 = INR 19,00,000, also shown on the apply page) and a 'Fees and Financial Support' summary (admission ₹50,000 + tuition ₹25,00,000 = total programme fee ₹25,50,000). Confirm the current fee with Masters' Union. Hostel optional and extra (single ₹5,25,000 / double ₹3,35,000 per 12 months + ₹50,000 refundable deposit).",
+          "feeSource": null,
+          "intakeNote": "Cohort size not published. Eligibility: undergraduate degree (any); freshers & early-career professionals (0-5 years), athletes, sports-tech and e-sports entrepreneurs. The page shows 'Application Closed' / 'Join Waitlist' with a Round 2 deadline of 13th Dec '26.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGD-RGM",
+          "name": "PG Diploma - Rise General Management",
+          "durationYears": 1,
+          "feeTotal": 2800000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Credential: PG Diploma (the page calls it 'PGD Rise: General Management'); described as a 'Career Reset Programme for Mid-Career Professionals', blended (online/in-person weekend classes), 12 months incl. 2 immersions, eligibility 'Working Professionals'. Fee structure on the admissions & fees page: non-refundable admission fee INR 75,000 + tuition INR 27,25,000 = total fee payable INR 28,00,000 (stated as GST-exempt). Cohort/batch year is not stated (commencement 'To Be Announced (Tentative)'); the fee table sits beside application rounds with deadlines 31 Aug '26, 15 Oct '26 and 20 Nov '26. Application fee INR 500. The page states: 'This is a non-placement programme'.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Masters' Union – PGD Rise General Management: Admissions & Fees",
+            "url": "https://mastersunion.org/pgd-rise-general-management-admissions-and-fees",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Cohort size not published.",
+          "intakeSource": null,
+          "salaryNote": "Official page: 'This is a non-placement programme designed to equip you with the skills and capabilities to thrive over the next five years of your career'.",
+          "salarySource": null
+        },
+        {
+          "code": "PGD-SBM",
+          "name": "PG Diploma - Strategic Business Management (MasterCamp)",
+          "durationYears": 1,
+          "feeTotal": 2100000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Offered under the MasterCamp brand (mastercamp.org); tracks listed: Core, Sales & Marketing, Finance, Human Resource & Organization Strategy, Agentic AI, Product & Digital Innovation, Operations & Supply Chain Management. Credential: 'Post Graduate Diploma' (page footer: 'Diploma awarded by Masters' Union University'). 12 months, blended (online/in-person weekend classes) with 4 on-campus immersions. Admission & fees page: Total Programme Fee (Non-Refundable) INR 21,00,000 = admission fee INR 50,000 + tuition fee INR 20,50,000 (GST-exempt 'as we are an NSDC-approved training partner'); up to 15% merit scholarship on tuition. Batch year not stated; current application rounds run Aug-Dec 2026 (Round 4 deadline 20 December 2026). Application fee INR 500.",
+          "feeSource": {
+            "kind": "official",
+            "title": "MasterCamp – Strategic Business Management: Admission & Fees",
+            "url": "https://mastercamp.org/strategic-business-management-admission",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Cohort size not published. Who should apply (official): working professionals with 0-5 years of work experience; fresh graduates & final-year graduation students.",
+          "intakeSource": null,
+          "salaryNote": "The page makes marketing claims ('roles averaging a package of ₹12 LPA', '800+ Placements') with no batch, audit or report; not recorded as salary data.",
+          "salarySource": null
+        },
+        {
+          "code": "PGD-CMT",
+          "name": "PG Diploma - Capital Markets & Trading",
+          "durationYears": 1,
+          "feeTotal": 2100000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the Cohort 4 (commencing 4 Dec 2026) batch. Credential: PG Diploma. Blended (online/in-person weekend classes), 12 months; designed for investors, traders, brokers, analysts & asset managers. Admissions & fees page (application timeline labelled 'Cohort 4'; commencement date 4th Dec 2026): non-refundable admission fee INR 50,000 + tuition INR 20,50,000 = total fee payable INR 21,00,000 (GST-exempt). Application fee INR 500. The page's description '12-month hybrid programme (MBA Equivalent)' is Masters' Union's own wording; it is a diploma, not an MBA degree.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Masters' Union – PGD in Capital Markets & Trading: Admissions & Fees",
+            "url": "https://mastersunion.org/pgd-in-capital-markets-and-trading-admissions-and-fees",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Cohort size not published.",
+          "intakeSource": null,
+          "salaryNote": "No programme placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGC-EBAP",
+          "name": "PG Programme (PGC) - Entrepreneurship & Business Acceleration (6 months)",
+          "durationYears": 0.5,
+          "feeTotal": 1800000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Named 'PG Programme - Entrepreneurship & Business Acceleration' (EBAP) on the programme page and 'PGC in Entrepreneurship & Business Acceleration' on the apply page; the page cites 'Industry recognition through Masters' Union University certificate' (a certificate, not a degree or diploma). For SMEs, MSMEs, entrepreneurs and family business owners; blended, 6 months of classes + optional global immersion; next cohort Feb '27 (tentative). Program fee INR 18,00,000 (GST-exempt); batch year not stated. Application fee INR 500; Round 1 deadline 30 Nov '26.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Masters' Union – PG Programme Entrepreneurship & Business Acceleration: Admissions & Fees",
+            "url": "https://mastersunion.org/pgc-in-entrepreneurship-business-acceleration-admissions-and-fees",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "The page states a 'Small batch size of <60'; no exact intake published.",
+          "intakeSource": null,
+          "salaryNote": "Business-owner programme; no placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGD-OPM",
+          "name": "PG Diploma - Owners & Promoters Management",
+          "durationYears": 1,
+          "feeTotal": null,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Programme fee not published on the official admissions & fees page (only the application fee, 'Fee 5000/-', and 'GST does not apply to this programme'). Credential: PG Diploma per the page heading; the same page also calls it 'PGP Rise: Owners and Promoters Management'. Exclusive programme for family business owners & successors; blended, 12 months incl. 2 global & 10 domestic residencies; commencement Mar '27 (tentative).",
+          "feeSource": null,
+          "intakeNote": "Cohort size not published.",
+          "intakeSource": null,
+          "salaryNote": "Family-business programme; no placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGC-BHARAT",
+          "name": "PG Certificate Bharat (28 weeks)",
+          "durationYears": 0.54,
+          "feeTotal": 2100000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the Cohort 3 (begins Oct 2026) batch. Credential: PG Certificate. Travel-based programme across 20+ Indian cities: 28 weeks (weekend classes 20 weeks + travel 8 weeks). Fee structure: non-refundable admission fee INR 50,000 + tuition, travel and immersions INR 20,50,000 = total INR 21,00,000 (GST-exempt); international applicants USD 29,999. The page states the fee covers immersion travel, accommodation, company immersions, learning resources and most meals; personal expenses are separate. The page shows both a 'Cohort 3 (Begins Oct '26)' timeline (deadline 22 October '26) and a Round 1 'TBD' waitlist for the next cohort; the fee table does not state which cohort it applies to.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Masters' Union – PG Certificate Bharat: Admissions & Fees",
+            "url": "https://mastersunion.org/pgc-bharat-immersion-driven-programme-admissions-and-fees",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Cohort size not published.",
+          "intakeSource": null,
+          "salaryNote": "No placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGD-4N",
+          "name": "PG Diploma - Four Nations (12 months)",
+          "durationYears": 1,
+          "feeTotal": 6499999,
+          "intake": 65,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Marketed at fournationsmba.mastersunion.org, but the official programme name is 'PG Diploma - Four Nations'; its FAQ states it 'is not a traditional Executive MBA'. 12 months across India, London, Hong Kong (optional Dubai finale at extra cost); the page lists 'Certificates from Masters' Union, Imperial College London & CUHK' (the Masters' Union certificate is 'Issued by Masters' Union for the PG Diploma - Four Nations'). Fees (India, INR): admission fee ₹100,000 + tuition fee ₹6,399,999 = ₹6,499,999 recorded here; the page's 'Total Programme Fee' of ₹6,504,999 also includes the ₹5,000 application fee. International: total $71,050. Flights, accommodation, visas and local logistics are not included. Batch year not stated; Round 3 deadline 5th December, 2026. The FAQ calls it a full-time programme, while a term description reads 'December – March · India · Hybrid · Weekends Only · 4 Months'.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Masters' Union – PG Diploma Four Nations (fournationsmba.mastersunion.org)",
+            "url": "https://fournationsmba.mastersunion.org/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "FAQ: 'The program is limited to 65 participants only'. Designed for professionals with 3-8 years of work experience.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "Masters' Union – PG Diploma Four Nations (fournationsmba.mastersunion.org)",
+            "url": "https://fournationsmba.mastersunion.org/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "No placement figures published.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Masters' Union – PGD HR and Organisation Strategy: Admission & Fees",
+          "url": "https://mastersunion.org/pgd-human-resources-organisation-strategy-admission-and-fees",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Masters' Union – PGD Rise General Management: Admissions & Fees",
+          "url": "https://mastersunion.org/pgd-rise-general-management-admissions-and-fees",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "MasterCamp – Strategic Business Management: Admission & Fees",
+          "url": "https://mastercamp.org/strategic-business-management-admission",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Masters' Union – PGD in Capital Markets & Trading: Admissions & Fees",
+          "url": "https://mastersunion.org/pgd-in-capital-markets-and-trading-admissions-and-fees",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Masters' Union – PG Programme Entrepreneurship & Business Acceleration: Admissions & Fees",
+          "url": "https://mastersunion.org/pgc-in-entrepreneurship-business-acceleration-admissions-and-fees",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Masters' Union – PG Certificate Bharat: Admissions & Fees",
+          "url": "https://mastersunion.org/pgc-bharat-immersion-driven-programme-admissions-and-fees",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Masters' Union – PG Diploma Four Nations (fournationsmba.mastersunion.org)",
+          "url": "https://fournationsmba.mastersunion.org/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "gmat"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "Masters' Union – PGD HR and Organisation Strategy: Admission & Fees",
+        "url": "https://mastersunion.org/pgd-human-resources-organisation-strategy-admission-and-fees",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Human Resources & Organisation Strategy"
+      ],
+      "facts": [],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Online application",
+          "weightage": null,
+          "detail": "Personal and professional details, resume, and (for some programmes) an essay/video essay or optional SOP. Application fee INR 500 for most programmes (per each programme page); INR 5,000 for PG Diploma - Owners & Promoters Management and PG Diploma - Four Nations."
+        },
+        {
+          "stage": 2,
+          "name": "Test score or MU-BAAT (PG Diploma - HR and Organisation Strategy; PG Diploma - Sports Management and Gaming only)",
+          "weightage": null,
+          "detail": "A CAT (2023/2024/2025) or GMAT/GMAT Focus (2024/2025/2026) score waives the MU-BAAT; GRE, XAT, NMAT, CMAT or SNAP scores are reviewed by the Admissions Committee, which confirms within 48 hours whether MU-BAAT is still required. Others take MU-BAAT (Masters' Union University Business Aptitude & Admissions Test): online, video-based, 45-60 minutes, 9 questions in 5 sections, no extra fee. The executive programmes and Four Nations do not require entrance test scores."
+        },
+        {
+          "stage": 3,
+          "name": "Online / virtual interview",
+          "weightage": null,
+          "detail": "Shortlisted applicants are interviewed online by a panel of faculty, industry 'Masters' and core-team members."
+        },
+        {
+          "stage": 4,
+          "name": "Admissions Committee decision",
+          "weightage": null,
+          "detail": "Applicants are informed by email (offer, waitlist or rejection; a rejected applicant cannot reapply in the same academic year). For the executive programmes, their pages state the process takes up to 4 weeks from the application deadline. Stage weightages are not published."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "Masters' Union – PGD HR and Organisation Strategy: Admission & Fees",
+        "url": "https://mastersunion.org/pgd-human-resources-organisation-strategy-admission-and-fees",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
     },
     {
       "slug": "mdi-gurgaon",
@@ -11723,6 +13974,202 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       }
     },
     {
+      "slug": "pibm-pune",
+      "name": "Pune Institute of Business Management (PIBM), Pune",
+      "shortName": "PIBM Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://www.pibm.in/",
+      "programs": [
+        {
+          "code": "PGDM",
+          "name": "Post Graduate Diploma in Management (PGDM)",
+          "durationYears": 2,
+          "feeTotal": 990000,
+          "intake": null,
+          "medianSalary": 800000,
+          "medianSalaryYear": 2025,
+          "feeNote": "Fee structure for the AICTE-approved management programme (Indian students): registration fee Rs. 50,000 + tuition Rs. 4,70,000 (1st year) + Rs. 4,70,000 (2nd year) = total Rs. 9,90,000. Hostel Rs. 2,25,000 per year and security deposit Rs. 10,000 extra. International students: US$ 12,750 total. The page does not state the batch; retrieved 2 Dec 2026 while the site announces admissions open for Batch 2027-29.",
+          "feeSource": {
+            "kind": "official",
+            "title": "PIBM - PGDM programme page (specialisations, eligibility, selection, fee structure)",
+            "url": "https://www.pibm.in/best-pgdm-course-pune.html",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "No 2026-27 AICTE intake found on the official site. The institute's NIRF 2026 submission for 'Pune Institute of Business Management for PGDM (PIBM PGDM)' gives a sanctioned PG intake of 720 for 2024-25 (may cover more than one PGDM programme).",
+          "intakeSource": null,
+          "salaryNote": "2023-25 batch (graduating year 2024-25). From the NIRF 2026 data submitted for PIBM PGDM [IR-M-S-241] (PG 2-year programmes): 2024-25 graduating year - 412 graduated in minimum time, 411 placed, median salary Rs. 8,00,000 (2023-24: Rs. 7,90,000; 2022-23: Rs. 6,53,000). The year-wise placement pages list students and employers but give no average or median.",
+          "salarySource": {
+            "kind": "official",
+            "title": "PIBM PGDM - NIRF 2026 submitted institute data (Management) (PDF)",
+            "url": "https://www.pibm.in/images/pdf-doc/Pune%20Institute%20of%20Business%20Management%20for%20PGDM%20(PIBM%20PGDM)Mgt%20Disc%20Sub_20260309-.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "code": "MBA",
+          "name": "Master of Business Administration (MBA), affiliated to Savitribai Phule Pune University",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": null,
+          "medianSalary": 800000,
+          "medianSalaryYear": 2025,
+          "feeNote": "Fee for the 2025-26 batch. PIBM's 'Fee structure for MBA Program 2025-2026' page lists Tuition Fees 136522, Development Fees 20478, Management Seat Fees 450000, caution money (refundable, one time) 10,000; NRI seat fees NA. The page does not state whether these are per-year amounts, and no 2-year total is given, so feeTotal is left null. No 2026-27 or 2027-28 MBA fee page found.",
+          "feeSource": null,
+          "intakeNote": "No current intake found on the official site. The institute's NIRF 2026 submission for 'Pune Institute of Business Management' [IR-M-C-41604] gives a sanctioned PG intake of 360 for 2024-25.",
+          "intakeSource": null,
+          "salaryNote": "2023-25 batch (graduating year 2024-25). From the NIRF 2026 data submitted for Pune Institute of Business Management [IR-M-C-41604] (PG 2-year programmes, i.e. the SPPU MBA): 2024-25 graduating year - 346 graduated in minimum time, 345 placed, median salary Rs. 8,00,000 (2023-24: Rs. 8,00,000; 2022-23: Rs. 7,35,000).",
+          "salarySource": {
+            "kind": "official",
+            "title": "PIBM (MBA) - NIRF 2026 submitted institute data (Management) (PDF)",
+            "url": "https://www.pibm.in/images/pdf-doc/Pune%20Institute%20of%20Business%20Management%20MBA%20MGT%20Dis%20_20260307-.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "code": "MBA-FINTECH",
+          "name": "MBA in FinTech, affiliated to Savitribai Phule Pune University",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "No separate fee published.",
+          "feeSource": null,
+          "intakeNote": "Not published on an official page.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-PM",
+          "name": "MBA in Project Management, affiliated to Savitribai Phule Pune University",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "No separate fee published.",
+          "feeSource": null,
+          "intakeNote": "Not published on an official page.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        },
+        {
+          "code": "PGDM-PRIME",
+          "name": "PGDM PRIME Programme",
+          "durationYears": 2,
+          "feeTotal": null,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "No separate fee published. Eligibility on the programme page: minimum 75 percentile in CAT 2024 or XAT 2025 and minimum 60% in 10th, 12th and graduation (the homepage states PGDM Prime admissions 2026 are closed).",
+          "feeSource": null,
+          "intakeNote": "Not published on an official page.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "PIBM - PGDM programme page (specialisations, eligibility, selection, fee structure)",
+          "url": "https://www.pibm.in/best-pgdm-course-pune.html",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "PIBM PGDM - NIRF 2026 submitted institute data (Management) (PDF)",
+          "url": "https://www.pibm.in/images/pdf-doc/Pune%20Institute%20of%20Business%20Management%20for%20PGDM%20(PIBM%20PGDM)Mgt%20Disc%20Sub_20260309-.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "PIBM (MBA) - NIRF 2026 submitted institute data (Management) (PDF)",
+          "url": "https://www.pibm.in/images/pdf-doc/Pune%20Institute%20of%20Business%20Management%20MBA%20MGT%20Dis%20_20260307-.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "PIBM - MBA and PGDM admissions (eligibility and selection)",
+          "url": "https://www.pibm.in/mba-and-pgdm-admissions.html",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "xat",
+        "mat",
+        "cmat"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "PIBM - MBA and PGDM admissions (eligibility and selection)",
+        "url": "https://www.pibm.in/mba-and-pgdm-admissions.html",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Marketing",
+        "Finance",
+        "Human Resource",
+        "Applied Business Analytics",
+        "Operations (Minor)",
+        "Analytics (Minor)",
+        "Agribusiness (Minor)"
+      ],
+      "facts": [],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Eligibility and application",
+          "weightage": null,
+          "detail": "Indian 10+2+3 or 10+2+4 education with at least 50% aggregate in 10th, 12th and graduation. Apply online at pibm.net (application/prospectus fee Rs. 1,000)."
+        },
+        {
+          "stage": 2,
+          "name": "Aptitude test score",
+          "weightage": null,
+          "detail": "CAT / XAT / MAT / CMAT / ATMA / PMAT (PIBM's own aptitude test)."
+        },
+        {
+          "stage": 3,
+          "name": "Group Discussion, Personal Interview and Written Test",
+          "weightage": null,
+          "detail": "Additional weightage for applicants with work experience. Exact weightages are not published."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "PIBM - MBA and PGDM admissions (eligibility and selection)",
+        "url": "https://www.pibm.in/mba-and-pgdm-admissions.html",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
+    },
+    {
       "slug": "pimr-indore",
       "name": "Prestige Institute of Management and Research, Indore (Deemed to be University)",
       "shortName": "PIMR Indore",
@@ -11987,6 +14434,344 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "url": "https://praxis.ac.in/eligibility-selection-process/",
         "year": null,
         "retrievedAt": "2026-11-12"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
+    },
+    {
+      "slug": "riim-pune",
+      "name": "Ramachandran International Institute of Management (RIIM), Pune",
+      "shortName": "RIIM Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://riimpune.edu.in/",
+      "programs": [
+        {
+          "code": "PGDM",
+          "name": "Post Graduate Diploma in Management (PGDM)",
+          "durationYears": 2,
+          "feeTotal": 860000,
+          "intake": 360,
+          "medianSalary": 750000,
+          "medianSalaryYear": 2025,
+          "feeNote": "Fee for the 2026-28 batch. RIIM 'Fee Structure 2026-28' (admission page, fee tab): Year I tuition Rs 3,65,000 + development fee Rs 3,15,000 = Rs 6,80,000; Year II tuition Rs 1,80,000; total Rs 8,60,000. Payment: registration Rs 50,000 on offer letter, first instalment Rs 1,50,000 within 30 days, first-year balance Rs 4,80,000 at reporting, second-year Rs 1,80,000 before semester 3. Hostel fees are listed separately. The 2025-26 Mandatory Disclosure also gives 'Fee : 8,60,000 for 2 years'. Application fee Rs 1,000. A 2027-29 fee table was not found.",
+          "feeSource": {
+            "kind": "official",
+            "title": "RIIM - PGDM Admission page, 'Fee Structure 2026-28' tab",
+            "url": "https://riimpune.edu.in/admission?tab=fee",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "AICTE EoA 2026-27: PGDM 360 (360 in 2025-26). Sanctioned intake history (Mandatory Disclosure): 120 (2021-22), 180 (2022-23), 240 (2023-24), 360 (2024-25), 360 (2025-26); actual admissions 84, 179, 240, 311, 360.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "AICTE Extension of Approval 2026-27 - Ramachandran International Institute of Management (F.No. Western/1-46209467294/2026/EOA)",
+            "url": "https://adm.riimpune.edu.in/uploads/EOA_2026_27_294821280b.PDF",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "2023-25 batch. Mandatory Disclosure 2025-26 (section 18.16): PGDM batch 2023-25 (240 students) highest Rs 18,00,000, median Rs 7,50,000; 2022-24 (179) highest Rs 12,00,000, median Rs 5,40,000; 2021-23 (84) highest Rs 11,74,577, median Rs 4,50,000. Number placed and average not stated; no audit stated. The site also posts student-wise placement lists by batch (placement-report page).",
+          "salarySource": {
+            "kind": "official",
+            "title": "RIIM Mandatory Disclosure 2025-26 (dated 05-06-2026, revised)",
+            "url": "https://adm.riimpune.edu.in/uploads/Mandatory_Disclosure_RIIM_2025_26_Final_Dtd_05_06_2026_Revised_1_839ae2bd2a.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "hasCutoffs": true,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [
+          "2025-27"
+        ],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [
+        {
+          "policyBatch": "2025-27",
+          "stage": "shortlisting",
+          "programCode": "PGDM",
+          "category": "General",
+          "pwd": false,
+          "gender": null,
+          "overall": 0.55,
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "notes": "Cut-off level (percentile) for General/EWS printed under 'Mention the cut-off Levels of percentage and percentile score of the candidates in the admission test for the current year 2025' in the 2025-26 Mandatory Disclosure.",
+          "source": {
+            "kind": "official",
+            "title": "RIIM Mandatory Disclosure 2025-26 (dated 05-06-2026, revised)",
+            "url": "https://adm.riimpune.edu.in/uploads/Mandatory_Disclosure_RIIM_2025_26_Final_Dtd_05_06_2026_Revised_1_839ae2bd2a.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "policyBatch": "2025-27",
+          "stage": "shortlisting",
+          "programCode": "PGDM",
+          "category": "EWS",
+          "pwd": false,
+          "gender": null,
+          "overall": 0.55,
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "notes": "Cut-off level (percentile) for General/EWS printed under 'Mention the cut-off Levels of percentage and percentile score of the candidates in the admission test for the current year 2025' in the 2025-26 Mandatory Disclosure.",
+          "source": {
+            "kind": "official",
+            "title": "RIIM Mandatory Disclosure 2025-26 (dated 05-06-2026, revised)",
+            "url": "https://adm.riimpune.edu.in/uploads/Mandatory_Disclosure_RIIM_2025_26_Final_Dtd_05_06_2026_Revised_1_839ae2bd2a.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "RIIM - PGDM Admission page, 'Fee Structure 2026-28' tab",
+          "url": "https://riimpune.edu.in/admission?tab=fee",
+          "year": 2026,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "AICTE Extension of Approval 2026-27 - Ramachandran International Institute of Management (F.No. Western/1-46209467294/2026/EOA)",
+          "url": "https://adm.riimpune.edu.in/uploads/EOA_2026_27_294821280b.PDF",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "RIIM Mandatory Disclosure 2025-26 (dated 05-06-2026, revised)",
+          "url": "https://adm.riimpune.edu.in/uploads/Mandatory_Disclosure_RIIM_2025_26_Final_Dtd_05_06_2026_Revised_1_839ae2bd2a.pdf",
+          "year": 2025,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "RIIM - PGDM Admission page, 'Programs Offered' tab",
+          "url": "https://riimpune.edu.in/admission?tab=programs",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "xat",
+        "cmat",
+        "mat",
+        "gmat",
+        "mah-mba-cet"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "RIIM - PGDM Admission page, 'Programs Offered' tab",
+        "url": "https://riimpune.edu.in/admission?tab=programs",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Human Resource Management",
+        "Marketing Management",
+        "Financial Management",
+        "Business Analytics",
+        "Agri Business Management",
+        "Pharmaceutical Management"
+      ],
+      "facts": [
+        {
+          "label": "Closing MAT figure, General / EWS (2025-27)",
+          "value": "1.71",
+          "note": "MAT basis; not a CAT percentile. AIMA MAT cut-off level for General/EWS, admission year 2025, as printed in the 2025-26 Mandatory Disclosure.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "RIIM Mandatory Disclosure 2025-26 (dated 05-06-2026, revised)",
+            "url": "https://adm.riimpune.edu.in/uploads/Mandatory_Disclosure_RIIM_2025_26_Final_Dtd_05_06_2026_Revised_1_839ae2bd2a.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "Closing CMAT figure, General / EWS (2025-27)",
+          "value": "0.1116748",
+          "note": "CMAT basis; not a CAT percentile. CMAT cut-off level for General/EWS, admission year 2025, as printed in the 2025-26 Mandatory Disclosure.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "RIIM Mandatory Disclosure 2025-26 (dated 05-06-2026, revised)",
+            "url": "https://adm.riimpune.edu.in/uploads/Mandatory_Disclosure_RIIM_2025_26_Final_Dtd_05_06_2026_Revised_1_839ae2bd2a.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA-CET 2025 figure, General / EWS (2025-27)",
+          "value": "1.71",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. MAH-MBA-CET 2025 cut-off level for General/EWS as printed in RIIM's 2025-26 Mandatory Disclosure (institute-level PGDM admission, not a State CAP allotment).",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "RIIM Mandatory Disclosure 2025-26 (dated 05-06-2026, revised)",
+            "url": "https://adm.riimpune.edu.in/uploads/Mandatory_Disclosure_RIIM_2025_26_Final_Dtd_05_06_2026_Revised_1_839ae2bd2a.pdf",
+            "year": 2025,
+            "retrievedAt": "2026-12-02"
+          }
+        }
+      ],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Online application with entrance score",
+          "weightage": "50% (CAT / CMAT performance)",
+          "detail": "Minimum 50% in a bachelor's degree in any discipline; score in CAT/XAT/MAT/CMAT/ATMA/GMAT or another AICTE-approved test (Mandatory Disclosure also lists MH-CET). Application fee Rs 1,000."
+        },
+        {
+          "stage": 2,
+          "name": "Written analysis, group discussion and personal interview",
+          "weightage": "35% (GD/PI)",
+          "detail": "'Coordinated Student Assessments: WA, GD & PI by the Admission Department'."
+        },
+        {
+          "stage": 3,
+          "name": "Selection letter, registration and fee payment",
+          "weightage": null,
+          "detail": "Admission Committee reviews assessments; selected candidates pay registration fee Rs 50,000 and then tuition per schedule. Past academic record carries 10% and work experience 5% in the final selection."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "RIIM Mandatory Disclosure 2025-26 (dated 05-06-2026, revised)",
+        "url": "https://adm.riimpune.edu.in/uploads/Mandatory_Disclosure_RIIM_2025_26_Final_Dtd_05_06_2026_Revised_1_839ae2bd2a.pdf",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
+    },
+    {
+      "slug": "sbiims-pune",
+      "name": "SaiBalaji International Institute of Management Sciences (SBIIMS), Pune",
+      "shortName": "SBIIMS Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "website": "https://sbiims.edu.in/",
+      "programs": [
+        {
+          "code": "P1",
+          "name": "Master of Business Administration (MBA), Savitribai Phule Pune University",
+          "durationYears": 2,
+          "feeTotal": 260000,
+          "intake": 180,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fee for the 2026-28 batch. Maharashtra Fees Regulation Authority (FRA) minutes of 3-5 June 2026 (copy published on the institute's site): MBA fee approved for AY 2026-27 of Rs 1,30,000 per student per year (code MB6783). FRA note 4 says the fee approved for students admitted in 2026-27 applies throughout the course duration, so the 2-year total for the 2026-28 batch is 2 x Rs 1,30,000. FRA note 1: the approved fee includes tuition, development and all other fees. Hostel is extra: prospectus 2026 lists hostel charges Rs 72,000, hostel security deposit Rs 5,000 and mess Rs 54,000 (mess not compulsory). Fee for the 2027-29 batch not yet published by FRA.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Maharashtra Fees Regulation Authority - minutes of meeting 3, 4 & 5 June 2026 (fees approved for AY 2026-27), copy on SBIIMS site",
+            "url": "https://sbiims.edu.in/wp-content/uploads/2026/08/SBIIMS-FRA-MB-6783.pdf",
+            "year": 2026,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Prospectus 2026: 'Intake: MBA - 180 Seats'. Seats are filled through the Maharashtra DTE/State CET Cell process, with Institute Level seats selected by the institute; DTE code 6783.",
+          "intakeSource": {
+            "kind": "official",
+            "title": "SBIIMS Prospectus 2026 (MBA)",
+            "url": "https://sbiims.edu.in/wp-content/uploads/2026/08/SBIIMS-MBA-Prospectus-1_compressed.pdf",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "salaryNote": "The institute's home page states '95% Placement Rate', '30+ Companies', '₹26 LPA Highest Placement' and '11 LPA Average Package' without naming a batch or year; median not published. The Placement Zone page lists named placements by batch (2020-22 to 2025-27) but no package statistics. No audited placement report found.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Maharashtra Fees Regulation Authority - minutes of meeting 3, 4 & 5 June 2026 (fees approved for AY 2026-27), copy on SBIIMS site",
+          "url": "https://sbiims.edu.in/wp-content/uploads/2026/08/SBIIMS-FRA-MB-6783.pdf",
+          "year": 2026,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "SBIIMS Prospectus 2026 (MBA)",
+          "url": "https://sbiims.edu.in/wp-content/uploads/2026/08/SBIIMS-MBA-Prospectus-1_compressed.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "SBIIMS Admissions page",
+          "url": "https://sbiims.edu.in/admissions/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private",
+      "acceptedExams": [
+        "cat",
+        "mat",
+        "cmat",
+        "xat",
+        "mah-mba-cet"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "SBIIMS Prospectus 2026 (MBA)",
+        "url": "https://sbiims.edu.in/wp-content/uploads/2026/08/SBIIMS-MBA-Prospectus-1_compressed.pdf",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Marketing Management",
+        "Financial Management",
+        "Human Resources Management",
+        "Operations & Supply Chain Management",
+        "Business Analytics",
+        "Agri-Business Management",
+        "Pharma & Healthcare Management"
+      ],
+      "facts": [],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Maharashtra CAP seats (DTE / State CET Cell)",
+          "weightage": null,
+          "detail": "General seats are allotted as per directives of the Directorate of Technical Education, Maharashtra State; reservation as per the DTE information brochure. Vacant-seat counselling rounds are published per the DTE schedule."
+        },
+        {
+          "stage": 2,
+          "name": "Institute Level seats: application, Group Discussion and Personal Interview",
+          "weightage": null,
+          "detail": "Eligibility: graduate from a statutory university with 50% marks; final-year students may apply; must appear in CAT / MAT / CMAT / ATMA / MHCET. Offline application fee Rs 1,400 (DD). Selection by Group Discussion followed by Personal Interview. Institute Level seat holders pay the Open Category fee. The admissions page's weightage table also lists GMAT among entrance tests."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "SBIIMS Admissions page",
+        "url": "https://sbiims.edu.in/admissions/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
       "keyDates": null
@@ -13455,6 +16240,168 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "url": "https://tiss.ac.in/uploads/files/CAT_PG_Admission_Brochure_2026-2027-Ver3.pdf",
         "year": null,
         "retrievedAt": "2026-11-11"
+      },
+      "nirfInstituteId": null,
+      "keyDates": null
+    },
+    {
+      "slug": "universal-ai-university",
+      "name": "Universal AI University, Karjat (Raigad), Maharashtra",
+      "shortName": "Universal AI University",
+      "city": "Karjat",
+      "state": "Maharashtra",
+      "website": "https://www.universalai.in/",
+      "programs": [
+        {
+          "code": "MBA-SINGLE",
+          "name": "MBA Single Specialisation (Marketing / Finance / HR)",
+          "durationYears": 2,
+          "feeTotal": 1098000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fees & Scholarship page, 'Postgraduate Programs: Total Tuition Fees': MBA Single Specialisation, 24 months, INR 10,98,000 (total tuition). The page does not state the batch; the site banner reads 'Applications Open for academic session 2027-28 for all programs'. Excludes the INR 1,500 application fee, hostel and other charges. Hostel/boarding (per year, not included): AC dual sharing INR 2,20,000; AC triple sharing INR 1,95,000; boys' dorm (non-AC) INR 1,50,000; off-campus meals + bus + infra INR 1,05,000. 'Other Charges (All Students)': the fees page lists a refundable security deposit of INR 20,000 and non-refundable project/visit/cultural/alumni charges of INR 60,000, while the MBA programme page lists the same items as INR 60,000 in total (INR 20,000 deposit + INR 40,000) — confirm with the university. MBA scholarships are capped at INR 50,000 per the MBA page.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Universal AI University – Fees & Scholarships",
+            "url": "https://www.universalai.in/fees-scholarship/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Seat count not published on the official MBA pages.",
+          "intakeSource": null,
+          "salaryNote": "The official placements page publishes two inconsistent sets of MBA figures (a statistics panel labelled 'Batch 2024-26' and a text section labelled 'MBA Batch 2025-26' with different average and median salaries), so no salary figure is recorded here; confirm with the university.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-DUAL-AI",
+          "name": "MBA Dual Specialisation with AI (Major + Minor)",
+          "durationYears": 2,
+          "feeTotal": 1298000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Fees & Scholarship page: MBA Dual Specialisation with Ai (Major + Minor), 24 months, INR 12,98,000 (total tuition); batch not stated (site banner: applications open for academic session 2027-28). Majors: Business Analytics & AI / Marketing / Finance; Minors: Marketing / Finance / Operations & Supply Chain / Business Analytics & AI. Excludes application fee, hostel (see MBA Single Specialisation note) and other charges.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Universal AI University – Fees & Scholarships",
+            "url": "https://www.universalai.in/fees-scholarship/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Seat count not published.",
+          "intakeSource": null,
+          "salaryNote": "See MBA Single Specialisation note: official placement figures are internally inconsistent and are not recorded.",
+          "salarySource": null
+        },
+        {
+          "code": "MBA-GMP",
+          "name": "MBA (International Management) + Global Management Programme (GMP) – University of Economics, Bulgaria option",
+          "durationYears": 2,
+          "feeTotal": 1348000,
+          "intake": null,
+          "medianSalary": null,
+          "medianSalaryYear": null,
+          "feeNote": "Listed under 'MBA Global with International Immersion'. Total shown is the University of Economics, Bulgaria option (3 months in Europe), 24 months, INR 13,48,000 tuition. Other options (part-paid in foreign currency, so no INR total recorded): Northeastern Illinois University, USA (1 year in Chicago) INR 10,48,000 + USD 13,221; INSEEC Business School, France (1 year in Paris) INR 10,48,000 + EUR 11,500; ESCE International Business School, France (1 year in Paris) INR 9,98,000 + EUR 9,000. The university states Global MBA fees are estimates, the final fee is updated on the partner university website, and travel, visa and living costs abroad are paid by the student. The GMP page states a separate non-refundable 'GMP Confirmation Fee of INR 50,000'. Credential: the GMP page says eligible students 'will earn an internationally accredited GMP Certification'; the same page also refers to a 'Globally Recognised Degree' from partner universities — what the partner awards is not specified; confirm with the university.",
+          "feeSource": {
+            "kind": "official",
+            "title": "Universal AI University – Fees & Scholarships",
+            "url": "https://www.universalai.in/fees-scholarship/",
+            "year": null,
+            "retrievedAt": "2026-12-02"
+          },
+          "intakeNote": "Seat count not published. Additional requirements: Statement of Purpose and two Letters of Recommendation.",
+          "intakeSource": null,
+          "salaryNote": "No programme-specific placement figures published.",
+          "salarySource": null
+        }
+      ],
+      "hasCutoffs": false,
+      "dataFreshness": {
+        "retrievedAt": "2026-12-02",
+        "cutoffPolicyBatches": [],
+        "note": "Official data retrieved on the date shown. Thresholds are minimum shortlisting criteria from each IIM's admission policy for the batch shown."
+      },
+      "cutoffs": [],
+      "cutoffNotes": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Universal AI University – Fees & Scholarships",
+          "url": "https://www.universalai.in/fees-scholarship/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        },
+        {
+          "kind": "official",
+          "title": "Universal AI University – MBA Single Specialisation / MBA with AI page",
+          "url": "https://www.universalai.in/mba-single-eu-cert/",
+          "year": null,
+          "retrievedAt": "2026-12-02"
+        }
+      ],
+      "group": "Other",
+      "ownership": "private university",
+      "acceptedExams": [
+        "cat",
+        "gmat",
+        "cmat"
+      ],
+      "acceptedExamsSource": {
+        "kind": "official",
+        "title": "Universal AI University – MBA Single Specialisation / MBA with AI page",
+        "url": "https://www.universalai.in/mba-single-eu-cert/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
+      },
+      "specialisations": [
+        "Marketing",
+        "Finance",
+        "Human Resources",
+        "Business Analytics & AI",
+        "Operations & Supply Chain",
+        "International Business"
+      ],
+      "facts": [],
+      "establishedYear": null,
+      "selectionProcess": [
+        {
+          "stage": 1,
+          "name": "Online application",
+          "weightage": null,
+          "detail": "Online application form; application fee INR 1,500 / USD 21 / GBP 15 / EUR 18. Attach 10th, 12th and graduation mark sheets and a CAT/GMAT/CMAT/CET scorecard (documents not available at application can be emailed later)."
+        },
+        {
+          "stage": 2,
+          "name": "UAiT – Universal Ai Aptitude Test (90 minutes)",
+          "weightage": null,
+          "detail": "Online test: Quant 25 min, Verbal 20 min, Logical Reasoning 20 min, General Awareness 15 min, Universal Ai section 10 min."
+        },
+        {
+          "stage": 3,
+          "name": "Board Room Interview (BRI)",
+          "weightage": null,
+          "detail": "Candidate speaks on a given topic for a few minutes in a boardroom-style setup with 10-30 candidates."
+        },
+        {
+          "stage": 4,
+          "name": "Personal Interview (online via Zoom)",
+          "weightage": null,
+          "detail": "Assesses attitude, motivation, communication and academic curiosity; past academic, co-curricular and extra-curricular record is the main basis."
+        },
+        {
+          "stage": 5,
+          "name": "Provisional offer and confirmation",
+          "weightage": null,
+          "detail": "Selected candidates receive a provisional offer letter (unconditional or conditional) and confirm admission if conditions are met. Final evaluation weightage: academics 20%, entrance exam 20%, extra-curricular 15%, communication skills & general knowledge 30%, work experience/leadership 15%."
+        }
+      ],
+      "selectionSource": {
+        "kind": "official",
+        "title": "Universal AI University – MBA Single Specialisation / MBA with AI page",
+        "url": "https://www.universalai.in/mba-single-eu-cert/",
+        "year": null,
+        "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
       "keyDates": null

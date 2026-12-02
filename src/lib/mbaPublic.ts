@@ -73,6 +73,14 @@ export const LAST_VERIFIED = formatDay(MBA_SNAPSHOT.retrievedAt);
 export const LAST_VERIFIED_ISO = MBA_SNAPSHOT.retrievedAt ?? undefined;
 
 /** ₹27,50,000 — Indian digit grouping, no decimals. */
+/** "2 years", "1 year", "16 months" (programmes shorter or not a whole number of years). */
+export function formatDuration(years: number | null | undefined): string | null {
+  if (years === null || years === undefined || !(years > 0)) return null;
+  if (Number.isInteger(years)) return `${years} ${years === 1 ? "year" : "years"}`;
+  const months = Math.round(years * 12);
+  return `${months} ${months === 1 ? "month" : "months"}`;
+}
+
 export function formatInr(value: number | null | undefined): string {
   if (value === null || value === undefined) return "Not published";
   return `₹${Math.round(value).toLocaleString("en-IN")}`;
