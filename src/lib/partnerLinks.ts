@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { API_CONFIG } from "@/api/config";
-import { partnerFor, type PartnerApplyLink, type PartnerCollege } from "@/data/partnerColleges";
+import { partnerFor, type PartnerApplyLink, type PartnerCollege, type PartnerPhoto } from "@/data/partnerColleges";
 
 /**
  * Partner (tie-up) colleges as the team manages them in the admin panel
@@ -17,6 +17,9 @@ export const PARTNER_LINKS_QUERY_KEY = ["partner-colleges"] as const;
 export interface LivePartner {
   slug: string;
   applyLinks: PartnerApplyLink[];
+  coverUrl: string | null;
+  logoUrl: string | null;
+  gallery: PartnerPhoto[];
 }
 
 function isHttps(url: unknown): url is string {
@@ -34,12 +37,28 @@ export function parseLivePartners(body: unknown): LivePartner[] {
   const out: LivePartner[] = [];
   for (const row of body) {
     if (!row || typeof row !== "object") continue;
-    const { slug, applyLinks } = row as { slug?: unknown; applyLinks?: unknown };
+    const { slug, applyLinks, coverUrl, logoUrl, gallery } = row as {
+      slug?: unknown;
+      applyLinks?: unknown;
+      coverUrl?: unknown;
+      logoUrl?: unknown;
+      gallery?: unknown;
+    };
     if (typeof slug !== "string" || !slug) continue;
     const links = (Array.isArray(applyLinks) ? applyLinks : [])
       .filter((l): l is { label: string; url: string } => !!l && typeof l.label === "string" && l.label.trim() !== "" && isHttps(l.url))
       .map((l) => ({ label: l.label.trim(), url: l.url.trim() }));
-    out.push({ slug, applyLinks: links });
+    const photos = (Array.isArray(gallery) ? gallery : [])
+      .filter((g): g is { url: string; caption?: unknown } => !!g && isHttps(g.url))
+      .slice(0, 8)
+      .map((g) => ({ url: g.url, caption: typeof g.caption === "string" && g.caption.trim() ? g.caption.trim() : null }));
+    out.push({
+      slug,
+      applyLinks: links,
+      coverUrl: isHttps(coverUrl) ? coverUrl : null,
+      logoUrl: isHttps(logoUrl) ? logoUrl : null,
+      gallery: photos,
+    });
   }
   return out;
 }
@@ -56,7 +75,7 @@ export async function fetchLivePartners(signal?: AbortSignal): Promise<LivePartn
 export function resolvePartner(slug: string, live: LivePartner[] | undefined): PartnerCollege | null {
   if (live) {
     const hit = live.find((p) => p.slug === slug);
-    return hit ? { applyLinks: hit.applyLinks } : null;
+    return hit ? { applyLinks: hit.applyLinks, coverUrl: hit.coverUrl, logoUrl: hit.logoUrl, gallery: hit.gallery } : null;
   }
   return partnerFor(slug);
 }

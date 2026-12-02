@@ -21,8 +21,18 @@ export interface PartnerApplyLink {
   url: string;
 }
 
+export interface PartnerPhoto {
+  url: string;
+  /** Shown under the photo and used as its alt text. */
+  caption: string | null;
+}
+
 export interface PartnerCollege {
   applyLinks: PartnerApplyLink[];
+  /** Official photos the institute gave ProCounsel (uploaded in the admin panel). */
+  coverUrl?: string | null;
+  logoUrl?: string | null;
+  gallery?: PartnerPhoto[];
 }
 
 export const PARTNER_COLLEGES: Record<string, PartnerCollege> = {

@@ -1,8 +1,18 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink, Handshake } from "lucide-react";
-import type { PartnerApplyLink } from "@/data/partnerColleges";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { usePartner } from "@/lib/partnerLinks";
-import { trackEvent } from "@/lib/analytics";
+import {
+  ApprovalCards,
+  KeyStats,
+  PartnerApplyButton,
+  PartnerHero,
+  PhotoGallery,
+  ProgrammeCards,
+  SelectionTimeline,
+  StickyApplyBar,
+  type KeyStat,
+  type ProgrammeCardData,
+} from "@/components/mba-public/PartnerCollegeUi";
 import PageSEO from "@/components/SEO/PageSEO";
 import {
   Cite,
@@ -20,7 +30,7 @@ import {
   Th,
   ThresholdCell,
 } from "@/components/mba-public/MbaPublicUi";
-import { MBA_CATEGORIES, type ProgramDetail } from "@/api/mba";
+import { MBA_CATEGORIES, type OfficialSource, type ProgramDetail } from "@/api/mba";
 import type { MbaCollege } from "@/data/mbaSnapshotTypes";
 import { MBA_SNAPSHOT } from "@/data/mbaSnapshot";
 import { DEFAULT_COMPARE, comparePath } from "@/lib/mbaCompare";
@@ -290,37 +300,56 @@ function buildFaqs(inst: MbaCollege, isPartner = false): Faq[] {
   return faqs;
 }
 
-/**
- * A partner institute's own application link. rel="sponsored": it is a
- * commercial relationship (Google's guidance for paid/affiliate links).
- */
-function PartnerApplyButton({
-  college,
-  link,
-  label,
-  primary = false,
-}: {
-  college: string;
-  link: PartnerApplyLink;
-  label: string;
-  primary?: boolean;
-}) {
-  return (
-    <a
-      href={link.url}
-      target="_blank"
-      rel="sponsored noopener noreferrer"
-      onClick={() => trackEvent("partner_apply_click", { college, programme: link.label })}
-      className={
-        primary
-          ? "inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
-          : "inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#2F43F2] px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[#2335d0]"
-      }
-    >
-      {label}
-      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-    </a>
-  );
+/** The partner page's key numbers: only figures the page already shows, each from its official source. */
+function keyStats(inst: MbaCollege, main: ProgramDetail | undefined): KeyStat[] {
+  const stats: KeyStat[] = [];
+  if (main?.feeTotal) {
+    stats.push({ icon: "fee", label: "Total fee", value: formatLakh(main.feeTotal), hint: inst.programs.length > 1 ? main.name : "Whole programme" });
+  }
+  const seated = inst.programs.filter((p) => p.intake !== null && p.intakeSource);
+  if (seated.length) {
+    const total = seated.reduce((sum, p) => sum + (p.intake ?? 0), 0);
+    stats.push({ icon: "seats", label: "Seats", value: String(total), hint: seated.length > 1 ? `Across ${seated.length} programmes` : seated[0].name });
+  }
+  if (main?.medianSalary) {
+    stats.push({
+      icon: "salary",
+      label: "Median salary",
+      value: `${formatLakh(main.medianSalary)} a year`,
+      hint: main.medianSalaryYear ? `${main.medianSalaryYear} graduating class` : null,
+    });
+  }
+  if (inst.acceptedExams.length) {
+    const shown = inst.acceptedExams.slice(0, 3).map(examShort).join(", ");
+    stats.push({
+      icon: "exams",
+      label: "Exams accepted",
+      value: inst.acceptedExams.length > 3 ? `${shown} +${inst.acceptedExams.length - 3}` : shown,
+      hint: null,
+    });
+  }
+  const deadline = inst.keyDates?.applicationDeadline;
+  if (deadline) {
+    stats.push({ icon: "deadline", label: "Apply by", value: dayOrMonth(deadline), hint: inst.keyDates?.tentative ? "Tentative" : "Per the admission page" });
+  }
+  return stats;
+}
+
+function programmeCards(inst: MbaCollege): ProgrammeCardData[] {
+  return inst.programs.map((p) => {
+    const sources = [p.feeSource, p.intakeSource, p.salarySource].filter((x): x is OfficialSource => !!x);
+    return {
+      code: p.code,
+      name: p.name,
+      duration: formatDuration(p.durationYears),
+      fee: p.feeTotal !== null ? formatInr(p.feeTotal) : null,
+      feeNote: p.feeNote,
+      seats: p.intake !== null && p.intakeSource ? p.intake : null,
+      salary: p.medianSalary !== null ? `${formatInr(p.medianSalary)} a year${p.medianSalaryYear ? ` (${p.medianSalaryYear})` : ""}` : null,
+      salaryNote: p.salaryNote,
+      sources: sources.filter((x, i) => sources.findIndex((o) => o.url === x.url && o.title === x.title) === i),
+    };
+  });
 }
 
 function Page({ inst }: { inst: MbaCollege }) {
@@ -381,6 +410,47 @@ function Page({ inst }: { inst: MbaCollege }) {
     .filter((id) => isPublished(examPath(id)))
     .map((id) => ({ to: examPath(id), label: `${examShort(id)} exam guide` }));
 
+  const title = `${inst.shortName}: ${acceptsCat ? "CAT Cut-off" : "Admission"}, Fees and Placements`;
+  const approvals = inst.facts.filter((f) => APPROVAL_LABEL.test(f.label));
+  const gallery = partner?.gallery ?? [];
+  const secondaryActions = (
+    <>
+      {isIim && (
+        <Link
+          to={ELIGIBILITY_TOOL_PATH}
+          className="inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
+        >
+          Check your percentile against {inst.shortName}
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      )}
+      <Link
+        to={MBA_COUNSELLING_PATH}
+        className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
+      >
+        Talk to an MBA counsellor
+      </Link>
+      {isPublished(MBA_PATHS.compare) && (
+        <Link
+          to={comparePath([inst.slug, ...DEFAULT_COMPARE.filter((x) => x !== inst.slug)].slice(0, 3))}
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
+        >
+          Compare {inst.shortName} with other colleges
+        </Link>
+      )}
+      {inst.website && (
+        <a
+          href={inst.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-2 py-3 text-[13.5px] font-medium text-slate-600 hover:text-[#2F43F2]"
+        >
+          Official website <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+        </a>
+      )}
+    </>
+  );
+
   return (
     <>
       <PageSEO
@@ -395,71 +465,35 @@ function Page({ inst }: { inst: MbaCollege }) {
         ]}
       />
       <PageShell>
-        <Hero
-          crumbs={crumbs}
-          eyebrow={[inst.city, inst.state].filter(Boolean).join(", ") || inst.name}
-          title={`${inst.shortName}: ${acceptsCat ? "CAT Cut-off" : "Admission"}, Fees and Placements`}
-          answer={answer}
-        >
-          {partner && (
-            <p className="mt-4 inline-flex max-w-3xl items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[13px] leading-6 text-emerald-900">
-              <Handshake className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              <span>
-                <strong className="font-semibold">ProCounsel partner institute.</strong> We work with {inst.shortName} and can
-                help you apply. The facts on this page still come only from the institute&rsquo;s own documents.
-              </span>
-            </p>
-          )}
-          <div className="mt-6 flex flex-wrap gap-3">
-            {partner && partner.applyLinks.length === 1 && (
-              <PartnerApplyButton college={inst.slug} link={partner.applyLinks[0]} label={`Apply to ${inst.shortName}`} primary />
-            )}
-            {partner && partner.applyLinks.length > 1 && (
-              <a
-                href="#apply"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
-              >
-                Apply to a {inst.shortName} programme
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </a>
-            )}
-            {isIim && (
-              <Link
-                to={ELIGIBILITY_TOOL_PATH}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
-              >
-                Check your percentile against {inst.shortName}
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-            )}
-            <Link
-              to={MBA_COUNSELLING_PATH}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
-            >
-              Talk to an MBA counsellor
-            </Link>
-            {isPublished(MBA_PATHS.compare) && (
-              <Link
-                to={comparePath([inst.slug, ...DEFAULT_COMPARE.filter((x) => x !== inst.slug)].slice(0, 3))}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
-              >
-                Compare {inst.shortName} with other colleges
-              </Link>
-            )}
-            {inst.website && (
-              <a
-                href={inst.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2 py-3 text-[13.5px] font-medium text-slate-600 hover:text-[#2F43F2]"
-              >
-                Official website <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-              </a>
-            )}
-          </div>
-        </Hero>
+        {partner ? (
+          <PartnerHero
+            crumbs={crumbs}
+            slug={inst.slug}
+            shortName={inst.shortName}
+            fullName={inst.name}
+            location={[inst.city, inst.state].filter(Boolean).join(", ")}
+            title={title}
+            answer={answer}
+            updated={LAST_VERIFIED}
+            coverUrl={partner.coverUrl ?? null}
+            logoUrl={partner.logoUrl ?? null}
+            applyLinks={partner.applyLinks}
+            leadFormId={`mba-top-partner-${inst.slug}`}
+            actions={secondaryActions}
+          />
+        ) : (
+          <Hero
+            crumbs={crumbs}
+            eyebrow={[inst.city, inst.state].filter(Boolean).join(", ") || inst.name}
+            title={title}
+            answer={answer}
+          >
+            <div className="mt-6 flex flex-wrap gap-3">{secondaryActions}</div>
+          </Hero>
+        )}
 
-        <Container className="mt-8 space-y-12">
+        <Container className={`mt-8 space-y-12 ${partner ? "pb-24 lg:pb-0" : ""}`}>
+          {partner && <KeyStats stats={keyStats(inst, main)} label={`${inst.shortName} key numbers`} />}
           {partner && partner.applyLinks.length > 1 && (
             <Section
               id="apply"
@@ -479,6 +513,17 @@ function Page({ inst }: { inst: MbaCollege }) {
                   </li>
                 ))}
               </ul>
+            </Section>
+          )}
+          {partner && gallery.length > 0 && (
+            <Section id="photos" title={`What does ${inst.shortName} look like?`}>
+              <PhotoGallery photos={gallery} collegeName={inst.shortName} />
+              <p className="mt-2 text-[12px] text-slate-500">Photos provided by {inst.shortName}.</p>
+            </Section>
+          )}
+          {partner && approvals.length > 0 && (
+            <Section id="approvals" title={`What approvals and accreditation does ${inst.shortName} have?`}>
+              <ApprovalCards items={approvals.map((f) => ({ label: f.label, value: f.value, note: f.note, source: f.source }))} />
             </Section>
           )}
           <Section
@@ -534,18 +579,21 @@ function Page({ inst }: { inst: MbaCollege }) {
                     </Td>
                   </tr>
                 )}
-                {inst.facts.map((f) => (
-                  <tr key={f.label}>
-                    <Td className="font-medium text-slate-600">{f.label}</Td>
-                    <Td>
-                      <span className="font-semibold text-[#0E1629]">{f.value}</span>
-                      {f.note && <span className="mt-1 block text-[12.5px] leading-5 text-slate-500">{f.note}</span>}
-                      <span className="mt-1 block">
-                        <Cite source={f.source} />
-                      </span>
-                    </Td>
-                  </tr>
-                ))}
+                {/* On partner pages approvals have their own cards above. */}
+                {inst.facts
+                  .filter((f) => !partner || !APPROVAL_LABEL.test(f.label))
+                  .map((f) => (
+                    <tr key={f.label}>
+                      <Td className="font-medium text-slate-600">{f.label}</Td>
+                      <Td>
+                        <span className="font-semibold text-[#0E1629]">{f.value}</span>
+                        {f.note && <span className="mt-1 block text-[12.5px] leading-5 text-slate-500">{f.note}</span>}
+                        <span className="mt-1 block">
+                          <Cite source={f.source} />
+                        </span>
+                      </Td>
+                    </tr>
+                  ))}
               </tbody>
             </TableWrap>
           </Section>
@@ -658,17 +706,21 @@ function Page({ inst }: { inst: MbaCollege }) {
 
           {inst.selectionProcess.length > 0 && (
             <Section id="selection" title={`How does ${inst.shortName} select students?`}>
-              <ol className="space-y-3">
-                {inst.selectionProcess.map((st) => (
-                  <li key={st.stage} className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <h3 className="font-[Poppins] text-[15.5px] font-semibold">
-                      Stage {st.stage}: {st.name}
-                    </h3>
-                    {st.weightage && <p className="mt-1 text-[13px] font-medium text-slate-700">Weightage: {st.weightage}</p>}
-                    {st.detail && <p className="mt-1.5 text-[13.5px] leading-6 text-slate-600">{st.detail}</p>}
-                  </li>
-                ))}
-              </ol>
+              {partner ? (
+                <SelectionTimeline stages={inst.selectionProcess} />
+              ) : (
+                <ol className="space-y-3">
+                  {inst.selectionProcess.map((st) => (
+                    <li key={st.stage} className="rounded-2xl border border-slate-200 bg-white p-5">
+                      <h3 className="font-[Poppins] text-[15.5px] font-semibold">
+                        Stage {st.stage}: {st.name}
+                      </h3>
+                      {st.weightage && <p className="mt-1 text-[13px] font-medium text-slate-700">Weightage: {st.weightage}</p>}
+                      {st.detail && <p className="mt-1.5 text-[13.5px] leading-6 text-slate-600">{st.detail}</p>}
+                    </li>
+                  ))}
+                </ol>
+              )}
               <p className="mt-2">
                 <Cite source={inst.selectionSource} />
               </p>
@@ -676,11 +728,15 @@ function Page({ inst }: { inst: MbaCollege }) {
           )}
 
           <Section id="programmes" title={`What does ${inst.shortName} cost, and what do graduates earn?`}>
-            <div className="space-y-6">
-              {inst.programs.map((p) => (
-                <ProgramFacts key={p.code} program={p} />
-              ))}
-            </div>
+            {partner ? (
+              <ProgrammeCards programmes={programmeCards(inst)} />
+            ) : (
+              <div className="space-y-6">
+                {inst.programs.map((p) => (
+                  <ProgramFacts key={p.code} program={p} />
+                ))}
+              </div>
+            )}
             <p className="mt-3 text-[12.5px] text-slate-500">
               Compare fees and salaries across colleges on the{" "}
               {isPublished(MBA_PATHS.fees) ? (
@@ -722,7 +778,16 @@ function Page({ inst }: { inst: MbaCollege }) {
 
           <SourcesList
             sources={[...inst.sources, ...(nirf && NIRF ? [NIRF.source] : [])]}
-            intro={<>Official documents used on this page, all checked on {LAST_VERIFIED}. ProCounsel is not affiliated with {inst.shortName}.</>}
+            intro={
+              partner ? (
+                <>
+                  Official documents used on this page, all checked on {LAST_VERIFIED}. {inst.shortName} is a ProCounsel partner
+                  institute; the facts above still come only from these documents.
+                </>
+              ) : (
+                <>Official documents used on this page, all checked on {LAST_VERIFIED}. ProCounsel is not affiliated with {inst.shortName}.</>
+              )
+            }
           />
 
           {siblings.length > 0 && (
@@ -743,6 +808,7 @@ function Page({ inst }: { inst: MbaCollege }) {
             subheading="A ProCounsel MBA counsellor can review your score, academics and work experience with you and help you build a realistic shortlist. Free call, no login needed. We do not promise admission — the institute decides."
           />
         </Container>
+        {partner && <StickyApplyBar slug={inst.slug} shortName={inst.shortName} applyLinks={partner.applyLinks} />}
       </PageShell>
     </>
   );
