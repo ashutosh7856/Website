@@ -72,6 +72,20 @@ export function formatDay(iso: string | null | undefined): string {
 export const LAST_VERIFIED = formatDay(MBA_SNAPSHOT.retrievedAt);
 export const LAST_VERIFIED_ISO = MBA_SNAPSHOT.retrievedAt ?? undefined;
 
+/** "2 years", "1 year", "16 months" (programmes shorter or not a whole number of years). */
+export function formatDuration(years: number | null | undefined): string | null {
+  if (years === null || years === undefined || !(years > 0)) return null;
+  if (Number.isInteger(years)) return `${years} ${years === 1 ? "year" : "years"}`;
+  const months = Math.round(years * 12);
+  return `${months} ${months === 1 ? "month" : "months"}`;
+}
+
+/** "P2Y", "P16M" — ISO 8601 duration for structured data. */
+export function isoDuration(years: number | null | undefined): string | null {
+  if (years === null || years === undefined || !(years > 0)) return null;
+  return Number.isInteger(years) ? `P${years}Y` : `P${Math.round(years * 12)}M`;
+}
+
 /** ₹27,50,000 — Indian digit grouping, no decimals. */
 export function formatInr(value: number | null | undefined): string {
   if (value === null || value === undefined) return "Not published";
@@ -358,10 +372,39 @@ export function itemListJsonLd(name: string, items: { name: string; path?: strin
  * Describes the institute on its own profile page — the institute, not
  * ProCounsel. `url`/`sameAs` are the institute's official website.
  */
+/**
+ * The @id that ties an institute's programmes to its EducationalOrganization
+ * node: built on the institute's own site (the node describes the institute,
+ * never ProCounsel). Null when we have no official site.
+ */
+export const organizationId = (c: MbaCollege): string | null => (c.website ? `${c.website.replace(/\/+$/, "")}/#organization` : null);
+
+/**
+ * One EducationalOccupationalProgram per programme with at least one sourced
+ * figure; every value is one the page shows (fee, duration, seats).
+ */
+export function programmesJsonLd(c: MbaCollege) {
+  return c.programs
+    .filter((p) => (p.feeTotal !== null && p.feeSource) || (p.intake !== null && p.intakeSource) || isoDuration(p.durationYears))
+    .map((p) => ({
+      "@context": "https://schema.org",
+      "@type": "EducationalOccupationalProgram",
+      name: p.name,
+      provider: { "@type": "EducationalOrganization", name: c.name, ...(organizationId(c) ? { "@id": organizationId(c) } : {}) },
+      url: `${absoluteUrl(institutePath(c.slug))}#programmes`,
+      ...(isoDuration(p.durationYears) ? { timeToComplete: isoDuration(p.durationYears) } : {}),
+      ...(p.intake !== null && p.intakeSource ? { maximumEnrollment: p.intake } : {}),
+      ...(p.feeTotal !== null && p.feeSource
+        ? { offers: { "@type": "Offer", category: "Total programme fee", price: p.feeTotal, priceCurrency: "INR" } }
+        : {}),
+    }));
+}
+
 export function educationalOrganizationJsonLd(c: MbaCollege) {
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
+    ...(organizationId(c) ? { "@id": organizationId(c) } : {}),
     name: c.name,
     alternateName: c.shortName !== c.name ? c.shortName : undefined,
     ...(c.website ? { url: c.website, sameAs: [c.website] } : {}),

@@ -184,7 +184,8 @@ describe("MBA route list", () => {
 describe("gating: no page without data", () => {
   it.each([
     ["/mba-colleges/not-a-college"],
-    ["/mba-colleges/mba-colleges-at-60-percentile"],
+    // A band with too few institutes (60 qualified in Dec 2026 once partner colleges' published figures arrived).
+    ["/mba-colleges/mba-colleges-at-50-percentile"],
     ["/mba-colleges-in/atlantis"],
     ["/mba-entrance-exams/not-an-exam"],
     ["/mba-specialisations/basket-weaving"],

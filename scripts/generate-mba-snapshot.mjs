@@ -446,6 +446,14 @@ export function adaptResearchCollege(data) {
     if (day(kd.applicationOpens)) facts.push({ label: "Applications open", value: day(kd.applicationOpens), source: kdSource });
     if (day(kd.applicationDeadline)) facts.push({ label: "Application deadline", value: day(kd.applicationDeadline), note: strOrNull(kd.notes), source: kdSource });
   }
+  // Approvals and accreditation, each tied to the official document that states it
+  // (`approvals` itself is the research pass's notes and is never published).
+  for (const a of Array.isArray(data.approvalFacts) ? data.approvalFacts : []) {
+    if (!a || !strOrNull(a.label) || !strOrNull(a.value)) continue;
+    const source = src(a.source);
+    if (!source) continue;
+    facts.push({ label: a.label, value: a.value, note: strOrNull(a.note), source });
+  }
 
   const weight = data.selectionWeightage && typeof data.selectionWeightage === "object" ? data.selectionWeightage : null;
   const selectionSource = src(weight?.source ?? admissionUrl);
