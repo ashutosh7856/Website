@@ -478,6 +478,7 @@ function Page({ inst }: { inst: MbaCollege }) {
             coverUrl={partner.coverUrl ?? null}
             logoUrl={partner.logoUrl ?? null}
             applyLinks={partner.applyLinks}
+            website={inst.website}
             leadFormId={`mba-top-partner-${inst.slug}`}
             actions={secondaryActions}
           />
@@ -808,7 +809,7 @@ function Page({ inst }: { inst: MbaCollege }) {
             subheading="A ProCounsel MBA counsellor can review your score, academics and work experience with you and help you build a realistic shortlist. Free call, no login needed. We do not promise admission — the institute decides."
           />
         </Container>
-        {partner && <StickyApplyBar slug={inst.slug} shortName={inst.shortName} applyLinks={partner.applyLinks} />}
+        {partner && <StickyApplyBar slug={inst.slug} shortName={inst.shortName} applyLinks={partner.applyLinks} website={inst.website} />}
       </PageShell>
     </>
   );

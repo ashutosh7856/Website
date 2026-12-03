@@ -80,6 +80,71 @@ export function PartnerApplyButton({
   );
 }
 
+/**
+ * "Apply now" while the team has not added the institute's own application
+ * link yet: opens the official website. Not rel="sponsored" (no commercial
+ * tracking on it); clicks are still counted.
+ */
+function OfficialApplyButton({
+  college,
+  website,
+  variant,
+}: {
+  college: string;
+  website: string;
+  variant: "primary" | "bar";
+}) {
+  const cls =
+    variant === "primary"
+      ? "inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white shadow-sm hover:bg-[#2335d0]"
+      : "inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2F43F2] px-4 py-3 text-[14px] font-semibold text-white";
+  return (
+    <a
+      href={website}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => trackEvent("partner_apply_click", { college, programme: "official website" })}
+      className={cls}
+    >
+      Apply now
+      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+    </a>
+  );
+}
+
+/** The page's main Apply action: the institute's link(s) when added, else its official website. */
+function ApplyNow({
+  slug,
+  applyLinks,
+  website,
+  variant,
+}: {
+  slug: string;
+  applyLinks: PartnerApplyLink[];
+  website: string | null;
+  variant: "primary" | "bar";
+}) {
+  if (applyLinks.length === 1) {
+    return <PartnerApplyButton college={slug} link={applyLinks[0]} label="Apply now" variant={variant} />;
+  }
+  if (applyLinks.length > 1) {
+    return (
+      <a
+        href="#apply"
+        className={
+          variant === "primary"
+            ? "inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white shadow-sm hover:bg-[#2335d0]"
+            : "inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2F43F2] px-4 py-3 text-[14px] font-semibold text-white"
+        }
+      >
+        Apply now
+        <ArrowRight className="h-4 w-4" aria-hidden />
+      </a>
+    );
+  }
+  return website ? <OfficialApplyButton college={slug} website={website} variant={variant} /> : null;
+}
+
 export function PartnerHero({
   crumbs,
   slug,
@@ -92,6 +157,7 @@ export function PartnerHero({
   coverUrl,
   logoUrl,
   applyLinks,
+  website,
   leadFormId,
   actions,
 }: {
@@ -106,6 +172,8 @@ export function PartnerHero({
   coverUrl: string | null;
   logoUrl: string | null;
   applyLinks: PartnerApplyLink[];
+  /** Official website: where "Apply now" goes until an application link is added. */
+  website: string | null;
   leadFormId: string;
   /** Secondary actions (counsellor, compare, official site). */
   actions: ReactNode;
@@ -194,23 +262,7 @@ export function PartnerHero({
               </span>
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              {applyLinks.length === 1 && (
-                <PartnerApplyButton
-                  college={slug}
-                  link={applyLinks[0]}
-                  label={`Apply to ${shortName}`}
-                  variant="primary"
-                />
-              )}
-              {applyLinks.length > 1 && (
-                <a
-                  href="#apply"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white shadow-sm hover:bg-[#2335d0]"
-                >
-                  Apply to a {shortName} programme
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </a>
-              )}
+              <ApplyNow slug={slug} applyLinks={applyLinks} website={website} variant="primary" />
               {actions}
             </div>
           </div>
@@ -506,30 +558,17 @@ export function StickyApplyBar({
   slug,
   shortName,
   applyLinks,
+  website,
 }: {
   slug: string;
   shortName: string;
   applyLinks: PartnerApplyLink[];
+  website: string | null;
 }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden">
       <div className="mx-auto flex max-w-xl gap-2 pr-[76px] sm:pr-[84px]">
-        {applyLinks.length === 1 ? (
-          <PartnerApplyButton
-            college={slug}
-            link={applyLinks[0]}
-            label="Apply"
-            variant="bar"
-          />
-        ) : applyLinks.length > 1 ? (
-          <a
-            href="#apply"
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2F43F2] px-4 py-3 text-[14px] font-semibold text-white"
-          >
-            Apply
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </a>
-        ) : null}
+        <ApplyNow slug={slug} applyLinks={applyLinks} website={website} variant="bar" />
         <a
           href="#partner-help"
           className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-3 text-[14px] font-semibold text-slate-800"

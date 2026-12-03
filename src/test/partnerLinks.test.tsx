@@ -40,8 +40,9 @@ afterEach(() => {
 });
 
 describe("resolvePartner", () => {
-  it("uses the live list when the API answered, even to remove a bundled partner", () => {
-    expect(resolvePartner("iims-pune", [])).toBeNull();
+  it("uses the live list when the admin panel has partners, even to remove a bundled partner", () => {
+    const other = { slug: "riim-pune", applyLinks: [], coverUrl: null, logoUrl: null, gallery: [] };
+    expect(resolvePartner("iims-pune", [other])).toBeNull();
     const live = { slug: "iims-pune", applyLinks: [{ label: "PGDM", url: "https://a.test/x" }], coverUrl: null, logoUrl: null, gallery: [] };
     expect(resolvePartner("iims-pune", [live])).toEqual({
       applyLinks: [{ label: "PGDM", url: "https://a.test/x" }],
@@ -51,8 +52,9 @@ describe("resolvePartner", () => {
     });
   });
 
-  it("falls back to the bundled list when there is no live answer", () => {
+  it("falls back to the bundled list when there is no live answer or nothing imported yet", () => {
     expect(resolvePartner("iims-pune", undefined)).toEqual({ applyLinks: [] });
+    expect(resolvePartner("iims-pune", [])).toEqual({ applyLinks: [] });
     expect(resolvePartner("iim-ahmedabad", undefined)).toBeNull();
   });
 });
@@ -100,14 +102,21 @@ describe("college page with live partner links", () => {
       }),
     );
     renderCollege("iims-pune");
-    const apply = await screen.findByRole("link", { name: /^Apply to IIMS Pune/ });
-    expect(apply).toHaveAttribute("href", "https://iimspune.edu.in/apply?utm_campaign=ProCounsel");
-    expect(apply.getAttribute("rel")).toContain("sponsored");
+    // First render uses the bundled list (official website); the live link replaces it.
+    await waitFor(() =>
+      expect(screen.getAllByRole("link", { name: /^Apply now/ })[0]).toHaveAttribute(
+        "href",
+        "https://iimspune.edu.in/apply?utm_campaign=ProCounsel",
+      ),
+      { timeout: 4000 },
+    );
+    expect(screen.getAllByRole("link", { name: /^Apply now/ })[0].getAttribute("rel")).toContain("sponsored");
     expect(spy).toHaveBeenCalledWith("https://backend.test/api/partnerColleges", expect.anything());
   });
 
   it("a college switched off in the admin panel loses the label", async () => {
-    mockFetch(async () => new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } }));
+    const others = JSON.stringify([{ slug: "riim-pune", applyLinks: [] }]);
+    mockFetch(async () => new Response(others, { status: 200, headers: { "Content-Type": "application/json" } }));
     renderCollege("iims-pune");
     await waitFor(() => expect(screen.queryByText("ProCounsel partner institute.")).not.toBeInTheDocument());
   });
@@ -167,6 +176,14 @@ describe("partner page design", () => {
     expect(screen.queryByAltText(/campus$/)).not.toBeInTheDocument();
     expect(screen.getAllByText("IIMS").length).toBeGreaterThan(0);
     expect(screen.queryByRole("heading", { name: /look like\?/ })).not.toBeInTheDocument();
+  });
+
+  it("before the admin import (empty live list) the bundled partners keep their label and Apply now", async () => {
+    serve([]);
+    renderCollege("iims-pune");
+    await screen.findByText("ProCounsel partner institute.");
+    const [apply] = screen.getAllByRole("link", { name: /^Apply now/ });
+    expect(apply.getAttribute("href")).toMatch(/^https:\/\/(www\.)?iimspune\.edu\.in/);
   });
 
   it("a college that is not a partner keeps the standard layout", async () => {

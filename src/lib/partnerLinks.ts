@@ -5,10 +5,11 @@ import { partnerFor, type PartnerApplyLink, type PartnerCollege, type PartnerPho
 /**
  * Partner (tie-up) colleges as the team manages them in the admin panel
  * (MBA → Partner colleges; backend GET /api/partnerColleges, Firestore
- * partnerColleges). When the API answers, its list is the whole truth: a
- * college that is not in it is not shown as a partner. When it cannot be
- * reached (or during tests), the bundled list in src/data/partnerColleges.ts
- * is used instead, so the label and Apply buttons never vanish on an outage.
+ * partnerColleges). When the API returns partners, its list is the whole
+ * truth: a college that is not in it is not shown as a partner. When it
+ * cannot be reached, returns an empty list, or during tests, the bundled list
+ * in src/data/partnerColleges.ts is used instead, so the label and Apply
+ * buttons never vanish on an outage or before the admin import.
  */
 
 export const PARTNER_LINKS_PATH = "/api/partnerColleges";
@@ -71,9 +72,13 @@ export async function fetchLivePartners(signal?: AbortSignal): Promise<LivePartn
   return parseLivePartners(await res.json());
 }
 
-/** The live entry when the API answered; otherwise the bundled one. */
+/**
+ * The live entry when the admin panel has partners; otherwise the bundled one.
+ * An empty live list means "not set up yet" (nothing imported), never "no
+ * partners at all", so it must not hide every partner label.
+ */
 export function resolvePartner(slug: string, live: LivePartner[] | undefined): PartnerCollege | null {
-  if (live) {
+  if (live && live.length > 0) {
     const hit = live.find((p) => p.slug === slug);
     return hit ? { applyLinks: hit.applyLinks, coverUrl: hit.coverUrl, logoUrl: hit.logoUrl, gallery: hit.gallery } : null;
   }
