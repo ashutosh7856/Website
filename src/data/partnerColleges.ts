@@ -8,8 +8,11 @@
  * links (with the tracking parameters the institute gave us, so applications
  * are credited to ProCounsel). Links are rendered rel="sponsored".
  *
- * To add or change a link, edit this file only. A slug here that has no
- * published college page is ignored (the page itself needs verified data).
+ * The team now manages partners and links in the admin panel (MBA → Partner
+ * colleges), which the pages read live (src/lib/partnerLinks.ts). This file is
+ * the fallback used when that API cannot be reached, and the list the admin
+ * panel imported once to start from. A slug with no published college page is
+ * ignored (the page itself needs verified data).
  */
 
 export interface PartnerApplyLink {
@@ -18,8 +21,18 @@ export interface PartnerApplyLink {
   url: string;
 }
 
+export interface PartnerPhoto {
+  url: string;
+  /** Shown under the photo and used as its alt text. */
+  caption: string | null;
+}
+
 export interface PartnerCollege {
   applyLinks: PartnerApplyLink[];
+  /** Official photos the institute gave ProCounsel (uploaded in the admin panel). */
+  coverUrl?: string | null;
+  logoUrl?: string | null;
+  gallery?: PartnerPhoto[];
 }
 
 export const PARTNER_COLLEGES: Record<string, PartnerCollege> = {

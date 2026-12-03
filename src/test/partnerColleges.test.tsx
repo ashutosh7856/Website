@@ -51,10 +51,26 @@ describe("partner college pages", () => {
     // AEO: the partner question is answered visibly and in the FAQPage schema.
     expect(screen.getByText("Can ProCounsel help me apply to SCMHRD?")).toBeInTheDocument();
     await waitFor(() => expect(faqQuestions()).toContain("Can ProCounsel help me apply to SCMHRD?"));
-    const apply = screen.getByRole("link", { name: /^Apply to SCMHRD/ });
-    expect(apply).toHaveAttribute("href", "https://example.edu/apply?utm_campaign=ProCounsel");
-    expect(apply.getAttribute("rel")).toContain("sponsored");
-    expect(apply).toHaveAttribute("target", "_blank");
+    // "Apply now" in the hero and in the phone bar: both are the institute's link.
+    const applies = screen.getAllByRole("link", { name: /^Apply now/ });
+    expect(applies.length).toBeGreaterThan(0);
+    for (const apply of applies) {
+      expect(apply).toHaveAttribute("href", "https://example.edu/apply?utm_campaign=ProCounsel");
+      expect(apply.getAttribute("rel")).toContain("sponsored");
+      expect(apply).toHaveAttribute("target", "_blank");
+    }
+  });
+
+  it("no link yet: Apply now opens the official website (not marked sponsored)", () => {
+    partner.value = { applyLinks: [] };
+    renderCollege();
+    const applies = screen.getAllByRole("link", { name: /^Apply now/ });
+    expect(applies.length).toBeGreaterThan(0);
+    for (const apply of applies) {
+      expect(apply.getAttribute("href")).toMatch(/^https:\/\/(www\.)?scmhrd\.edu/);
+      expect(apply.getAttribute("rel")).not.toContain("sponsored");
+      expect(apply).toHaveAttribute("target", "_blank");
+    }
   });
 
   it("several links: a programme list with one sponsored Apply per programme", () => {
