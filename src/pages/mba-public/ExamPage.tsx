@@ -34,6 +34,7 @@ import {
 import { CAP_META } from "@/lib/mahCap";
 import { MBA_EXAMS, MBA_PATHS, cityPath, examPath } from "@/lib/mbaRoutes.mjs";
 import { PRACTICE_READY_EXAMS } from "@/content/mbaPracticeExams";
+import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
 
 /** The preparation guide for an exam, where one is written (src/content/mbaPrepGuides.ts). */
 const PREP_GUIDE: Record<string, string> = {
@@ -290,6 +291,9 @@ function Page({ e }: { e: ExamInfo }) {
               </p>
             )}
           </Section>
+
+          <PartnerCollegesWidget page="exam_page" />
+
 
           <MbaConversion intent={`${e.shortName} exam page enquiry`} formId="mba_exam_page" exam={e.shortName} />
         </Container>

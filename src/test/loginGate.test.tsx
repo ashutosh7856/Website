@@ -3,6 +3,7 @@ const captureLeadFromUser = vi.hoisted(() => vi.fn());
 vi.mock("@/api/leads", async (original) => ({ ...(await original<typeof import("@/api/leads")>()), captureLeadFromUser }));
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { useAuthStore } from "@/store/AuthStore";
 import LoginGate from "@/components/leads/LoginGate";
@@ -19,7 +20,9 @@ vi.mock("@/components/leads/QuickLeadForm", () => ({ default: () => <div data-te
 function renderPage(node: React.ReactNode) {
   return render(
     <HelmetProvider>
-      <MemoryRouter>{node}</MemoryRouter>
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter>{node}</MemoryRouter>
+      </QueryClientProvider>
     </HelmetProvider>,
   );
 }
