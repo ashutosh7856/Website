@@ -60,6 +60,7 @@ import {
   type SectionErrors,
 } from "@/lib/catScore";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
+import ResponseSheetScorer from "@/components/mba-public/ResponseSheetScorer";
 
 const YEAR = CAT_LATEST.year;
 const SECTIONS = CAT_LATEST.sections;
@@ -76,20 +77,20 @@ const CRUMBS = mbaCrumbs({ name: "Entrance exams", to: "/mba-entrance-exams" }, 
 
 const STEPS: HowToStep[] = [
   {
-    name: "Get your counts",
-    text: "From the official response sheet and answer key (or a mock's result), count MCQs right, MCQs wrong and TITA answers right in each section.",
+    name: "Open your response sheet",
+    text: "Log in at iimcat.ac.in with your CAT user ID and password and open your response sheet.",
   },
   {
-    name: "Enter them by section",
-    text: "Fill in VARC, DILR and QA. Leave a box at 0 if it does not apply; unanswered questions need no entry.",
+    name: "Copy its link",
+    text: "Copy the link of the response sheet page from the browser's address bar. It starts with https://cdn.digialm.com/.",
   },
   {
-    name: "Calculate",
-    text: "The official marking scheme is applied to each section and the three are added up. Nothing leaves your browser.",
+    name: "Paste and calculate",
+    text: "Paste the link into the CAT score calculator and press Get my score. Every answer is checked against the official answer key in the sheet.",
   },
   {
-    name: "Use the result",
-    text: "Compare sections to see where marks were lost, then check your percentile against IIM minimums once you have it.",
+    name: "Read your result",
+    text: "See your section-wise and total raw score, each question marked right or wrong, and an estimated percentile range, then check which IIMs could call you.",
   },
 ];
 
@@ -111,8 +112,12 @@ const FAQS: Faq[] = [
     a: "There is no fixed answer, because the IIMs shortlist on percentiles, not raw scores, and the same raw score maps to different percentiles in different years and slots. What matters is the percentile you end up with compared with the minimums of the colleges you want, overall and in every section. A raw score that is balanced across sections is safer than a high total with one weak section.",
   },
   {
+    q: `Where do I find my CAT ${YEAR} response sheet link?`,
+    a: "Log in at iimcat.ac.in with your CAT user ID and password and open the response sheet. It opens as a web page on cdn.digialm.com; copy that page's address from the browser's address bar and paste it into the calculator.",
+  },
+  {
     q: "Can this calculator predict my CAT percentile?",
-    a: `No. The IIMs do not publish a table that converts a raw score into a percentile, and the percentile depends on how every candidate in your session and slot performed, after the scores are normalised across sessions. The official percentiles come with the result, which the CAT ${YEAR} bulletin says is likely in the first week of January 2027. Once you have yours, use the CAT college predictor to check it against IIM minimums.`,
+    a: `Only as an estimate. With the response sheet link, the result shows an estimated percentile range based on CAT 2024 and 2025 scorecard data, the same method as our percentile predictor. The IIMs do not publish a score-to-percentile table, and your real percentile depends on every candidate's performance after normalisation across slots. The official percentiles come with the result, which the CAT ${YEAR} bulletin says is likely in the first week of January 2027.`,
   },
   {
     q: "Why does the calculator not ask for wrong TITA answers?",
@@ -131,8 +136,8 @@ const FAQS: Faq[] = [
     a: "No. It is the raw score your counts produce under the official marking scheme. The CAT Centre normalises scores across exam sessions before converting them to percentiles, so your scaled score on the scorecard can differ from the raw score. Use the official response sheet and final answer key to get exact counts.",
   },
   {
-    q: "Do you store the numbers I enter?",
-    a: "No. The calculation runs in your browser and the answers you type are not sent anywhere. To see the result you log in free with your mobile number (a one-time code).",
+    q: "Do you store my response sheet?",
+    a: "No. The sheet is read once to check your answers against the key and is not saved. We do not read your name, application number or test centre from it. Counts you type by hand stay in your browser. To see the result you log in free with your mobile number (a one-time code).",
   },
 ];
 
@@ -185,7 +190,7 @@ export default function CatScoreCalculator() {
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web",
       url: absoluteUrl(SCORE_CALCULATOR_PATH),
-      description: `Works out section-wise and total CAT ${YEAR} raw scores from correct and wrong answers, using the official marking scheme.`,
+      description: `Works out section-wise and total CAT ${YEAR} raw scores from the candidate's response sheet link (or entered counts), using the official answer key and marking scheme.`,
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
       ...(LAST_VERIFIED_ISO ? { dateModified: LAST_VERIFIED_ISO } : {}),
     },
@@ -197,8 +202,8 @@ export default function CatScoreCalculator() {
   return (
     <>
       <PageSEO
-        title={`CAT ${YEAR} Score Calculator: Raw Score by Section`}
-        description={`Free CAT ${YEAR} score calculator: enter right and wrong answers from your response sheet for VARC, DILR, QA and total raw score, official marking.`}
+        title={`CAT ${YEAR} Score Calculator from Response Sheet`}
+        description={`Free CAT ${YEAR} score calculator: paste your response sheet link for VARC, DILR, QA and total score, every answer checked against the key.`}
         canonical={SCORE_CALCULATOR_PATH}
         jsonLd={jsonLd}
       />
@@ -207,23 +212,28 @@ export default function CatScoreCalculator() {
           lead={false}
           crumbs={CRUMBS}
           eyebrow="Free tool"
-          title={`CAT ${YEAR} Score Calculator: Work Out Your Raw Score`}
+          title={`CAT ${YEAR} Score Calculator: Your Score from the Response Sheet`}
           answer={
             <p>
-              Enter how many multiple-choice (MCQ) answers you got right and wrong, and how many type-in (TITA) answers
-              you got right, in each section. The calculator applies the official CAT marking scheme
+              Paste your CAT {YEAR} response sheet link and get your exact VARC, DILR, QA and total raw score: every
+              answer is checked against the official answer key in your sheet. No link? Enter your counts by hand below.
+              The calculator applies the official CAT marking scheme
               {SCHEME
                 ? ` (${signed(SCHEME.mcqCorrect)} for a correct answer, ${signed(SCHEME.mcqWrong)} for a wrong MCQ, ${SCHEME.titaWrong} for a wrong TITA)`
                 : ""}{" "}
-              and gives your VARC, DILR, QA and total raw score. It does not estimate a percentile: the IIMs publish
-              percentiles only with the result.
+              and shows an estimated percentile range; the IIMs publish official percentiles only with the result.
             </p>
           }
         />
 
         <Container className="mt-8 space-y-12">
+          <ResponseSheetScorer year={YEAR} resultDate={resultDate ? "tentatively in the first week of January 2027" : null} />
+
           <Card>
-            <h2 className="font-[Poppins] text-[18px] font-semibold">Enter your answers by section</h2>
+            <h2 className="font-[Poppins] text-[18px] font-semibold">No link? Enter your answers by section</h2>
+            <p className="mt-1 text-[13.5px] text-slate-600">
+              For a mock test, or if your response sheet link does not open: count your answers and enter them here.
+            </p>
             <form onSubmit={submit} noValidate className="mt-4 space-y-5">
               <div className="grid gap-4 lg:grid-cols-3">
                 {SECTIONS.map((s) => {

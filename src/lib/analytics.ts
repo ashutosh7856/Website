@@ -27,7 +27,9 @@ export interface AnalyticsEvents {
   home_quick_check: { exam: string; has_score: boolean };
   home_daily_question: { exam: string; correct: boolean };
   home_readiness_check: { band: string };
-  cat_score_calculated: { score_bucket: string };
+  cat_score_calculated: { score_bucket: string; mode?: "manual" | "response_sheet" };
+  cat_score_sheet_submitted: Record<string, never>;
+  cat_score_sheet_failed: Record<string, never>;
   cat_answer_key_click: { cta: string };
   login_gate: { tool: string; action: "shown" | "login_click" };
   mba_college_predictor_used: { tool: string; percentile_bucket?: string; results?: number };
