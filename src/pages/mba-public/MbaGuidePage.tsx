@@ -20,6 +20,7 @@ import { GUIDE_TOOL_PATHS, MBA_GUIDES, getGuide, type MbaGuide } from "@/content
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, formatDay, isPublished, mbaCrumbs } from "@/lib/mbaPublic";
 import { MBA_PATHS } from "@/lib/mbaRoutes.mjs";
 import { stripTrailingSlash } from "@/lib/siteUrl.mjs";
+import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
 
 function Guide({ g }: { g: MbaGuide }) {
   const inResources = g.path.startsWith(`${MBA_PATHS.resources}/`);
@@ -181,6 +182,9 @@ function Guide({ g }: { g: MbaGuide }) {
           </Section>
 
           <MbaToolsNav title="Free tools to check where you stand" />
+
+          <PartnerCollegesWidget page="mba_guide" />
+
 
           <MbaConversion intent={`${g.h1} (guide) enquiry`} formId="mba_guide_page" exam={g.leadExam} />
         </Container>

@@ -41,6 +41,7 @@ import {
   type CatSection,
   type KeyQuestion,
 } from "@/content/cat2026AnswerKey";
+import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
 
 const PATH = MBA_PATHS.answerKey;
 const CRUMBS = mbaCrumbs({ name: "Entrance exams", to: "/mba-entrance-exams" }, { name: "CAT 2026 answer key" });
@@ -291,6 +292,8 @@ export default function Cat2026AnswerKey() {
               Slot 3 questions are still being collected from candidates; we will add them here.
             </p>
           </Section>
+
+          <PartnerCollegesWidget page="answer_key" />
 
           <Card className="border-[#2F43F2]/20 bg-[#F5F7FF]">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

@@ -60,6 +60,7 @@ import {
   type SectionErrors,
 } from "@/lib/catScore";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
+import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
 import ResponseSheetScorer from "@/components/mba-public/ResponseSheetScorer";
 
 const YEAR = CAT_LATEST.year;
@@ -516,6 +517,8 @@ export default function CatScoreCalculator() {
               .
             </p>
           </Section>
+
+          <PartnerCollegesWidget page="score_calculator" />
 
           <Section id="faq" title="Frequently asked questions">
             <FaqList faqs={FAQS} />

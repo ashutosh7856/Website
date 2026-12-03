@@ -51,6 +51,7 @@ import {
   type PercentileRange,
   type PredictorSection,
 } from "@/lib/catPercentile";
+import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
 
 const PATH = MBA_PATHS.percentilePredictor;
 const CRUMBS = mbaCrumbs({ name: "Entrance exams", to: "/mba-entrance-exams" }, { name: "CAT percentile predictor" });
@@ -372,6 +373,8 @@ export default function CatPercentilePredictor() {
               .
             </p>
           </Section>
+
+          <PartnerCollegesWidget page="percentile_predictor" />
 
           <Section id="faq" title="Frequently asked questions">
             <FaqList faqs={FAQS} />

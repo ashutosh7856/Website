@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { API_CONFIG } from "@/api/config";
-import { partnerFor, type PartnerApplyLink, type PartnerCollege, type PartnerPhoto } from "@/data/partnerColleges";
+import { PARTNER_COLLEGES, partnerFor, type PartnerApplyLink, type PartnerCollege, type PartnerPhoto } from "@/data/partnerColleges";
 
 /**
  * Partner (tie-up) colleges as the team manages them in the admin panel
@@ -93,4 +93,29 @@ export function usePartner(slug: string): PartnerCollege | null {
     retry: 1,
   });
   return resolvePartner(slug, data);
+}
+
+/**
+ * Every partner, in the same way usePartner resolves one: the admin panel's
+ * list when it has partners, else the bundled list.
+ */
+export function resolvePartnerList(live: LivePartner[] | undefined): LivePartner[] {
+  if (live && live.length > 0) return live;
+  return Object.entries(PARTNER_COLLEGES).map(([slug, p]) => ({
+    slug,
+    applyLinks: p.applyLinks,
+    coverUrl: p.coverUrl ?? null,
+    logoUrl: p.logoUrl ?? null,
+    gallery: p.gallery ?? [],
+  }));
+}
+
+export function usePartnerList(): LivePartner[] {
+  const { data } = useQuery({
+    queryKey: PARTNER_LINKS_QUERY_KEY,
+    queryFn: ({ signal }) => fetchLivePartners(signal),
+    staleTime: 5 * 60_000,
+    retry: 1,
+  });
+  return resolvePartnerList(data);
 }
