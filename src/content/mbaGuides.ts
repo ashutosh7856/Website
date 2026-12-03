@@ -1,5 +1,6 @@
 import type { MbaCategory, OfficialSource, Source } from "@/api/mba";
 import { CAT_PREP_GUIDES } from "@/content/mbaPrepGuides";
+import { CAT_RESULT_GUIDES } from "@/content/mbaCatResultGuides";
 import {
   GDPI_PLAN_PATH,
   IIMA_FINAL,
@@ -1822,6 +1823,7 @@ export const MBA_GUIDES: MbaGuide[] = [
   },
   ...CAT_PREP_GUIDES,
   ...INTERVIEW_GUIDES,
+  ...CAT_RESULT_GUIDES,
 ];
 
 export const getGuide = (path: string): MbaGuide | undefined => MBA_GUIDES.find((g) => g.path === path);

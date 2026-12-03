@@ -160,6 +160,12 @@ export default function ResponseSheetScorer({ year, resultDate }: { year: number
             We read only your answers and the answer key from the sheet. Your name and application number are not read, and
             the sheet is not saved.
           </p>
+          <p className="mt-1 text-[12.5px] text-slate-600">
+            New to the response sheet?{" "}
+            <Link to="/mba-resources/cat-response-sheet" className="font-medium text-[#2F43F2] underline">
+              How to download it, what it shows and how to object to the key
+            </Link>
+          </p>
         </form>
       </div>
 

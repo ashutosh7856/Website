@@ -38,7 +38,6 @@ import { whatsappShareUrl } from "@/lib/catScore";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import {
   PERCENTILE_ANCHORS,
-  PERCENTILE_SOURCES,
   PREDICTOR_SECTIONS,
   SCORE_SPREAD,
   SECTION_MAX,
@@ -390,29 +389,15 @@ export default function CatPercentilePredictor() {
             heading="Not sure where to apply with your percentile?"
           />
 
-          {PERCENTILE_SOURCES.length > 0 && (
-            <Section id="sources" title="Sources">
-              <Card>
-                <p className="text-[13.5px] text-slate-600">
-                  Published score-versus-percentile analyses of past CAT results used for the estimates:
-                </p>
-                <ul className="mt-3 space-y-1.5 text-[13px] leading-6">
-                  {PERCENTILE_SOURCES.map((s) => (
-                    <li key={s.url}>
-                      <a
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="wrap-anywhere text-slate-600 underline decoration-dotted underline-offset-2 hover:text-[#2F43F2]"
-                      >
-                        {s.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            </Section>
-          )}
+          <Section id="sources" title="How the estimate is made">
+            <Card>
+              <p className="text-[13.5px] leading-6 text-slate-600">
+                The estimates come from published score-versus-percentile analyses of real CAT 2024 and CAT 2025
+                scorecards, averaged by the ProCounsel team into one table. They are a guide, not official figures: the
+                IIMs publish percentiles only with the result, after normalising scores across slots.
+              </p>
+            </Card>
+          </Section>
         </Container>
       </PageShell>
     </>

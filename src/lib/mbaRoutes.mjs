@@ -171,6 +171,8 @@ export const MBA_GUIDE_PATHS = [
   "/mba-resources/tell-me-about-yourself-mba-interview",
   "/mba-resources/why-mba-interview-answer",
   "/mba-resources/iim-calls-with-low-academics",
+  // After the exam (src/content/mbaCatResultGuides.ts).
+  "/mba-resources/cat-response-sheet",
 ];
 
 // ── Helpers over the snapshot ────────────────────────────────────────────────

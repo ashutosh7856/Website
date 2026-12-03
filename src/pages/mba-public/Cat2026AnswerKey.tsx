@@ -196,6 +196,10 @@ export default function Cat2026AnswerKey() {
             <a href={CAT_EXAM.officialUrl} target="_blank" rel="noopener noreferrer" className="underline">
               iimcat.ac.in
             </a>
+            . Your own response sheet (with the provisional key) is out:{" "}
+            <Link to="/mba-resources/cat-response-sheet" className="underline">
+              how to download it and calculate your score
+            </Link>
             .
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
