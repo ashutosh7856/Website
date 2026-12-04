@@ -40,8 +40,9 @@ describe("home page colleges", () => {
     const all = within(screen.getByRole("list")).getAllByRole("listitem");
     expect(all).toHaveLength(18);
     const iims = all.find((li) => within(li).queryByRole("link", { name: "IIMS Pune" }))!;
-    expect(iims).toHaveTextContent("ProCounsel partner");
-    expect(iims).toHaveTextContent("Fee: ₹9.72 lakh");
+    expect(iims).toHaveTextContent("Partner");
+    expect(iims).toHaveTextContent("Admissions 2027");
+    expect(iims).toHaveTextContent(/Total fees*₹9.72 lakh/);
     const apply = within(iims).getByRole("link", { name: "Apply now to IIMS Pune" });
     expect(apply).toHaveAttribute("href", "https://iimspune.edu.in/");
     expect(apply.getAttribute("rel")).not.toContain("sponsored");
@@ -70,6 +71,6 @@ describe("home page colleges", () => {
     await userEvent.click(screen.getByRole("tab", { name: "Engineering" }));
     expect(screen.getByRole("tab", { name: "Engineering" })).toHaveAttribute("aria-selected", "true");
     expect(within(screen.getByRole("list")).getAllByRole("listitem").length).toBeGreaterThan(0);
-    expect(screen.queryByText("ProCounsel partner")).not.toBeInTheDocument();
+    expect(screen.queryByText("Admissions 2027")).not.toBeInTheDocument();
   });
 });
