@@ -21,46 +21,14 @@ const DailyBoost = lazy(() => import("@/components/Revamp/home/DailyBoost"));
 const ConnectRow = lazy(() => import("@/components/Revamp/home/ConnectRow"));
 const RevampBannerSection = lazy(() => import("@/components/Revamp/banners/RevampBannerSection"));
 const Deadlines = lazy(() => import("@/components/Revamp/admissions/Deadlines"));
-const Stories = lazy(() => import("@/components/Revamp/probuddies/Stories"));
 const Blogs = lazy(() => import("@/components/Revamp/admissions/Blogs"));
 const Faq = lazy(() => import("@/components/Revamp/admissions/Faq"));
 const HowItWorks = lazy(() => import("@/components/Revamp/home/HowItWorks"));
+const StudentJourneys = lazy(() => import("@/components/Revamp/home/StudentJourneys"));
 
 export default function Admissions() {
   const navigate = useNavigate();
   const location = useLocation();
-  // Each card needs its own headline. All three used to share the hard-coded
-  // line "It was a very good experience", which published the same sentence six
-  // times on the home page — half of the duplicate content the AdSense review
-  // flagged. Headlines summarise that student's own quote; nothing new is
-  // claimed on their behalf.
-  const admissionsStories = [
-    {
-      name: "Ashutosh",
-      role: "Student",
-      rating: 4,
-      headline: "Weekly targets kept my prep on track",
-      text: "The course planning was clear and easy to follow. Weekly targets and mock tests kept me focused and helped me prepare with confidence.",
-      image: "/review1.webp",
-    },
-    {
-      name: "Ananya",
-      role: "Student",
-      rating: 5,
-      headline: "Doubt sessions made every topic click",
-      text: "Topic-wise lessons and regular doubt sessions made preparation smooth. The structure helped me stay disciplined and improve consistently.",
-      image: "/review2.webp",
-    },
-    {
-      name: "Shubham",
-      role: "Student",
-      rating: 4.5,
-      headline: "Better speed and accuracy in Maths",
-      text: "Math and Chemistry sessions were practical and exam-focused. Shortcuts plus regular practice improved my speed, accuracy, and confidence.",
-      image: "/review3.webp",
-    },
-  ];
-
   // The exam the student cares about. MBA first by default (CAT season); a
   // ?exam= link (header MBA/NEET/JEE) wins, then the last choice on this device.
   // Read after mount so the prerendered HTML is always the MBA view.
@@ -217,7 +185,7 @@ export default function Admissions() {
       <Suspense fallback={<div className="min-h-[400px]" />}>
         <div className="cv-auto"><HowItWorks /></div>
         <div className="cv-auto"><ConnectRow /></div>
-        <div className="cv-auto"><Stories stories={admissionsStories} /></div>
+        <div className="cv-auto"><StudentJourneys /></div>
         <div className="cv-auto"><ExamDates /></div>
         <div className="cv-auto"><Deadlines /></div>
         <div className="cv-auto"><DailyBoost exam={exam} /></div>
