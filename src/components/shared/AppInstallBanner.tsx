@@ -7,10 +7,32 @@ const QR_CODE_IMAGE_PATH = "/qr_procounsel.jpg";
 
 export const BANNER_DISMISS_EVENT = "appBannerDismissed";
 
-const DISMISSED_KEY = "pc_app_banner_dismissed";
-// Appears once the visitor has scrolled past the first screen, so it never sits on
-// top of a page's hero (the first thing anyone should read).
-const SHOW_AFTER_SCROLL_PX = 700;
+const DISMISSED_KEY = "pc_app_banner_dismissed_at";
+const SHOWN_KEY = "pc_app_banner_shown_at";
+const DAY = 24 * 60 * 60 * 1000;
+/** Closed by the visitor: stays away this long. */
+const DISMISS_FOR_MS = 30 * DAY;
+/** Shown (and not closed): at most once in this period. */
+const SHOW_EVERY_MS = 7 * DAY;
+// Appears only after the visitor has read well into the page, so it never sits
+// on top of a hero or the first sections.
+const SHOW_AFTER_SCROLL_PX = 1600;
+
+function readTime(key: string): number {
+  try {
+    return Number(localStorage.getItem(key) || 0);
+  } catch {
+    return 0;
+  }
+}
+
+function writeTime(key: string) {
+  try {
+    localStorage.setItem(key, String(Date.now()));
+  } catch {
+    // Storage unavailable (private mode): it simply may show again later.
+  }
+}
 
 export default function AppInstallBanner() {
   const [isVisible, setIsVisible] = useState(false);
@@ -18,14 +40,13 @@ export default function AppInstallBanner() {
   const isPromoPage = location.pathname === "/promo";
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(DISMISSED_KEY) === "1") return;
-    } catch {
-      // sessionStorage unavailable (private mode) — fall through and show it.
-    }
+    const now = Date.now();
+    if (now - readTime(DISMISSED_KEY) < DISMISS_FOR_MS) return;
+    if (now - readTime(SHOWN_KEY) < SHOW_EVERY_MS) return;
     const onScroll = () => {
       if (window.scrollY < SHOW_AFTER_SCROLL_PX) return;
       setIsVisible(true);
+      writeTime(SHOWN_KEY);
       window.removeEventListener("scroll", onScroll);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -35,11 +56,7 @@ export default function AppInstallBanner() {
 
   const handleDismiss = () => {
     setIsVisible(false);
-    try {
-      sessionStorage.setItem(DISMISSED_KEY, "1");
-    } catch {
-      // Not persisted; it stays closed for this page view.
-    }
+    writeTime(DISMISSED_KEY);
     window.dispatchEvent(new CustomEvent(BANNER_DISMISS_EVENT));
   };
 

@@ -35,7 +35,7 @@ describe("home page", () => {
     }
     expect(links).not.toContain("/mhtcet-option-form-filling");
     // "right college" and "for" must stay separate words in the prerendered HTML too (non-breaking space).
-    expect(screen.getByRole("heading", { level: 1 }).textContent?.replace(/ /g, " ")).toMatch(/right college for your MBA/);
+    expect(screen.getByRole("heading", { level: 1 }).textContent?.replace(/\u00A0/g, " ")).toMatch(/right college for your MBA/);
   });
 
   it("keeps the carousel for partners; the free exam tools moved to their own section", () => {
@@ -67,8 +67,13 @@ describe("home page", () => {
     expect(source).not.toContain("/mhtcet-option-form-filling");
   });
 
-  it("states the no-login predictor policy in the FAQ", () => {
+  it("states the login policy in the FAQ: free tools, results after a free login", () => {
     const faq = homeFaqs.find((f) => /log in/i.test(f.question));
-    expect(faq?.answer).toMatch(/without logging in/i);
+    expect(faq?.answer).toMatch(/free login/i);
+    expect(faq?.answer).not.toMatch(/without logging in/i);
+  });
+
+  it("keeps the home FAQ short", () => {
+    expect(homeFaqs.length).toBe(8);
   });
 });

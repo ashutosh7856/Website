@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Bell,
+  PhoneCall,
   Briefcase,
   CalendarClock,
   Cog,
@@ -20,6 +21,17 @@ import { SearchResults } from "@/components/layout/SearchResults";
 import { UPCOMING_MBA_EXAMS, daysUntil } from "@/data/homeExams";
 import { trackEvent } from "@/lib/analytics";
 import LeadDialog from "./LeadDialog";
+import { COUNSELLORS_SNAPSHOT } from "@/data/counsellorsSnapshot";
+import { PARTNER_COLLEGES } from "@/data/partnerColleges";
+
+/** Real ProCounsel counsellors (best rated, with a photo) for the hero panel. */
+const FACES = [...COUNSELLORS_SNAPSHOT]
+  .filter((c) => c.photoUrl)
+  .sort((a, b) => b.rating * Math.log1p(b.numberOfRatings) - a.rating * Math.log1p(a.numberOfRatings))
+  .slice(0, 5);
+const COUNSELLOR_COUNT = COUNSELLORS_SNAPSHOT.length;
+const PARTNER_COUNT = Object.keys(PARTNER_COLLEGES).length;
+const HELPLINE = "+91 70047 89484";
 
 /** "Explore by stream" — also carries the links the old tile hero had (MBA, colleges, study abroad, ProBuddies, deadlines). */
 const STREAMS: { label: string; hint: string; to: string; icon: LucideIcon; tint: string }[] = [
@@ -54,6 +66,11 @@ export default function HomeHero() {
   const { query, setQuery, setSearchOpen, clearResults } = useSearchStore();
   const [searchOpen, setOpen] = useState(false);
   const [reminders, setReminders] = useState(false);
+  const [counselling, setCounselling] = useState(false);
+  const openCounselling = (location: string) => {
+    setCounselling(true);
+    trackEvent("home_tool_click", { exam: "all", tool: "counselling_call", location });
+  };
   const boxRef = useRef<HTMLDivElement>(null);
 
   // Past exams drop off after mount, so the prerendered HTML is stable.
@@ -149,6 +166,24 @@ export default function HomeHero() {
             )}
           </div>
 
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <button
+              type="button"
+              onClick={() => openCounselling("hero_cta")}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-[14px] bg-[#FA660F] px-5 font-[Poppins] text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(250,102,15,0.8)] transition-all hover:bg-[#e85a07] hover:shadow-[0_18px_34px_-12px_rgba(250,102,15,0.9)] cursor-pointer"
+            >
+              <PhoneCall className="h-4 w-4" aria-hidden="true" />
+              Get a free counselling call
+            </button>
+            <a
+              href="tel:+917004789484"
+              onClick={() => trackEvent("home_tool_click", { exam: "all", tool: "helpline", location: "hero_cta" })}
+              className="font-[Poppins] text-[14px] text-[#C3CBDD] hover:text-white"
+            >
+              or call <span className="font-semibold text-white underline decoration-white/30 underline-offset-4">{HELPLINE}</span>
+            </a>
+          </div>
+
           <div className="mt-4 -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
             <span className="shrink-0 font-[Poppins] text-[13px] text-[#A9B3C9]">Popular:</span>
             {POPULAR.map((p) => (
@@ -166,20 +201,48 @@ export default function HomeHero() {
 
         {/* Right: photo + live updates card */}
         <div className="relative min-w-0">
-          <div className="relative overflow-hidden rounded-[24px] ring-1 ring-white/10">
-            <img
-              src="/probuddiesbg-1024.webp"
-              // Shown at most ~600 px wide: phones get 640/1024 px copies
-              // (32-58 KB) instead of the 1920 px original (164 KB).
-              srcSet="/probuddiesbg-640.webp 640w, /probuddiesbg-1024.webp 1024w"
-              sizes="(min-width: 1024px) 600px, calc(100vw - 32px)"
-              alt="Students planning their admissions together"
-              width={640}
-              height={420}
-              fetchPriority="high"
-              className="h-[220px] w-full object-cover md:h-[300px] lg:h-[330px]"
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0E1629]/70 via-transparent to-transparent" />
+          <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#24348F] via-[#1A2560] to-[#0E1629] p-5 pb-14 md:p-7 md:pb-16 ring-1 ring-white/15">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(250,102,15,0.35),transparent_65%)]" />
+            <p className="relative font-[Poppins] text-[12px] font-semibold uppercase tracking-wider text-[#FDBA74]">Talk to an expert</p>
+            <p className="relative mt-2 font-[Poppins] text-[20px] md:text-[24px] font-semibold leading-snug text-white">
+              Verified counsellors and college seniors, one call away
+            </p>
+            <div className="relative mt-4 flex items-center gap-3">
+              <div className="flex shrink-0 -space-x-3">
+                {FACES.map((c) => (
+                  <img
+                    key={c.counsellorId}
+                    src={c.photoUrl}
+                    alt={`${c.firstName} ${c.lastName}, ProCounsel counsellor`}
+                    width={48}
+                    height={48}
+                    className="h-11 w-11 md:h-12 md:w-12 rounded-full border-2 border-[#1A2560] object-cover bg-[#2F43F2]"
+                  />
+                ))}
+              </div>
+              <p className="font-[Poppins] text-[13px] leading-snug text-[#C3CBDD]">
+                <span className="font-semibold text-white">{COUNSELLOR_COUNT} counsellors</span>
+                <br />
+                across MBA, engineering, medical and study abroad
+              </p>
+            </div>
+            <div className="relative mt-5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => openCounselling("hero_panel")}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-4 font-[Poppins] text-[14px] font-semibold text-[#0E1629] hover:bg-[#EEF0FE] cursor-pointer"
+              >
+                Book a free call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <Link
+                to="/counsellor-listing"
+                onClick={() => trackEvent("home_tool_click", { exam: "all", tool: "counsellor_listing", location: "hero_panel" })}
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl px-3 font-[Poppins] text-[14px] font-semibold text-white ring-1 ring-white/25 hover:bg-white/10"
+              >
+                See all counsellors
+              </Link>
+            </div>
+            <p className="relative mt-3 font-[Poppins] text-[12px] text-[#A9B3C9]">{PARTNER_COUNT} partner colleges · official data only</p>
           </div>
 
           <div className="relative -mt-10 mx-3 md:mx-5 rounded-[18px] bg-white p-4 md:p-5 text-[#0E1629] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
@@ -238,6 +301,16 @@ export default function HomeHero() {
           </ul>
         </div>
       </div>
+
+      {counselling && (
+        <LeadDialog
+          title="Get a free counselling call"
+          subheading="Tell us your exam and what you need help with. A ProCounsel counsellor will call you back. Free."
+          intent="Home page: free counselling call"
+          formId="home_hero_counselling"
+          onClose={() => setCounselling(false)}
+        />
+      )}
 
       {reminders && (
         <LeadDialog

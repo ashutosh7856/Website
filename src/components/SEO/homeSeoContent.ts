@@ -1,5 +1,5 @@
-import type { SeoFaqItem, SeoSection } from "./SeoArticle";
 import { examFaqs } from "@/data/homeExams";
+import type { SeoFaqItem, SeoSection } from "./SeoArticle";
 
 /**
  * The home page's long-form SEO section and FAQ, kept apart from the rest.
@@ -47,9 +47,9 @@ export const homeContent: { title: string; intro: string; sections: SeoSection[]
       ],
     },
     {
-      heading: "Free predictors, no login",
+      heading: "Free predictors with a quick free login",
       paragraphs: [
-        "The CAT college predictor, JEE rank and college predictors, MHT-CET college predictor, NEET rank and college predictors and study abroad university predictor are free and show your full results without logging in. Rank and college estimates are based on previous years' cut-offs and marks-versus-rank data, so they are a guide rather than a guarantee. Always confirm with the official counselling authority before you act.",
+        "The CAT college predictor, JEE rank and college predictors, MHT-CET college predictor, NEET rank and college predictors and study abroad university predictor are free; you see your full results after a quick free login with your mobile number (a one-time code). Rank and college estimates are based on previous years' cut-offs and marks-versus-rank data, so they are a guide rather than a guarantee. Always confirm with the official counselling authority before you act.",
       ],
     },
   ],
@@ -66,7 +66,7 @@ const brandFaqs: SeoFaqItem[] = [
   {
     question: "Are the predictors free, and do I need to log in?",
     answer:
-      "All predictors are free and show your full results without logging in. If you would like help, you can leave your number on the results and a counsellor will call you to go through them. Downloading a NEET college list as a PDF needs a free login.",
+      "All predictors are free. You see your full results after a quick free login with your mobile number (a one-time code). If you would like help, you can leave your number on the results and a counsellor will call you to go through them. Downloading a NEET college list as a PDF needs a free login.",
   },
   {
     question: "How accurate are the rank and college predictors?",
@@ -76,7 +76,7 @@ const brandFaqs: SeoFaqItem[] = [
   {
     question: "Which colleges are listed on ProCounsel?",
     answer:
-      "ProCounsel lists college profiles with programs, location and admission details. A listing is not a ranking and does not imply any affiliation with ProCounsel; admission decisions are made only by the institutes. A counsellor can help you compare them with the other colleges you are considering.",
+      "ProCounsel lists college profiles with programs, location and admission details. A listing is not a ranking. Colleges we work with directly are marked as ProCounsel partners; other listings imply no affiliation; admission decisions are made only by the institutes. A counsellor can help you compare them with the other colleges you are considering.",
   },
   {
     question: "Which exams and streams do you cover for admissions in India?",
@@ -100,4 +100,18 @@ const brandFaqs: SeoFaqItem[] = [
   },
 ];
 
-export const homeFaqs: SeoFaqItem[] = [...brandFaqs, ...examFaqs()];
+// The home page keeps its FAQ short: the five questions new visitors ask most
+// about ProCounsel, then the three exam questions people search for this
+// season (they also answer those searches through the FAQPage schema).
+const HOME_BRAND_QUESTIONS = [
+  "What does ProCounsel help with?",
+  "How do I talk to a counsellor?",
+  "Are the predictors free, and do I need to log in?",
+  "Do you help with MBA admissions?",
+  "Can ProCounsel help me study abroad?",
+];
+const HOME_EXAM_QUESTIONS = [/^When is CAT/, /MBA entrance exam dates/, /99 percentile/];
+export const homeFaqs: SeoFaqItem[] = [
+  ...HOME_BRAND_QUESTIONS.map((q) => brandFaqs.find((f) => f.question === q)).filter((f): f is SeoFaqItem => !!f),
+  ...HOME_EXAM_QUESTIONS.map((re) => examFaqs().find((f) => re.test(f.question))).filter((f): f is SeoFaqItem => !!f),
+];

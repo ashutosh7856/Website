@@ -9,6 +9,8 @@ import ExamTools from "@/components/Revamp/home/ExamTools";
 import HomeHero from "@/components/Revamp/home/HomeHero";
 import HomeColleges from "@/components/Revamp/home/HomeColleges";
 import ExamDates from "@/components/Revamp/home/ExamDates";
+import HomeTrustStrip from "@/components/Revamp/home/HomeTrustStrip";
+import MobileCallBar from "@/components/Revamp/home/MobileCallBar";
 import { examEventSchemas, freeToolsSchema, homeFaqSchema } from "@/components/Revamp/home/homeJsonLd";
 import { loadSavedExam, saveExam, type ExamKey } from "@/data/homeExams";
 
@@ -22,6 +24,7 @@ const Deadlines = lazy(() => import("@/components/Revamp/admissions/Deadlines"))
 const Stories = lazy(() => import("@/components/Revamp/probuddies/Stories"));
 const Blogs = lazy(() => import("@/components/Revamp/admissions/Blogs"));
 const Faq = lazy(() => import("@/components/Revamp/admissions/Faq"));
+const HowItWorks = lazy(() => import("@/components/Revamp/home/HowItWorks"));
 
 export default function Admissions() {
   const navigate = useNavigate();
@@ -199,27 +202,31 @@ export default function Admissions() {
           logo intro animation); the counsellor cards now sit further down, so their
           first image no longer needs high fetch priority (priorityImage={false}). */}
       <HomeHero />
-      
+      <HomeTrustStrip />
+
       <ExamTools exam={exam} onExamChange={changeExam} />
       {/* Below the first screen: .cv-auto (content-visibility: auto) lets the
           browser skip layout and paint for these until they come near the
           viewport. Everything stays in the HTML for search engines, anchors and
-          find-in-page; on a mid-range phone this was seconds of layout work. */}
+          find-in-page; on a mid-range phone this was seconds of layout work.
+          Order: tools → partner colleges → counsellors → how it works → help →
+          stories → exam dates and deadlines → daily practice → partners' offers
+          → blogs → about → FAQ. */}
       <div className="cv-auto"><HomeColleges /></div>
-      <Suspense fallback={<div className="min-h-[560px]" />}>
-        <div className="cv-auto"><DailyBoost exam={exam} /></div>
-      </Suspense>
       <div className="cv-auto"><CounsellorSection priorityImage={false} /></div>
       <Suspense fallback={<div className="min-h-[400px]" />}>
+        <div className="cv-auto"><HowItWorks /></div>
         <div className="cv-auto"><ConnectRow /></div>
-        <div className="cv-auto"><RevampBannerSection /></div>
+        <div className="cv-auto"><Stories stories={admissionsStories} /></div>
         <div className="cv-auto"><ExamDates /></div>
         <div className="cv-auto"><Deadlines /></div>
-        <div className="cv-auto"><Stories stories={admissionsStories} /></div>
+        <div className="cv-auto"><DailyBoost exam={exam} /></div>
+        <div className="cv-auto"><RevampBannerSection /></div>
         <div className="cv-auto"><Blogs /></div>
         <div className="cv-auto"><SeoArticle {...homeContent} /></div>
         <div className="cv-auto"><Faq /></div>
       </Suspense>
+      <MobileCallBar />
     </div>
     </>
   );

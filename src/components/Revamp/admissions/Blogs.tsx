@@ -35,6 +35,9 @@ function normalizeBlogCategory(rawCategory?: string): Exclude<FixedBlogCategory,
   return "Others";
 }
 
+/** Titles kept off the home page's blog section. */
+const OFF_TOPIC = /python|data analytics|programming|coding|software|developer|language improves brain/i;
+
 interface BlogsProps {
   variant?: BlogsVariant;
 }
@@ -64,7 +67,9 @@ export default function Blogs({ variant = "section" }: BlogsProps) {
     return list.filter((b) => normalizeBlogCategory(b.category) === safeCategory);
   }, [blogItems, safeCategory]);
 
-  const sectionBlogs = useMemo(() => blogItems.slice(0, 2), [blogItems]);
+  // Home page: admissions and career-after-12th posts only (some posts on
+  // coding or data analytics are mis-tagged as admission).
+  const sectionBlogs = useMemo(() => blogItems.filter((b) => !OFF_TOPIC.test(b.title ?? "")).slice(0, 2), [blogItems]);
   const showSectionSeeAll = sectionBlogs.length > 0;
 
   // On the home page, no blogs means no section — an empty "No blogs yet"
