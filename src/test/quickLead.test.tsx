@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import {
   buildQuickLeadPayload,
@@ -131,11 +131,60 @@ describe("<QuickLeadForm />", () => {
     expect(JSON.parse(localStorage.getItem("pc_lead_captured") || "[]")).toContain("9876543210");
   });
 
-  it("does not resend a phone already captured on this device", async () => {
+  it("always sends, even for a phone already captured on this device (the backend merges by phone)", async () => {
     localStorage.setItem("pc_lead_captured", JSON.stringify(["9876543210"]));
     renderForm();
     fill("Asha Patil", "9876543210", true);
-    await waitFor(() => expect(screen.getByText(/we will call you soon/i)).toBeTruthy());
+    await screen.findByText(/we will call you soon/i);
+    expect(captureLead).toHaveBeenCalledTimes(1);
+  });
+
+  it("askCourse: the course is required and sent as the lead's course", async () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <QuickLeadForm formId="home" intent="Home page: hero" askCourse />
+      </MemoryRouter>,
+    );
+    fill("Asha Patil", "9876543210", true);
+    expect(await screen.findByText("Choose the course you need help with")).toBeTruthy();
     expect(captureLead).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText("Course you need help with"), { target: { value: "MBA" } });
+    fireEvent.click(screen.getByRole("button", { name: /request a call back/i }));
+    await screen.findByText(/we will call you soon/i);
+    expect(captureLead.mock.calls[0]).toEqual([expect.objectContaining({ interestedCourseName: "MBA" })]);
+  });
+
+  it("compact: name and mobile only, with the college, a custom button, the after-submit content and onSubmitted", async () => {
+    const onSubmitted = vi.fn();
+    render(
+      <MemoryRouter initialEntries={["/mba-colleges/iims-pune"]}>
+        <QuickLeadForm
+          formId="partner"
+          intent="Partner application: IIMS Pune — PGDM"
+          course="MBA"
+          college="IIMS Pune"
+          compact
+          submitLabel="Continue to apply"
+          afterSubmit={<a href="https://example.ac.in/apply">Open the application</a>}
+          onSubmitted={onSubmitted}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByLabelText("Course you need help with")).toBeNull();
+    expect(screen.queryByRole("textbox", { name: /help with/i })).toBeNull();
+    fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "Asha Patil" } });
+    fireEvent.change(screen.getByLabelText("Mobile number"), { target: { value: "9876543210" } });
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: "Continue to apply" }));
+    expect(await screen.findByRole("link", { name: "Open the application" })).toBeTruthy();
+    expect(captureLead.mock.calls[0]).toEqual([
+      expect.objectContaining({
+        interestedCourseName: "MBA",
+        interestedCollegeName: "IIMS Pune",
+        remarks: expect.stringContaining("Partner application: IIMS Pune — PGDM"),
+      }),
+    ]);
+    expect(onSubmitted).toHaveBeenCalledWith("9876543210");
   });
 });

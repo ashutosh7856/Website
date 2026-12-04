@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import toast from "react-hot-toast";
+import { noteLeadActivity } from "@/api/leads";
 import {
   ArrowRight,
   Check,
@@ -349,6 +350,11 @@ export default function OptionFormFilling() {
         phoneNumber: walletId,
         optionFormRequirement: plan,
       });
+      noteLeadActivity(
+        `MHT-CET option form ${plan === "NEW" ? "filling" : "revision"} registration (marks ${marks}, domicile ${stateDomicile})`,
+        { firstName: name.trim(), interestedCourseName: "Engineering", interestedExamName: "MHT-CET" },
+        walletId,
+      );
 
       // Read the balance from the server, not the cached profile. A cached
       // number here would charge the wrong amount, so a failed read aborts

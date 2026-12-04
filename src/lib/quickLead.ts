@@ -53,6 +53,8 @@ export interface QuickLeadContext {
   exam?: string;
   /** Free text the visitor typed into "what do you need help with". */
   interest?: string;
+  /** College the request is about (partner applications), sent as interestedCollegeName. */
+  college?: string;
 }
 
 /** Build the captureLead() payload. Assumes the input already validated. */
@@ -84,5 +86,9 @@ export function buildQuickLeadPayload(
   const course = ctx.course || (!ctx.exam && interest ? interest : "");
   if (course) payload.interestedCourseName = course;
   if (ctx.exam) payload.interestedExamName = ctx.exam;
+  if (ctx.college) payload.interestedCollegeName = ctx.college;
   return payload;
 }
+
+/** Courses offered by the home page's course choice. Study abroad has its own desk and form. */
+export const COURSE_CHOICES = ["MBA", "Engineering", "Medical", "Other"] as const;

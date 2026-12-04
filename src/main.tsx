@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.tsx'
 import { dropPrerenderedSeoWhenReplaced } from './lib/prerenderedSeo'
 import { initAnalytics } from './lib/analytics'
+import { installContactClickTracking } from './lib/contactTracking'
 import { installPrerenderSnapshotHook, restorePrerenderedQueries } from './lib/prerenderSnapshot'
 
 // Cloudflare Pages serves every prerendered page at its trailing-slash URL
@@ -35,6 +36,7 @@ installPrerenderSnapshotHook()
 
 // GA4 property on the existing gtag.js loader: VITE_GA4_MEASUREMENT_ID, else the Firebase G- measurement id.
 initAnalytics()
+installContactClickTracking()
 
 const rootElement = document.getElementById('root')!
 const app = (

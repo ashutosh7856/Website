@@ -32,8 +32,6 @@ import {
   type StudyAbroadPredictorInput,
 } from "@/api/studyAbroadPredictor";
 import { getTrackedSource } from "@/lib/leadSource";
-import { persistPredictorSearch } from "@/lib/predictorIntent";
-import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import WhatsAppShare from "@/components/predictors/WhatsAppShare";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
@@ -204,17 +202,8 @@ export default function StudyAbroadPredictor() {
       return;
     }
 
-    persistPredictorSearch({
-      exam: "Study Abroad",
-      tool: "University Predictor",
-      summary: [
-        profile.studyLevel,
-        profile.fieldOfStudy.trim(),
-        `${profile.score} ${profile.scoreScale}`,
-        profile.preferredCountries.join(", "),
-        profile.intake,
-      ].join(" · "),
-    });
+    // No persistPredictorSearch here: that search is attached to the counselling
+    // CRM lead at login, and study-abroad enquiries belong to the abroad desk only.
 
     setLoading(true);
     setResult(null);
@@ -494,7 +483,7 @@ export default function StudyAbroadPredictor() {
 
         {result && (
           <LoginGate tool="study_abroad_predictor" unlocked={leadSaved} title="Your university matches are ready" message="Log in free with your mobile number to see your country fit and university matches. It takes 20 seconds and your report opens right here." button="Log in to see my matches">
-            <PredictionResults ref={resultRef} result={result} onReset={reset} leadSaved={leadSaved} leadIntent={`Study Abroad University Predictor: ${profile.studyLevel} · ${profile.fieldOfStudy.trim()} · ${profile.preferredCountries.join(", ")} · ${profile.intake}`} />
+            <PredictionResults ref={resultRef} result={result} onReset={reset} leadSaved={leadSaved} />
           </LoginGate>
         )}
 
@@ -548,7 +537,7 @@ function shareSummary(result: StudyAbroadPrediction): string {
   return `My study-abroad match report: readiness score ${result.readinessScore}${countries ? `, best-fit countries ${countries}` : ""}${unis ? `, ${unis} university matches` : ""}. Build your own free shortlist:`;
 }
 
-const PredictionResults = ({ result, onReset, leadSaved, leadIntent, ref }: { result: StudyAbroadPrediction; onReset: () => void; leadSaved: boolean; leadIntent: string; ref: React.Ref<HTMLDivElement> }) => {
+const PredictionResults = ({ result, onReset, leadSaved, ref }: { result: StudyAbroadPrediction; onReset: () => void; leadSaved: boolean; ref: React.Ref<HTMLDivElement> }) => {
   const bandStyle = { Ambitious: "bg-amber-50 text-amber-700 ring-amber-200", Target: "bg-blue-50 text-blue-700 ring-blue-200", Safer: "bg-emerald-50 text-emerald-700 ring-emerald-200" } as const;
   return (
     <section ref={ref} className="scroll-mt-24 border-y border-slate-200 bg-white py-14">
@@ -573,7 +562,11 @@ const PredictionResults = ({ result, onReset, leadSaved, leadIntent, ref }: { re
         ) : (
           <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_minmax(0,420px)] lg:items-start">
             <div className="rounded-2xl bg-[#2F43F2] p-6 text-white sm:p-8"><h3 className="text-xl font-semibold">Verify this shortlist with a study-abroad counsellor</h3><p className="mt-2 text-sm text-white/75">A counsellor can check current course availability, entry rules, deadlines and the documents your profile needs. The call is free and optional.</p><Link to="/study-abroad" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#2F43F2]">View counselling support <Plane className="h-4 w-4" /></Link></div>
-            <QuickLeadForm intent={leadIntent} course="Study Abroad" formId="study_abroad_predictor_result" heading="Want a counsellor to review this list with you?" subheading="Leave your number and a ProCounsel study-abroad counsellor will call you back. Free, no login needed." />
+            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 className="font-[Poppins] text-lg font-semibold text-slate-900">Want a counsellor to review this list with you?</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Send your details to the ProCounsel study-abroad desk and a counsellor will call you back. Free, no login needed.</p>
+              <Link to="/study-abroad#lead-form" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2335d0]">Request a study-abroad call back <Plane className="h-4 w-4" /></Link>
+            </div>
           </div>
         )}
       </div>

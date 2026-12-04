@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
@@ -6,7 +6,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 /** Home page "Explore colleges": partner colleges first, each with Apply now. */
 
-vi.mock("@/api/config", () => ({ API_CONFIG: { baseUrl: "https://backend.test" } }));
+vi.mock("@/api/config", async (original) => {
+  const actual = await original<typeof import("@/api/config")>();
+  return { ...actual, API_CONFIG: { ...actual.API_CONFIG, baseUrl: "https://backend.test" } };
+});
 
 import HomeColleges from "@/components/Revamp/home/HomeColleges";
 
@@ -28,9 +31,27 @@ function serve(body: unknown) {
 }
 
 afterEach(() => vi.unstubAllGlobals());
+// Apply depends on each college's deadline: run on a fixed day.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-04T06:00:00Z"));
+});
+afterAll(() => vi.useRealTimers());
+
+/** Apply now opens the short form; after a submit it shows where the student goes next. */
+async function applyThrough(button: HTMLElement) {
+  await userEvent.click(button);
+  const dialog = screen.getByRole("dialog");
+  await userEvent.type(within(dialog).getByLabelText("Your name"), "Asha Patil");
+  await userEvent.type(within(dialog).getByLabelText("Mobile number"), "7000000001");
+  await userEvent.click(within(dialog).getByRole("checkbox"));
+  await userEvent.click(within(dialog).getByRole("button", { name: "Continue to apply" }));
+  const link = await within(dialog).findByRole("link", { name: /open the .* application|go to the .* website/i });
+  return link;
+}
 
 describe("home page colleges", () => {
-  it("opens on Partner colleges: badge, verified facts, Apply now to the official site until a link is added", async () => {
+  it("opens on Partner colleges: badge, verified facts, Apply now (form, then the official site until a link is added)", async () => {
     serve([]); // nothing imported yet: the bundled partners
     renderSection();
     expect(screen.getByRole("tab", { name: /Partner colleges/ })).toHaveAttribute("aria-selected", "true");
@@ -43,7 +64,7 @@ describe("home page colleges", () => {
     expect(iims).toHaveTextContent("Partner");
     expect(iims).toHaveTextContent("Admissions 2027");
     expect(iims).toHaveTextContent(/Total fees*₹9.72 lakh/);
-    const apply = within(iims).getByRole("link", { name: "Apply now to IIMS Pune" });
+    const apply = await applyThrough(within(iims).getByRole("button", { name: "Apply now to IIMS Pune" }));
     expect(apply).toHaveAttribute("href", "https://iimspune.edu.in/");
     expect(apply.getAttribute("rel")).not.toContain("sponsored");
   });
@@ -58,7 +79,7 @@ describe("home page colleges", () => {
     await waitFor(() => expect(within(screen.getByRole("list")).getAllByRole("listitem")).toHaveLength(3));
     const items = within(screen.getByRole("list")).getAllByRole("listitem");
     expect(items[0]).toHaveTextContent("IIMS Pune");
-    const iims = screen.getByRole("link", { name: "Apply now to IIMS Pune" });
+    const iims = await applyThrough(screen.getByRole("button", { name: "Apply now to IIMS Pune" }));
     expect(iims).toHaveAttribute("href", "https://iimspune.edu.in/apply?utm_campaign=ProCounsel");
     expect(iims.getAttribute("rel")).toContain("sponsored");
     // Several programme links: Apply now opens the programme list on the college page.

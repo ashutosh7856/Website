@@ -308,6 +308,7 @@ export default function HomeHero() {
           subheading="Tell us your exam and what you need help with. A ProCounsel counsellor will call you back. Free."
           intent="Home page: free counselling call"
           formId="home_hero_counselling"
+          askCourse
           onClose={() => setCounselling(false)}
         />
       )}
@@ -318,6 +319,7 @@ export default function HomeHero() {
           subheading="Leave your number and a ProCounsel counsellor will remind you before your exam dates — and help you plan applications. Free, no login needed."
           intent={`Exam date reminders (hero): ${upcoming.map((e) => `${e.name} (${e.when})`).join(", ")}`}
           formId="home_hero_reminders"
+          askCourse
           onClose={() => setReminders(false)}
         />
       )}

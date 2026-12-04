@@ -43,6 +43,18 @@ export function getCounsellingIntent(): CounsellingIntent | null {
   }
 }
 
+/**
+ * Forget the choice once it is on the login lead, and at logout, so it never
+ * lands on another person's lead on a shared device (lead audit item 8).
+ */
+export function clearCounsellingIntent() {
+  try {
+    localStorage.removeItem(INTENT_KEY);
+  } catch {
+    // storage unavailable — ignore
+  }
+}
+
 /** Compact one-liner for the lead's remarks field. */
 export function formatCounsellingRemark(intent: CounsellingIntent): string {
   const base = `Requested ${intent.name} from ${intent.fromPath}`;

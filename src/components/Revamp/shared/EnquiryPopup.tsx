@@ -2,12 +2,11 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import toast from "react-hot-toast";
 import { useLocation } from "react-router-dom";
-import { API_CONFIG } from "@/api/config";
 import { captureLead } from "@/api/leads";
 import { trackEvent } from "@/lib/analytics";
 import { getTrackedSource, markLeadCaptured } from "@/lib/leadSource";
 import { getPredictorSearch } from "@/lib/predictorIntent";
-import { buildQuickLeadPayload, normalizeIndianMobile } from "@/lib/quickLead";
+import { buildQuickLeadPayload, COURSE_CHOICES, normalizeIndianMobile } from "@/lib/quickLead";
 import { canonicalPath } from "@/lib/siteUrl.mjs";
 import { useAuthStore } from "@/store/AuthStore";
 
@@ -19,6 +18,7 @@ export default function EnquiryPopup() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [course, setCourse] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { pathname } = useLocation();
 
@@ -59,45 +59,41 @@ export default function EnquiryPopup() {
     const trimmedEmail = email.trim();
     const mobile = normalizeIndianMobile(phone);
 
-    if (!trimmedName || !trimmedEmail || !mobile) {
-      toast.error("Please enter valid name, number, and email.");
+    if (!trimmedName || !mobile || !course) {
+      toast.error("Please enter your name, a valid mobile number and the course you need help with.");
       return;
     }
 
-    // Two places, so neither depends on the other: the enquiry list this
-    // popup always wrote to, and the CRM lead every other form on the site
-    // files (with page, source and exam, retried and kept if the backend is
-    // down). Before, a desktop enquiry reached the team with none of that.
+    // One place: the Leads list every other form on the site files to (with
+    // page, source, course and exam; retried, and kept on this device if the
+    // backend is down). The old separate Enquiries list is retired.
     const { source, landingPage } = getTrackedSource();
     const pagePath = canonicalPath(pathname);
     const exam = getPredictorSearch()?.exam;
     const lead = buildQuickLeadPayload(
       { name: trimmedName, phone: mobile },
-      { pagePath, intent: "Desktop enquiry popup", source, landingPage, exam },
+      { pagePath, intent: "Desktop enquiry popup", source, landingPage, exam, course },
     );
-    lead.email = trimmedEmail;
+    if (trimmedEmail) lead.email = trimmedEmail;
 
     setIsSubmitting(true);
-    const [enquiry, crm] = await Promise.allSettled([
-      fetch(`${API_CONFIG.baseUrl}/api/shared/submitEnquiry`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name: trimmedName, email: trimmedEmail, contact: mobile }),
-      }).then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      }),
-      captureLead(lead),
-    ]);
+    let sent = true;
+    try {
+      await captureLead(lead);
+    } catch {
+      sent = false;
+    }
     setIsSubmitting(false);
 
-    if (enquiry.status === "fulfilled" || crm.status === "fulfilled") {
-      if (crm.status === "fulfilled") markLeadCaptured(mobile);
-      trackEvent("generate_lead", { form_id: "enquiry_popup", page_path: pagePath, exam, lead_source: source || "direct" });
+    if (sent) {
+      markLeadCaptured(mobile);
+      trackEvent("generate_lead", { form_id: "enquiry_popup", page_path: pagePath, course, exam, lead_source: source || "direct" });
       toast.success("Thanks for your enquiry. We will contact you soon.");
       setIsVisible(false);
       setName("");
       setPhone("");
       setEmail("");
+      setCourse("");
     } else {
       // The CRM lead is kept on this device and re-sent on the next visit.
       toast.error("Our server didn't respond. We've saved your details; for a call back now, phone +91 70047 89484.", { duration: 8000 });
@@ -159,9 +155,26 @@ export default function EnquiryPopup() {
                 name="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="Email address"
+                placeholder="Email address (optional)"
                 className="h-12 rounded-xl border border-[#E5E7EB] px-4 font-poppins text-[14px] outline-none focus:border-[#2F43F2]"
               />
+
+              <select
+                name="course"
+                value={course}
+                onChange={(event) => setCourse(event.target.value)}
+                aria-label="Course you need help with"
+                className={`h-12 rounded-xl border border-[#E5E7EB] bg-white px-4 font-poppins text-[14px] outline-none focus:border-[#2F43F2] ${course ? "text-[#0E1629]" : "text-[#9CA3AF]"}`}
+              >
+                <option value="" disabled>
+                  Course you need help with
+                </option>
+                {COURSE_CHOICES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
 
               <button
                 type="submit"

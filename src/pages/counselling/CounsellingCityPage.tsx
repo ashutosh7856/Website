@@ -134,6 +134,7 @@ export default function CounsellingCityPage() {
         <div className="max-w-[560px] mx-auto px-4 -mt-8 relative z-10">
           <QuickLeadForm
             formId="counselling_city"
+            askCourse
             intent={`Counselling in ${cityData.city} page`}
             heading={`Free counselling call in ${cityData.city}`}
             subheading="Tell us what you need help with (college, exam or career) and a ProCounsel counsellor will call you back. Free, no login needed."

@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { IS_PRERENDER } from "@/lib/clientReady";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink, Handshake, MapPin } from "lucide-react";
+import { ArrowRight, Handshake, MapPin } from "lucide-react";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import { MBA_COLLEGE_CARDS } from "@/data/mbaCollegeCards";
 import { trackEvent } from "@/lib/analytics";
 import { usePartnerList, type LivePartner } from "@/lib/partnerLinks";
 import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
+import { PartnerApplyTrigger } from "@/components/mba-public/PartnerApplyDialog";
 import SectionLabel from "./SectionLabel";
 
 type Stream = "partners" | "all" | "mba" | "engineering";
@@ -211,9 +212,10 @@ const COVERS = [
 /**
  * One partner college: colour cover (or the institute's own photo), logo,
  * verified facts as stat boxes and exam pills, Apply now and View details.
- * Apply now: the institute's own link when exactly one is set in the admin
- * panel; the college page's programme list when there are several; otherwise
- * the official website (the same rule as the college page itself).
+ * Apply now opens the short application form (name and mobile), then the
+ * institute's own link when exactly one is set in the admin panel, or the
+ * official website; with several links, the college page's programme list.
+ * After the deadline: "Applications closed" (the same rules as the college page).
  */
 function PartnerCard({ partner, index }: { partner: LivePartner; index: number }) {
   const card = MBA_COLLEGE_CARDS[partner.slug];
@@ -226,39 +228,27 @@ function PartnerCard({ partner, index }: { partner: LivePartner; index: number }
 
   const applyClass =
     "inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2F43F2] to-[#5B6BFF] px-4 font-[Poppins] text-[14px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(47,67,242,0.7)] transition-all hover:shadow-[0_12px_24px_-8px_rgba(47,67,242,0.85)] hover:brightness-110";
-  const apply = direct ? (
-    <a
-      href={direct.url}
-      target="_blank"
-      rel="sponsored noopener noreferrer"
-      onClick={() => {
-        track("apply_link");
-        trackEvent("partner_apply_click", { college: partner.slug, programme: direct.label });
-      }}
-      className={applyClass}
-      aria-label={`Apply now to ${card.shortName}`}
-    >
-      Apply now <ExternalLink className="h-4 w-4" aria-hidden="true" />
-    </a>
-  ) : partner.applyLinks.length > 1 || !card.website ? (
-    <Link to={`${page}#apply`} onClick={() => track("college_page")} className={applyClass} aria-label={`Apply now to ${card.shortName}`}>
-      Apply now <ArrowRight className="h-4 w-4" aria-hidden="true" />
-    </Link>
-  ) : (
-    <a
-      href={card.website}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => {
-        track("apply_link");
-        trackEvent("partner_apply_click", { college: partner.slug, programme: "official website" });
-      }}
-      className={applyClass}
-      aria-label={`Apply now to ${card.shortName}`}
-    >
-      Apply now <ExternalLink className="h-4 w-4" aria-hidden="true" />
-    </a>
-  );
+  const apply =
+    partner.applyLinks.length > 1 || (!direct && !card.website) ? (
+      <Link to={`${page}#apply`} onClick={() => track("college_page")} className={applyClass} aria-label={`Apply now to ${card.shortName}`}>
+        Apply now <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
+    ) : (
+      <PartnerApplyTrigger
+        slug={partner.slug}
+        collegeName={card.name}
+        programme={direct ? direct.label : "All programmes"}
+        target={direct ? { url: direct.url, sponsored: true } : { url: card.website!, sponsored: false }}
+        deadline={card.deadline}
+        formId="home_partner_card"
+        className={applyClass}
+        closedClassName="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-slate-100 px-4 font-[Poppins] text-[14px] font-semibold text-slate-500"
+        ariaLabel={`Apply now to ${card.shortName}`}
+        onOpen={() => track("apply_link")}
+      >
+        Apply now <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </PartnerApplyTrigger>
+    );
 
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#E3E7F0] bg-white shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(14,22,41,0.35)] motion-reduce:hover:translate-y-0">

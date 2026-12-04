@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { uploadPsychometricReport } from '@/api/psychometric';
 import { getSchoolStudent, postPsychometricReport } from '@/api/schoolStudentApi';
 import { registerOptionForm, payOptionFormFromWallet } from '@/api/optionForm';
+import { noteLeadActivity } from '@/api/leads';
 import startRecharge from '@/api/wallet';
 import { getToken } from '@/lib/tokenManager';
 import { getLoggedInPhone, formatPhoneForRazorpay } from '@/lib/phone';
@@ -311,6 +312,7 @@ export function usePaidMettleFlow(): MettleFlow {
       phoneNumber: walletId,
       optionFormRequirement: 'METTLE',
     });
+    noteLeadActivity('Mettle career test registration', { firstName: name }, walletId);
 
     const fresh = await useAuthStore.getState().refreshUser(true);
     if (!fresh) throw onNeedLogin("We couldn't read your account just now. Log in again and press Start.");

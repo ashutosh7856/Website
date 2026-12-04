@@ -49,6 +49,7 @@ export default function MobileCallBar() {
           subheading="Tell us your exam and what you need help with. A ProCounsel counsellor will call you back. Free."
           intent="Home page: mobile call bar"
           formId="home_mobile_bar"
+          askCourse
           onClose={() => setOpen(false)}
         />
       )}

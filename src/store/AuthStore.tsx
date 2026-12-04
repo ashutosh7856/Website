@@ -11,6 +11,7 @@ import type { Transaction as UserTransaction } from "@/types/user";
 import { setToken, clearToken, cacheTokenInMemory, getToken } from '@/lib/tokenManager';
 import { captureLeadFromUser, captureSchoolStudentLead } from "@/api/leads";
 import { clearPredictorSearch, getPredictorSearch } from "@/lib/predictorIntent";
+import { clearCounsellingIntent } from "@/lib/counsellingIntent";
 
 const mapCounselorToUser = (counselorData: CounselorProfileData): User => {
   return {
@@ -686,6 +687,7 @@ export const useAuthStore = create<AuthState>()(
           // The search is on this lead now (the payload was built above); forget
           // it so it can't land on another person's lead on a shared device.
           clearPredictorSearch();
+          clearCounsellingIntent();
         }
 
         const { pendingAction } = get();
@@ -704,6 +706,7 @@ export const useAuthStore = create<AuthState>()(
       logout: () => {
         clearToken();
         clearPredictorSearch();
+        clearCounsellingIntent();
         set({
           user: null,
           userId: null,

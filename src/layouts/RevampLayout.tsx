@@ -55,7 +55,7 @@ export default function RevampLayout() {
         location.pathname.includes('/test-result') ||
         location.pathname.includes('/t/');
 
-    const isPromoPage = ['/promo', '/testSeries/pcsat', '/testSeries/kurukshetra', '/testSeries/grand-mock-test'].includes(location.pathname);
+    const isPromoPage = ['/promo', '/testSeries/pcsat', '/testSeries/kurukshetra'].includes(location.pathname);
 
     const shouldShowOnboarding =
         isAuthenticated && (role === "student" || role === "user") && needsOnboarding;

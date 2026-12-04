@@ -43,6 +43,8 @@ const AdmissionCard = ({ collegeName }: { collegeName?: string }) => {
         className="hidden md:block"
         intent={intent}
         formId="college_details_sidebar"
+        askCourse
+        college={collegeName?.trim() || undefined}
         heading={heading}
         subheading={subheading}
       />
@@ -53,6 +55,8 @@ const AdmissionCard = ({ collegeName }: { collegeName?: string }) => {
           subheading={subheading}
           intent={intent}
           formId="college_details_mobile_bar"
+          askCourse
+          college={collegeName?.trim() || undefined}
           onClose={() => setDialogOpen(false)}
         />
       )}

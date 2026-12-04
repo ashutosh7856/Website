@@ -7,7 +7,7 @@ import { MBA_COLLEGE_CARDS, type MbaCollegeCard } from "@/data/mbaCollegeCards";
 
 /**
  * src/data/mbaCollegeCards.ts is a small summary of every MBA college page
- * (name, city, degree, fee, exams) for the home page, which must not load the
+ * (name, city, degree, fee, exams, deadline) for the home page, which must not load the
  * 1 MB MBA snapshot. It is derived from the snapshot; this test fails when the
  * two drift. Regenerate with: UPDATE_COLLEGE_CARDS=1 npx vitest run src/test/mbaCollegeCards.test.ts
  */
@@ -35,6 +35,7 @@ function expected(): Record<string, MbaCollegeCard> {
       degree: degreeOf(c.programs.map((p) => p.name).join(" ")),
       fee: main?.feeTotal ?? null,
       exams: c.acceptedExams.map((id) => MBA_EXAMS.find((e) => e.id === id)?.short ?? id.toUpperCase()),
+      deadline: c.keyDates?.applicationDeadline ?? null,
     };
   }
   return out;
@@ -48,7 +49,7 @@ describe("MBA college cards (home page summary)", () => {
         `/**\n * Generated from the MBA snapshot by src/test/mbaCollegeCards.test.ts\n` +
         ` * (UPDATE_COLLEGE_CARDS=1 npx vitest run src/test/mbaCollegeCards.test.ts). Do not edit by hand.\n` +
         ` * A small summary of every MBA college page for the home page, which must not load the snapshot.\n */\n\n` +
-        `export interface MbaCollegeCard {\n  name: string;\n  shortName: string;\n  city: string | null;\n  state: string | null;\n  website: string | null;\n  /** "MBA", "PGDM", "PGPM", "MBA / PGP", "MMS" or "PG Diploma". */\n  degree: string;\n  /** Flagship programme's total fee (INR), from the college's own documents. */\n  fee: number | null;\n  exams: string[];\n}\n\n` +
+        `export interface MbaCollegeCard {\n  name: string;\n  shortName: string;\n  city: string | null;\n  state: string | null;\n  website: string | null;\n  /** "MBA", "PGDM", "PGPM", "MBA / PGP", "MMS" or "PG Diploma". */\n  degree: string;\n  /** Flagship programme's total fee (INR), from the college's own documents. */\n  fee: number | null;\n  exams: string[];\n  /** Application deadline (YYYY-MM-DD or YYYY-MM), from the admission page. */\n  deadline: string | null;\n}\n\n` +
         `export const MBA_COLLEGE_CARDS: Record<string, MbaCollegeCard> = ${JSON.stringify(want, null, 2)};\n`;
       writeFileSync(join(process.cwd(), "src/data/mbaCollegeCards.ts"), body);
       return;

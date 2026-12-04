@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -17,7 +17,26 @@ vi.mock("@/data/partnerColleges", async (original) => {
   const actual = await original<typeof import("@/data/partnerColleges")>();
   return { ...actual, partnerFor: (slug: string) => (slug === "scmhrd-pune" ? partner.value : null) };
 });
-vi.mock("@/components/leads/QuickLeadForm", () => ({ default: () => <div data-testid="quick-lead-form" /> }));
+// The stand-in form shows what the real one shows after a successful submit
+// (the application link), plus the lead remark, so the Apply flow is checkable.
+vi.mock("@/components/leads/QuickLeadForm", () => ({
+  default: (p: { intent: string; afterSubmit?: React.ReactNode }) => (
+    <div data-testid="quick-lead-form" data-intent={p.intent}>
+      {p.afterSubmit}
+    </div>
+  ),
+}));
+
+/** Click an Apply button; return the dialog's form remark and the link shown after submitting. */
+function apply(button: HTMLElement) {
+  fireEvent.click(button);
+  const dialog = screen.getByRole("dialog");
+  const intent = within(dialog).getByTestId("quick-lead-form").getAttribute("data-intent");
+  const link = within(dialog).getByRole("link", { name: /open the .* application|go to the .* website/i });
+  const out = { intent, href: link.getAttribute("href"), rel: link.getAttribute("rel") || "", target: link.getAttribute("target") };
+  fireEvent.keyDown(window, { key: "Escape" });
+  return out;
+}
 
 import MbaCollegeSlug from "@/pages/mba-public/MbaCollegeSlug";
 
@@ -35,41 +54,54 @@ function renderCollege(slug = "scmhrd-pune") {
   );
 }
 
+// Apply turns into "Applications closed" after a college's deadline (SCMHRD: 12 Dec 2026),
+// so these tests run on a fixed day.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-04T06:00:00Z"));
+});
+afterAll(() => vi.useRealTimers());
+
 describe("partner college pages", () => {
   it("a non-partner college shows no partner label or apply link", () => {
     partner.value = null;
     renderCollege();
     expect(screen.queryByText(/ProCounsel partner institute/)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /^Apply/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Apply/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/Can ProCounsel help me apply/)).not.toBeInTheDocument();
   });
 
-  it("one link: the label, a partner FAQ and a single sponsored Apply button in the hero", async () => {
+  it("one link: the label, a partner FAQ, and Apply opens our form, then the sponsored link", async () => {
     partner.value = { applyLinks: [{ label: "MBA", url: "https://example.edu/apply?utm_campaign=ProCounsel" }] };
     renderCollege();
     expect(screen.getByText("ProCounsel partner institute.")).toBeInTheDocument();
     // AEO: the partner question is answered visibly and in the FAQPage schema.
     expect(screen.getByText("Can ProCounsel help me apply to SCMHRD?")).toBeInTheDocument();
     await waitFor(() => expect(faqQuestions()).toContain("Can ProCounsel help me apply to SCMHRD?"));
-    // "Apply now" in the hero and in the phone bar: both are the institute's link.
-    const applies = screen.getAllByRole("link", { name: /^Apply now/ });
-    expect(applies.length).toBeGreaterThan(0);
-    for (const apply of applies) {
-      expect(apply).toHaveAttribute("href", "https://example.edu/apply?utm_campaign=ProCounsel");
-      expect(apply.getAttribute("rel")).toContain("sponsored");
-      expect(apply).toHaveAttribute("target", "_blank");
+    // "Apply now" in the hero and in the phone bar: our short form, then the institute's link.
+    const applies = screen.getAllByRole("button", { name: /^Apply now/ });
+    expect(applies.length).toBe(2);
+    for (const button of applies) {
+      const out = apply(button);
+      expect(out.intent).toMatch(/^Partner application: .*SCMHRD.* — MBA$|^Partner application: Symbiosis .* — MBA$/);
+      expect(out.href).toBe("https://example.edu/apply?utm_campaign=ProCounsel");
+      expect(out.rel).toContain("sponsored");
+      expect(out.target).toBe("_blank");
     }
   });
 
-  it("no link yet: Apply now opens the official website (not marked sponsored)", () => {
+  it("no link yet: Apply now opens our form, then the official website (not marked sponsored)", () => {
     partner.value = { applyLinks: [] };
     renderCollege();
-    const applies = screen.getAllByRole("link", { name: /^Apply now/ });
-    expect(applies.length).toBeGreaterThan(0);
-    for (const apply of applies) {
-      expect(apply.getAttribute("href")).toMatch(/^https:\/\/(www\.)?scmhrd\.edu/);
-      expect(apply.getAttribute("rel")).not.toContain("sponsored");
-      expect(apply).toHaveAttribute("target", "_blank");
+    const applies = screen.getAllByRole("button", { name: /^Apply now/ });
+    expect(applies.length).toBe(2);
+    for (const button of applies) {
+      const out = apply(button);
+      expect(out.intent).toMatch(/ — All programmes$/);
+      expect(out.href).toMatch(/^https:\/\/(www\.)?scmhrd\.edu/);
+      expect(out.rel).not.toContain("sponsored");
+      expect(out.target).toBe("_blank");
     }
   });
 
@@ -82,9 +114,21 @@ describe("partner college pages", () => {
     };
     renderCollege();
     const section = screen.getByRole("heading", { name: /How do you apply to SCMHRD/ }).closest("section")!;
-    const links = within(section).getAllByRole("link", { name: /^Apply/ });
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["https://example.edu/a", "https://example.edu/b"]);
-    links.forEach((a) => expect(a.getAttribute("rel")).toContain("sponsored"));
+    const buttons = within(section).getAllByRole("button", { name: /^Apply/ });
+    const outs = buttons.map(apply);
+    expect(outs.map((o) => o.href)).toEqual(["https://example.edu/a", "https://example.edu/b"]);
+    expect(outs.map((o) => o.intent?.split(" — ").pop())).toEqual(["Programme A", "Programme B"]);
+    outs.forEach((o) => expect(o.rel).toContain("sponsored"));
+    // The hero's Apply now jumps to this list.
+    expect(screen.getAllByRole("link", { name: /^Apply now/ })[0]).toHaveAttribute("href", "#apply");
+  });
+  it("after the application deadline: Applications closed instead of Apply", () => {
+    vi.setSystemTime(new Date("2026-12-13T06:00:00Z")); // SCMHRD's deadline was 12 Dec
+    partner.value = { applyLinks: [{ label: "MBA", url: "https://example.edu/apply" }] };
+    renderCollege();
+    expect(screen.queryByRole("button", { name: /^Apply now/ })).not.toBeInTheDocument();
+    expect(screen.getAllByText("Applications closed").length).toBe(2);
+    vi.setSystemTime(new Date("2026-12-04T06:00:00Z"));
   });
 });
 

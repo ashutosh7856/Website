@@ -65,6 +65,7 @@ export default function HowItWorks() {
           subheading="Tell us your exam and what you need help with. A ProCounsel counsellor will call you back. Free."
           intent="Home page: how it works"
           formId="home_how_it_works"
+          askCourse
           onClose={() => setOpen(false)}
         />
       )}

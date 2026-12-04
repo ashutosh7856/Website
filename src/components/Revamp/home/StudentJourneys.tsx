@@ -116,6 +116,7 @@ export default function StudentJourneys() {
           subheading="Tell us your exam and score. A ProCounsel counsellor will call you back and plan your next steps with you. Free."
           intent="Home page: student journeys"
           formId="home_student_journeys"
+          askCourse
           onClose={() => setOpen(false)}
         />
       )}

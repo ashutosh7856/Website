@@ -12,7 +12,7 @@ const ITEMS: { icon: LucideIcon; value: string; label: string }[] = [
   { icon: UsersRound, value: String(COUNSELLORS_SNAPSHOT.length), label: "counsellors" },
   { icon: Handshake, value: String(Object.keys(PARTNER_COLLEGES).length), label: "partner colleges" },
   { icon: GraduationCap, value: String(Object.keys(MBA_COLLEGE_CARDS).length), label: "MBA colleges with verified fees" },
-  { icon: BadgeCheck, value: "Free", label: "first counselling call" },
+  { icon: BadgeCheck, value: "Free", label: "counselling callback" },
 ];
 
 export default function HomeTrustStrip() {

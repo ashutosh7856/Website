@@ -28,6 +28,12 @@ export function getPredictorSearch(): PredictorSearch | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed?.exam) return null;
+    // Study-abroad searches belong to the abroad desk, never the counselling
+    // CRM. Older builds stored them here; drop any that are left.
+    if (/study abroad/i.test(String(parsed.exam))) {
+      localStorage.removeItem(SEARCH_KEY);
+      return null;
+    }
     return parsed as PredictorSearch;
   } catch {
     return null;

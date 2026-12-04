@@ -19,6 +19,8 @@ import ChatMessage from "./components/ChatMessage";
 import { ChatbotCounselorCard } from "./components/ChatbotCounselorCard";
 import { useChatStore } from "@/store/ChatStore";
 import { useAuthStore } from "@/store/AuthStore";
+import QuickLeadForm from "@/components/leads/QuickLeadForm";
+import { CHAT_GUEST_LEAD_KEY, chatLeadIntent } from "@/lib/chatLead";
 import ReactMarkdown from "react-markdown";
 import type { AllCounselor } from "@/types/academic";
 import remarkGfm from "remark-gfm";
@@ -117,6 +119,15 @@ export default function Chatbot() {
   const [visibleCounselorsPerMessage, setVisibleCounselorsPerMessage] =
     useState<Record<number, number>>({});
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+  // A visitor who left name and mobile keeps chatting without logging in (I1).
+  const [guestLeadGiven, setGuestLeadGiven] = useState(() => {
+    try {
+      return localStorage.getItem(CHAT_GUEST_LEAD_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [pendingQuestion, setPendingQuestion] = useState("");
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -176,10 +187,12 @@ export default function Chatbot() {
     const messageToSend = textOverride || input.trim();
     if (!messageToSend || loading) return;
 
-    // Check if visitor has reached message limit
-    if (!isAuthenticated) {
+    // After 3 messages a visitor is asked for name and mobile (not a full
+    // login); that creates a lead with what they asked, and the chat goes on.
+    if (!isAuthenticated && !guestLeadGiven) {
       const newCount = incrementVisitorMessageCount();
-      if (newCount >= 3) {
+      if (newCount > 3) {
+        setPendingQuestion(messageToSend);
         setShowLoginPrompt(true);
         return;
       }
@@ -245,35 +258,50 @@ export default function Chatbot() {
       {/* Login Prompt Modal */}
       {showLoginPrompt && (
         <div className="fixed inset-0 z-200 flex items-center justify-center bg-black/70 p-6">
-          <div className="bg-[#2a2a2a] rounded-2xl p-6 max-w-sm border border-[#A0A0A099] shadow-2xl">
-            <div className="text-center">
-              <div className="inline-block p-4 bg-[#FF660F]/20 rounded-full mb-4">
-                <User2 className="h-10 w-10 text-[#FF660F]" />
-              </div>
-              <h3 className="text-white font-semibold text-xl mb-2">
-                Login to Continue
-              </h3>
-              <p className="text-gray-400 text-sm mb-6">
-                You've reached the message limit for visitors. Please login to
-                continue chatting and access your chat history.
-              </p>
-              <div className="flex flex-col gap-3">
-                <button
-                  onClick={() => {
-                    setShowLoginPrompt(false);
-                    handleLoginFromChatbot();
-                  }}
-                  className="w-full bg-[#FF660F] text-white cursor-pointer font-semibold py-3 px-6 rounded-lg hover:bg-[#e55a0a] transition-colors"
-                >
-                  Login / Sign Up
-                </button>
-                <button
-                  onClick={() => setShowLoginPrompt(false)}
-                  className="w-full text-gray-400 font-medium cursor-pointer py-2 px-6 rounded-lg hover:bg-white/5 transition-colors"
-                >
-                  Cancel
-                </button>
-              </div>
+          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl">
+            <QuickLeadForm
+              heading="Keep chatting, free"
+              subheading="Share your name and mobile to continue. A ProCounsel counsellor can also call you back about your questions. No login needed."
+              intent={chatLeadIntent(messages, pendingQuestion)}
+              formId="chatbot_guest"
+              compact
+              submitLabel="Continue chatting"
+              className="border-0 shadow-none"
+              onSubmitted={() => {
+                try {
+                  localStorage.setItem(CHAT_GUEST_LEAD_KEY, "1");
+                } catch {
+                  // storage unavailable: they are asked again next visit
+                }
+                setGuestLeadGiven(true);
+                setShowLoginPrompt(false);
+                const q = pendingQuestion;
+                setPendingQuestion("");
+                if (q) {
+                  setInput("");
+                  const token = typeof window !== "undefined" ? localStorage.getItem("jwt") : null;
+                  void sendMessage(q, userId, role, token);
+                }
+              }}
+            />
+            <div className="flex flex-col gap-1 border-t border-gray-100 px-6 py-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowLoginPrompt(false);
+                  handleLoginFromChatbot();
+                }}
+                className="w-full cursor-pointer rounded-lg py-2 text-[14px] font-semibold text-[#FF660F] hover:bg-orange-50"
+              >
+                Log in instead (keeps your chat history)
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowLoginPrompt(false)}
+                className="w-full cursor-pointer rounded-lg py-2 text-[14px] font-medium text-gray-500 hover:bg-gray-50"
+              >
+                Cancel
+              </button>
             </div>
           </div>
         </div>

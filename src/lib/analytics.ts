@@ -22,6 +22,10 @@ export interface AnalyticsEvents {
   generate_lead: { form_id: string; page_path: string; course?: string; exam?: string; lead_source?: string };
   share: { method: "whatsapp" | "copy_link" | "whatsapp_parents" | "story_image"; content_type: string; item_id: string };
   partner_apply_click: { college: string; programme: string };
+  /** A partner college's Apply button opened the short application form. */
+  partner_apply_open: { college: string; programme: string; location: string };
+  /** A WhatsApp, phone or email link was clicked (B11). */
+  contact_click: { method: "whatsapp" | "phone" | "email"; page_path: string; location: string };
   partner_widget_click: { college: string; page: string; target: "apply_link" | "college_page" };
   home_exam_selected: { exam: string; location: string };
   home_tool_click: { exam: string; tool: string; location: string };
