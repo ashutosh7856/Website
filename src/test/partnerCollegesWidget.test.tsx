@@ -1,17 +1,22 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 /**
  * The "Applications are open at ProCounsel partner colleges" box: content and
  * tool pages only (never the home page or the hub pages), every fact from the
- * verified data, Apply to the institute's own link when there is exactly one.
+ * verified data. Apply opens our short form, then the institute's own link
+ * when there is exactly one, or its official website.
  */
 
-vi.mock("@/api/config", () => ({ API_CONFIG: { baseUrl: "https://backend.test" } }));
+vi.mock("@/api/config", async (original) => {
+  const actual = await original<typeof import("@/api/config")>();
+  return { ...actual, API_CONFIG: { ...actual.API_CONFIG, baseUrl: "https://backend.test" } };
+});
 
 import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
 
@@ -33,6 +38,24 @@ function serve(body: unknown) {
 }
 
 afterEach(() => vi.unstubAllGlobals());
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-04T06:00:00Z"));
+});
+afterAll(() => vi.useRealTimers());
+
+/** Apply opens the short form; after a submit it shows where the student goes next. */
+async function applyThrough(button: HTMLElement) {
+  await userEvent.click(button);
+  const dialog = screen.getByRole("dialog");
+  await userEvent.type(within(dialog).getByLabelText("Your name"), "Asha Patil");
+  await userEvent.type(within(dialog).getByLabelText("Mobile number"), "7000000001");
+  await userEvent.click(within(dialog).getByRole("checkbox"));
+  await userEvent.click(within(dialog).getByRole("button", { name: "Continue to apply" }));
+  const link = await within(dialog).findByRole("link", { name: /open the .* application|go to the .* website/i });
+  await userEvent.keyboard("{Escape}");
+  return link;
+}
 
 describe("partner colleges widget", () => {
   it("lists partners with a verified fact line, 6 at first, all on request", async () => {
@@ -46,7 +69,7 @@ describe("partner colleges widget", () => {
     expect(within(box).getByText("PGDM · ₹9.72 lakh · Accepts CAT")).toBeInTheDocument();
   });
 
-  it("Apply: the institute's own link when there is exactly one, otherwise our college page", async () => {
+  it("Apply: our form, then the institute's own link (one link) or its website (none); several links: the college page list", async () => {
     serve([
       { slug: "iims-pune", applyLinks: [{ label: "PGDM", url: "https://iimspune.edu.in/apply?utm_campaign=ProCounsel" }] },
       { slug: "riim-pune", applyLinks: [] },
@@ -54,11 +77,13 @@ describe("partner colleges widget", () => {
     ]);
     renderWidget();
     await waitFor(() => expect(screen.getAllByRole("listitem")).toHaveLength(3));
-    const iims = screen.getByRole("link", { name: "Apply to IIMS Pune" });
+    const iims = await applyThrough(screen.getByRole("button", { name: "Apply to IIMS Pune" }));
     expect(iims).toHaveAttribute("href", "https://iimspune.edu.in/apply?utm_campaign=ProCounsel");
     expect(iims.getAttribute("rel")).toContain("sponsored");
-    expect(screen.getByRole("link", { name: "Apply to RIIM Pune" })).toHaveAttribute("href", "/mba-colleges/riim-pune");
-    expect(screen.getByRole("link", { name: "Apply to Masters' Union" })).toHaveAttribute("href", "/mba-colleges/masters-union-gurugram");
+    const riim = await applyThrough(screen.getByRole("button", { name: "Apply to RIIM Pune" }));
+    expect(riim.getAttribute("href")).toMatch(/^https:\/\/(www\.)?riim/);
+    expect(riim.getAttribute("rel")).not.toContain("sponsored");
+    expect(screen.getByRole("link", { name: "Apply to Masters' Union" })).toHaveAttribute("href", "/mba-colleges/masters-union-gurugram#apply");
     // Colleges with a direct link come first.
     expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("IIMS Pune");
   });

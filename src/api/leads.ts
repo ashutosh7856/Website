@@ -3,6 +3,8 @@ import { API_CONFIG } from './config'
 import { getTrackedSource, isLeadCaptured, markLeadCaptured } from '@/lib/leadSource'
 import { formatPredictorRemark, getPredictorSearch } from '@/lib/predictorIntent'
 import { formatCounsellingRemark, getCounsellingIntent } from '@/lib/counsellingIntent'
+import { normalizeIndianMobile } from '@/lib/quickLead'
+import { getStoredPhone } from '@/lib/tokenManager'
 
 const baseUrl = API_CONFIG.baseUrl
 
@@ -154,7 +156,12 @@ export async function flushPendingLeads(): Promise<void> {
 export function captureLeadFromUser(
     user: Partial<User> | null,
     phone: string,
-    opts?: { update?: boolean; extra?: Partial<CaptureLeadPayload> }
+    opts?: {
+        update?: boolean
+        extra?: Partial<CaptureLeadPayload>
+        /** What the student just did, e.g. "ProBuddy call booked": leads the remark instead of "Website login". */
+        activity?: string
+    }
 ) {
     try {
         if (!phone) {
@@ -182,9 +189,10 @@ export function captureLeadFromUser(
             interestedCourseName: user?.interestedCourse || '',
             interestedStates: user?.userInterestedStateOfCounsellors || [],
             remarks: [
-                counsellingIntent ? formatCounsellingRemark(counsellingIntent) : 'Website login',
+                opts?.activity ?? '',
+                counsellingIntent ? formatCounsellingRemark(counsellingIntent) : opts?.activity ? '' : 'Website login',
                 `Landing page: ${landingPage}`,
-                predictorSearch ? formatPredictorRemark(predictorSearch) : '',
+                predictorSearch && !opts?.activity ? formatPredictorRemark(predictorSearch) : '',
             ]
                 .filter(Boolean)
                 .join('. ')
@@ -198,8 +206,13 @@ export function captureLeadFromUser(
 
         // The exam they last ran a predictor for is a stronger signal of intent
         // than anything on the user record, but never overrides opts.extra below.
-        if (predictorSearch) {
+        if (predictorSearch && !opts?.activity) {
             payload.interestedExamName = predictorSearch.exam
+            // A CAT/XAT/SNAP… tool search is an MBA lead even when the account
+            // has no course yet (the backend never replaces a lead's course).
+            if (!payload.interestedCourseName && /^(CAT|XAT|SNAP|NMAT|CMAT|MAT|GMAT|MAH-?CET|MAH-MBA\/MMS CET|IIFT|TISSNET|MICAT|IPMAT)\b/i.test(predictorSearch.exam)) {
+                payload.interestedCourseName = 'MBA'
+            }
         }
 
         // Richer data (from onboarding / profile completion) wins over store values
@@ -225,6 +238,23 @@ export function captureLeadFromUser(
             })
     } catch (err) {
         console.error('[ProCounsel] Lead capture error:', err)
+    }
+}
+
+/**
+ * A signed-in student did something a counsellor should know about (a
+ * ProBuddy call, an option form, PCSAT or Mettle registration): add it to
+ * their lead, or create the lead. The backend merges by phone: blank fields
+ * are filled, the remark is appended, an existing course is kept.
+ * Fire-and-forget; never throws.
+ */
+export function noteLeadActivity(activity: string, extra?: Partial<CaptureLeadPayload>, phone?: string | null) {
+    try {
+        const digits = normalizeIndianMobile(phone || getStoredPhone() || '')
+        if (!digits) return
+        captureLeadFromUser(null, digits, { update: true, activity, extra })
+    } catch (err) {
+        console.error('[ProCounsel] Lead activity error:', err)
     }
 }
 

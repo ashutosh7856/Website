@@ -135,16 +135,12 @@ export default function FancyCard({
           </div>
         </div>
 
-        {/* ProCoins */}
+        {/* Price of the counsellor's cheapest plan (Plus) in rupees: ₹1 = 1 ProCoin. */}
         {proCoins != null && proCoins > 0 && (
-          <div className="flex items-center gap-1 mt-1.5 md:mt-3">
-            <div className="w-6 h-6 md:w-8 md:h-8 flex items-center justify-center">
-              <img loading="lazy" decoding="async" src="/coin.svg" alt="procoin_icon" className="w-full h-full" />
-            </div>
-            <p className="font-[Poppins] font-medium text-[14px] md:text-[16px] text-[#0E1629]">
-              {proCoins} ProCoins
-            </p>
-          </div>
+          <p className="mt-1.5 md:mt-3 font-[Poppins] text-[13px] md:text-[14px] text-[#6B7280]">
+            Plans from{" "}
+            <span className="font-semibold text-[15px] md:text-[16px] text-[#0E1629]">₹{proCoins.toLocaleString("en-IN")}</span>
+          </p>
         )}
       </div>
 

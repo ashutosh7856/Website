@@ -20,6 +20,8 @@ interface NavTab {
     path: string;
     /** Exam tabs open the home page's "Free tools" section on that exam. */
     exam?: 'mba' | 'neet' | 'jee';
+    /** Shorter label for the phone tab row, so all tabs fit a 360 px screen. */
+    short?: string;
 }
 
 // Line icons for the exam tabs (no image asset needed): briefcase, heartbeat, atom.
@@ -40,7 +42,7 @@ const tabs: NavTab[] = [
     { id: 9, name: 'JEE', iconPath: '', path: '/?exam=jee#exam-tools', exam: 'jee' },
     { id: 2, name: 'Colleges', iconPath: '/Courses.svg', path: '/colleges' },
     { id: 4, name: 'ProBuddies', iconPath: '/ProBuddy.webp', path: '/pro-buddies' },
-    { id: 6, name: 'Study Abroad', iconPath: '/study-abroad.webp', path: '/study-abroad' },
+    { id: 6, name: 'Study Abroad', short: 'Abroad', iconPath: '/study-abroad.webp', path: '/study-abroad' },
     //{ id: 5, name: 'About us', iconPath: '/Admissions.webp', path: '/revamp-about' }
 ];
 
@@ -388,7 +390,7 @@ export default function RevampHeader() {
         ? "flex w-full justify-center items-center gap-6"
         // Seven tabs no longer fit a 360–390px row, so it scrolls sideways
         // (scrollbar hidden) instead of squeezing the labels.
-        : "flex w-full items-center gap-[18px] overflow-x-auto overflow-y-hidden pr-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,black_88%,transparent)]";
+        : "flex w-full items-center justify-between gap-[10px] overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
     const mobileHeaderHeight = isRestrictedRole ? 52 : 116;
     const mobileScrolledHeaderHeight = isRestrictedRole ? 32 : 56;
@@ -623,7 +625,7 @@ export default function RevampHeader() {
                                         />
                                     )}
                                     <span className="font-poppins font-medium text-[10.5px] max-[360px]:text-[9.5px] sm:text-[11.5px] leading-[100%] text-[#232323] whitespace-nowrap">
-                                        {tab.name}
+                                        {tab.short ?? tab.name}
                                     </span>
                                 </MotionLink>
                             ))}

@@ -6,6 +6,7 @@ import { Star, Clock, Trophy, ChevronUp, ChevronRight, Tag, Gift, Award, Info, L
 import { useAuthStore } from "@/store/AuthStore";
 import startRecharge from "@/api/wallet"; 
 import toast from "react-hot-toast";
+import { noteLeadActivity } from "@/api/leads";
 import CourseEnrollmentPopup from "@/components/landing-page/CourseEnrollmentPopup";
 import CouponCodeModal from "@/components/modals/CouponCodeModal";
 import ScholarshipTermsModal from "@/components/pcsat/ScholarshipTermsModal";
@@ -159,6 +160,11 @@ export default function TestSeriesPromo() {
             }
         }
         
+        noteLeadActivity(
+          `PCSAT registration (${formData.category}, ${formData.gender.toLowerCase()})`,
+          { firstName: formData.studentName.trim(), email: formData.email.trim() },
+          formData.contactNumber,
+        );
         toast.loading("Initiating payment...", { id: toastId });
 
         const finalAmount = discountedPrice !== null ? discountedPrice : PROMO_TEST_PRICE;

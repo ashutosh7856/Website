@@ -363,6 +363,7 @@ export default function BlogDetailPage() {
                 intent={`Blog: ${blog.title}`}
                 course={counsellingLink?.course}
                 exam={counsellingLink?.exam}
+                askCourse={!counsellingLink?.course}
               />
             </section>
 

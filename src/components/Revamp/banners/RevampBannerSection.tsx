@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import GyanDhanBanner from './GyanDhanBanner';
 import MettleBanner from './MettleBanner';
-import ScalerBanner from './ScalerBanner';
 
 const RevampBannerSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -23,7 +22,6 @@ const RevampBannerSection = () => {
       // pages/routes are unchanged.
       { id: 'mettle', content: <MettleBanner /> },
       { id: 'gyandhan', content: <GyanDhanBanner /> },
-      { id: 'scaler', content: <ScalerBanner /> },
     ],
     []
   );

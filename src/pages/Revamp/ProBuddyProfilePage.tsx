@@ -16,6 +16,7 @@ import ProBuddyProfileError from '@/components/Revamp/error/ProBuddyErrorPage';
 import { decodeCounselorId, formatAcademicYearLabel } from '@/lib/utils';
 import { useAuthStore } from '@/store/AuthStore';
 import toast from 'react-hot-toast';
+import { noteLeadActivity } from '@/api/leads';
 
 declare global {
   interface Window { Razorpay: unknown; }
@@ -397,6 +398,7 @@ export default function ProBuddyProfilePage() {
                 proBuddyId: probuddy.proBuddyId,
             });
             setShowInstantCallbackConfirm(false);
+            noteLeadActivity(`ProBuddy instant call: ${probuddy.firstName ?? ''}${probuddy.collegeName ? ` (${probuddy.collegeName})` : ''}`.trim());
             toast.success('Connecting you now — you\'ll receive a call shortly!');
         } catch (err) {
             const msg = err instanceof Error ? err.message : 'Failed to connect call';
@@ -419,7 +421,10 @@ export default function ProBuddyProfilePage() {
                 scheduledTime,
             });
         },
-        onSuccess: () => {
+        onSuccess: (_data, { scheduledDate, scheduledTime }) => {
+            noteLeadActivity(
+                `ProBuddy call requested for ${scheduledDate} ${scheduledTime}: ${probuddy?.firstName ?? ''}${probuddy?.collegeName ? ` (${probuddy.collegeName})` : ''}`.trim(),
+            );
             toast.success('Callback request submitted successfully');
             setShowCallbackPopup(false);
         },

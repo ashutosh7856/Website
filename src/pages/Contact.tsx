@@ -26,6 +26,7 @@ export default function ContactPage() {
           <QuickLeadForm
             formId="contact_page"
             intent="Contact page"
+            askCourse
             heading="Request a call back"
             subheading="Leave your number and a ProCounsel counsellor will call you back. Free, no login needed."
           />

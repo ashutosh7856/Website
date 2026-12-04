@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink, Handshake } from "lucide-react";
+import { ArrowRight, Handshake } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { ALL_COLLEGES, flagship, formatLakh, institutePath } from "@/lib/mbaPublic";
 import { usePartnerList } from "@/lib/partnerLinks";
+import { PartnerApplyTrigger } from "@/components/mba-public/PartnerApplyDialog";
 import type { MbaCollege } from "@/data/mbaSnapshotTypes";
 
 /**
@@ -11,9 +12,10 @@ import type { MbaCollege } from "@/data/mbaSnapshotTypes";
  * guides): ProCounsel's partner colleges, each with a verified one-line fact
  * and an Apply button. Never on the home page or the hub pages.
  *
- * Apply goes to the institute's own application link when the team has added
- * exactly one; otherwise to the college's page on our site, which has its own
- * Apply now button and a callback form.
+ * Apply opens a short form (name and mobile; the lead reaches the MBA desk),
+ * then the institute's application link if the team has added exactly one, or
+ * its official website. With several programme links it goes to the college's
+ * page, which lists them. After the deadline: "Applications closed".
  */
 
 const SHOWN_AT_FIRST = 6;
@@ -26,6 +28,9 @@ function degreeOf(c: MbaCollege): string {
   if (/\bPG (Diploma|Certificate)\b|\bPGD\b/i.test(names)) return "PG Diploma";
   return "MBA";
 }
+
+const WIDGET_APPLY_CLASS =
+  "inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#2F43F2] px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-[#2335d0]";
 
 /** "PGDM · ₹9.72 lakh · Accepts CAT": only figures from the college's verified data. */
 function factLine(c: MbaCollege): string {
@@ -113,31 +118,32 @@ export default function PartnerCollegesWidget({ page }: { page: string }) {
                 </Link>
                 <p className="mt-0.5 text-[12px] leading-5 text-slate-500">{factLine(college)}</p>
               </div>
-              {direct ? (
-                <a
-                  href={direct.url}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  onClick={() => {
-                    trackEvent("partner_widget_click", { college: college.slug, page, target: "apply_link" });
-                    trackEvent("partner_apply_click", { college: college.slug, programme: direct.label });
-                  }}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#2F43F2] px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-[#2335d0]"
-                  aria-label={`Apply to ${college.shortName}`}
-                >
-                  Apply
-                  <ExternalLink className="h-3 w-3" aria-hidden />
-                </a>
-              ) : (
+              {partner.applyLinks.length > 1 || (!direct && !college.website) ? (
                 <Link
-                  to={institutePath(college.slug)}
+                  to={`${institutePath(college.slug)}#apply`}
                   onClick={() => trackEvent("partner_widget_click", { college: college.slug, page, target: "college_page" })}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#2F43F2] px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-[#2335d0]"
+                  className={WIDGET_APPLY_CLASS}
                   aria-label={`Apply to ${college.shortName}`}
                 >
                   Apply
                   <ArrowRight className="h-3 w-3" aria-hidden />
                 </Link>
+              ) : (
+                <PartnerApplyTrigger
+                  slug={college.slug}
+                  collegeName={college.name}
+                  programme={direct ? direct.label : "All programmes"}
+                  target={direct ? { url: direct.url, sponsored: true } : { url: college.website!, sponsored: false }}
+                  deadline={college.keyDates?.applicationDeadline ?? null}
+                  formId={`partner_widget_${page}`}
+                  className={WIDGET_APPLY_CLASS}
+                  closedClassName="inline-flex shrink-0 items-center rounded-lg bg-slate-100 px-3 py-1.5 text-[12px] font-semibold text-slate-500"
+                  ariaLabel={`Apply to ${college.shortName}`}
+                  onOpen={() => trackEvent("partner_widget_click", { college: college.slug, page, target: "apply_link" })}
+                >
+                  Apply
+                  <ArrowRight className="h-3 w-3" aria-hidden />
+                </PartnerApplyTrigger>
               )}
             </li>
           );

@@ -479,6 +479,7 @@ function Page({ inst }: { inst: MbaCollege }) {
             logoUrl={partner.logoUrl ?? null}
             applyLinks={partner.applyLinks}
             website={inst.website}
+            deadline={inst.keyDates?.applicationDeadline ?? null}
             leadFormId={`mba-top-partner-${inst.slug}`}
             actions={secondaryActions}
           />
@@ -510,7 +511,7 @@ function Page({ inst }: { inst: MbaCollege }) {
                 {partner.applyLinks.map((l) => (
                   <li key={l.url} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
                     <span className="font-[Poppins] text-[14px] font-semibold text-slate-900">{l.label}</span>
-                    <PartnerApplyButton college={inst.slug} link={l} label="Apply" />
+                    <PartnerApplyButton college={inst.slug} collegeName={inst.name} link={l} label="Apply" deadline={inst.keyDates?.applicationDeadline ?? null} />
                   </li>
                 ))}
               </ul>
@@ -809,7 +810,7 @@ function Page({ inst }: { inst: MbaCollege }) {
             subheading="A ProCounsel MBA counsellor can review your score, academics and work experience with you and help you build a realistic shortlist. Free call, no login needed. We do not promise admission — the institute decides."
           />
         </Container>
-        {partner && <StickyApplyBar slug={inst.slug} shortName={inst.shortName} applyLinks={partner.applyLinks} website={inst.website} />}
+        {partner && <StickyApplyBar slug={inst.slug} shortName={inst.shortName} collegeName={inst.name} applyLinks={partner.applyLinks} website={inst.website} deadline={inst.keyDates?.applicationDeadline ?? null} />}
       </PageShell>
     </>
   );

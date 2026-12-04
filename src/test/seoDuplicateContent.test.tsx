@@ -111,7 +111,7 @@ describe("app install banner", () => {
         <AppInstallBanner />
       </MemoryRouter>,
     );
-    Object.defineProperty(window, "scrollY", { value: 800, configurable: true });
+    Object.defineProperty(window, "scrollY", { value: 1700, configurable: true });
     act(() => {
       window.dispatchEvent(new Event("scroll"));
     });

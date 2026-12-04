@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -11,7 +11,25 @@ import { parseLivePartners, resolvePartner } from "@/lib/partnerLinks";
  */
 
 vi.mock("@/api/config", () => ({ API_CONFIG: { baseUrl: "https://backend.test" } }));
-vi.mock("@/components/leads/QuickLeadForm", () => ({ default: () => <div data-testid="quick-lead-form" /> }));
+// The stand-in form shows what the real one shows after a submit (the application link).
+vi.mock("@/components/leads/QuickLeadForm", () => ({
+  default: (p: { afterSubmit?: React.ReactNode }) => <div data-testid="quick-lead-form">{p.afterSubmit}</div>,
+}));
+
+/** Click an Apply button; return the link the dialog shows after the form. */
+function applyTarget(button: HTMLElement) {
+  fireEvent.click(button);
+  const link = within(screen.getByRole("dialog")).getByRole("link", { name: /open the .* application|go to the .* website/i });
+  const out = { href: link.getAttribute("href"), rel: link.getAttribute("rel") || "" };
+  fireEvent.keyDown(window, { key: "Escape" });
+  return out;
+}
+
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-04T06:00:00Z"));
+});
+afterAll(() => vi.useRealTimers());
 
 import MbaCollegeSlug from "@/pages/mba-public/MbaCollegeSlug";
 
@@ -103,14 +121,10 @@ describe("college page with live partner links", () => {
     );
     renderCollege("iims-pune");
     // First render uses the bundled list (official website); the live link replaces it.
-    await waitFor(() =>
-      expect(screen.getAllByRole("link", { name: /^Apply now/ })[0]).toHaveAttribute(
-        "href",
-        "https://iimspune.edu.in/apply?utm_campaign=ProCounsel",
-      ),
-      { timeout: 4000 },
-    );
-    expect(screen.getAllByRole("link", { name: /^Apply now/ })[0].getAttribute("rel")).toContain("sponsored");
+    await waitFor(() => expect(screen.getAllByRole("button", { name: /^Apply now: PGDM/ }).length).toBeGreaterThan(0), { timeout: 4000 });
+    const target = applyTarget(screen.getAllByRole("button", { name: /^Apply now/ })[0]);
+    expect(target.href).toBe("https://iimspune.edu.in/apply?utm_campaign=ProCounsel");
+    expect(target.rel).toContain("sponsored");
     expect(spy).toHaveBeenCalledWith("https://backend.test/api/partnerColleges", expect.anything());
   });
 
@@ -159,9 +173,10 @@ describe("partner page design", () => {
     expect(screen.getByRole("region", { name: "IIMS Pune key numbers" })).toHaveTextContent("360");
     expect(screen.getByRole("heading", { name: "What approvals and accreditation does IIMS Pune have?" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Post Graduate Diploma in Management (PGDM)", level: 3 })).toBeInTheDocument();
-    // Sticky bar: an Apply link and a jump to the callback form.
-    const applies = screen.getAllByRole("link", { name: /^Apply/ });
-    expect(applies.every((a) => a.getAttribute("rel")?.includes("sponsored"))).toBe(true);
+    // Hero and sticky bar: Apply (form, then the sponsored link) and a jump to the callback form.
+    const applies = screen.getAllByRole("button", { name: /^Apply/ });
+    expect(applies).toHaveLength(2);
+    expect(applies.map(applyTarget).every((t) => t.rel.includes("sponsored"))).toBe(true);
     expect(screen.getByRole("link", { name: "Get a free call about IIMS Pune" })).toHaveAttribute("href", "#partner-help");
     // Still exactly one H1, and no "not affiliated" line on a partner page.
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
@@ -182,8 +197,8 @@ describe("partner page design", () => {
     serve([]);
     renderCollege("iims-pune");
     await screen.findByText("ProCounsel partner institute.");
-    const [apply] = screen.getAllByRole("link", { name: /^Apply now/ });
-    expect(apply.getAttribute("href")).toMatch(/^https:\/\/(www\.)?iimspune\.edu\.in/);
+    const [apply] = screen.getAllByRole("button", { name: /^Apply now/ });
+    expect(applyTarget(apply).href).toMatch(/^https:\/\/(www\.)?iimspune\.edu\.in/);
   });
 
   it("a college that is not a partner keeps the standard layout", async () => {

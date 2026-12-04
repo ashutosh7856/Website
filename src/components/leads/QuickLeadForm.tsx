@@ -1,12 +1,13 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { captureLead } from "@/api/leads";
 import { MBA_LEAD_ADS_CONVERSION_SEND_TO, trackAdsConversion, trackEvent } from "@/lib/analytics";
-import { getTrackedSource, isLeadCaptured, markLeadCaptured } from "@/lib/leadSource";
+import { getTrackedSource, markLeadCaptured } from "@/lib/leadSource";
 import { getLoggedInPhone } from "@/lib/phone";
 import { canonicalPath } from "@/lib/siteUrl.mjs";
 import {
+  COURSE_CHOICES,
   QUICK_LEAD_CONSENT_TEXT,
   buildQuickLeadPayload,
   normalizeIndianMobile,
@@ -39,6 +40,21 @@ export interface QuickLeadFormProps {
   heading?: string;
   subheading?: string;
   className?: string;
+  /**
+   * Ask which course the visitor needs help with (required), for forms on
+   * pages that are not about one course (the home page). The answer is sent
+   * as interestedCourseName so the lead lands in the right admin section.
+   */
+  askCourse?: boolean;
+  /** Name and mobile only: no course/exam field (partner applications). */
+  compact?: boolean;
+  /** College the request is about (partner applications). */
+  college?: string;
+  submitLabel?: string;
+  /** Extra content under the thank-you message, e.g. the college's own application link. */
+  afterSubmit?: ReactNode;
+  /** Called once the lead is saved, with the 10-digit mobile (e.g. the chatbot continues). */
+  onSubmitted?: (phone: string) => void;
 }
 
 /**
@@ -59,6 +75,12 @@ export default function QuickLeadForm({
   heading = "Talk to a counsellor",
   subheading = "Leave your number and a ProCounsel counsellor will call you back. Free, no login needed.",
   className = "",
+  askCourse = false,
+  compact = false,
+  college,
+  submitLabel = "Request a call back",
+  afterSubmit,
+  onSubmitted,
 }: QuickLeadFormProps) {
   const uid = useId();
   const { pathname } = useLocation();
@@ -67,6 +89,8 @@ export default function QuickLeadForm({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [interest, setInterest] = useState(exam || course || "");
+  const [chosenCourse, setChosenCourse] = useState("");
+  const [courseError, setCourseError] = useState("");
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<QuickLeadErrors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -87,22 +111,21 @@ export default function QuickLeadForm({
     setSubmitError("");
     const found = validateQuickLead({ name, phone, consent });
     setErrors(found);
-    if (Object.keys(found).length > 0) return;
+    const missingCourse = askCourse && !chosenCourse;
+    setCourseError(missingCourse ? "Choose the course you need help with" : "");
+    if (Object.keys(found).length > 0 || missingCourse) return;
 
     const digits = normalizeIndianMobile(phone)!;
-
-    // Already sent from this device (here or at login): the desk has the
-    // number, so don't create a duplicate — just confirm.
-    if (isLeadCaptured(digits)) {
-      setSubmittedPhone(digits);
-      return;
-    }
+    // Always sent, even if this phone was captured before on this device: the
+    // backend keeps one lead per phone and merges the new request into it, and
+    // skipping here used to drop returning visitors' call-back requests.
+    const leadCourse = askCourse ? chosenCourse : course;
 
     const { source, landingPage } = getTrackedSource();
     const pagePath = canonicalPath(pathname);
     const payload = buildQuickLeadPayload(
       { name, phone: digits },
-      { pagePath, intent, source, landingPage, course, exam, interest },
+      { pagePath, intent, source, landingPage, course: leadCourse, exam, interest: askCourse || compact ? "" : interest, college },
     );
 
     setSubmitting(true);
@@ -132,10 +155,11 @@ export default function QuickLeadForm({
     if (typeof w.fbq === "function") {
       w.fbq("track", "Lead", { content_name: intent });
     }
-    trackEvent("generate_lead", { form_id: formId, page_path: pagePath, course, exam, lead_source: source || "direct" });
-    if (course === "MBA") trackAdsConversion(MBA_LEAD_ADS_CONVERSION_SEND_TO);
+    trackEvent("generate_lead", { form_id: formId, page_path: pagePath, course: leadCourse, exam, lead_source: source || "direct" });
+    if (leadCourse === "MBA") trackAdsConversion(MBA_LEAD_ADS_CONVERSION_SEND_TO);
 
     setSubmittedPhone(digits);
+    onSubmitted?.(digits);
   };
 
   if (submittedPhone) {
@@ -155,8 +179,9 @@ export default function QuickLeadForm({
         </h2>
         <p className="mt-2 text-[14px] leading-relaxed text-gray-600">
           A ProCounsel counsellor will call you on {submittedPhone}
-          {interest.trim() ? ` about ${interest.trim()}` : ""}.
+          {college ? ` about ${college}` : askCourse && chosenCourse ? ` about ${chosenCourse}` : interest.trim() ? ` about ${interest.trim()}` : ""}.
         </p>
+        {afterSubmit}
       </div>
     );
   }
@@ -225,20 +250,61 @@ export default function QuickLeadForm({
           )}
         </div>
 
-        <div>
-          <label className={labelClass} htmlFor={id("interest")}>
-            Course or exam <span className="font-normal text-gray-400">(optional)</span>
-          </label>
-          <input
-            id={id("interest")}
-            name="interest"
-            type="text"
-            value={interest}
-            onChange={(e) => setInterest(e.target.value)}
-            placeholder="e.g. B.Tech, NEET, MBA"
-            className={fieldClass}
-          />
-        </div>
+        {askCourse ? (
+          <div>
+            <label className={labelClass} htmlFor={id("course")}>
+              Course you need help with
+            </label>
+            <select
+              id={id("course")}
+              name="course"
+              value={chosenCourse}
+              onChange={(e) => {
+                setChosenCourse(e.target.value);
+                setCourseError("");
+              }}
+              aria-invalid={Boolean(courseError)}
+              aria-describedby={courseError ? id("course-error") : id("course-hint")}
+              className={fieldClass}
+            >
+              <option value="">Choose a course</option>
+              {COURSE_CHOICES.map((c) => (
+                <option key={c} value={c}>
+                  {c === "Engineering" ? "Engineering (JEE, MHT-CET)" : c === "Medical" ? "Medical (NEET)" : c === "MBA" ? "MBA (CAT, XAT, SNAP…)" : c}
+                </option>
+              ))}
+            </select>
+            {courseError ? (
+              <p id={id("course-error")} className="mt-1 text-[12px] text-red-600">
+                {courseError}
+              </p>
+            ) : (
+              <p id={id("course-hint")} className="mt-1 text-[12px] text-gray-500">
+                Planning to study abroad?{" "}
+                <Link to="/study-abroad" className="font-medium underline">
+                  Use the study abroad form
+                </Link>
+              </p>
+            )}
+          </div>
+        ) : (
+          !compact && (
+            <div>
+              <label className={labelClass} htmlFor={id("interest")}>
+                Course or exam <span className="font-normal text-gray-400">(optional)</span>
+              </label>
+              <input
+                id={id("interest")}
+                name="interest"
+                type="text"
+                value={interest}
+                onChange={(e) => setInterest(e.target.value)}
+                placeholder="e.g. B.Tech, NEET, MBA"
+                className={fieldClass}
+              />
+            </div>
+          )
+        )}
 
         <div>
           <label className="flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-snug text-gray-600">
@@ -283,7 +349,7 @@ export default function QuickLeadForm({
               Sending
             </>
           ) : (
-            "Request a call back"
+            submitLabel
           )}
         </button>
       </form>

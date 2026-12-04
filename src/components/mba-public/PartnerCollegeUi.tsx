@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BadgeCheck,
   CalendarClock,
-  ExternalLink,
   FileCheck2,
   Handshake,
   IndianRupee,
@@ -23,7 +22,8 @@ import {
 import type { OfficialSource } from "@/api/mba";
 import type { PartnerApplyLink, PartnerPhoto } from "@/data/partnerColleges";
 import type { Crumb } from "@/lib/mbaPublic";
-import { trackEvent } from "@/lib/analytics";
+import { applicationsClosed } from "@/lib/partnerApply";
+import { PartnerApplyTrigger } from "@/components/mba-public/PartnerApplyDialog";
 
 /**
  * The visual layer of a partner (tie-up) college page: cover photo and logo,
@@ -46,103 +46,106 @@ function initials(shortName: string): string {
     .join("");
 }
 
-/** The institute's own application link. rel="sponsored": a commercial relationship. */
+const APPLY_CLASS = {
+  primary:
+    "inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white shadow-sm hover:bg-[#2335d0]",
+  bar: "inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2F43F2] px-4 py-3 text-[14px] font-semibold text-white",
+  small:
+    "inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#2F43F2] px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[#2335d0]",
+} as const;
+
+const CLOSED_CLASS = {
+  primary: "inline-flex items-center rounded-xl bg-slate-100 px-5 py-3 text-[14px] font-semibold text-slate-500",
+  bar: "inline-flex flex-1 items-center justify-center rounded-xl bg-slate-100 px-4 py-3 text-[14px] font-semibold text-slate-500",
+  small: "inline-flex shrink-0 items-center rounded-lg bg-slate-100 px-3.5 py-2 text-[13px] font-semibold text-slate-500",
+} as const;
+
+/**
+ * Apply for one programme: our short form first (the lead reaches the MBA
+ * desk), then the institute's own application link (rel="sponsored").
+ */
 export function PartnerApplyButton({
   college,
+  collegeName,
   link,
   label,
+  deadline,
   variant = "small",
 }: {
   college: string;
+  collegeName: string;
   link: PartnerApplyLink;
   label: string;
+  deadline?: string | null;
   variant?: "primary" | "small" | "bar";
 }) {
-  const cls =
-    variant === "primary"
-      ? "inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white shadow-sm hover:bg-[#2335d0]"
-      : variant === "bar"
-        ? "inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2F43F2] px-4 py-3 text-[14px] font-semibold text-white"
-        : "inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#2F43F2] px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[#2335d0]";
   return (
-    <a
-      href={link.url}
-      target="_blank"
-      rel="sponsored noopener noreferrer"
-      onClick={() =>
-        trackEvent("partner_apply_click", { college, programme: link.label })
-      }
-      className={cls}
+    <PartnerApplyTrigger
+      slug={college}
+      collegeName={collegeName}
+      programme={link.label}
+      target={{ url: link.url, sponsored: true }}
+      deadline={deadline}
+      formId={`partner_profile_${variant}`}
+      className={APPLY_CLASS[variant]}
+      closedClassName={CLOSED_CLASS[variant]}
+      ariaLabel={`${label}: ${link.label}`}
     >
       {label}
-      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-    </a>
+      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+    </PartnerApplyTrigger>
   );
 }
 
 /**
- * "Apply now" while the team has not added the institute's own application
- * link yet: opens the official website. Not rel="sponsored" (no commercial
- * tracking on it); clicks are still counted.
+ * The page's main Apply action. One application link: the form, then that
+ * link. Several: jump to the per-programme list. None yet: the form, then the
+ * official website (not rel="sponsored").
  */
-function OfficialApplyButton({
-  college,
-  website,
-  variant,
-}: {
-  college: string;
-  website: string;
-  variant: "primary" | "bar";
-}) {
-  const cls =
-    variant === "primary"
-      ? "inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white shadow-sm hover:bg-[#2335d0]"
-      : "inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2F43F2] px-4 py-3 text-[14px] font-semibold text-white";
-  return (
-    <a
-      href={website}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => trackEvent("partner_apply_click", { college, programme: "official website" })}
-      className={cls}
-    >
-      Apply now
-      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-    </a>
-  );
-}
-
-/** The page's main Apply action: the institute's link(s) when added, else its official website. */
 function ApplyNow({
   slug,
+  collegeName,
   applyLinks,
   website,
+  deadline,
   variant,
 }: {
   slug: string;
+  collegeName: string;
   applyLinks: PartnerApplyLink[];
   website: string | null;
+  deadline: string | null;
   variant: "primary" | "bar";
 }) {
   if (applyLinks.length === 1) {
-    return <PartnerApplyButton college={slug} link={applyLinks[0]} label="Apply now" variant={variant} />;
-  }
-  if (applyLinks.length > 1) {
     return (
-      <a
-        href="#apply"
-        className={
-          variant === "primary"
-            ? "inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white shadow-sm hover:bg-[#2335d0]"
-            : "inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2F43F2] px-4 py-3 text-[14px] font-semibold text-white"
-        }
-      >
+      <PartnerApplyButton college={slug} collegeName={collegeName} link={applyLinks[0]} label="Apply now" deadline={deadline} variant={variant} />
+    );
+  }
+  if (applyLinks.length > 1 && !applicationsClosed(deadline)) {
+    return (
+      <a href="#apply" className={APPLY_CLASS[variant]}>
         Apply now
         <ArrowRight className="h-4 w-4" aria-hidden />
       </a>
     );
   }
-  return website ? <OfficialApplyButton college={slug} website={website} variant={variant} /> : null;
+  if (!website && applyLinks.length === 0) return null;
+  return (
+    <PartnerApplyTrigger
+      slug={slug}
+      collegeName={collegeName}
+      programme="All programmes"
+      target={{ url: website ?? applyLinks[0].url, sponsored: !website }}
+      deadline={deadline}
+      formId={`partner_profile_${variant}`}
+      className={APPLY_CLASS[variant]}
+      closedClassName={CLOSED_CLASS[variant]}
+    >
+      Apply now
+      <ArrowRight className="h-4 w-4" aria-hidden />
+    </PartnerApplyTrigger>
+  );
 }
 
 export function PartnerHero({
@@ -158,6 +161,7 @@ export function PartnerHero({
   logoUrl,
   applyLinks,
   website,
+  deadline,
   leadFormId,
   actions,
 }: {
@@ -174,6 +178,8 @@ export function PartnerHero({
   applyLinks: PartnerApplyLink[];
   /** Official website: where "Apply now" goes until an application link is added. */
   website: string | null;
+  /** keyDates.applicationDeadline: Apply turns into "Applications closed" after it. */
+  deadline: string | null;
   leadFormId: string;
   /** Secondary actions (counsellor, compare, official site). */
   actions: ReactNode;
@@ -262,7 +268,7 @@ export function PartnerHero({
               </span>
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <ApplyNow slug={slug} applyLinks={applyLinks} website={website} variant="primary" />
+              <ApplyNow slug={slug} collegeName={fullName} applyLinks={applyLinks} website={website} deadline={deadline} variant="primary" />
               {actions}
             </div>
           </div>
@@ -557,18 +563,22 @@ export function PhotoGallery({
 export function StickyApplyBar({
   slug,
   shortName,
+  collegeName,
   applyLinks,
   website,
+  deadline,
 }: {
   slug: string;
   shortName: string;
+  collegeName: string;
   applyLinks: PartnerApplyLink[];
   website: string | null;
+  deadline: string | null;
 }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden">
       <div className="mx-auto flex max-w-xl gap-2 pr-[76px] sm:pr-[84px]">
-        <ApplyNow slug={slug} applyLinks={applyLinks} website={website} variant="bar" />
+        <ApplyNow slug={slug} collegeName={collegeName} applyLinks={applyLinks} website={website} deadline={deadline} variant="bar" />
         <a
           href="#partner-help"
           className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-3 text-[14px] font-semibold text-slate-800"
