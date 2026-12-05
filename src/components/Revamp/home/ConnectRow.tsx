@@ -46,20 +46,48 @@ export default function ConnectRow() {
             </Link>
           </li>
           <li>
-            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={`${cardBase} bg-[#E9F9EF] border-[#C9F0D7]`}>
-              <WhatsAppIcon className="w-7 h-7 text-[#1DA851]" />
-              <span className="font-[Poppins] font-semibold text-[17px] text-[#0E1629]">
-                {WHATSAPP_CHAT_ENABLED ? "Ask us on WhatsApp" : "Exam updates on WhatsApp"}
-              </span>
-              <span className="font-[Poppins] text-[14px] text-[#374151] leading-snug">
-                {WHATSAPP_CHAT_ENABLED
-                  ? "Message a ProCounsel counsellor about your exam, colleges or counselling rounds. A real person replies."
-                  : "CAT, NEET and JEE dates, results and counselling rounds — the day they're announced."}
-              </span>
-              <span className="mt-auto pt-2 inline-flex items-center gap-1.5 font-[Poppins] font-semibold text-[14px] text-[#146C43]">
-                {WHATSAPP_CHAT_ENABLED ? "Start a chat" : "Join the channel"} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </span>
-            </a>
+            {WHATSAPP_CHAT_ENABLED ? (
+              // One button per stream: the chat opens with the student's exam, so the desk knows who is asking.
+              <div className={`${cardBase} bg-[#E9F9EF] border-[#C9F0D7]`} data-track-location="home_whatsapp">
+                <WhatsAppIcon className="w-7 h-7 text-[#1DA851]" />
+                <span className="font-[Poppins] font-semibold text-[17px] text-[#0E1629]">Ask us on WhatsApp</span>
+                <span className="font-[Poppins] text-[14px] text-[#374151] leading-snug">
+                  Message a ProCounsel counsellor about your exam, colleges or counselling rounds. A real person replies.
+                </span>
+                <span className="mt-auto flex flex-wrap gap-2 pt-2">
+                  {(
+                    [
+                      ["mba", "MBA / CAT"],
+                      ["neet", "NEET"],
+                      ["jee", "JEE"],
+                    ] as const
+                  ).map(([exam, label]) => (
+                    <a
+                      key={exam}
+                      href={whatsappHref(exam)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1DA851] px-4 font-[Poppins] text-[13.5px] font-semibold text-white hover:bg-[#178a43]"
+                      aria-label={`Ask about ${label} on WhatsApp`}
+                    >
+                      <WhatsAppIcon className="h-4 w-4 text-white" />
+                      {label}
+                    </a>
+                  ))}
+                </span>
+              </div>
+            ) : (
+              <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={`${cardBase} bg-[#E9F9EF] border-[#C9F0D7]`}>
+                <WhatsAppIcon className="w-7 h-7 text-[#1DA851]" />
+                <span className="font-[Poppins] font-semibold text-[17px] text-[#0E1629]">Exam updates on WhatsApp</span>
+                <span className="font-[Poppins] text-[14px] text-[#374151] leading-snug">
+                  CAT, NEET and JEE dates, results and counselling rounds — the day they're announced.
+                </span>
+                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 font-[Poppins] font-semibold text-[14px] text-[#146C43]">
+                  Join the channel <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </a>
+            )}
           </li>
           <li>
             <Link to="/counsellor-listing" className={`${cardBase} bg-[#FFF4EC] border-[#FBDCC6]`}>

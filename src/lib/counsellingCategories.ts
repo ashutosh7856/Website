@@ -508,6 +508,10 @@ export const COUNSELLING_CATEGORIES: CounsellingCategory[] = [
     leadOffer: "Free MBA college shortlist based on your score, profile and budget",
     tools: [
       { label: "CAT College Predictor", to: "/cat-college-predictor" },
+      { label: "CAT Percentile Predictor", to: "/cat-percentile-predictor" },
+      { label: "CAT Score Calculator", to: "/cat-score-calculator" },
+      { label: "IIM Call Predictor", to: "/iim-call-predictor" },
+      { label: "CAT 2026 Answer Key", to: "/cat-2026-answer-key" },
       { label: "MBA Admission Guide 2027", to: "/mba-admission-2027" },
       { label: "Best MBA Colleges in India", to: "/mba-colleges" },
       { label: "IIM CAT Cut-offs", to: "/mba-colleges/iim-cutoffs" },

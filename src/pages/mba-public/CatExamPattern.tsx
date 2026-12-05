@@ -40,6 +40,31 @@ import {
   type Faq,
 } from "@/lib/mbaPublic";
 import { MBA_PATHS, MBA_PERCENTILES, percentilePath } from "@/lib/mbaRoutes.mjs";
+import { ExamTabNav, type ExamTab } from "@/components/mba-public/ExamSections";
+import { LeadHooks } from "@/components/mba-public/LeadHooks";
+import { officialBrochure } from "@/lib/mbaCollegeText";
+
+/** The CAT pages, as one row: this page's sections, then the CAT tools and data pages that are live. */
+const CAT_TABS: ExamTab[] = [
+  { label: "Exam pattern", anchor: "sections" },
+  { label: "Marking", anchor: "marking" },
+  { label: "Dates", anchor: "dates" },
+  { label: "Eligibility & fees", anchor: "eligibility-fees" },
+  ...([
+    [MBA_PATHS.answerKey, "Answer key"],
+    [MBA_PATHS.scoreCalculator, "Score calculator"],
+    [MBA_PATHS.percentilePredictor, "Percentile predictor"],
+    [MBA_PATHS.predictor, "College predictor"],
+    [MBA_PATHS.callPredictor, "IIM call predictor"],
+    [MBA_PATHS.iimCutoffs, "IIM cut-offs"],
+    [MBA_PATHS.shortlistingCriteria, "Shortlisting criteria"],
+    [MBA_PATHS.pyqPapers, "Previous papers"],
+    [MBA_PATHS.freeMocks, "Free mock"],
+  ] as const)
+    .filter(([to]) => isPublished(to))
+    .map(([to, label]) => ({ label, to })),
+  { label: "FAQs", anchor: "faq" },
+];
 
 /** Eligibility, fees, validity and the like from exams/cat.json (the pattern itself is cat_exam.json). */
 const CAT_INFO = examInfo("cat");
@@ -100,7 +125,7 @@ const FAQS: Faq[] = [
 ];
 
 export default function CatExamPattern() {
-  const title = `CAT ${YEAR} Exam Pattern, Dates and Marking Scheme`;
+  const title = `CAT ${YEAR} Exam: Dates, Pattern, Syllabus and Marking Scheme`;
   const description = `CAT ${YEAR} from official CAT Centre documents: ${CAT_LATEST.totalDurationMinutes} minutes, ${CAT_LATEST.sections.length} fixed-order sections, marking scheme, dates and colleges that accept CAT.`;
   const jsonLd = [
     articleJsonLd({ headline: title, description, path: CAT_PATTERN_PATH, dateModified: LAST_VERIFIED_ISO }),
@@ -111,12 +136,13 @@ export default function CatExamPattern() {
   return (
     <>
       <PageSEO
-        title={`CAT ${YEAR} Exam: Pattern, Dates & Marking Scheme`}
+        title={`CAT ${YEAR} Exam: Dates, Pattern & Marking Scheme`}
         description={description}
         canonical={CAT_PATTERN_PATH}
         jsonLd={jsonLd}
       />
       <PageShell>
+        <ExamTabNav label="CAT pages" tabs={CAT_TABS} />
         <Hero
           crumbs={CRUMBS}
           eyebrow={`MBA entrance exam · CAT ${YEAR}`}
@@ -137,6 +163,9 @@ export default function CatExamPattern() {
         >
           <div className="mt-6">
             <StartCatPrepButton />
+          </div>
+          <div className="mt-4">
+            <LeadHooks name="CAT" kind="exam" slug="cat" exam="CAT" brochure={officialBrochure(CAT_INFO?.sources ?? [])} />
           </div>
         </Hero>
 

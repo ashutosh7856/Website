@@ -35,6 +35,9 @@ import { CAP_META } from "@/lib/mahCap";
 import { MBA_EXAMS, MBA_PATHS, cityPath, examPath } from "@/lib/mbaRoutes.mjs";
 import { PRACTICE_READY_EXAMS } from "@/content/mbaPracticeExams";
 import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
+import { ExamKeyFacts, ExamTabNav, type ExamTab, type KeyFact } from "@/components/mba-public/ExamSections";
+import { LeadHooks } from "@/components/mba-public/LeadHooks";
+import { officialBrochure } from "@/lib/mbaCollegeText";
 
 /** The preparation guide for an exam, where one is written (src/content/mbaPrepGuides.ts). */
 const PREP_GUIDE: Record<string, string> = {
@@ -108,7 +111,50 @@ function Page({ e }: { e: ExamInfo }) {
   const isMah = e.id === "mah-mba-cet";
   const mahCities = isMah ? ["mumbai", "pune", "nagpur"].filter((c) => isPublished(cityPath(c))) : [];
 
-  const title = `${e.shortName} ${e.year ?? ""} Exam: Pattern, Dates, Fees`.replace("  ", " ");
+  const yr = e.year ? ` ${e.year}` : "";
+  // The words students search for, year first; the longest that fits a results page.
+  const title =
+    [
+      `${e.shortName}${yr} Exam: Dates, Eligibility, Pattern, Syllabus`,
+      `${e.shortName}${yr}: Dates, Pattern, Syllabus, Fees`,
+      `${e.shortName}${yr} Exam: Pattern, Dates, Fees`,
+      `${e.shortName}${yr} Exam`,
+    ].find((t) => t.length <= 47) ?? `${e.shortName}${yr} Exam`;
+  const eligibility = otherFacts.find((f) => f.label === "Eligibility");
+  const prep = PREP_GUIDE[e.id] && isPublished(PREP_GUIDE[e.id]) ? PREP_GUIDE[e.id] : null;
+  const tabs: ExamTab[] = [
+    { label: "At a glance", anchor: "key-facts" },
+    ...(e.dates.length ? [{ label: "Dates", anchor: "dates" }] : []),
+    ...(eligibility ? [{ label: "Eligibility", anchor: "facts" }] : []),
+    ...(e.sections.length ? [{ label: "Exam pattern", anchor: "pattern" }] : []),
+    ...(e.syllabusAreas.length ? [{ label: "Syllabus", anchor: "syllabus" }] : []),
+    ...(fees.length ? [{ label: "Fees", anchor: "fees" }] : []),
+    ...(isMah && CAP_META ? [{ label: "Cut-offs", anchor: "cap-cutoffs" }] : []),
+    ...(e.acceptedBy.length > 0 || accepting.length > 0 ? [{ label: "Colleges", anchor: "colleges" }] : []),
+    ...((PRACTICE_READY_EXAMS[e.id] ?? 0) > 0 ? [{ label: "Mock test", to: `/mba/mocks?exam=${encodeURIComponent(e.id)}` }] : []),
+    ...(prep ? [{ label: "Preparation", to: prep }] : []),
+    ...(isPublished(MBA_PATHS.deadlines) ? [{ label: "Deadlines", to: MBA_PATHS.deadlines }] : []),
+    ...(faqs.length ? [{ label: "FAQs", anchor: "faq" }] : []),
+  ];
+  const firstFee = fees[0];
+  const keyFacts: KeyFact[] = [
+    { label: "Full name", value: e.name },
+    ...(e.conductingBody || overview?.conductedBy ? [{ label: "Conducted by", value: (e.conductingBody ?? overview?.conductedBy)! }] : []),
+    ...(examDay ? [{ label: "Exam date", value: `${examDay.value}${examDay.tentative ? " (tentative)" : ""}` }] : []),
+    ...otherFacts.filter((f) => /^(Mode|How often it is held)$/.test(f.label)).map((f) => ({ label: f.label, value: f.value })),
+    ...(e.totalDurationMinutes ? [{ label: "Duration", value: `${e.totalDurationMinutes} minutes` }] : []),
+    ...(e.sections.length
+      ? [
+          {
+            label: "Sections",
+            value: `${e.sections.length}: ${e.sections.map((x) => x.name).join(", ")}`,
+          },
+        ]
+      : []),
+    ...(firstFee ? [{ label: "Application fee", value: `${firstFee.value} · ${firstFee.label.replace(/^Fee: /, "")}` }] : []),
+    ...otherFacts.filter((f) => f.label === "Score validity").map((f) => ({ label: f.label, value: f.value })),
+    { label: "Official website", value: e.officialUrl.replace(/^https?:\/\//, "").replace(/\/$/, ""), href: e.officialUrl },
+  ];
   const description = `${e.name}: ${examDay ? `exam on ${examDay.value}, ` : ""}pattern, marking, eligibility, fees and the colleges that use it, from official notices.`;
 
   const answer = (
@@ -134,7 +180,17 @@ function Page({ e }: { e: ExamInfo }) {
         ]}
       />
       <PageShell>
-        <Hero crumbs={crumbs} leadExam={e.shortName} eyebrow="MBA entrance exam" title={`${e.shortName}: Exam Pattern, Dates, Eligibility and Fees`} answer={answer}>
+        <ExamTabNav label={`${e.shortName} pages`} tabs={tabs} />
+        <Hero
+          crumbs={crumbs}
+          leadExam={e.shortName}
+          eyebrow="MBA entrance exam"
+          title={`${e.shortName}${yr}: Exam Dates, Eligibility, Pattern, Syllabus and Fees`}
+          answer={answer}
+        >
+          <div className="mt-5">
+            <LeadHooks name={e.shortName} kind="exam" slug={e.id} exam={e.shortName} brochure={officialBrochure(e.sources)} />
+          </div>
           <a
             href={e.officialUrl}
             target="_blank"
@@ -146,6 +202,7 @@ function Page({ e }: { e: ExamInfo }) {
         </Hero>
 
         <Container className="mt-8 space-y-12">
+          <ExamKeyFacts name={e.shortName} facts={keyFacts} />
           <PractiseCta examId={e.id} shortName={e.shortName} />
 
           {e.dates.length > 0 && (

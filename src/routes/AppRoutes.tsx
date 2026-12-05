@@ -119,6 +119,7 @@ const IimShortlistingCriteriaPage = lazy(() => import('@/pages/mba-public/IimSho
 const IimShortlistingCollegePage = lazy(() => import('@/pages/mba-public/IimShortlistingCollege'));
 const IimCutoffsPage = lazy(() => import('@/pages/mba-public/IimCutoffs'));
 const MbaCollegeSlugPage = lazy(() => import('@/pages/mba-public/MbaCollegeSlug'));
+const CollegeTabPage = lazy(() => import('@/pages/mba-public/CollegeTabPage'));
 const MbaCollegesHubPage = lazy(() => import('@/pages/mba-public/MbaCollegesHub'));
 const MbaCollegesInCityPage = lazy(() => import('@/pages/mba-public/MbaCollegesInCity'));
 const EntranceExamsHubPage = lazy(() => import('@/pages/mba-public/EntranceExamsHub'));
@@ -348,6 +349,8 @@ export default function AppRoutes() {
                         <Route path='/mba-colleges/:slug' element={<MbaCollegeSlugPage />} />
                         {/* One IIM's interview-shortlisting formula, under its profile URL. */}
                         <Route path='/mba-colleges/:slug/shortlisting-criteria' element={<IimShortlistingCollegePage />} />
+                        {/* Fees, cut-off, placements and admission pages per college (only those with data are published). */}
+                        <Route path='/mba-colleges/:slug/:tab' element={<CollegeTabPage />} />
                         <Route path='/mba-colleges-in/:city' element={<MbaCollegesInCityPage />} />
                         <Route path='/mba-entrance-exams' element={<EntranceExamsHubPage />} />
                         <Route path='/mba-entrance-exams/cat' element={<CatExamPatternPage />} />

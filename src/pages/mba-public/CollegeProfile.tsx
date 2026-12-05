@@ -8,12 +8,13 @@ import {
   PartnerHero,
   PhotoGallery,
   ProgrammeCards,
-  SelectionTimeline,
   StickyApplyBar,
   type KeyStat,
   type ProgrammeCardData,
 } from "@/components/mba-public/PartnerCollegeUi";
 import PageSEO from "@/components/SEO/PageSEO";
+import { LeadHooks } from "@/components/mba-public/LeadHooks";
+import { CollegeTabNav, CutoffMinimums, OnThisPage, ProgramFacts, SelectionSteps } from "@/components/mba-public/CollegeSections";
 import {
   Cite,
   Container,
@@ -21,23 +22,18 @@ import {
   Hero,
   LinkChips,
   MbaConversion,
-  MinimumsCaveat,
   PageShell,
   Section,
   SourcesList,
   TableWrap,
   Td,
-  Th,
-  ThresholdCell,
 } from "@/components/mba-public/MbaPublicUi";
-import { MBA_CATEGORIES, type OfficialSource, type ProgramDetail } from "@/api/mba";
+import { type OfficialSource, type ProgramDetail } from "@/api/mba";
 import type { MbaCollege } from "@/data/mbaSnapshotTypes";
 import { MBA_SNAPSHOT } from "@/data/mbaSnapshot";
-import { DEFAULT_COMPARE, comparePath } from "@/lib/mbaCompare";
 import {
   ALL_COLLEGES,
   ELIGIBILITY_TOOL_PATH,
-  IIM_CUTOFFS_PATH,
   LAST_VERIFIED,
   MBA_COUNSELLING_PATH,
   NIRF,
@@ -46,7 +42,6 @@ import {
   educationalOrganizationJsonLd,
   faqJsonLd,
   flagship,
-  formatDay,
   formatDuration,
   formatInr,
   formatLakh,
@@ -57,248 +52,30 @@ import {
   programmesJsonLd,
   programsWithCutoffs,
   thresholdRows,
-  type Faq,
 } from "@/lib/mbaPublic";
 import {
-  MBA_EXAMS,
+  APPROVAL_LABEL,
+  bandFor,
+  buildFaqs,
+  cap,
+  dayOrMonth,
+  degreeKinds,
+  examShort,
+  listJoin,
+  officialBrochure,
+  profileTitle,
+  programmeLabel,
+} from "@/lib/mbaCollegeText";
+import {
   MBA_PATHS,
   MBA_SPECIALISATIONS,
-  PHASE1_PERCENTILES,
   cityPath,
   citySlugFor,
   collegesOffering,
   examPath,
   percentilePath,
-  shortlistingPath,
   specialisationPath,
 } from "@/lib/mbaRoutes.mjs";
-
-const examShort = (id: string) => MBA_EXAMS.find((e) => e.id === id)?.short ?? id.toUpperCase();
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
-function FactRow({
-  label,
-  value,
-  note,
-  source,
-}: {
-  label: string;
-  value: string;
-  note: string | null;
-  source: ProgramDetail["feeSource"];
-}) {
-  return (
-    <tr>
-      <Td className="w-[170px] font-medium text-slate-600">{label}</Td>
-      <Td>
-        <span className="font-semibold tabular-nums text-[#0E1629]">{value}</span>
-        {note && <span className="mt-1 block text-[12.5px] leading-5 text-slate-500">{note}</span>}
-        {source && (
-          <span className="mt-1 block">
-            <Cite source={source} />
-          </span>
-        )}
-      </Td>
-    </tr>
-  );
-}
-
-function ProgramFacts({ program }: { program: ProgramDetail }) {
-  return (
-    <div>
-      <h3 className="mb-2 font-[Poppins] text-[16px] font-semibold">{program.name}</h3>
-      <TableWrap caption={`${program.name} key facts`}>
-        <tbody>
-          <FactRow
-            label="Duration"
-            value={formatDuration(program.durationYears) ?? "Not published"}
-            note={null}
-            source={null}
-          />
-          <FactRow label="Total programme fee" value={formatInr(program.feeTotal)} note={program.feeNote} source={program.feeSource} />
-          <FactRow
-            label="Intake"
-            value={program.intake === null ? "Not published" : `${program.intake} seats`}
-            note={program.intakeNote}
-            source={program.intakeSource}
-          />
-          <FactRow
-            label={program.medianSalaryYear ? `Median salary (${program.medianSalaryYear})` : "Median salary"}
-            value={program.medianSalary === null ? "Not published" : `${formatInr(program.medianSalary)} per year`}
-            note={program.salaryNote}
-            source={program.salarySource}
-          />
-        </tbody>
-      </TableWrap>
-    </div>
-  );
-}
-
-/** The percentile page whose band holds this General overall minimum. */
-function bandFor(overall: number | null): number | null {
-  if (overall === null) return null;
-  const bands = [...PHASE1_PERCENTILES].sort((a, b) => a - b).filter((p) => isPublished(percentilePath(p)));
-  return bands.find((p) => p >= overall) ?? null;
-}
-
-/** The longest title that fits a SERP (≤ 47 characters + " | ProCounsel"). */
-function profileTitle(short: string, acceptsCat: boolean): string {
-  const options = acceptsCat
-    ? [`${short} Cut-off, Fees & Placements`, `${short} Cut-off & Fees`, `${short} Fees & Placements`, short]
-    : [`${short} Admission, Fees & Placements`, `${short} Fees & Placements`, `${short} Admission & Fees`, short];
-  return options.find((t) => t.length <= 47) ?? short;
-}
-
-/** Approval and accreditation facts (approvalFacts in the research data), in data order. */
-const APPROVAL_LABEL = /^(AICTE approval|University status|University accreditation|Approvals|Accreditation|NBA accreditation|NAAC|Registration)/i;
-
-/** "MBA", "PGDM", "PGPM" or "PG Diploma": what the programmes are called, for the meta description. */
-function degreeKind(name: string): string | null {
-  if (/\bPGDM\b|Post Graduate Diploma in Management/i.test(name)) return "PGDM";
-  if (/\bPGPM\b|Post Graduate Program(me)? in Management/i.test(name)) return "PGPM";
-  if (/\bMBA\b|Master of Business Administration/i.test(name)) return "MBA";
-  if (/\bMMS\b/i.test(name)) return "MMS";
-  if (/\bPG (Diploma|Certificate|Programme)\b|\bPGD\b|\bPGC\b/i.test(name)) return "PG Diploma";
-  return null;
-}
-
-function degreeKinds(inst: MbaCollege): string {
-  const kinds = new Set(inst.programs.map((p) => degreeKind(p.name)).filter((k): k is string => k !== null));
-  return kinds.size ? [...kinds].join("/") : "MBA";
-}
-
-/**
- * How copy names a programme: the IIMs' own codes (PGP, MBA-PGP) are what
- * students search for; elsewhere our generated codes ("P1", "PGDM-GEN") are
- * internal, so the degree is named instead.
- */
-function programmeLabel(inst: MbaCollege, p: { code: string; name: string } | undefined): string {
-  if (!p) return "MBA";
-  if (inst.group === "IIM") return p.code;
-  return degreeKind(p.name) ?? "programme";
-}
-
-/** "22 Dec 2026", or "Dec 2026" when the institute publishes only the month. */
-function dayOrMonth(value: string): string {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return formatDay(value);
-  const [y, m] = value.split("-").map(Number);
-  return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${y}`;
-}
-
-function sentence(text: string): string {
-  const t = text.trim();
-  return /[.!?]$/.test(t) ? t : `${t}.`;
-}
-
-/** "CAT, XAT and MAT" (or "CAT, XAT or MAT"). */
-function listJoin(items: string[], conjunction: "and" | "or" = "and"): string {
-  return items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} ${conjunction} ${items[items.length - 1]}`;
-}
-
-function buildFaqs(inst: MbaCollege, isPartner = false): Faq[] {
-  const main = flagship(inst);
-  const general = programsWithCutoffs(inst).length ? thresholdRows(inst, "General", false)[0] : undefined;
-  const generalText = general && general.records.length ? describeMinimum(general.records) : null;
-  const nirf = nirfFor(inst);
-  const faqs: Faq[] = [];
-  if (generalText) {
-    faqs.push({
-      q: `What is the minimum CAT percentile for ${inst.shortName}?`,
-      a: `For a General, non-PwD candidate, ${inst.shortName}'s ${general!.policyBatch} admission policy sets a minimum of ${generalText}. This is the threshold to be considered at the first shortlisting stage, not the percentile at which interview calls close, which is usually higher.`,
-    });
-  } else if (inst.cutoffNotes) {
-    faqs.push({ q: `What is the minimum CAT percentile for ${inst.shortName}?`, a: inst.cutoffNotes });
-  }
-  if (inst.acceptedExams.length) {
-    faqs.push({
-      q: `Which entrance exams does ${inst.shortName} accept?`,
-      a: `${inst.shortName}'s official admission documents list ${listJoin(inst.acceptedExams.map(examShort))} for its ${programmeLabel(inst, main)} admissions. Check the current year's admission policy before applying, as accepted exams can change.`,
-    });
-  }
-  if (main?.feeTotal) {
-    faqs.push({
-      q: `What is the fee for the ${programmeLabel(inst, main)} at ${inst.shortName}?`,
-      a: `${inst.shortName} states a total programme fee of ${formatInr(main.feeTotal)} (${formatLakh(main.feeTotal)})${
-        inst.programs.length > 1 ? ` for its ${main.name}` : ""
-      }.${main.feeNote ? ` ${main.feeNote}` : ""}`,
-    });
-  }
-  if (inst.programs.length > 1) {
-    const list = inst.programs.map((p) => {
-      const dur = formatDuration(p.durationYears);
-      return dur ? `${p.name} (${dur})` : p.name;
-    });
-    faqs.push({
-      q: `Which programmes does ${inst.shortName} offer?`,
-      a: `${inst.shortName}'s official documents list ${inst.programs.length} programmes: ${list.join("; ")}. Fees, seats and outcomes for each are in the table on this page.`,
-    });
-  }
-  const seated = inst.programs.filter((p) => p.intake !== null && p.intakeSource);
-  if (seated.length) {
-    const total = seated.reduce((sum, p) => sum + (p.intake ?? 0), 0);
-    faqs.push({
-      q: `How many seats does ${inst.shortName} have?`,
-      a:
-        seated.length === 1
-          ? `${inst.shortName} publishes an intake of ${total} seats for its ${seated[0].name}.`
-          : `${inst.shortName} publishes ${total} seats across ${seated.length} programmes: ${seated.map((p) => `${p.name}, ${p.intake}`).join("; ")}.`,
-    });
-  }
-  if (inst.selectionProcess.length) {
-    const stages = inst.selectionProcess.map((s) => `${s.name}${s.weightage ? ` (${s.weightage})` : ""}`);
-    faqs.push({
-      q: `What is the admission process at ${inst.shortName}?`,
-      a: `As ${inst.shortName} publishes it, selection runs in ${stages.length} ${stages.length === 1 ? "step" : "steps"}: ${stages
-        .map((s, i) => `${i + 1}. ${s}`)
-        .join("; ")}.`,
-    });
-  }
-  const kd = inst.keyDates;
-  if (kd && (kd.applicationDeadline || kd.applicationOpens)) {
-    const parts = [
-      kd.applicationOpens ? `applications open on ${dayOrMonth(kd.applicationOpens)}` : null,
-      kd.applicationDeadline ? `the last date to apply is ${dayOrMonth(kd.applicationDeadline)}` : null,
-    ].filter(Boolean);
-    faqs.push({
-      q: `What is the last date to apply to ${inst.shortName}?`,
-      a: `According to ${inst.shortName}'s admission page, ${parts.join(" and ")}${kd.tentative ? " (tentative)" : ""}. Institutes can extend or add rounds, so confirm on the official site.`,
-    });
-  }
-  const approvals = inst.facts.filter((f) => APPROVAL_LABEL.test(f.label));
-  if (approvals.length) {
-    const aicte = approvals.find((f) => /^AICTE approval/i.test(f.label));
-    const rest = approvals.filter((f) => f !== aicte);
-    faqs.push({
-      q: aicte ? `Is ${inst.shortName} approved by AICTE?` : `What approvals and accreditation does ${inst.shortName} have?`,
-      a: [
-        aicte ? sentence(aicte.value) : null,
-        aicte?.note ? sentence(aicte.note) : null,
-        ...rest.map((f) => `${f.label}: ${sentence(f.value)}${f.note ? ` ${sentence(f.note)}` : ""}`),
-      ]
-        .filter(Boolean)
-        .join(" "),
-    });
-  }
-  if (main?.medianSalary) {
-    faqs.push({
-      q: `What is the median salary at ${inst.shortName}?`,
-      a: `${formatInr(main.medianSalary)} per year${main.medianSalaryYear ? ` for the ${main.medianSalaryYear} graduating class` : ""}, from the institute's official report. Past placements do not guarantee future outcomes.`,
-    });
-  }
-  if (nirf && NIRF) {
-    faqs.push({
-      q: `What is ${inst.shortName}'s NIRF ranking?`,
-      a: `${inst.shortName} is ranked ${nirf.rank} in the NIRF ${NIRF.year} Management ranking (${NIRF.edition ?? "India Rankings"}, Ministry of Education)${nirf.score !== null ? ` with a score of ${nirf.score} out of 100` : ""}.`,
-    });
-  }
-  if (isPartner) {
-    faqs.push({
-      q: `Can ProCounsel help me apply to ${inst.shortName}?`,
-      a: `Yes. ${inst.shortName} is a ProCounsel partner institute. A ProCounsel counsellor can check your eligibility, help you choose a programme and guide you through the application and selection rounds. Leave your number on this page and a counsellor will call you.`,
-    });
-  }
-  return faqs;
-}
 
 /** The partner page's key numbers: only figures the page already shows, each from its official source. */
 function keyStats(inst: MbaCollege, main: ProgramDetail | undefined): KeyStat[] {
@@ -410,7 +187,15 @@ function Page({ inst }: { inst: MbaCollege }) {
     .filter((id) => isPublished(examPath(id)))
     .map((id) => ({ to: examPath(id), label: `${examShort(id)} exam guide` }));
 
-  const title = `${inst.shortName}: ${acceptsCat ? "CAT Cut-off" : "Admission"}, Fees and Placements`;
+  const title = `${inst.shortName}: Admission 2027, ${acceptsCat ? "CAT Cut-off, " : ""}Fees and Placements`;
+  const tocItems = [
+    { id: "overview", label: "At a glance", show: true },
+    { id: "minimums", label: "CAT percentile required", show: codes.length > 0 },
+    { id: "selection", label: "Selection process", show: inst.selectionProcess.length > 0 },
+    { id: "programmes", label: "Fees and salaries", show: true },
+    { id: "related", label: "Exams and specialisations", show: examLinks.length > 0 || specs.length > 0 },
+    { id: "faq", label: "FAQs", show: faqs.length > 0 },
+  ].filter((t) => t.show);
   const approvals = inst.facts.filter((f) => APPROVAL_LABEL.test(f.label));
   const gallery = partner?.gallery ?? [];
   const secondaryActions = (
@@ -430,14 +215,6 @@ function Page({ inst }: { inst: MbaCollege }) {
       >
         Talk to an MBA counsellor
       </Link>
-      {isPublished(MBA_PATHS.compare) && (
-        <Link
-          to={comparePath([inst.slug, ...DEFAULT_COMPARE.filter((x) => x !== inst.slug)].slice(0, 3))}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
-        >
-          Compare {inst.shortName} with other colleges
-        </Link>
-      )}
       {inst.website && (
         <a
           href={inst.website}
@@ -448,6 +225,13 @@ function Page({ inst }: { inst: MbaCollege }) {
           Official website <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
       )}
+      <LeadHooks
+        name={inst.shortName}
+        kind="college"
+        slug={inst.slug}
+        exam={acceptsCat ? "CAT" : undefined}
+        brochure={officialBrochure(inst.sources)}
+      />
     </>
   );
 
@@ -465,6 +249,7 @@ function Page({ inst }: { inst: MbaCollege }) {
         ]}
       />
       <PageShell>
+        <CollegeTabNav inst={inst} active="overview" />
         {partner ? (
           <PartnerHero
             crumbs={crumbs}
@@ -495,6 +280,7 @@ function Page({ inst }: { inst: MbaCollege }) {
         )}
 
         <Container className={`mt-8 space-y-12 ${partner ? "pb-24 lg:pb-0" : ""}`}>
+          <OnThisPage items={tocItems} />
           {partner && <KeyStats stats={keyStats(inst, main)} label={`${inst.shortName} key numbers`} />}
           {partner && partner.applyLinks.length > 1 && (
             <Section
@@ -532,10 +318,10 @@ function Page({ inst }: { inst: MbaCollege }) {
             id="overview"
             title={`What should you know about ${inst.shortName} at a glance?`}
           >
-            <TableWrap caption={`${inst.shortName} at a glance`}>
+            <TableWrap caption={`${inst.shortName} at a glance`} fit>
               <tbody>
                 <tr>
-                  <Td className="w-[190px] font-medium text-slate-600">Full name</Td>
+                  <Td className="w-[36%] font-medium text-slate-600 sm:w-[190px]">Full name</Td>
                   <Td>{inst.name}</Td>
                 </tr>
                 {inst.city && (
@@ -621,111 +407,13 @@ function Page({ inst }: { inst: MbaCollege }) {
                 </p>
               }
             >
-              <div className="space-y-6">
-                {codes.map((code) => {
-                  const nonPwd = MBA_CATEGORIES.map((c) => thresholdRows(inst, c.id, false).find((r) => r.programCode === code)!);
-                  const pwdRows = MBA_CATEGORIES.map((c) => thresholdRows(inst, c.id, true).find((r) => r.programCode === code)!);
-                  const program = inst.programs.find((p) => p.code === code);
-                  const latest = nonPwd[0];
-                  const notes = [
-                    ...new Set(
-                      inst.cutoffs
-                        .filter((c) => c.programCode === code && c.policyBatch === latest.policyBatch && c.notes)
-                        .map((c) => c.notes as string),
-                    ),
-                  ];
-                  return (
-                    <div key={code}>
-                      {codes.length > 1 && <h3 className="mb-2 font-[Poppins] text-[16px] font-semibold">{program?.name ?? code}</h3>}
-                      <TableWrap caption={`${inst.shortName} ${code} minimum CAT percentiles by category`}>
-                        <thead>
-                          <tr>
-                            <Th>Category</Th>
-                            <Th>Non-PwD</Th>
-                            <Th>PwD</Th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {MBA_CATEGORIES.map((c, i) => (
-                            <tr key={c.id}>
-                              <Td className="font-medium">{c.label}</Td>
-                              <Td>
-                                <ThresholdCell records={nonPwd[i].records} />
-                              </Td>
-                              <Td>
-                                <ThresholdCell records={pwdRows[i].records} />
-                              </Td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </TableWrap>
-                      <p className="mt-2 text-[12.5px] text-slate-500">
-                        Policy batch {latest.policyBatch}. <Cite source={latest.source} />
-                      </p>
-                      {notes.length > 0 && (
-                        <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-6 text-slate-600">
-                          {notes.map((n) => (
-                            <li key={n}>{n}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  );
-                })}
-                {inst.cutoffNotes && <p className="text-[13px] leading-6 text-slate-600">{inst.cutoffNotes}</p>}
-                <MinimumsCaveat />
-                {isIim && (
-                  <p className="text-[13.5px] text-slate-600">
-                    Compare with every IIM in the{" "}
-                    <Link to={IIM_CUTOFFS_PATH} className="font-medium text-[#2F43F2] underline">
-                      IIM CAT cut-offs table
-                    </Link>
-                    .
-                  </p>
-                )}
-                {isIim && isPublished(MBA_PATHS.callPredictor) && (
-                  <p className="text-[13.5px] text-slate-600">
-                    Clearing the minimum gets you ranked on {inst.shortName}&rsquo;s composite score:{" "}
-                    {isPublished(shortlistingPath(inst.slug)) ? (
-                      <Link to={shortlistingPath(inst.slug)} className="font-medium text-[#2F43F2] underline">
-                        {inst.shortName} shortlisting criteria and weights
-                      </Link>
-                    ) : (
-                      <Link to={MBA_PATHS.shortlistingCriteria} className="font-medium text-[#2F43F2] underline">
-                        how each IIM shortlists
-                      </Link>
-                    )}
-                    . Estimate yours with the{" "}
-                    <Link to={MBA_PATHS.callPredictor} className="font-medium text-[#2F43F2] underline">
-                      IIM call predictor
-                    </Link>
-                    .
-                  </p>
-                )}
-              </div>
+              <CutoffMinimums inst={inst} />
             </Section>
           )}
 
           {inst.selectionProcess.length > 0 && (
             <Section id="selection" title={`How does ${inst.shortName} select students?`}>
-              {partner ? (
-                <SelectionTimeline stages={inst.selectionProcess} />
-              ) : (
-                <ol className="space-y-3">
-                  {inst.selectionProcess.map((st) => (
-                    <li key={st.stage} className="rounded-2xl border border-slate-200 bg-white p-5">
-                      <h3 className="font-[Poppins] text-[15.5px] font-semibold">
-                        Stage {st.stage}: {st.name}
-                      </h3>
-                      {st.weightage && <p className="mt-1 text-[13px] font-medium text-slate-700">Weightage: {st.weightage}</p>}
-                      {st.detail && <p className="mt-1.5 text-[13.5px] leading-6 text-slate-600">{st.detail}</p>}
-                    </li>
-                  ))}
-                </ol>
-              )}
-              <p className="mt-2">
-                <Cite source={inst.selectionSource} />
-              </p>
+              <SelectionSteps inst={inst} timeline={!!partner} />
             </Section>
           )}
 
