@@ -60,6 +60,21 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Tailwind v4 dropped the pointer cursor on buttons; bring it back site-wide
+   (disabled buttons keep the default arrow). */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 /* Buttons & links ease consistently instead of snapping */
 a, button {
   transition: color 0.2s ease, background-color 0.2s ease,
