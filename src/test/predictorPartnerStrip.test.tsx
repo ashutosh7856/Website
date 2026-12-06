@@ -221,7 +221,7 @@ describe("on every predictor page, first under the hero and above the tool", () 
     expect(strips[0].contains(tool)).toBe(false);
   });
 
-  it("is used on the predictor pages only (never the home page or hub pages)", () => {
+  it("is used on the predictor pages and exam guides only (never the home page or hub pages)", () => {
     function files(dir: string): string[] {
       return readdirSync(dir).flatMap((f) => {
         const p = join(dir, f);
@@ -234,6 +234,8 @@ describe("on every predictor page, first under the hero and above the tool", () 
       .filter((f) => readFileSync(f, "utf8").includes('from "@/components/predictors/PredictorPartnerStrip"'))
       .map((f) => relative(src, f).split("\\").join("/"))
       .sort();
-    expect(users).toEqual(PAGES.map((p) => p[3]).sort());
+    // The exam guides (/exams/<slug>) show the strip for their exam too: a
+    // student reading about NEET or JEE is as close to applying as one on a predictor.
+    expect(users).toEqual([...PAGES.map((p) => p[3]), "pages/exams/ExamGuidePage.tsx"].sort());
   });
 });

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { SITE_ORIGIN, absoluteUrl } from "../src/lib/siteUrl.mjs";
 import { MBA_PROFILE_FOR_COLLEGE } from "../src/lib/collegeProfileAlias.mjs";
+import { EXAM_GUIDE_ROUTES } from "../src/lib/examGuideRoutes.mjs";
 import { abroadUniversityRoutes, indexableAbroadUniversityRoutes } from "./abroad-universities.mjs";
 
 export const SITE_URL = process.env.SITE_URL || SITE_ORIGIN;
@@ -119,6 +120,9 @@ export const STATIC_ROUTES = [
   // Programmatic city counselling pages
   "/counselling",
   ...COUNSELLING_CITY_SLUGS.map((slug) => `/counselling/${slug}`),
+
+  // Exam guides: NEET UG, JEE Main, JEE Advanced, MHT-CET (src/lib/examGuideRoutes.mjs).
+  ...EXAM_GUIDE_ROUTES,
 
   // Tools
   "/predictors",
@@ -533,6 +537,8 @@ export function routeToPriority(route) {
     route === "/mba-fees-roi-calculator" ||
     route === "/mba-admission-deadlines"
   ) return "0.85";
+  if (route === "/exams") return "0.85";
+  if (route.startsWith("/exams/")) return "0.9";
   if (route.startsWith("/study-abroad/universities/") && route.split("/").length === 5) return "0.7";
   if (route.startsWith("/study-abroad/universities")) return "0.8";
   if (route.startsWith("/mba-colleges/mba-colleges-at-")) return "0.8";

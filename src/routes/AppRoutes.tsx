@@ -164,6 +164,8 @@ const StudyAbroadPredictorPage = lazy(() => import('@/pages/StudyAbroadPredictor
 const StudyAbroadUniversitiesPage = lazy(() => import('@/pages/StudyAbroadUniversities'));
 const StudyAbroadUniversityPage = lazy(() => import('@/pages/StudyAbroadUniversity'));
 const CounsellingHubPage = lazy(() => import('@/pages/counselling/CounsellingHub'));
+const ExamsHubPage = lazy(() => import('@/pages/exams/ExamsHub'));
+const ExamGuidePage = lazy(() => import('@/pages/exams/ExamGuidePage'));
 const CounsellingCityPage = lazy(() => import('@/pages/counselling/CounsellingCityPage'));
 const CounsellingCategoryPage = lazy(() => import('@/pages/counselling/CounsellingCategoryPage'));
 // Slugs only — importing them from the page-data modules dragged 166 KB of
@@ -326,6 +328,8 @@ export default function AppRoutes() {
                         <Route path='/neet/rank-predictor' element={<Navigate to="/neet-rank-predictor" replace />} />
                         <Route path='/neet/college-predictor' element={<Navigate to="/neet-college-predictor" replace />} />
                         <Route path='/predictors' element={<PredictorsHubPage />} />
+                        <Route path='/exams' element={<ExamsHubPage />} />
+                        <Route path='/exams/:exam' element={<ExamGuidePage />} />
 
                         {/* Study abroad — lead-generation landing page (SEO + paid traffic) */}
                         <Route path='/study-abroad' element={<StudyAbroadPage />} />
