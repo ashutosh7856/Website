@@ -27,7 +27,7 @@ import { ABROAD_UNIVERSITIES } from "@/data/abroadUniversities";
  * Study-abroad university photos: the API adds campus photos and facts on top
  * of the bundled list, the page falls back to the bundled list whenever the
  * API fails or is empty, third-party photos always show their credit and
- * licence, and "Apply with us" files the study-abroad enquiry.
+ * licence, and "Apply with ProCounsel" files the study-abroad enquiry.
  */
 
 const WIKI_IMAGE = {
@@ -207,7 +207,7 @@ async function submitApplyDialog() {
   return dialog;
 }
 
-describe("Apply with us", () => {
+describe("Apply with ProCounsel", () => {
   it("on a card opens the study-abroad enquiry for that university", async () => {
     api.fetchAbroadUniversities.mockResolvedValue([TRINITY, UCD]);
     renderAt("/study-abroad/universities/ireland");

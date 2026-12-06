@@ -90,7 +90,7 @@ const COPY: Record<PredictorStripExam, ExamCopy> = {
 
 /* Compact on screen (32px) with a 44px hit area: the strip must stay short on phones. */
 const APPLY_CLASS =
-  "relative mt-1 inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#2F43F2] px-3 font-[Poppins] text-[12px] font-semibold text-white transition-colors after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-[''] hover:bg-[#2335d0]";
+  "group/apply relative mt-1 inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#182452] px-3 font-[Poppins] text-[12px] font-semibold text-white transition-colors duration-150 after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-[''] hover:bg-[#22316B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#182452]/40 focus-visible:ring-offset-1";
 const CLOSED_CLASS =
   "mt-1 inline-flex h-8 shrink-0 items-center rounded-lg bg-slate-100 px-3 font-[Poppins] text-[12px] font-semibold text-slate-500";
 
@@ -271,7 +271,7 @@ function CollegeLeadApply({ exam, page, college }: { exam: PredictorStripExam; p
         }}
       >
         Apply
-        <ArrowRight className="h-3 w-3" aria-hidden />
+        <ArrowRight className="h-3 w-3 transition-transform duration-150 group-hover/apply:translate-x-0.5 motion-reduce:group-hover/apply:translate-x-0" aria-hidden />
       </button>
       {open && (
         <LeadDialog
@@ -319,7 +319,7 @@ function MbaStrip({ page, className }: { page: string; className: string }) {
           p.applyLinks.length > 1 || (!direct && !card.website) ? (
             <Link to={`${href}#apply`} onClick={() => track("apply")} className={APPLY_CLASS} aria-label={`Apply to ${card.shortName}`}>
               Apply
-              <ArrowRight className="h-3 w-3" aria-hidden />
+              <ArrowRight className="h-3 w-3 transition-transform duration-150 group-hover/apply:translate-x-0.5 motion-reduce:group-hover/apply:translate-x-0" aria-hidden />
             </Link>
           ) : (
             <PartnerApplyTrigger
@@ -335,7 +335,7 @@ function MbaStrip({ page, className }: { page: string; className: string }) {
               onOpen={() => track("apply")}
             >
               Apply
-              <ArrowRight className="h-3 w-3" aria-hidden />
+              <ArrowRight className="h-3 w-3 transition-transform duration-150 group-hover/apply:translate-x-0.5 motion-reduce:group-hover/apply:translate-x-0" aria-hidden />
             </PartnerApplyTrigger>
           );
         return (
@@ -482,7 +482,7 @@ function AbroadStrip({ page, className }: { page: string; className: string }) {
             key={key}
             name={u.name}
             place={country?.name ?? null}
-            href={country?.path ?? UNIVERSITIES_PATH}
+            href={country ? `${country.path}/${u.slug}` : UNIVERSITIES_PATH}
             mark={country?.short ?? ""}
             logoUrl={null}
             onOpenPage={() => trackEvent("predictor_partner_strip_click", { exam: "abroad", page, college: key, target: "college_page" })}
@@ -498,7 +498,7 @@ function AbroadStrip({ page, className }: { page: string; className: string }) {
                 }}
               >
                 Apply
-                <ArrowRight className="h-3 w-3" aria-hidden />
+                <ArrowRight className="h-3 w-3 transition-transform duration-150 group-hover/apply:translate-x-0.5 motion-reduce:group-hover/apply:translate-x-0" aria-hidden />
               </button>
             }
           />

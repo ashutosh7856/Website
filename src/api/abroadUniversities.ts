@@ -110,6 +110,24 @@ export async function fetchAbroadUniversities(
   return items;
 }
 
+/**
+ * The first few universities of one country in "featured" order: one page, no
+ * cursor. For pages that only show a handful (the main study-abroad page).
+ */
+export async function fetchFeaturedAbroadUniversities(
+  country: AbroadCountryId,
+  limit: number,
+  signal?: AbortSignal,
+): Promise<AbroadUniversitySummary[]> {
+  requireBase();
+  const { data } = await api.get<AbroadUniversityList>("/universities", {
+    params: { country, sort: "featured", limit: Math.min(limit, PAGE_LIMIT) },
+    signal,
+  });
+  if (!data || !Array.isArray(data.items)) throw new Error("Unexpected universities response");
+  return data.items;
+}
+
 /** One university by the website's slug (seedSlug) and its country. Null when the API has no such university. */
 export async function fetchAbroadUniversity(
   slug: string,

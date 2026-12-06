@@ -175,7 +175,7 @@ describe("the strip, by exam", () => {
     expect(within(strip()).getByRole("heading", { name: "We help you apply to universities abroad" })).toBeInTheDocument();
     expect(listed()).toEqual(ABROAD_STRIP_UNIVERSITIES.map((u) => u.name));
     expect(within(strip()).getByRole("link", { name: /See all/ })).toHaveAttribute("href", "/study-abroad/universities");
-    expect(within(strip()).getAllByRole("link", { name: "University of Leeds" })[0]).toHaveAttribute("href", "/study-abroad/universities/uk");
+    expect(within(strip()).getAllByRole("link", { name: "University of Leeds" })[0]).toHaveAttribute("href", "/study-abroad/universities/uk/university-of-leeds");
     fireEvent.click(within(strip()).getByRole("button", { name: "Get help applying to University of Leeds" }));
     expect(await screen.findByRole("dialog", { name: "Get help applying to University of Leeds" })).toBeInTheDocument();
   });

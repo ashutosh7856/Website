@@ -14,6 +14,7 @@ vi.mock("@/api/leads", () => ({ captureLead }));
 vi.mock("@/api/abroadUniversities", () => ({
   fetchAbroadUniversities: vi.fn(() => Promise.reject(new Error("offline"))),
   fetchAbroadUniversity: vi.fn(() => Promise.reject(new Error("offline"))),
+  fetchFeaturedAbroadUniversities: vi.fn(() => Promise.reject(new Error("offline"))),
 }));
 
 import StudyAbroadUniversities from "@/pages/StudyAbroadUniversities";
@@ -92,7 +93,7 @@ describe("university pages", () => {
 
   it("the study-abroad page links each country's list", () => {
     renderAt("/study-abroad");
-    expect(screen.getByRole("heading", { name: "Explore universities by country" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Universities we help you apply to" })).toBeInTheDocument();
     for (const c of ["uk", "usa", "australia", "ireland"]) {
       expect(document.querySelector(`a[href="/study-abroad/universities/${c}"]`)).not.toBeNull();
     }
@@ -107,9 +108,9 @@ describe("university pages", () => {
     expect(document.body.textContent).not.toMatch(/partner/i);
     // No stats row or compilation notes for visitors.
     expect(document.body.textContent).not.toMatch(/How to read this list|World-ranked|as published/i);
-    // Each card's "Apply with us" button is named for its university, so no bare "Apply" button.
+    // Each card's "Apply with ProCounsel" button is named for its university, so no bare "Apply" button.
     expect(screen.queryByRole("button", { name: /^Apply/ })).toBeNull();
-    expect(screen.getAllByText("Apply with us")).toHaveLength(ABROAD_UNIVERSITY_COUNTS.ireland);
+    expect(screen.getAllByText("Apply with ProCounsel")).toHaveLength(ABROAD_UNIVERSITY_COUNTS.ireland);
     fireEvent.change(screen.getByPlaceholderText("Search by university or city"), { target: { value: "Trinity" } });
     expect(screen.getByRole("button", { name: "Get help applying to Trinity College Dublin" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Get help applying to University College Dublin" })).toBeNull();

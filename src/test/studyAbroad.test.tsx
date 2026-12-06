@@ -3,6 +3,7 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import StudyAbroad from "@/pages/StudyAbroad";
 import {
@@ -29,6 +30,15 @@ const createForeignStudent = vi.hoisted(() =>
 );
 vi.mock("@/api/foreignStudent", () => ({ createForeignStudent }));
 
+/**
+ * Campus photos for the university cards come from the abroad API; the copy,
+ * links and form never wait for it. Offline by default here.
+ */
+const fetchFeaturedAbroadUniversities = vi.hoisted(() =>
+  vi.fn((country: string): Promise<unknown[]> => Promise.reject(new Error(`offline: ${country}`))),
+);
+vi.mock("@/api/abroadUniversities", () => ({ fetchFeaturedAbroadUniversities }));
+
 const SITE = "https://procounsel.co.in";
 
 /**
@@ -54,13 +64,15 @@ beforeEach(() => {
 
 const renderPage = () =>
   render(
-    <HelmetProvider>
-      <MemoryRouter initialEntries={["/study-abroad"]}>
-        <Routes>
-          <Route path="/study-abroad" element={<StudyAbroad />} />
-        </Routes>
-      </MemoryRouter>
-    </HelmetProvider>,
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <HelmetProvider>
+        <MemoryRouter initialEntries={["/study-abroad"]}>
+          <Routes>
+            <Route path="/study-abroad" element={<StudyAbroad />} />
+          </Routes>
+        </MemoryRouter>
+      </HelmetProvider>
+    </QueryClientProvider>,
   );
 
 const head = (selector: string) => Array.from(document.head.querySelectorAll(selector));
@@ -277,5 +289,53 @@ describe("study abroad — the lead form", () => {
     expect(captureLead).not.toHaveBeenCalled();
     expect(screen.queryByText(/Session booked/)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /book my free session/i })).toBeEnabled();
+  });
+});
+
+describe("study abroad — universities are one click away", () => {
+  it("links every country's university list and all universities, with no counts in the copy", () => {
+    renderPage();
+    const section = screen.getByRole("region", { name: "Universities we help you apply to" });
+    for (const c of ["uk", "usa", "australia", "ireland"]) {
+      expect(section.querySelector(`a[href="/study-abroad/universities/${c}"]`)).not.toBeNull();
+    }
+    expect(within(section).getByRole("link", { name: /See all universities/ })).toHaveAttribute(
+      "href",
+      "/study-abroad/universities",
+    );
+    expect(document.body.textContent).not.toMatch(/\d{3} universities/);
+  });
+
+  it("adds campus photos with their credit when the API answers", async () => {
+    const photo = (name: string) => ({
+      url: `https://upload.wikimedia.org/${name}.jpg`,
+      source: "wikimedia",
+      credit: "Jane Doe",
+      license: "CC BY-SA 4.0",
+      sourceUrl: `https://commons.wikimedia.org/wiki/File:${name}.jpg`,
+    });
+    fetchFeaturedAbroadUniversities.mockImplementation((country) =>
+      Promise.resolve(
+        [1, 2].map((n) => ({
+          slug: `${country}-uni-${n}`,
+          seedSlug: `${country}-uni-${n}`,
+          name: `${String(country).toUpperCase()} University ${n}`,
+          country,
+          countryName: String(country),
+          city: "City",
+          campuses: [],
+          levels: [],
+          routeTypes: [],
+          coverImage: photo(`${country}-${n}`),
+        })),
+      ),
+    );
+    renderPage();
+    const featured = await screen.findByRole("link", { name: "UK University 2" });
+    expect(featured).toHaveAttribute("href", "/study-abroad/universities/uk/uk-uni-2");
+    // One cover per country plus four featured universities, each credited.
+    expect(screen.getAllByRole("link", { name: "Photo: Jane Doe, CC BY-SA 4.0" })).toHaveLength(8);
+    fetchFeaturedAbroadUniversities.mockReset();
+    fetchFeaturedAbroadUniversities.mockImplementation(() => Promise.reject(new Error("offline")));
   });
 });

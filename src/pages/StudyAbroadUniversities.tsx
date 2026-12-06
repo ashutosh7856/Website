@@ -38,7 +38,7 @@ import { absoluteUrl } from "@/lib/siteUrl.mjs";
  * study levels and routes) renders first; the abroad-universities API adds
  * campus photos and rankings when it answers (hooks/useAbroadUniversities).
  * No fees or entry requirements on the list: a counsellor confirms those per
- * course and intake. "Apply with us" files a study-abroad enquiry for that
+ * course and intake. "Apply with ProCounsel" files a study-abroad enquiry for that
  * university (AbroadApplyDialog).
  */
 
@@ -108,10 +108,10 @@ function Hero({ country, universities }: { country?: AbroadCountry; universities
             {photos.map((u, i) => (
               <figure
                 key={`${u.country}/${u.slug}`}
-                className={`relative overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 ${i === 0 ? "col-span-2 aspect-[2/1]" : "aspect-[4/3]"}`}
+                className={`relative aspect-[16/10] overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 ${i === 0 ? "col-span-2" : ""}`}
               >
                 <UniversityPhoto image={u.coverImage} name={u.name} useThumb={i > 0} eager={i === 0} />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-8">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-10">
                   <figcaption className="line-clamp-1 text-[12px] font-semibold">
                     <Link to={universityPath(u)} className="hover:underline">
                       {u.name}
@@ -209,6 +209,13 @@ function UniversitiesPage({ country }: { country?: AbroadCountry }) {
   const levels = LEVEL_FILTERS.filter((f) => f.id === "all" || all.some((u) => matchesFilter(u, f.id)));
   const ways = WAY_FILTERS.filter((f) => f.id === "all" || all.some((u) => matchesFilter(u, f.id)));
   const filtered = query !== "" || level !== "all" || way !== "all";
+
+  const clearFilters = () => {
+    setQuery("");
+    setLevel("all");
+    setWay("all");
+    setLimit(PAGE);
+  };
 
   const openApply = (u: AbroadUniversityView) => {
     trackEvent("abroad_university_apply_open", { university: u.slug, country: u.country, location: "card" });
@@ -309,23 +316,18 @@ function UniversitiesPage({ country }: { country?: AbroadCountry }) {
               Showing {Math.min(limit, shown.length)} of {shown.length}
               {filtered ? ` matching (${all.length} in all)` : ""}
             </p>
-            {filtered && (
+            {filtered && shown.length > 0 && (
               <button
                 type="button"
-                onClick={() => {
-                  setQuery("");
-                  setLevel("all");
-                  setWay("all");
-                  setLimit(PAGE);
-                }}
-                className="inline-flex min-h-11 cursor-pointer items-center text-[13px] font-medium text-[#2F43F2] hover:underline"
+                onClick={clearFilters}
+                className="inline-flex min-h-11 cursor-pointer items-center text-[13px] font-medium text-[#182452] underline decoration-[#182452]/25 underline-offset-4 hover:decoration-[#182452]"
               >
                 Clear filters
               </button>
             )}
           </div>
 
-          <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <ul className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {shown.slice(0, limit).map((u) => (
               <UniversityCard key={`${u.country}/${u.slug}`} u={u} onApply={() => openApply(u)} />
             ))}
@@ -336,7 +338,7 @@ function UniversitiesPage({ country }: { country?: AbroadCountry }) {
               <button
                 type="button"
                 onClick={() => setLimit((n) => n + PAGE)}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#D7DCEA] bg-white px-6 text-[14px] font-semibold text-[#0E1629] transition-colors hover:border-[#2F43F2]"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#D7DCEA] bg-white px-6 text-[14px] font-semibold text-[#0E1629] transition-colors hover:border-[#182452]"
               >
                 Show more universities <span className="font-normal text-gray-500">({shown.length - limit} more)</span>
               </button>
@@ -344,15 +346,28 @@ function UniversitiesPage({ country }: { country?: AbroadCountry }) {
           )}
 
           {shown.length === 0 && (
-            <div className="mt-2 rounded-2xl border border-dashed border-[#D7DCEA] bg-white px-6 py-10 text-center">
-              <p className="font-[Poppins] text-[16px] font-semibold text-[#0E1629]">No university matches</p>
-              <p className="mt-1 text-[14px] text-gray-600">
-                Try another name or filter, or{" "}
-                <Link to="/study-abroad#lead-form" className="font-medium text-[#2F43F2] underline">
-                  ask a counsellor
-                </Link>
-                .
+            <div className="mt-2 flex flex-col items-center rounded-2xl border border-[#E3E7F0] bg-white px-6 py-12 text-center">
+              <Search className="h-5 w-5 text-gray-400" strokeWidth={1.75} aria-hidden />
+              <p className="mt-3 font-[Poppins] text-[17px] font-semibold text-[#0E1629]">No university matches</p>
+              <p className="mt-1 max-w-md text-[14px] leading-relaxed text-gray-600">
+                Try another name or city, or clear the filters. A counsellor can also suggest universities that fit your marks
+                and budget.
               </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-[#D7DCEA] bg-white px-5 text-[14px] font-semibold text-[#0E1629] transition-colors hover:border-[#182452]"
+                >
+                  Clear filters
+                </button>
+                <Link
+                  to="/study-abroad#lead-form"
+                  className="inline-flex min-h-11 items-center rounded-xl px-4 text-[14px] font-semibold text-[#182452] underline decoration-[#182452]/25 underline-offset-4 hover:decoration-[#182452]"
+                >
+                  Ask a counsellor
+                </Link>
+              </div>
             </div>
           )}
 
