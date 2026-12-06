@@ -1,7 +1,7 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { Fragment, useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate, useLocation, Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 
 // Real anchor (<a href>) that still navigates client-side via react-router — so
 // Googlebot can crawl the primary navigation as links (crucial for internal link
@@ -12,6 +12,10 @@ import { useAuthStore } from "@/store/AuthStore";
 import { useSearchStore } from "@/store/SearchStore";
 import { SearchResults } from "@/components/layout/SearchResults";
 import toast from "react-hot-toast";
+import { ChevronDown } from "lucide-react";
+import { StudyAbroadPanel, StudyAbroadSheet } from "@/components/Revamp/StudyAbroadNav";
+
+const ABROAD_PATH = '/study-abroad';
 
 interface NavTab {
     id: number;
@@ -72,6 +76,12 @@ export default function RevampHeader() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    // Study Abroad menu: a panel under the tab on desktop, a bottom sheet on phones.
+    const [isAbroadMenuOpen, setIsAbroadMenuOpen] = useState(false);
+    const [isAbroadSheetOpen, setIsAbroadSheetOpen] = useState(false);
+    const abroadToggleRef = useRef<HTMLButtonElement>(null);
+    // A mouse opens the panel on hover; a click on the chevron right after that should not close it again.
+    const abroadOpenedByHover = useRef(false);
     const [isDesktopSearchOpen, setIsDesktopSearchOpen] = useState(false);
     const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
@@ -199,6 +209,8 @@ export default function RevampHeader() {
     // Close dropdown on route change
     useEffect(() => {
         setIsDropdownOpen(false);
+        setIsAbroadMenuOpen(false);
+        setIsAbroadSheetOpen(false);
         setIsDesktopSearchOpen(false);
         setIsMobileSearchOpen(false);
         setSearchOpen(false);
@@ -441,7 +453,7 @@ export default function RevampHeader() {
                 initial={false}
                 animate={{ marginTop: desktopTopRowMargin }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="hidden md:flex relative w-full px-[60px] justify-between items-center z-10"
+                className="hidden md:flex relative w-full px-[60px] justify-between items-center z-10 has-[[data-abroad-panel=open]]:z-30"
                 style={{ height: desktopTopRowHeight }}
             >
                 <Link
@@ -462,9 +474,9 @@ export default function RevampHeader() {
                             transition={{ duration: 0.2 }}
                             className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 h-full"
                         >
-                            {visibleTabs.map((tab) => (
+                            {visibleTabs.map((tab) => {
+                                const link = (
                                 <MotionLink
-                                    key={tab.id}
                                     to={tab.path}
                                     onClick={() => setActiveTab(tab.id)}
                                     onMouseEnter={() => preloadRoute(tab.path)}
@@ -490,7 +502,53 @@ export default function RevampHeader() {
                                         {tab.name}
                                     </span>
                                 </MotionLink>
-                            ))}
+                                );
+                                if (tab.path !== ABROAD_PATH) return <Fragment key={tab.id}>{link}</Fragment>;
+                                return (
+                                    <div
+                                        key={tab.id}
+                                        className="relative flex h-full items-center"
+                                        onMouseEnter={() => {
+                                            abroadOpenedByHover.current = true;
+                                            setIsAbroadMenuOpen(true);
+                                        }}
+                                        onMouseLeave={() => {
+                                            abroadOpenedByHover.current = false;
+                                            setIsAbroadMenuOpen(false);
+                                        }}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Escape' && isAbroadMenuOpen) {
+                                                setIsAbroadMenuOpen(false);
+                                                abroadToggleRef.current?.focus();
+                                            }
+                                        }}
+                                        onBlur={(e) => {
+                                            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsAbroadMenuOpen(false);
+                                        }}
+                                    >
+                                        {link}
+                                        <button
+                                            ref={abroadToggleRef}
+                                            type="button"
+                                            aria-label="Study abroad menu"
+                                            aria-expanded={isAbroadMenuOpen}
+                                            aria-controls="study-abroad-menu"
+                                            onClick={() => {
+                                                if (abroadOpenedByHover.current) {
+                                                    abroadOpenedByHover.current = false;
+                                                    setIsAbroadMenuOpen(true);
+                                                    return;
+                                                }
+                                                setIsAbroadMenuOpen((o) => !o);
+                                            }}
+                                            className="ml-0.5 flex h-8 w-6 cursor-pointer items-center justify-center rounded-md text-[#232323]/60 transition-colors hover:text-[#232323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#182452]/40"
+                                        >
+                                            <ChevronDown className={`h-4 w-4 transition-transform duration-150 ${isAbroadMenuOpen ? 'rotate-180' : ''}`} aria-hidden />
+                                        </button>
+                                        <StudyAbroadPanel id="study-abroad-menu" open={isAbroadMenuOpen} onNavigate={() => setIsAbroadMenuOpen(false)} />
+                                    </div>
+                                );
+                            })}
                         </motion.div>
                     )}
                 </AnimatePresence>
@@ -603,13 +661,22 @@ export default function RevampHeader() {
                                 <MotionLink
                                     key={tab.id}
                                     to={tab.path}
-                                    onClick={() => setActiveTab(tab.id)}
+                                    onClick={(e) => {
+                                        // Phones: Study Abroad opens its menu (counselling, predictor, universities).
+                                        if (tab.path === ABROAD_PATH) {
+                                            e.preventDefault();
+                                            setIsAbroadSheetOpen(true);
+                                            return;
+                                        }
+                                        setActiveTab(tab.id);
+                                    }}
                                     onMouseEnter={() => preloadRoute(tab.path)}
                                     onFocus={() => preloadRoute(tab.path)}
                                     whileHover={{ y: -1 }}
                                     whileTap={{ scale: 0.98 }}
                                     transition={buttonTransition}
                                     data-mobile-tab-active={activeTab === tab.id ? "true" : undefined}
+                                    aria-haspopup={tab.path === ABROAD_PATH ? "dialog" : undefined}
                                     className={`flex shrink-0 flex-col items-center justify-end gap-[3px] h-[40px] pb-[3px] cursor-pointer transition-all ${
                                         activeTab === tab.id ? 'border-b-[1.5px] border-[#000000]' : 'border-b-[1.5px] border-transparent'
                                     }`}
@@ -725,6 +792,7 @@ export default function RevampHeader() {
             </div>
 
         </motion.header>
+        <StudyAbroadSheet open={isAbroadSheetOpen} onClose={() => setIsAbroadSheetOpen(false)} />
         </>
     );
 }

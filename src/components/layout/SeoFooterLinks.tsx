@@ -45,6 +45,23 @@ const TOOL_LINKS: { name: string; to: string }[] = [
   { name: "MBA Admission Deadlines", to: "/mba-admission-deadlines" },
 ];
 
+// Entrance exam guides (src/content/examGuides.ts) and the study-abroad
+// university lists: linked site-wide so every guide and university list is
+// one hop from any page.
+const EXAM_LINKS: { name: string; to: string }[] = [
+  { name: "NEET UG Exam Guide", to: "/exams/neet-ug" },
+  { name: "JEE Main Exam Guide", to: "/exams/jee-main" },
+  { name: "JEE Advanced Exam Guide", to: "/exams/jee-advanced" },
+  { name: "MHT-CET Exam Guide", to: "/exams/mht-cet" },
+  { name: "CAT Exam Guide", to: "/mba-entrance-exams/cat" },
+  { name: "All Entrance Exams", to: "/exams" },
+  { name: "Universities Abroad", to: "/study-abroad/universities" },
+  { name: "UK Universities", to: "/study-abroad/universities/uk" },
+  { name: "USA Universities", to: "/study-abroad/universities/usa" },
+  { name: "Australia Universities", to: "/study-abroad/universities/australia" },
+  { name: "Ireland Universities", to: "/study-abroad/universities/ireland" },
+];
+
 const EXPLORE_LINKS: { name: string; to: string }[] = [
   // Category landing pages — the commercial-intent entry points. Linked from
   // every page so they accumulate internal link equity.
@@ -78,7 +95,7 @@ export default function SeoFooterLinks() {
   return (
     <section className="w-full bg-[#F6F8FE] border-t border-gray-100" aria-label="Explore ProCounsel">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8">
           {/* Cities */}
           <div>
             <h3 className={headingClass}>Admission Counselling by City</h3>
@@ -105,6 +122,18 @@ export default function SeoFooterLinks() {
               {TOOL_LINKS.map((t) => (
                 <li key={t.to}>
                   <Link to={t.to} className={linkClass}>{t.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Exams and universities abroad */}
+          <div>
+            <h3 className={headingClass}>Entrance Exams &amp; Universities</h3>
+            <ul className="space-y-2.5">
+              {EXAM_LINKS.map((e) => (
+                <li key={e.to}>
+                  <Link to={e.to} className={linkClass}>{e.name}</Link>
                 </li>
               ))}
             </ul>

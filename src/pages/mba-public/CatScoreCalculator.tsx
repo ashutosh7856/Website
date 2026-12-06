@@ -60,7 +60,7 @@ import {
   type SectionErrors,
 } from "@/lib/catScore";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
-import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import ResponseSheetScorer from "@/components/mba-public/ResponseSheetScorer";
 
 const YEAR = CAT_LATEST.year;
@@ -211,6 +211,7 @@ export default function CatScoreCalculator() {
       <PageShell>
         <Hero
           lead={false}
+          aside={<PredictorApplyCard exam="mba" page="score_calculator" />}
           crumbs={CRUMBS}
           eyebrow="Free tool"
           title={`CAT ${YEAR} Score Calculator: Your Score from the Response Sheet`}
@@ -227,7 +228,7 @@ export default function CatScoreCalculator() {
           }
         />
 
-        <Container className="mt-8 space-y-12">
+        <Container className="mt-6 space-y-12">
           <ResponseSheetScorer year={YEAR} resultDate={resultDate ? "tentatively in the first week of January 2027" : null} />
 
           <Card>
@@ -517,8 +518,6 @@ export default function CatScoreCalculator() {
               .
             </p>
           </Section>
-
-          <PartnerCollegesWidget page="score_calculator" />
 
           <Section id="faq" title="Frequently asked questions">
             <FaqList faqs={FAQS} />

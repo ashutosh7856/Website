@@ -19,6 +19,7 @@ import {
   Download,
 } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import SeoArticle from "@/components/SEO/SeoArticle";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
 import CollegeAutocomplete from "@/components/predictors/CollegeAutocomplete";
@@ -204,7 +205,8 @@ export default function NEETCutoffAnalyzer() {
           />
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -left-10 bottom-0 h-48 w-48 rounded-full bg-emerald-300/20 blur-2xl" />
-          <div className="relative max-w-[1100px] mx-auto px-4 sm:px-8 pt-10 pb-14 text-center">
+          <div className="relative max-w-[1240px] mx-auto px-4 sm:px-8 pt-10 pb-14 text-center lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:text-left">
+            <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-xs font-semibold text-emerald-50 ring-1 ring-white/25">
               <TableProperties className="h-3.5 w-3.5" />
               NEET UG 2025 data · Round-wise Cutoff Analyzer
@@ -212,7 +214,7 @@ export default function NEETCutoffAnalyzer() {
             <h1 className="mt-5 text-3xl md:text-[42px] font-bold text-white leading-tight">
               NEET Cutoff 2025 — Round-wise Closing Ranks
             </h1>
-            <p className="mt-3 text-emerald-50/90 text-sm md:text-base max-w-2xl mx-auto">
+            <p className="mt-3 text-emerald-50/90 text-sm md:text-base max-w-2xl mx-auto lg:mx-0">
               See the last rank that got a seat in each MBBS/BDS college, in every counselling
               round — for All India Quota and state quota, in every category. Based on the latest
               NEET 2025 counselling data to help you plan your NEET 2027 college choices.
@@ -225,11 +227,13 @@ export default function NEETCutoffAnalyzer() {
               New: college-wise cutoffs, year by year — and a free PDF
               <ArrowRight className="h-4 w-4" />
             </Link>
+            </div>
+            <PredictorApplyCard exam="neet" page="neet_cutoffs" className="mx-auto mt-6 max-w-[560px] lg:mx-0 lg:mt-0 lg:max-w-none" />
           </div>
         </div>
 
         {/* Filters */}
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 -mt-8 relative z-10">
           <div className="bg-white rounded-2xl shadow-xl ring-1 ring-emerald-900/5 p-5 sm:p-6">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
               <div className="md:col-span-4">
@@ -281,7 +285,7 @@ export default function NEETCutoffAnalyzer() {
         </div>
 
         {/* Results */}
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-6">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 mt-6">
           {/* What is this / how to read it */}
           <div className="mb-5 rounded-2xl border border-emerald-100 bg-white p-5 sm:p-6">
             <div className="flex items-start gap-2.5">
@@ -540,7 +544,7 @@ export default function NEETCutoffAnalyzer() {
             at what rank"; that one answers "which of those can I get" — and it
             is the only place with the year-wise, source-labelled cutoffs and the
             downloadable list, so it is worth saying so plainly. */}
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-8">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 mt-8">
           <div className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-7 shadow-sm">
             <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200">
               New

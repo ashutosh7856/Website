@@ -43,3 +43,10 @@ export function collegeStaticPath(id: string) {
 export function deadlineStaticPath(id: string) {
   return `/data/deadlines/${encodeURIComponent(id)}.json`;
 }
+
+// Study-abroad universities: written by scripts/generate-abroad-snapshot.mjs.
+export const ABROAD_UNIVERSITIES_STATIC_PATH = '/data/abroad/universities.json';
+
+export function abroadUniversityStaticPath(country: string, slug: string) {
+  return `/data/abroad/${encodeURIComponent(country)}/${encodeURIComponent(slug)}.json`;
+}

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 /**
  * Every predictor page is open to read (it ranks in search), but its RESULT
@@ -30,6 +31,11 @@ vi.mock("@/api/mhtcet", async (original) => {
   return { ...actual, predictMHTCETColleges };
 });
 vi.mock("@/api/leads", () => ({ captureLead }));
+// The admission strip at the top of the JEE / MHT-CET pages: the bundled featured colleges, no network.
+vi.mock("@/api/academic", async (original) => {
+  const actual = await original<typeof import("@/api/academic")>();
+  return { ...actual, academicApi: { ...actual.academicApi, getColleges: vi.fn(() => new Promise(() => {})) } };
+});
 
 import NEETRankPredictorV2 from "@/pages/neet/NEETRankPredictorV2";
 import JEERankPredictor from "@/pages/JEERankPredictor";
@@ -39,9 +45,11 @@ import { useAuthStore } from "@/store/AuthStore";
 
 function renderPage(node: React.ReactNode) {
   return render(
-    <HelmetProvider>
-      <MemoryRouter>{node}</MemoryRouter>
-    </HelmetProvider>,
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <HelmetProvider>
+        <MemoryRouter>{node}</MemoryRouter>
+      </HelmetProvider>
+    </QueryClientProvider>,
   );
 }
 
@@ -117,8 +125,11 @@ describe("predictors: result behind a free login", () => {
     });
     renderPage(<JEERankPredictor />);
 
-    fireEvent.change(screen.getByPlaceholderText("e.g. 300"), { target: { value: "200" } });
-    fireEvent.click(screen.getByRole("button", { name: "Predict My Rank" }));
+    const predict = screen.getByRole("button", { name: /predict my rank/i });
+    expect(predict).toBeDisabled(); // nothing entered yet
+    fireEvent.change(screen.getByLabelText("Paper 1 marks"), { target: { value: "200" } });
+    expect(predict).toBeEnabled();
+    fireEvent.click(predict);
 
     expect(await screen.findByText("15,432")).toBeInTheDocument();
     expect(predictJEERank).toHaveBeenCalledWith({ marks: 200, shift_level: "moderate" });

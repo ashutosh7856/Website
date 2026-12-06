@@ -37,7 +37,7 @@ describe("public/_redirects", () => {
   it("never rewrites a prerendered section to the bare SPA shell", () => {
     // A rule beats a static file on Cloudflare Pages: "/x/*" -> /200 would
     // replace every prerendered /x/... page with an empty shell.
-    const prerenderedPrefixes = ["/admissions", "/college-details", "/counsellor-details", "/counselling", "/mba-colleges", "/pro-buddies/listing", "/study-abroad"];
+    const prerenderedPrefixes = ["/admissions", "/college-details", "/counsellor-details", "/counselling", "/exams", "/mba-colleges", "/pro-buddies/listing", "/study-abroad"];
     const shellRules = rules.filter((r) => r.to === "/200");
     for (const r of shellRules) {
       for (const p of prerenderedPrefixes) {

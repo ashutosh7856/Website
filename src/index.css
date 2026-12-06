@@ -1,14 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* "Free" on the study-abroad pages: the brand orange, solid (no gradient text). */
 .study-free-highlight {
-  color: #fa660f;
-  background: linear-gradient(90deg, #fa660f 0%, #ff8a32 55%, #f1490d 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-size: 1.06em;
-  font-weight: 700;
+  color: #d14d09;
 }
 
 html,
@@ -63,6 +58,21 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Tailwind v4 dropped the pointer cursor on buttons; bring it back site-wide
+   (disabled buttons keep the default arrow). */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
 /* Buttons & links ease consistently instead of snapping */

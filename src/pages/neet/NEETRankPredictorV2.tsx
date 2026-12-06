@@ -20,6 +20,7 @@ import {
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
 import CounsellingCTA from "@/components/predictors/CounsellingCTA";
 import { persistPredictorSearch, type PredictorSearch } from "@/lib/predictorIntent";
@@ -109,7 +110,8 @@ export default function NEETRankPredictorV2() {
           />
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -left-10 bottom-0 h-48 w-48 rounded-full bg-emerald-300/20 blur-2xl" />
-          <div className="relative max-w-[1100px] mx-auto px-4 sm:px-8 pt-10 pb-16 text-center">
+          <div className="relative max-w-[1200px] mx-auto px-4 sm:px-8 pt-10 pb-16 lg:pb-20 text-center lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:text-left">
+            <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-xs font-semibold text-emerald-50 ring-1 ring-white/25">
               <Stethoscope className="h-3.5 w-3.5" />
               NEET UG 2027 · Built on 2025 data
@@ -117,17 +119,19 @@ export default function NEETRankPredictorV2() {
             <h1 className="mt-5 text-3xl md:text-[42px] font-bold text-white leading-tight">
               NEET Rank Predictor
             </h1>
-            <p className="mt-3 text-emerald-50/90 text-sm md:text-base max-w-2xl mx-auto">
+            <p className="mt-3 text-emerald-50/90 text-sm md:text-base max-w-2xl mx-auto lg:mx-0">
               Enter your expected NEET score and get an accurate All India Rank estimate,
               modelled on lakhs of past aspirants and verified NEET cutoff trends.
             </p>
+            </div>
+            <PredictorApplyCard exam="neet" page="neet_rank_predictor" className="mx-auto mt-6 max-w-[560px] lg:mx-0 lg:mt-0 lg:max-w-none" />
           </div>
         </div>
 
-        <div className="max-w-[760px] mx-auto px-4 sm:px-6 -mt-9 relative z-10">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8 -mt-9 relative z-10">
           <div className="bg-white rounded-2xl shadow-xl ring-1 ring-emerald-900/5 p-6 sm:p-8">
-            <form onSubmit={handleSubmit} className="grid sm:grid-cols-2 gap-5">
-              <div className="space-y-1.5">
+            <form onSubmit={handleSubmit} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="space-y-1.5 lg:col-span-2">
                 <label className="block text-sm font-semibold text-gray-700">
                   Your NEET Marks <span className="text-gray-400 font-normal">(out of 720)</span>
                 </label>
@@ -147,7 +151,7 @@ export default function NEETRankPredictorV2() {
               <div className="space-y-1.5">
                 <label className="block text-sm font-semibold text-gray-700">Cutoff Reference Year</label>
                 <Select value={year} onValueChange={setYear}>
-                  <SelectTrigger className="w-full h-12 border border-emerald-200 rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-emerald-100 focus:border-emerald-500 cursor-pointer">
+                  <SelectTrigger className="w-full h-12 data-[size=default]:h-12 border border-emerald-200 rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-emerald-100 focus:border-emerald-500 cursor-pointer">
                     <SelectValue placeholder="Select year" />
                   </SelectTrigger>
                   <SelectContent>
@@ -157,7 +161,8 @@ export default function NEETRankPredictorV2() {
                 </Select>
               </div>
 
-              <div className="sm:col-span-2 pt-1">
+              <div className="sm:col-span-2 lg:col-span-1">
+                <span aria-hidden className="hidden lg:block text-sm leading-5 mb-1.5">&nbsp;</span>
                 <Button
                   type="submit"
                   disabled={isLoading}

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { Link } from "react-router-dom";
 import { Calculator } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import LoginGate from "@/components/leads/LoginGate";
 import WhatsAppShare from "@/components/predictors/WhatsAppShare";
@@ -365,6 +366,7 @@ export default function IimCallPredictor() {
       <PageShell>
         <Hero
           lead={false}
+          aside={<PredictorApplyCard exam="mba" page="iim_call_predictor" />}
           crumbs={CRUMBS}
           eyebrow="Free tool · estimate"
           title="IIM Call Predictor: Your Composite Score at Every IIM"
@@ -382,7 +384,7 @@ export default function IimCallPredictor() {
           </p>
         </Hero>
 
-        <Container className="mt-8 space-y-12">
+        <Container className="mt-6 space-y-12">
           <Card>
             <h2 className="font-[Poppins] text-[18px] font-semibold">Your CAT and academic profile</h2>
             <form onSubmit={submit} noValidate className="mt-4 space-y-6">

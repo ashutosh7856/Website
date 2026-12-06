@@ -62,8 +62,13 @@ export default defineConfig({
           // code. Same bytes on a first visit; cached across deploys after.
           'react-vendor': ['react', 'react-dom', 'react-dom/client', 'react-router-dom'],
           'query-vendor': ['@tanstack/react-query'],
-          'motion-vendor': ['framer-motion'],
-          'ui-vendor': ['lucide-react', 'react-icons'],
+          // framer-motion is NOT grouped either: the site shell uses the light
+          // `m` components under <LazyMotion features={domAnimation}> (App.tsx),
+          // and a named chunk would ship the whole library on every page anyway.
+          // lucide-react / react-icons are deliberately NOT grouped: a named
+          // chunk held every icon used anywhere on the site (~1,600 modules)
+          // and was preloaded on every page. Ungrouped, each icon ships with
+          // the page that uses it.
           // NOTE: recharts and MUI intentionally NOT grouped into named chunks.
           // Forcing them into named vendor chunks co-located a small shared dep with
           // eager code, dragging the whole ~356KB (recharts) / ~160KB (MUI) chunk into

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 // "Loading Dots" by Dheerendra, bundled from LottieFiles under its Simple License.
 import studyAbroadLoading from "@/assets/animations/study-abroad-loading.json";
@@ -328,7 +329,7 @@ export default function StudyAbroadPredictor() {
               <Link to="/study-abroad" className="hover:text-white">Study Abroad</Link><ChevronRight className="h-3.5 w-3.5" />
               <span className="text-white">College Predictor</span>
             </div>
-            <div className="mt-9 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="mt-9 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
               <div>
                 <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8AD7CF]"><span className="h-px w-8 bg-[#8AD7CF]" />ProCounsel university match</div>
                 <h1 className="mt-5 max-w-3xl font-[Poppins] text-3xl font-semibold leading-[1.12] text-white sm:text-4xl md:text-[50px]">
@@ -341,15 +342,7 @@ export default function StudyAbroadPredictor() {
                   {["6 university matches", "Country-fit analysis", "Clear next steps"].map((item) => <span key={item} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-[#73E7D9]" />{item}</span>)}
                 </div>
               </div>
-              <div className="relative hidden rounded-3xl border border-white/15 bg-white/[0.09] p-5 shadow-[0_24px_80px_rgba(0,0,0,.28)] backdrop-blur-xl sm:block">
-                <div className="flex items-center justify-between"><span className="text-xs font-semibold text-white">Your match preview</span><span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-200"><span className="h-2 w-2 rounded-full bg-emerald-300 motion-safe:animate-pulse" />AI ready</span></div>
-                <div className="mt-4 space-y-2.5">
-                  {[["Ambitious", "2 options", "bg-amber-300"], ["Target", "2 options", "bg-blue-300"], ["Safer", "2 options", "bg-emerald-300"]].map(([label, value, dot]) => <div key={label} className="flex items-center rounded-xl border border-white/10 bg-[#08142C]/60 px-3.5 py-3"><span className={`mr-3 h-2.5 w-2.5 rounded-full ${dot}`} /><span className="text-sm font-medium text-white">{label}</span><span className="ml-auto text-xs text-slate-400">{value}</span></div>)}
-                </div>
-                <div className="mt-4 grid grid-cols-3 divide-x divide-white/10 rounded-xl bg-white/[0.06] py-3">
-                  {[['8', 'countries'], ['6', 'matches'], ['₹0', 'cost']].map(([value, label]) => <div key={label} className="text-center"><p className="text-sm font-bold text-white">{value}</p><p className="mt-0.5 text-[9px] text-slate-400">{label}</p></div>)}
-                </div>
-              </div>
+              <PredictorApplyCard exam="abroad" page="study_abroad_predictor" />
             </div>
           </div>
         </section>

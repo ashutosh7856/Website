@@ -24,3 +24,4 @@ export declare function encodeCounselorId(id: string): string;
 export declare function getPrerenderRoutes(): string[];
 export declare function getPublicRoutes(): Promise<string[]>;
 export declare function buildSitemapXml(routes: string[]): string;
+export declare function routeToPriority(route: string): string;

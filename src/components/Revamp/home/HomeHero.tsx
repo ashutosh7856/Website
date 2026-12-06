@@ -53,6 +53,7 @@ const POPULAR = [
   { label: "NEET cut-offs", to: "/neet-cutoffs" },
   { label: "MHT-CET predictor", to: "/mhtcet-college-predictor" },
   { label: "MBA without CAT", to: "/mba-without-cat" },
+  { label: "Universities abroad", to: "/study-abroad/universities" },
 ];
 
 /** NEET UG 2027 is not announced yet (shown as such rather than guessed); JEE

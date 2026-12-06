@@ -4,24 +4,34 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import SeoArticle from "@/components/SEO/SeoArticle";
 import StudyAbroadLeadForm from "@/components/study-abroad/StudyAbroadLeadForm";
+import { AbroadUniversitiesShowcase } from "@/components/study-abroad/AbroadUniversitiesShowcase";
 import {
   DESTINATIONS,
   PROCESS,
   STUDY_ABROAD_FAQS,
   STUDY_ABROAD_KEYWORDS,
-  HIGHLIGHTS,
   STUDY_ABROAD_SECTIONS,
   STUDY_ABROAD_UPDATED,
   type Destination,
 } from "@/lib/studyAbroad";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
-import { ABROAD_UNIVERSITY_TOTAL } from "@/data/abroadUniversityCounts";
-import { ABROAD_COUNTRIES, abroadCountry } from "@/lib/abroadCountries";
+import { abroadCountry } from "@/lib/abroadCountries";
 
 const ACCENT = "#2F43F2";
 const INK = "#0E1629";
-/** The yellow the site's own illustrations use — here it marks your shortlist. */
-const MARK = "#F5B93E";
+/** Brand navy: the page's buttons and the mark on a shortlisted row. */
+const NAVY = "#182452";
+
+/**
+ * The six stages of PROCESS, told as three steps. Every stage keeps its own
+ * title, copy and work list (a crawler and the tests read all of them); the
+ * grouping only decides how they are laid out.
+ */
+const STEPS: { title: string; stages: [number, number] }[] = [
+  { title: "Find where you fit", stages: [0, 1] },
+  { title: "Apply with a counsellor", stages: [2, 3] },
+  { title: "Fund it, get the visa, fly", stages: [4, 5] },
+];
 
 const TITLE = "Study Abroad Consultants in India";
 const DESCRIPTION =
@@ -37,9 +47,12 @@ const DESCRIPTION =
  * adds that country to the single form beside it, so the thing you do while
  * reading is also the thing that submits the enquiry.
  *
- * All content is static (src/lib/studyAbroad.ts) and nothing is fetched, so the
- * page prerenders with its full copy and ranks on its own rather than on an API
- * that is unreachable at build time.
+ * All content is static (src/lib/studyAbroad.ts) and nothing the copy or the
+ * form depends on is fetched, so the page prerenders with its full copy and
+ * ranks on its own rather than on an API that is unreachable at build time.
+ * The one exception sits apart from the form: campus photos on the university
+ * country cards (AbroadUniversitiesShowcase), which are an extra on top of
+ * static cards and links.
  */
 export default function StudyAbroad() {
   const [selected, setSelected] = useState<string[]>([]);
@@ -139,51 +152,39 @@ export default function StudyAbroad() {
         {/* The board and the form it feeds share one grid so both are on screen
             together on desktop. On mobile the form follows the headline, where
             paid traffic needs it. */}
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-10 px-5 pt-8 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_386px] lg:px-10 xl:px-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-14 px-5 pt-8 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_386px] lg:px-10 xl:px-12">
           <header>
             <h1
-              className="max-w-xl font-[Poppins] text-[27px] font-semibold leading-[1.2] tracking-[-0.015em] md:text-[36px]"
+              className="max-w-xl font-[Poppins] text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[40px]"
               style={{ color: INK }}
             >
               Study abroad from India with{" "}
               <span className="study-free-highlight">free 1:1 counselling</span>
             </h1>
-            <p className="mt-4 max-w-xl text-[15px] leading-[1.7] text-gray-600 md:text-[16px]">
-              Get a realistic country and university shortlist based on your marks, budget and
-              target intake. Your first 1:1 counselling session is{" "}
-              <span className="study-free-highlight">completely free</span>.
+            <p className="mt-4 max-w-xl text-[16px] leading-[1.7] text-gray-600 md:text-[17px]">
+              A counsellor builds a realistic country and university shortlist around your marks, budget and
+              intake, then works on the applications with you. The first session is free.
             </p>
-            <Link
-              to="/study-abroad/university-predictor"
-              className="group mt-6 inline-flex cursor-pointer items-center gap-4 rounded-lg border border-[#182452] bg-[#182452] py-2 pl-5 pr-2 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(24,36,82,.16)] transition-all duration-200 hover:-translate-y-px hover:bg-[#22316B] hover:shadow-[0_11px_25px_rgba(24,36,82,.22)]"
-            >
-              Check my university fit
-              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-white text-[#182452]">
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-
-            <dl className="mt-7 grid max-w-xl grid-cols-3 gap-x-4 gap-y-6 border-t border-gray-200/80 pt-6 sm:gap-x-6">
-              {HIGHLIGHTS.map((h) => (
-                <div key={h.label}>
-                  <dt className="sr-only">{h.label}</dt>
-                  <dd>
-                    <span
-                      className={`block font-[Poppins] text-[22px] font-semibold leading-none tracking-[-0.01em] md:text-[24px] ${h.value === "Free" ? "study-free-highlight" : ""}`}
-                      style={{ color: h.value === "Free" ? undefined : INK }}
-                    >
-                      {h.value}
-                    </span>
-                    <span className="mt-2 block text-[12px] leading-snug text-gray-500 md:text-[12.5px]">
-                      {h.label}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Link
+                to="/study-abroad/university-predictor"
+                className="group inline-flex min-h-12 cursor-pointer items-center gap-4 rounded-xl bg-[#182452] py-1.5 pl-5 pr-1.5 font-[Poppins] text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-[#22316B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#182452]/40 focus-visible:ring-offset-2"
+              >
+                Check my university fit
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#182452]">
+                  <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" aria-hidden />
+                </span>
+              </Link>
+              <a
+                href="#universities"
+                className="inline-flex min-h-11 items-center text-[15px] font-semibold text-[#182452] underline decoration-[#182452]/25 underline-offset-4 transition-colors hover:decoration-[#182452]"
+              >
+                Browse universities
+              </a>
+            </div>
           </header>
 
-          <aside ref={formRef} className="lg:sticky lg:top-24 lg:row-span-2 lg:self-start">
+          <aside ref={formRef} className="lg:sticky lg:top-24 lg:row-span-3 lg:self-start">
             <StudyAbroadLeadForm
               id="lead-form"
               selected={selected}
@@ -192,7 +193,9 @@ export default function StudyAbroad() {
             />
           </aside>
 
-          <section aria-labelledby="board-heading">
+          <AbroadUniversitiesShowcase />
+
+          <section aria-labelledby="board-heading" className="lg:pt-4">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <h2
                 id="board-heading"
@@ -235,93 +238,70 @@ export default function StudyAbroad() {
               Fees and visa rules change every year and per course. Your counsellor confirms the
               current figures for the programmes on your shortlist.
             </p>
-
-            <div className="mt-6 rounded-2xl border border-gray-200/80 bg-white p-5">
-              <h3 className="font-[Poppins] text-[16px] font-semibold" style={{ color: INK }}>
-                Explore universities by country
-              </h3>
-              <p className="mt-1 text-[13.5px] text-gray-600">
-                {ABROAD_UNIVERSITY_TOTAL} universities and colleges, with study levels and pathway, online and India-start routes.
-                A reference list, not a ranking; a counsellor helps you shortlist.
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {ABROAD_COUNTRIES.map((c) => (
-                  <li key={c.id}>
-                    <Link
-                      to={c.path}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3.5 py-1.5 text-[13px] font-semibold text-[#182452] hover:border-[#182452]"
-                    >
-                      {c.short} <span className="font-normal text-gray-500">{c.count}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </section>
         </div>
 
-        {/* The engagement as a timeline. One rail, no boxes — the sequence is
-            the point, so the design carries it rather than eight tiles. */}
-        <section
-          aria-labelledby="itinerary-heading"
-          className="border-y border-gray-200/70 bg-white"
-        >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-16 gap-y-10 px-5 py-16 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:px-10 xl:px-12">
-            <div className="lg:sticky lg:top-24 lg:self-start">
-              <h2
-                id="itinerary-heading"
-                className="font-[Poppins] text-[24px] font-semibold leading-tight tracking-[-0.01em] md:text-[30px]"
-                style={{ color: INK }}
-              >
-                How the year runs
-              </h2>
-              <p className="mt-4 text-[14.5px] leading-relaxed text-gray-600">
-                From the first call to the flight, and who does what at each point. One
-                counsellor stays with you the whole way.
-              </p>
+        {/* How we help: the six stages of the year, told as three steps. */}
+        <section aria-labelledby="itinerary-heading" className="border-y border-gray-200/70 bg-white">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 md:py-20 lg:px-10 xl:px-12">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <h2
+                  id="itinerary-heading"
+                  className="font-[Poppins] text-[24px] font-semibold leading-tight tracking-[-0.01em] md:text-[30px]"
+                  style={{ color: INK }}
+                >
+                  How we help, in three steps
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-gray-600">
+                  From the first call to the flight. One counsellor stays with you the whole way.
+                </p>
+              </div>
               <a
                 href="#lead-form"
-                className="mt-6 inline-block text-[14px] font-semibold hover:underline"
-                style={{ color: ACCENT }}
+                className="inline-flex min-h-11 shrink-0 items-center text-[15px] font-semibold text-[#182452] underline decoration-[#182452]/25 underline-offset-4 hover:decoration-[#182452]"
               >
                 Book a free session
               </a>
             </div>
 
-            <ol className="relative border-l border-gray-200 pl-8 sm:pl-10">
-              {PROCESS.map((step, i) => (
-                <li key={step.title} className={i === PROCESS.length - 1 ? "" : "pb-11"}>
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[13px] flex h-[26px] w-[26px] items-center justify-center rounded-full bg-white text-[11.5px] font-semibold"
-                    style={{ color: ACCENT, boxShadow: `inset 0 0 0 1.5px ${ACCENT}` }}
-                  >
-                    {i + 1}
-                  </span>
-                  <p className="text-[12.5px] font-medium tracking-[0.01em] text-gray-400">
-                    {step.when}
-                  </p>
-                  <h3
-                    className="mt-1.5 font-[Poppins] text-[18px] font-semibold md:text-[20px]"
-                    style={{ color: INK }}
-                  >
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 max-w-2xl text-[14.5px] leading-[1.7] text-gray-600">
-                    {step.body}
-                  </p>
-                  <ul className="mt-4 max-w-2xl space-y-2">
-                    {step.works.map((w) => (
-                      <li key={w} className="relative pl-5 text-[13.5px] leading-relaxed text-gray-500">
-                        <span
-                          aria-hidden="true"
-                          className="absolute left-0 top-[9px] h-[5px] w-[5px] rounded-full"
-                          style={{ backgroundColor: MARK }}
-                        />
-                        {w}
-                      </li>
-                    ))}
-                  </ul>
+            <ol className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-10">
+              {STEPS.map((step, i) => (
+                <li key={step.title} className="lg:border-t lg:border-gray-200 lg:pt-8">
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-[Poppins] text-[13px] font-semibold text-white"
+                      style={{ backgroundColor: NAVY }}
+                    >
+                      {i + 1}
+                    </span>
+                    <h3 className="font-[Poppins] text-[19px] font-semibold md:text-[20px]" style={{ color: INK }}>
+                      {step.title}
+                    </h3>
+                  </div>
+                  <div className="mt-6 space-y-7 border-l border-gray-200 pl-6 ml-4">
+                    {step.stages.map((n) => {
+                      const stage = PROCESS[n];
+                      return (
+                        <div key={stage.title}>
+                          <p className="text-[12.5px] text-gray-500">{stage.when}</p>
+                          <h4 className="mt-1 font-[Poppins] text-[15.5px] font-semibold" style={{ color: INK }}>
+                            {stage.title}
+                          </h4>
+                          <p className="mt-1.5 text-[14px] leading-[1.7] text-gray-600">{stage.body}</p>
+                          <ul className="mt-3 space-y-1.5">
+                            {stage.works.map((w) => (
+                              <li key={w} className="relative pl-4 text-[13.5px] leading-relaxed text-gray-500">
+                                <span aria-hidden="true" className="absolute left-0 top-[9px] h-[5px] w-[5px] rounded-full bg-gray-300" />
+                                {w}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </li>
               ))}
             </ol>
@@ -395,7 +375,7 @@ export default function StudyAbroad() {
             not a second copy of it. */}
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-10 xl:px-12">
           <div
-            className="flex flex-col items-start gap-7 rounded-2xl px-8 py-10 md:flex-row md:items-center md:justify-between md:px-12"
+            className="flex flex-col items-start gap-7 rounded-2xl px-6 py-10 sm:px-8 md:flex-row md:items-center md:justify-between md:px-12 md:py-12"
             style={{ backgroundColor: INK }}
           >
             <div className="max-w-lg">
@@ -409,10 +389,10 @@ export default function StudyAbroad() {
             </div>
             <a
               href="#lead-form"
-              className="inline-flex shrink-0 items-center justify-center rounded-xl px-7 py-3.5 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: ACCENT }}
+              className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 font-[Poppins] text-[15px] font-semibold text-[#0E1629] transition-colors duration-150 hover:bg-[#EEF0FE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1629]"
             >
               Book my free session
+              <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" aria-hidden />
             </a>
           </div>
         </section>
@@ -457,8 +437,8 @@ export default function StudyAbroad() {
       {!booked && !formOnScreen && (
         <a
           href="#lead-form"
-          className="fixed bottom-4 left-4 z-40 inline-flex items-center rounded-full px-5 py-3.5 text-[14px] font-semibold text-white shadow-[0_10px_28px_rgba(47,67,242,0.45)] lg:hidden"
-          style={{ backgroundColor: ACCENT }}
+          className="fixed bottom-4 left-4 z-40 inline-flex min-h-12 items-center rounded-full px-5 font-[Poppins] text-[14px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(14,22,41,0.5)] lg:hidden"
+          style={{ backgroundColor: NAVY }}
         >
           Book a free session
         </a>
@@ -484,13 +464,13 @@ function DestinationRow({ destination: d, checked, onCheck, open, onOpen }: RowP
   const detailId = `detail-${d.slug}`;
 
   return (
-    <li className={checked ? "bg-[#FFFCF4]" : ""}>
+    <li className={checked ? "bg-[#F6F8FE]" : ""}>
       <div className="relative px-5 py-[18px] md:grid md:grid-cols-[minmax(0,2.05fr)_minmax(0,1.4fr)_minmax(0,0.95fr)_minmax(0,1.05fr)_28px] md:items-start md:gap-x-6">
         {/* Marks the row when it is on your shortlist. */}
         <span
           aria-hidden="true"
           className="absolute left-0 top-0 h-full w-[3px] transition-opacity"
-          style={{ backgroundColor: MARK, opacity: checked ? 1 : 0 }}
+          style={{ backgroundColor: NAVY, opacity: checked ? 1 : 0 }}
         />
 
         <div>
@@ -517,9 +497,6 @@ function DestinationRow({ destination: d, checked, onCheck, open, onOpen }: RowP
             </span>
             <span className="min-w-0">
               <span className="flex items-center gap-2">
-                <span className="text-[16px] leading-none" aria-hidden="true">
-                  {d.flag}
-                </span>
                 <span
                   className="font-[Poppins] text-[15.5px] font-semibold leading-snug"
                   style={{ color: INK }}
@@ -537,16 +514,7 @@ function DestinationRow({ destination: d, checked, onCheck, open, onOpen }: RowP
         <RowValue label="Tuition" value={d.tuition} note={d.tuitionNote} nowrap />
 
         <RowValue label="Intakes">
-          <span className="flex flex-wrap gap-1">
-            {d.intakes.map((month) => (
-              <span
-                key={month}
-                className="rounded-md bg-[#F1F4FD] px-2 py-[3px] text-[12px] font-medium text-[#48507A] tabular-nums"
-              >
-                {month}
-              </span>
-            ))}
-          </span>
+          <span className="block text-[14px] font-medium leading-snug text-gray-700">{d.intakes.join(" · ")}</span>
         </RowValue>
 
         <RowValue label="Stay back" value={d.stayBack} note={d.stayBackNote} desktopOnly />
@@ -615,7 +583,7 @@ function DestinationRow({ destination: d, checked, onCheck, open, onOpen }: RowP
             to={abroadCountry(d.slug)!.path}
             className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#182452] hover:underline"
           >
-            Explore {abroadCountry(d.slug)!.count} universities in {abroadCountry(d.slug)!.inSentence}
+            Universities in {abroadCountry(d.slug)!.inSentence}
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         )}

@@ -5,15 +5,13 @@ import RevampHeader from "@/components/Revamp/RevampHeader";
 import RevampBreadcrumbs from "@/components/Revamp/RevampBreadcrumbs";
 import { Navigate, Outlet, useNavigate, useLocation } from "react-router-dom";
 import { isMbaStudentOpenPath } from "@/lib/mbaCourse";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Bot } from "lucide-react";
 import { IS_PRERENDER } from "@/lib/clientReady";
 import { useAuthStore } from "@/store/AuthStore";
 import { useChatStore } from "@/store/ChatStore";
 import EnquiryPopup from "@/components/Revamp/shared/EnquiryPopup";
 import LoginPromptPopup from "@/components/Revamp/shared/LoginPromptPopup";
-import InfoModal from "@/components/counselor-signup/InfoModal";
-import CounselorSignupModal from "@/components/counselor-signup/CounselorSignupModal.tsx";
 import AppInstallBanner from "@/components/shared/AppInstallBanner";
 
 // Interaction-gated / conditional heavy components — lazy so they stay out of
@@ -26,6 +24,11 @@ const LiveStreamView = lazy(() => import("@/components/live/userView"));
 const LoginCard = lazy(() => import("@/components/cards/LoginCard").then((m) => ({ default: m.LoginCard })));
 const OnboardingCard = lazy(() => import("@/components/cards/OnboardingCard"));
 const EditProfileModal = lazy(() => import("@/components/student-dashboard/EditProfileModal"));
+// The counsellor sign-up flow (info sheet, multi-step form, OTP) is opened from
+// a footer link; loaded the first time it opens, then kept mounted so the form
+// keeps what was typed if it is closed and reopened.
+const InfoModal = lazy(() => import("@/components/counselor-signup/InfoModal"));
+const CounselorSignupModal = lazy(() => import("@/components/counselor-signup/CounselorSignupModal"));
 import { useVoiceChatStore } from "@/store/VoiceChatStore";
 import { useLiveStreamStore } from "@/store/LiveStreamStore";
 import { updateUserProfile } from "@/api/user";
@@ -39,7 +42,12 @@ export default function RevampLayout() {
         setIsProfileCompletionOpen, user, setNeedsOnboarding,
         setNeedsProfileCompletion, returnToPath, setReturnToPath,
         clearOnLoginSuccess, refreshUser,
+        isCounselorSignupOpen, isCounselorSignupFormOpen,
     } = useAuthStore();
+    const [counselorSignupUsed, setCounselorSignupUsed] = useState(false);
+    if ((isCounselorSignupOpen || isCounselorSignupFormOpen) && !counselorSignupUsed) {
+        setCounselorSignupUsed(true);
+    }
     const { isChatbotOpen, toggleChatbot } = useChatStore();
     const { isVoiceChatOpen } = useVoiceChatStore();
     const { isStreamActive } = useLiveStreamStore();
@@ -296,8 +304,12 @@ export default function RevampLayout() {
 
         <Suspense fallback={null}>
         {isLoginToggle && <LoginCard />}
-        <InfoModal />
-        <CounselorSignupModal />
+        {counselorSignupUsed && (
+            <Suspense fallback={null}>
+                <InfoModal />
+                <CounselorSignupModal />
+            </Suspense>
+        )}
 
         {shouldShowOnboarding && (
             <OnboardingCard

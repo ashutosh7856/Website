@@ -50,7 +50,7 @@ import {
   type PercentileRange,
   type PredictorSection,
 } from "@/lib/catPercentile";
-import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 
 const PATH = MBA_PATHS.percentilePredictor;
 const CRUMBS = mbaCrumbs({ name: "Entrance exams", to: "/mba-entrance-exams" }, { name: "CAT percentile predictor" });
@@ -179,6 +179,7 @@ export default function CatPercentilePredictor() {
       <PageShell>
         <Hero
           lead={false}
+          aside={<PredictorApplyCard exam="mba" page="percentile_predictor" />}
           officialData={false}
           crumbs={CRUMBS}
           eyebrow="Free tool · estimate"
@@ -200,7 +201,7 @@ export default function CatPercentilePredictor() {
           </p>
         </Hero>
 
-        <Container className="mt-8 space-y-12">
+        <Container className="mt-6 space-y-12">
           <Card>
             <h2 className="font-[Poppins] text-[18px] font-semibold">Enter your expected score by section</h2>
             <form onSubmit={submit} noValidate className="mt-4 space-y-5">
@@ -372,8 +373,6 @@ export default function CatPercentilePredictor() {
               .
             </p>
           </Section>
-
-          <PartnerCollegesWidget page="percentile_predictor" />
 
           <Section id="faq" title="Frequently asked questions">
             <FaqList faqs={FAQS} />

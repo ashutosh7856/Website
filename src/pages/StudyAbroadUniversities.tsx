@@ -1,164 +1,234 @@
 import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowRight, GraduationCap, Info, MapPin, Search } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Search, SlidersHorizontal } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
+import CrawlableIndex from "@/components/SEO/CrawlableIndex";
 import { AbroadApplyDialog } from "@/components/study-abroad/AbroadApplyDialog";
-import type { AbroadUniversity } from "@/data/abroadUniversities";
+import { AbroadCrumbs } from "@/components/study-abroad/AbroadCrumbs";
+import { UniversityCard } from "@/components/study-abroad/UniversityCard";
+import { PhotoCredit, UniversityPhoto } from "@/components/study-abroad/UniversityPhoto";
+import { useAbroadUniversities } from "@/hooks/useAbroadUniversities";
+import { ABROAD_UNIVERSITY_TOTAL } from "@/data/abroadUniversityCounts";
 import {
   ABROAD_COUNTRIES,
-  ROUTE_FILTERS,
+  LEVEL_FILTERS,
   UNIVERSITIES_PATH,
+  WAY_FILTERS,
   abroadCountry,
   matchesFilter,
   matchesSearch,
   pathwayCentresIn,
-  routeLabel,
   universitiesIn,
   type AbroadCountry,
   type RouteFilter,
 } from "@/lib/abroadUniversities";
+import {
+  breadcrumbLd,
+  sortUniversities,
+  universityPath,
+  type AbroadUniversityView,
+  type UniversitySort,
+} from "@/lib/abroadUniversityView";
+import { trackEvent } from "@/lib/analytics";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
 /**
  * /study-abroad/universities and /study-abroad/universities/<country>:
- * "Universities we can help you apply to". Names, campuses, study levels and
- * routes (direct, pathway, online, starting in India) from the study-abroad
- * university spreadsheets; no fees or entry requirements (a counsellor confirms those per
- * course and intake). Apply files a study-abroad enquiry for that university.
+ * "Universities we can help you apply to". The bundled list (names, campuses,
+ * study levels and routes) renders first; the abroad-universities API adds
+ * campus photos and rankings when it answers (hooks/useAbroadUniversities).
+ * No fees or entry requirements on the list: a counsellor confirms those per
+ * course and intake. "Apply with ProCounsel" files a study-abroad enquiry for that
+ * university (AbroadApplyDialog).
  */
 
-const INK = "#0E1629";
+const PAGE = 24;
 
-function Crumbs({ country }: { country?: AbroadCountry }) {
-  return (
-    <nav aria-label="Breadcrumb" className="text-[13px] text-gray-500">
-      <Link to="/" className="hover:text-[#2F43F2]">Home</Link>
-      <span className="mx-1.5" aria-hidden>›</span>
-      <Link to="/study-abroad" className="hover:text-[#2F43F2]">Study abroad</Link>
-      <span className="mx-1.5" aria-hidden>›</span>
-      {country ? (
-        <>
-          <Link to={UNIVERSITIES_PATH} className="hover:text-[#2F43F2]">Universities</Link>
-          <span className="mx-1.5" aria-hidden>›</span>
-          <span className="font-medium text-gray-700" aria-current="page">{country.short}</span>
-        </>
-      ) : (
-        <span className="font-medium text-gray-700" aria-current="page">Universities</span>
-      )}
-    </nav>
-  );
-}
-
-function breadcrumbLd(country?: AbroadCountry) {
-  const items = [
+function trailFor(country?: AbroadCountry) {
+  return [
     { name: "Home", path: "/" },
     { name: "Study abroad", path: "/study-abroad" },
     { name: "Universities", path: UNIVERSITIES_PATH },
     ...(country ? [{ name: country.short, path: country.path }] : []),
   ];
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: absoluteUrl(it.path) })),
-  };
 }
 
-/**
- * How to read the list. Being listed must never read as a partnership: the
- * list is a reference, A to Z, and the counsellor is a service on top of it.
- */
-function Note() {
-  return (
-    <div className="mt-5 flex max-w-3xl gap-3 rounded-xl border border-[#E3E7F0] bg-white px-4 py-3.5 text-[13px] leading-relaxed text-gray-600">
-      <Info className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" aria-hidden />
-      <p>
-        <span className="font-semibold text-gray-700">How to read this list.</span> Universities are listed A to Z for
-        reference. A listing is not a ranking or a recommendation, and it does not mean the university is a ProCounsel
-        partner. Each university sets its own entry requirements and makes its own admission decisions; a counsellor
-        confirms requirements, fees and deadlines for the courses on your shortlist.
-      </p>
-    </div>
-  );
+/** The visible trail: the current page is the last crumb, not a link. */
+function visibleTrail(country?: AbroadCountry) {
+  const trail = trailFor(country);
+  return trail.map((t, i) => (i === trail.length - 1 ? { name: t.name } : t));
 }
 
-/** The counselling offer, once, near the top: a shortlist, not "apply here". */
-function ShortlistOffer({ where }: { where: string }) {
-  return (
-    <div className="mt-5 flex max-w-3xl flex-col gap-3 rounded-xl bg-[#182452] px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-[14px] leading-relaxed">
-        <span className="font-semibold">Not sure which of these fit you?</span>{" "}
-        <span className="text-white/80">A counsellor builds a free shortlist for {where} from your marks, budget and goals.</span>
-      </p>
-      <Link
-        to="/study-abroad#lead-form"
-        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#182452]"
-      >
-        Get a free shortlist <ArrowRight className="h-4 w-4" aria-hidden />
-      </Link>
-    </div>
-  );
-}
+const PROMISES = [
+  "A free shortlist that fits your marks and budget",
+  "Applications, SOPs and documents checked",
+  "One counsellor from offer to visa and departure",
+];
 
-function UniversityCard({ u, onApply }: { u: AbroadUniversity; onApply: () => void }) {
+function Hero({ country, universities }: { country?: AbroadCountry; universities: AbroadUniversityView[] }) {
+  const photos = universities.filter((u) => u.coverImage).slice(0, 3);
   return (
-    <li className="flex flex-col rounded-2xl border border-[#E3E7F0] bg-white p-4">
-      <h3 className="font-[Poppins] text-[15px] font-semibold leading-snug" style={{ color: INK }}>
-        {u.name}
-      </h3>
-      {u.campuses.length > 0 && (
-        <p className="mt-1 flex items-start gap-1 text-[12.5px] text-gray-500">
-          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-          {u.campuses.join(" · ")}
-        </p>
-      )}
-      {u.levels.length > 0 && (
-        <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Study levels">
-          {u.levels.map((l) => (
-            <li key={l} className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[11.5px] font-medium text-gray-700">
-              {l}
-            </li>
-          ))}
-        </ul>
-      )}
-      <ul className="mt-2.5 space-y-0.5 text-[12.5px] text-gray-500" aria-label="Ways in">
-        {u.routes.map((r) => (
-          <li key={`${r.type}-${r.via}`}>{routeLabel(r)}</li>
-        ))}
-      </ul>
-      <div className="mt-auto border-t border-gray-100 pt-3">
-        <button
-          type="button"
-          onClick={onApply}
-          aria-haspopup="dialog"
-          aria-label={`Get help applying to ${u.name}`}
-          className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 text-[13px] font-semibold text-[#2F43F2] hover:underline"
-        >
-          Get help applying <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-        </button>
+    <section className="bg-[#0E1629] text-white">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 pb-20 pt-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:px-10 lg:pb-24 xl:px-12">
+        <div>
+          <AbroadCrumbs trail={visibleTrail(country)} tone="dark" />
+          <h1 className="mt-8 max-w-2xl font-[Poppins] text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] md:text-[44px]">
+            {country ? `Universities in ${country.inSentence} for Indian students` : "Explore universities abroad"}
+          </h1>
+          <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/75">
+            {country
+              ? `Find the right university in ${country.inSentence} by study level and way in. We help you apply, free.`
+              : "Universities in the UK, USA, Australia and Ireland. Find the ones that fit you, and we help you apply, free."}
+          </p>
+          <ul className="mt-6 space-y-2">
+            {PROMISES.map((p) => (
+              <li key={p} className="flex items-center gap-3 text-[14px] text-white/85">
+                <Check className="h-4 w-4 shrink-0 text-white/60" aria-hidden />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to="/study-abroad#lead-form"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-5 text-[14px] font-semibold text-[#0E1629] transition-colors hover:bg-white/90"
+            >
+              Get a free shortlist <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link
+              to="/study-abroad/university-predictor"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/25 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Check my university fit
+            </Link>
+          </div>
+        </div>
+        {photos.length === 3 && (
+          <div className="hidden lg:grid lg:grid-cols-2 lg:gap-3 lg:self-center">
+            {photos.map((u, i) => (
+              <figure
+                key={`${u.country}/${u.slug}`}
+                className={`relative aspect-[16/10] overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 ${i === 0 ? "col-span-2" : ""}`}
+              >
+                <UniversityPhoto image={u.coverImage} name={u.name} useThumb={i > 0} eager={i === 0} />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-10">
+                  <figcaption className="line-clamp-1 text-[12px] font-semibold">
+                    <Link to={universityPath(u)} className="hover:underline">
+                      {u.name}
+                    </Link>
+                  </figcaption>
+                  {u.coverImage && <PhotoCredit image={u.coverImage} className="line-clamp-1 block text-[10px] text-white/70" />}
+                </div>
+              </figure>
+            ))}
+          </div>
+        )}
       </div>
-    </li>
+    </section>
   );
 }
 
-function CountryPage({ country }: { country: AbroadCountry }) {
-  const all = useMemo(() => universitiesIn(country.id), [country.id]);
-  const centres = pathwayCentresIn(country.id);
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<RouteFilter>("all");
-  const [applying, setApplying] = useState<AbroadUniversity | null>(null);
-  const shown = all.filter((u) => matchesFilter(u, filter) && matchesSearch(u, query));
-  const filters = ROUTE_FILTERS.filter((f) => f.id === "all" || all.some((u) => matchesFilter(u, f.id)));
-
-  const title = `${country.short} Universities for Indian Students`;
-  const description = `Explore ${all.length} universities in ${country.inSentence}: study levels, campuses, and pathway, online and India-start routes. Free shortlist from a ProCounsel counsellor.`;
+function Select({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  options: { id: string; label: string }[];
+}) {
   return (
-    <>
-      <PageSEO
-        title={title}
-        description={description}
-        canonical={country.path}
-        jsonLd={[
-          breadcrumbLd(country),
+    <span className="relative block min-w-0 flex-1 md:flex-none">
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white pl-3.5 pr-9 text-[13.5px] font-medium text-gray-700 outline-none focus:border-[#2F43F2] focus:ring-2 focus:ring-[#2F43F2]/15 md:w-auto"
+      >
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden />
+    </span>
+  );
+}
+
+function CountryTabs({ country }: { country?: AbroadCountry }) {
+  const tabs = [
+    { id: "all", label: "All countries", path: UNIVERSITIES_PATH, count: ABROAD_UNIVERSITY_TOTAL },
+    ...ABROAD_COUNTRIES.map((c) => ({ id: c.id as string, label: c.short, path: c.path, count: c.count })),
+  ];
+  const active = country?.id ?? "all";
+  return (
+    <nav aria-label="Countries" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+      {tabs.map((t) => (
+        <Link
+          key={t.id}
+          to={t.path}
+          aria-current={t.id === active ? "page" : undefined}
+          className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold transition-colors ${
+            t.id === active ? "bg-[#0E1629] text-white" : "text-gray-600 hover:bg-gray-100 hover:text-[#0E1629]"
+          }`}
+        >
+          {t.label}
+          <span className={`text-[12px] font-normal tabular-nums ${t.id === active ? "text-white/60" : "text-gray-400"}`}>{t.count}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+const SORTS: { id: UniversitySort; label: string }[] = [
+  { id: "featured", label: "Featured first" },
+  { id: "name", label: "A to Z" },
+];
+
+function UniversitiesPage({ country }: { country?: AbroadCountry }) {
+  const { universities: all } = useAbroadUniversities(country?.id);
+  const centres = country ? pathwayCentresIn(country.id) : [];
+  const [query, setQuery] = useState("");
+  const [level, setLevel] = useState<RouteFilter>("all");
+  const [way, setWay] = useState<RouteFilter>("all");
+  const [sort, setSort] = useState<UniversitySort>("featured");
+  const [limit, setLimit] = useState(PAGE);
+  const [applying, setApplying] = useState<AbroadUniversityView | null>(null);
+
+  const shown = useMemo(
+    () =>
+      sortUniversities(
+        all.filter((u) => matchesFilter(u, level) && matchesFilter(u, way) && matchesSearch(u, query)),
+        sort,
+      ),
+    [all, level, way, query, sort],
+  );
+  const levels = LEVEL_FILTERS.filter((f) => f.id === "all" || all.some((u) => matchesFilter(u, f.id)));
+  const ways = WAY_FILTERS.filter((f) => f.id === "all" || all.some((u) => matchesFilter(u, f.id)));
+  const filtered = query !== "" || level !== "all" || way !== "all";
+
+  const clearFilters = () => {
+    setQuery("");
+    setLevel("all");
+    setWay("all");
+    setLimit(PAGE);
+  };
+
+  const openApply = (u: AbroadUniversityView) => {
+    trackEvent("abroad_university_apply_open", { university: u.slug, country: u.country, location: "card" });
+    setApplying(u);
+  };
+
+  const seo = country
+    ? {
+        title: `${country.short} Universities for Indian Students`,
+        description: `Explore ${all.length} universities in ${country.inSentence}: study levels, campuses, and pathway, online and India-start routes. Free shortlist from a ProCounsel counsellor.`,
+        canonical: country.path,
+        jsonLd: [
+          breadcrumbLd(trailFor(country)),
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -167,91 +237,146 @@ function CountryPage({ country }: { country: AbroadCountry }) {
             itemListElement: all.map((u, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              item: { "@type": "CollegeOrUniversity", name: u.name, address: { "@type": "PostalAddress", addressCountry: country.name } },
+              item: {
+                "@type": "CollegeOrUniversity",
+                name: u.name,
+                url: absoluteUrl(universityPath(u)),
+                address: {
+                  "@type": "PostalAddress",
+                  addressCountry: country.name,
+                  ...(u.city ? { addressLocality: u.city } : {}),
+                },
+              },
             })),
           },
-        ]}
-      />
+        ],
+      }
+    : {
+        title: "Universities Abroad for Indian Students",
+        description:
+          "Explore universities in the UK, USA, Australia and Ireland for Indian students: campus photos, study levels and pathway, online and India-start routes. Free shortlist from a counsellor.",
+        canonical: UNIVERSITIES_PATH,
+        jsonLd: breadcrumbLd(trailFor()),
+      };
+
+  return (
+    <>
+      <PageSEO {...seo} />
       <div className="min-h-screen bg-[#F6F8FE] pb-16">
-        <div className="mx-auto max-w-7xl px-5 pt-4 sm:px-6 lg:px-10 xl:px-12">
-          <Crumbs country={country} />
-          <h1 className="mt-5 max-w-3xl font-[Poppins] text-[26px] font-semibold leading-tight md:text-[34px]" style={{ color: INK }}>
-            Universities in {country.inSentence} for Indian students
-          </h1>
-          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-gray-600">
-            Explore {all.length} universities and colleges by study level and by the way in: direct entry, a pathway or
-            foundation programme, online, or a programme that starts in India.
-          </p>
-          <Note />
-          <ShortlistOffer where={country.inSentence} />
+        <Hero country={country} universities={all} />
 
-          <nav aria-label="Countries" className="mt-6 flex flex-wrap gap-2">
-            {ABROAD_COUNTRIES.map((c) => (
-              <Link
-                key={c.id}
-                to={c.path}
-                aria-current={c.id === country.id ? "page" : undefined}
-                className={`rounded-full border px-4 py-1.5 text-[13.5px] font-semibold ${
-                  c.id === country.id ? "border-[#2F43F2] bg-[#2F43F2] text-white" : "border-[#E3E7F0] bg-white text-gray-700 hover:border-[#2F43F2]"
-                }`}
-              >
-                {c.short} ({universitiesIn(c.id).length})
-              </Link>
-            ))}
-          </nav>
-
-          <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-center">
-            <label className="relative block w-full md:w-[340px]">
-              <span className="sr-only">Search universities</span>
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={`Search ${all.length} universities or a city`}
-                className="h-11 w-full rounded-xl border border-gray-200 bg-white pl-9 pr-3 text-[14px] outline-none focus:border-[#2F43F2]"
-              />
-            </label>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by level or route">
-              {filters.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setFilter(f.id)}
-                  aria-pressed={filter === f.id}
-                  className={`cursor-pointer rounded-full px-3 py-1.5 text-[12.5px] font-medium ${
-                    filter === f.id ? "bg-[#0E1629] text-white" : "bg-white text-gray-700 ring-1 ring-[#E3E7F0] hover:ring-[#2F43F2]"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-12">
+          {/* The filter panel overlaps the hero's bottom edge. */}
+          <div className="relative -mt-10 rounded-2xl border border-[#E3E7F0] bg-white p-3 shadow-[0_20px_50px_-28px_rgba(14,22,41,0.45)] sm:p-4">
+            <CountryTabs country={country} />
+            <div className="mt-3 flex flex-col gap-2.5 border-t border-gray-100 pt-3 md:flex-row md:items-center">
+              <label className="relative block w-full md:max-w-[380px] md:flex-1">
+                <span className="sr-only">Search universities</span>
+                <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setLimit(PAGE);
+                  }}
+                  placeholder="Search by university or city"
+                  className="h-11 w-full rounded-xl border border-gray-200 bg-[#F8F9FD] pl-10 pr-3 text-[14px] outline-none focus:border-[#2F43F2] focus:bg-white focus:ring-2 focus:ring-[#2F43F2]/15"
+                />
+              </label>
+              <div className="flex items-center gap-2">
+                <SlidersHorizontal className="hidden h-4 w-4 shrink-0 text-gray-400 md:block" aria-hidden />
+                <Select
+                  label="Study level"
+                  value={level}
+                  onChange={(v) => {
+                    setLevel(v as RouteFilter);
+                    setLimit(PAGE);
+                  }}
+                  options={levels}
+                />
+                <Select
+                  label="Route"
+                  value={way}
+                  onChange={(v) => {
+                    setWay(v as RouteFilter);
+                    setLimit(PAGE);
+                  }}
+                  options={ways}
+                />
+              </div>
+              <div className="md:ml-auto">
+                <Select label="Sort" value={sort} onChange={(v) => setSort(v as UniversitySort)} options={SORTS} />
+              </div>
             </div>
           </div>
-          <p className="mt-3 text-[13px] text-gray-500" aria-live="polite">
-            Showing {shown.length} of {all.length}
-          </p>
 
-          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((u) => (
-              <UniversityCard key={u.slug} u={u} onApply={() => setApplying(u)} />
+          <div className="mt-6 flex min-h-11 items-center justify-between gap-3">
+            <p className="text-[13px] tabular-nums text-gray-500" aria-live="polite">
+              Showing {Math.min(limit, shown.length)} of {shown.length}
+              {filtered ? ` matching (${all.length} in all)` : ""}
+            </p>
+            {filtered && shown.length > 0 && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="inline-flex min-h-11 cursor-pointer items-center text-[13px] font-medium text-[#182452] underline decoration-[#182452]/25 underline-offset-4 hover:decoration-[#182452]"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
+
+          <ul className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {shown.slice(0, limit).map((u) => (
+              <UniversityCard key={`${u.country}/${u.slug}`} u={u} onApply={() => openApply(u)} />
             ))}
           </ul>
-          {shown.length === 0 && (
-            <p className="mt-6 text-[14px] text-gray-600">
-              No university matches. Try another name, or{" "}
-              <Link to="/study-abroad#lead-form" className="font-medium text-[#2F43F2] underline">
-                ask a counsellor
-              </Link>
-              .
-            </p>
+
+          {shown.length > limit && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setLimit((n) => n + PAGE)}
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#D7DCEA] bg-white px-6 text-[14px] font-semibold text-[#0E1629] transition-colors hover:border-[#182452]"
+              >
+                Show more universities <span className="font-normal text-gray-500">({shown.length - limit} more)</span>
+              </button>
+            </div>
           )}
 
-          {centres.length > 0 && (
-            <section aria-labelledby="centres-heading" className="mt-12">
-              <h2 id="centres-heading" className="font-[Poppins] text-[20px] font-semibold" style={{ color: INK }}>
+          {shown.length === 0 && (
+            <div className="mt-2 flex flex-col items-center rounded-2xl border border-[#E3E7F0] bg-white px-6 py-12 text-center">
+              <Search className="h-5 w-5 text-gray-400" strokeWidth={1.75} aria-hidden />
+              <p className="mt-3 font-[Poppins] text-[17px] font-semibold text-[#0E1629]">No university matches</p>
+              <p className="mt-1 max-w-md text-[14px] leading-relaxed text-gray-600">
+                Try another name or city, or clear the filters. A counsellor can also suggest universities that fit your marks
+                and budget.
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-[#D7DCEA] bg-white px-5 text-[14px] font-semibold text-[#0E1629] transition-colors hover:border-[#182452]"
+                >
+                  Clear filters
+                </button>
+                <Link
+                  to="/study-abroad#lead-form"
+                  className="inline-flex min-h-11 items-center rounded-xl px-4 text-[14px] font-semibold text-[#182452] underline decoration-[#182452]/25 underline-offset-4 hover:decoration-[#182452]"
+                >
+                  Ask a counsellor
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {country && centres.length > 0 && (
+            <section aria-labelledby="centres-heading" className="mt-16">
+              <h2 id="centres-heading" className="font-[Poppins] text-[20px] font-semibold text-[#0E1629]">
                 Pathway centres for several universities
               </h2>
-              <p className="mt-1 max-w-3xl text-[14px] text-gray-600">
+              <p className="mt-2 max-w-3xl text-[14px] text-gray-600">
                 Foundation and pathway programmes that prepare students for more than one university in {country.inSentence}.
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
@@ -265,80 +390,47 @@ function CountryPage({ country }: { country: AbroadCountry }) {
             </section>
           )}
 
-          <section className="mt-12 rounded-2xl bg-[#182452] p-6 text-white sm:p-8">
-            <h2 className="font-[Poppins] text-[20px] font-semibold">Not sure which university fits?</h2>
-            <p className="mt-2 max-w-2xl text-[14px] text-white/80">
-              Check your marks and budget against universities in {country.inSentence}, or talk to a study-abroad counsellor. Free.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link to="/study-abroad/university-predictor" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-[14px] font-semibold text-[#182452]">
-                Check my university fit <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link to="/study-abroad#lead-form" className="inline-flex items-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-[14px] font-semibold text-white">
-                Talk to a counsellor
+          <section className="mt-16 rounded-3xl bg-[#182452] p-6 text-white sm:p-10">
+            <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+              <div>
+                <h2 className="font-[Poppins] text-[22px] font-semibold md:text-[26px]">Not sure which university fits?</h2>
+                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-white/80">
+                  Talk to a study-abroad counsellor about your marks, budget and course. Free, and you leave with a shortlist.
+                </p>
+              </div>
+              <Link
+                to="/study-abroad#lead-form"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 text-[14px] font-semibold text-[#182452] transition-colors hover:bg-white/90"
+              >
+                Talk to a counsellor <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
           </section>
         </div>
+        {/* Every university in the country as a plain link. The grid shows 24 at
+            a time behind "Show more", which a crawler never clicks, so without
+            this most university pages had no inbound link. */}
+        {country && (
+          <div className="mt-10">
+            <CrawlableIndex
+              title={`All universities in ${country.inSentence}, A to Z`}
+              ariaLabel={`All universities in ${country.inSentence}`}
+              links={universitiesIn(country.id)
+                .map((u) => ({ to: universityPath(u), label: u.name }))
+                .sort((a, b) => a.label.localeCompare(b.label))}
+            />
+          </div>
+        )}
       </div>
       {applying && <AbroadApplyDialog university={applying} onClose={() => setApplying(null)} />}
     </>
   );
 }
 
-function OverviewPage() {
-  return (
-    <>
-      <PageSEO
-        title="Universities Abroad for Indian Students"
-        description="Explore universities in the UK, USA, Australia and Ireland for Indian students: study levels and pathway, online and India-start routes. Free shortlist from a counsellor."
-        canonical={UNIVERSITIES_PATH}
-        jsonLd={breadcrumbLd()}
-      />
-      <div className="min-h-screen bg-[#F6F8FE] pb-16">
-        <div className="mx-auto max-w-7xl px-5 pt-4 sm:px-6 lg:px-10 xl:px-12">
-          <Crumbs />
-          <h1 className="mt-5 max-w-3xl font-[Poppins] text-[26px] font-semibold leading-tight md:text-[34px]" style={{ color: INK }}>
-            Explore universities abroad
-          </h1>
-          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-gray-600">
-            Choose a country to see its universities, the study levels on offer and the ways in.
-          </p>
-          <Note />
-          <ShortlistOffer where="any of these countries" />
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {ABROAD_COUNTRIES.map((c) => {
-              const list = universitiesIn(c.id);
-              return (
-                <li key={c.id}>
-                  <Link
-                    to={c.path}
-                    className="flex h-full flex-col rounded-2xl border border-[#E3E7F0] bg-white p-5 transition-shadow hover:shadow-[0_12px_28px_-14px_rgba(14,22,41,0.35)]"
-                  >
-                    <GraduationCap className="h-6 w-6 text-gray-400" aria-hidden />
-                    <span className="mt-3 font-[Poppins] text-[18px] font-semibold" style={{ color: INK }}>{c.name}</span>
-                    <span className="mt-1 text-[13.5px] text-gray-600">{list.length} universities and colleges</span>
-                    <span className="mt-2 line-clamp-2 text-[12.5px] text-gray-500">
-                      For example {list.slice(0, 3).map((u) => u.name).join(", ")}
-                    </span>
-                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-[13.5px] font-semibold text-[#2F43F2]">
-                      Explore universities <ArrowRight className="h-4 w-4" aria-hidden />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
-    </>
-  );
-}
-
 export default function StudyAbroadUniversities() {
   const { country } = useParams<{ country?: string }>();
-  if (!country) return <OverviewPage />;
+  if (!country) return <UniversitiesPage key="all" />;
   const c = abroadCountry(country);
   if (!c) return <Navigate to={UNIVERSITIES_PATH} replace />;
-  return <CountryPage country={c} />;
+  return <UniversitiesPage key={c.id} country={c} />;
 }

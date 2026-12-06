@@ -1,7 +1,6 @@
 import { ADMISSION_YEAR } from "../lib/admissionYear";
 import LoginGate from "@/components/leads/LoginGate";
-import { useState, useMemo, useEffect, useRef } from "react";
-import { Button } from "@/components/ui/button";
+import { useState, useMemo, useEffect, useRef, useId } from "react";
 import {
   Select,
   SelectContent,
@@ -12,20 +11,13 @@ import {
 import {
   predictJEEColleges,
   type JEECollegePredictionResponse,
+  type College,
 } from "@/api/jee";
-import {
-  Loader2,
-  GraduationCap,
-  Building2,
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react";
+import { Loader2, ChevronLeft, ChevronRight, ChevronDown, ChevronUp } from "lucide-react";
 import toast from "react-hot-toast";
-import { Link, useNavigate } from "react-router-dom";
 import { readNumberParam } from "@/lib/predictorPrefill";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
 import CounsellingCTA from "@/components/predictors/CounsellingCTA";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
@@ -33,14 +25,54 @@ import PredictorLeadPrompt from "@/components/predictors/PredictorLeadPrompt";
 import WhatsAppShare from "@/components/predictors/WhatsAppShare";
 import { formatShareNumber } from "@/lib/predictorShare";
 import { persistPredictorSearch, type PredictorSearch } from "@/lib/predictorIntent";
+import { JEE_COLLEGE_PREDICTOR as COPY } from "@/content/jeePredictors";
+import {
+  ChanceBadge,
+  ChanceLegend,
+  JEE_INPUT_CLASS,
+  JEE_PRIMARY_CLASS,
+  JEE_SELECT_CLASS,
+  JeeField,
+  JeeSubmitCell,
+  JEE_CONTAINER_CLASS,
+  JeeHero,
+  JeeToolContent,
+  PredictionError,
+  SkeletonBlock,
+} from "@/components/jee/JeeUi";
+import { jeeCrumbs, jeeToolJsonLd } from "@/lib/jeeTools";
 
 type PredictionMode = "marks" | "percentile";
 
+/** JEE Main Paper 1 is marked out of 300 (src/content/examGuides.ts). */
+const MAX_MARKS = 300;
+
+const INSTITUTE_FILTERS = ["All Institutes", "NITs", "IIITs", "GFTIs"] as const;
+const FILTER_LABEL: Record<string, string> = { "All Institutes": "All", NITs: "NITs", IIITs: "IIITs", GFTIs: "GFTIs" };
+
+/** The institute-type filter, as the page has always applied it (by the short name). */
+function matchesInstitute(college: College, filter: string): boolean {
+  const name = college.institute_short.toUpperCase();
+  if (filter === "NITs") {
+    return name.includes("NIT");
+  } else if (filter === "IIITs") {
+    return name.includes("IIIT");
+  } else if (filter === "GFTIs") {
+    return (
+      !name.includes("NIT") &&
+      !name.includes("IIIT") &&
+      !name.includes("IIT")
+    );
+  }
+  return true;
+}
+
 export default function JEECollegePredictor() {
-  const navigate = useNavigate();
+  const uid = useId();
   const [mode, setMode] = useState<PredictionMode>("marks");
   const [marks, setMarks] = useState<string>("");
   const [percentile, setPercentile] = useState<string>("");
+  const [scoreTouched, setScoreTouched] = useState(false);
   const [shiftLevel, setShiftLevel] = useState<string>("moderate");
   const [category, setCategory] = useState<string>("General");
   const [quota, setQuota] = useState<string>("All India");
@@ -62,7 +94,6 @@ export default function JEECollegePredictor() {
     new Set(),
   );
 
-  // Helper function to fetch actual API data
   // Track last submitted values to avoid unnecessary API calls
   const lastParamsRef = useRef<{
     mode: string;
@@ -74,9 +105,7 @@ export default function JEECollegePredictor() {
     pool: string;
   } | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
+  const runPrediction = async () => {
     // Validation based on mode
     if (mode === "marks") {
       if (!marks) {
@@ -149,7 +178,6 @@ export default function JEECollegePredictor() {
       setPredictionFailed(false);
       setCurrentPage(1);
       lastParamsRef.current = currentParams;
-      toast.success("Colleges predicted successfully!");
     } catch (error) {
       console.error("[ProCounsel] JEE college prediction failed:", error);
       setPredictionFailed(true);
@@ -160,39 +188,15 @@ export default function JEECollegePredictor() {
     }
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setScoreTouched(true);
+    void runPrediction();
+  };
+
   const formatRank = (rank: number | null) => {
     if (rank === null || rank === undefined) return "N/A";
     return rank.toLocaleString("en-IN");
-  };
-
-  const getChanceText = (chance: string) => {
-    const lowerChance = chance.toLowerCase();
-    if (lowerChance.includes("high") || lowerChance.includes("very high")) {
-      return "HIGH CHANCE";
-    } else if (
-      lowerChance.includes("moderate") ||
-      lowerChance.includes("medium")
-    ) {
-      return "MEDIUM CHANCE";
-    } else if (lowerChance.includes("low")) {
-      return "LOW CHANCE";
-    }
-    return chance.toUpperCase();
-  };
-
-  const getChanceBadgeStyle = (chance: string) => {
-    const lowerChance = chance.toLowerCase();
-    if (lowerChance.includes("high") || lowerChance.includes("very high")) {
-      return "bg-green-100 text-green-700";
-    } else if (
-      lowerChance.includes("moderate") ||
-      lowerChance.includes("medium")
-    ) {
-      return "bg-amber-100 text-amber-700";
-    } else if (lowerChance.includes("low")) {
-      return "bg-gray-100 text-gray-600";
-    }
-    return "bg-gray-100 text-gray-600";
   };
 
   const togglePrograms = (index: number) => {
@@ -211,26 +215,7 @@ export default function JEECollegePredictor() {
   const filteredAndSortedColleges = useMemo(() => {
     if (!prediction?.colleges) return [];
 
-    let filtered = [...prediction.colleges];
-
-    // Filter by institute type
-    if (instituteFilter !== "All Institutes") {
-      filtered = filtered.filter((college) => {
-        const name = college.institute_short.toUpperCase();
-        if (instituteFilter === "NITs") {
-          return name.includes("NIT");
-        } else if (instituteFilter === "IIITs") {
-          return name.includes("IIIT");
-        } else if (instituteFilter === "GFTIs") {
-          return (
-            !name.includes("NIT") &&
-            !name.includes("IIIT") &&
-            !name.includes("IIT")
-          );
-        }
-        return true;
-      });
-    }
+    const filtered = prediction.colleges.filter((college) => matchesInstitute(college, instituteFilter));
 
     // Sort by closing rank
     filtered.sort((a, b) => {
@@ -243,6 +228,14 @@ export default function JEECollegePredictor() {
 
     return filtered;
   }, [prediction?.colleges, instituteFilter, sortBy]);
+
+  /** Colleges per institute type, shown in the filter buttons. */
+  const filterCounts = useMemo(() => {
+    const colleges = prediction?.colleges ?? [];
+    return Object.fromEntries(
+      INSTITUTE_FILTERS.map((f) => [f, colleges.filter((c) => matchesInstitute(c, f)).length]),
+    ) as Record<string, number>;
+  }, [prediction?.colleges]);
 
   // Pagination
   const totalPages = Math.ceil(
@@ -273,103 +266,109 @@ export default function JEECollegePredictor() {
     setPrediction(null);
   }, [category, quota, pool, shiftLevel]);
 
+  const switchMode = (next: PredictionMode) => {
+    if (next === mode) return;
+    setMode(next);
+    if (next === "marks") setPercentile("");
+    else setMarks("");
+    setScoreTouched(false);
+    setPrediction(null);
+  };
+
+  const score = mode === "marks" ? marks : percentile;
+  const scoreValue = parseFloat(score);
+  const scoreMax = mode === "marks" ? MAX_MARKS : 100;
+  const scoreError =
+    score.trim() === ""
+      ? "Enter your score"
+      : isNaN(scoreValue) || scoreValue < 0 || scoreValue > scoreMax
+        ? mode === "marks"
+          ? `Enter marks between 0 and ${MAX_MARKS}`
+          : "Enter a percentile between 0 and 100"
+        : null;
+  const showScoreError = scoreTouched && score.trim() !== "" && !!scoreError;
+
+  const ids = {
+    score: `${uid}-score`,
+    shift: `${uid}-shift`,
+    category: `${uid}-category`,
+    quota: `${uid}-quota`,
+    pool: `${uid}-pool`,
+  };
+
+  // Page numbers around the current page (at most 5), as before.
+  const pageNumbers = Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+    if (totalPages <= 5) return i + 1;
+    if (currentPage <= 3) return i + 1;
+    if (currentPage >= totalPages - 2) return totalPages - 4 + i;
+    return currentPage - 2 + i;
+  });
+
   return (
     <>
       <PageSEO
-        title={`JEE College Predictor ${ADMISSION_YEAR} – Find Colleges by Rank & Category`}
-        description="Predict which IITs, NITs, and IIITs you can get admission to based on your JEE Main/Advanced rank. Free JEE college predictor tool by ProCounsel."
-        canonical="/jee-college-predictor"
-        keywords="JEE college predictor, JEE Main college list, NIT predictor, IIT predictor, JOSAA counseling, JEE rank college admission"
+        title={COPY.title}
+        description={COPY.description}
+        canonical={COPY.path}
+        keywords={`JEE Main college predictor, JEE college predictor by rank, JEE college predictor by percentile, NIT predictor, IIIT predictor, JoSAA college predictor ${ADMISSION_YEAR}`}
+        jsonLd={jeeToolJsonLd(COPY)}
       />
-    <div className="min-h-screen bg-gray-50 pb-8">
-      <h1 className="sr-only">JEE College Predictor {ADMISSION_YEAR} — Find IITs, NITs &amp; IIITs by Rank</h1>
-      <div className="sm:hidden w-full bg-white border-b border-[#E3E8F4]">
-        <div className="flex items-center gap-2 px-4 py-3">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className="text-(--text-main) cursor-pointer text-[16px] font-semibold"
-            aria-label="Go back"
-          >
-            {"<"}
-          </button>
-          <span className="text-[16px] font-semibold text-(--text-main) truncate">
-            JEE College Predictor
-          </span>
-        </div>
-      </div>
+      <main className="min-h-screen bg-[#F4F6FC] pb-8 text-[#0E1629]">
+        <JeeHero
+          crumbs={jeeCrumbs(COPY.name)}
+          title={COPY.h1}
+          lead={COPY.lead}
+          aside={<PredictorApplyCard exam="jee" page="jee_college_predictor" />}
+        />
 
-      <div className="hidden sm:block w-full border-b border-[#E3E8F4] bg-white">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[60px] pt-3 pb-3 text-[0.875rem] text-(--text-muted) font-medium">
-          <Link to="/" className="hover:underline cursor-pointer">Home</Link>
-          <span className="mx-1">{">"}</span>
-          <span className="text-(--text-main)">JEE College Predictor</span>
-        </div>
-      </div>
+        <div className={`${JEE_CONTAINER_CLASS} pt-6 sm:pt-8`}>
+          <>
+            {/* Input card */}
+            <section aria-labelledby={`${uid}-form`} className="rounded-2xl border border-[#E3E7F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7 lg:p-8">
+              <h2 id={`${uid}-form`} className="font-[Poppins] text-[18px] font-semibold text-[#0E1629] sm:text-[20px]">
+                Your details
+              </h2>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-[60px] py-6 sm:py-8">
+              <form onSubmit={handleSubmit} noValidate className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <fieldset className="min-w-0">
+                  <legend className="mb-2 block text-[14px] font-medium text-slate-800">Predict with</legend>
+                  <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F1F3F9] p-1">
+                    {(
+                      [
+                        ["marks", "Marks"],
+                        ["percentile", "Percentile"],
+                      ] as const
+                    ).map(([m, label]) => (
+                      <button
+                        key={m}
+                        type="button"
+                        aria-pressed={mode === m}
+                        onClick={() => switchMode(m)}
+                        className={`min-h-10 cursor-pointer rounded-lg px-5 font-[Poppins] text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F43F2]/30 ${
+                          mode === m ? "bg-white text-[#0E1629] shadow-[0_1px_2px_rgba(15,23,42,0.08)]" : "text-slate-600 hover:text-[#0E1629]"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
 
-        {/* Two Column Layout when results are available */}
-        {prediction ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Left Column - Form */}
-            <aside className="lg:col-span-4 space-y-6">
-              <div className="bg-white rounded-xl border border-[#2F43F2]/10 shadow-lg p-6 sticky top-24">
-                <div className="flex items-center gap-2 mb-6">
-                  <GraduationCap className="h-5 w-5 text-[#2F43F2]" />
-                  <h2 className="text-lg font-bold text-gray-800">
-                    Enter Details
-                  </h2>
-                </div>
-                {/* Tabs */}
-                <div className="flex gap-4 mb-6 border-b border-gray-200">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMode("marks");
-                      setPercentile("");
-                      setPrediction(null);
-                    }}
-                    className={`pb-3 px-1 text-sm font-medium transition-colors cursor-pointer ${
-                      mode === "marks"
-                        ? "text-[#2F43F2] border-b-2 border-[#2F43F2]"
-                        : "text-gray-500 hover:text-gray-700"
-                    }`}
+                <div className="lg:col-span-2">
+                  <JeeField
+                    id={ids.score}
+                    label={mode === "marks" ? "Paper 1 marks" : "NTA percentile"}
+                    hint={mode === "marks" ? `Out of ${MAX_MARKS}` : "As shown on your scorecard"}
+                    error={showScoreError ? scoreError : null}
                   >
-                    Marks Basis
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMode("percentile");
-                      setMarks("");
-                      setPrediction(null);
-                    }}
-                    className={`pb-3 px-1 text-sm font-medium transition-colors cursor-pointer ${
-                      mode === "percentile"
-                        ? "text-[#2F43F2] border-b-2 border-[#2F43F2]"
-                        : "text-gray-500 hover:text-gray-700"
-                    }`}
-                  >
-                    Percentile Basis
-                  </button>
-                </div>
-
-                {/* Form */}
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Marks/Percentile Input */}
-                  <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      {mode === "marks"
-                        ? "Enter Your JEE Marks"
-                        : "Enter Your JEE Percentile"}
-                    </label>
                     <input
+                      id={ids.score}
                       type="number"
+                      inputMode="decimal"
                       step={mode === "marks" ? "1" : "0.0000001"}
                       min="0"
-                      max={mode === "percentile" ? "100" : undefined}
-                      value={mode === "marks" ? marks : percentile}
+                      max={mode === "marks" ? MAX_MARKS : 100}
+                      value={score}
                       onChange={(e) => {
                         if (mode === "marks") {
                           setMarks(e.target.value);
@@ -377,484 +376,19 @@ export default function JEECollegePredictor() {
                           setPercentile(e.target.value);
                         }
                       }}
-                      placeholder={
-                        mode === "marks" ? "e.g. 300" : "e.g. 99.4523810"
-                      }
-                      className="w-full h-12 px-4 bg-white border border-[#13097D66] rounded-xl text-base text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-[#2F43F2] focus:ring-2 focus:ring-blue-100 transition-all"
+                      onBlur={() => setScoreTouched(true)}
+                      placeholder={mode === "marks" ? "e.g. 180" : "e.g. 97.45"}
+                      aria-invalid={showScoreError || undefined}
+                      aria-describedby={showScoreError ? `${ids.score}-error` : `${ids.score}-hint`}
+                      className={JEE_INPUT_CLASS}
                       required
                     />
-                  </div>
-
-                  {/* Shift Level Dropdown */}
-                  <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Shift Level
-                    </label>
-                    <Select value={shiftLevel} onValueChange={setShiftLevel}>
-                      <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
-                        <SelectValue placeholder="Select shift level" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="easy">Easy</SelectItem>
-                        <SelectItem value="moderate">Moderate</SelectItem>
-                        <SelectItem value="difficult">Difficult</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  {/* Category Dropdown */}
-                  <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Category
-                    </label>
-                    <Select value={category} onValueChange={setCategory}>
-                      <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
-                        <SelectValue placeholder="Select category" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="General">General</SelectItem>
-                        <SelectItem value="OBC">OBC</SelectItem>
-                        <SelectItem value="SC">SC</SelectItem>
-                        <SelectItem value="ST">ST</SelectItem>
-                        <SelectItem value="EWS">EWS</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  {/* Quota Dropdown */}
-                  <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Quota
-                    </label>
-                    <Select value={quota} onValueChange={setQuota}>
-                      <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
-                        <SelectValue placeholder="Select quota" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="All India">All India</SelectItem>
-                        <SelectItem value="Home State">Home State</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  {/* Pool Dropdown */}
-                  <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Pool
-                    </label>
-                    <Select value={pool} onValueChange={setPool}>
-                      <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
-                        <SelectValue placeholder="Select pool" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Gender-Neutral">
-                          Gender-Neutral
-                        </SelectItem>
-                        <SelectItem value="Female-Only">Female-Only</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  {/* Submit Button */}
-                  <div className="pt-4 mt-2">
-                    <Button
-                      type="submit"
-                      disabled={isLoading}
-                      className="w-full h-12 bg-[#2F43F2] hover:bg-[#2F43F2]/90 text-white text-base font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      {isLoading ? (
-                        <>
-                          <Loader2 className="h-5 w-5 animate-spin" />
-                          Predicting...
-                        </>
-                      ) : (
-                        <>
-                          Predict Colleges
-                          <GraduationCap className="h-4 w-4" />
-                        </>
-                      )}
-                    </Button>
-                  </div>
-                </form>
-              </div>
-            </aside>
-
-            {/* Right Column - Results */}
-            <section className="lg:col-span-8 space-y-6 relative">
-              <LoginGate tool="jee_college_predictor">
-              <div className="space-y-6">
-              {/* Dashboard Header */}
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                  <h1 className="text-2xl font-bold text-gray-800 mb-1">
-                    Predicted Colleges
-                  </h1>
-                  <p className="text-sm text-gray-500">
-                    Based on JoSAA Round 6 & CSAB Special Round Data
-                  </p>
-                </div>
-                <WhatsAppShare
-                  summary={`My JEE Main college prediction: ${prediction.colleges.length} NIT/IIIT/GFTI options${Number.isFinite(prediction.estimated_rank) ? ` at an estimated rank of ~${formatShareNumber(prediction.estimated_rank)}` : ""}. Check which colleges fit your rank:`}
-                  path="/jee-college-predictor"
-                  predictor="jee_college_predictor"
-                />
-              </div>
-
-              {/* Filters */}
-              <div className="flex flex-wrap items-center gap-3 bg-white p-3 rounded-lg border border-[#2F43F2]/5">
-                <span className="text-xs font-bold text-gray-400 uppercase ml-2">
-                  SHOW:
-                </span>
-                {["All Institutes", "NITs", "IIITs", "GFTIs"].map((filter) => (
-                  <button
-                    key={filter}
-                    onClick={() => {
-                      setInstituteFilter(filter);
-                      setCurrentPage(1);
-                    }}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-                      instituteFilter === filter
-                        ? "bg-[#2F43F2] text-white"
-                        : "bg-gray-100 text-gray-600 hover:bg-[#2F43F2]/10"
-                    }`}
-                  >
-                    {filter}
-                  </button>
-                ))}
-                <div className="ml-auto flex items-center gap-2 pr-2">
-                  <span className="text-xs font-medium text-gray-700">
-                    Sort by Rank:
-                  </span>
-                  <Select
-                    value={sortBy}
-                    onValueChange={(value) => {
-                      setSortBy(value);
-                      setCurrentPage(1);
-                    }}
-                  >
-                    <SelectTrigger className="bg-transparent border-none text-xs font-bold text-[#2F43F2] cursor-pointer outline-none">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Ascending">Ascending</SelectItem>
-                      <SelectItem value="Descending">Descending</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-
-              {/* Results Table/List */}
-              {isLoading ? (
-                <div className="space-y-4">
-                  {[1, 2, 3, 4, 5].map((idx) => (
-                    <div
-                      key={idx}
-                      className="bg-white rounded-lg border border-gray-200 p-6 animate-pulse"
-                    >
-                      <div className="flex flex-col md:flex-row gap-4">
-                        <div className="w-full md:flex-1">
-                          <div className="h-6 bg-gray-200 rounded w-1/2 mb-3" />
-                          <div className="h-4 bg-gray-200 rounded w-3/4 mb-4" />
-                          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            {[1, 2, 3, 4].map((i) => (
-                              <div key={i} className="space-y-2">
-                                <div className="h-3 bg-gray-200 rounded w-full" />
-                                <div className="h-4 bg-gray-200 rounded w-full" />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : paginatedColleges.length > 0 ? (
-                <div className="space-y-4">
-                  {paginatedColleges.map((college, index) => {
-                    const actualIndex = startIndex + index;
-                    const isExpanded = expandedPrograms.has(actualIndex);
-                    const hasMultiplePrograms =
-                      college.program_name && college.program_name.length > 1;
-
-                    return (
-                      <div
-                        key={actualIndex}
-                        className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
-                      >
-                        <div className="p-5 flex flex-col md:flex-row gap-4">
-                          {/* Building Icon */}
-                          <div className="shrink-0">
-                            <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center">
-                              <Building2 className="h-8 w-8 text-gray-400" />
-                            </div>
-                          </div>
-
-                          {/* College Info */}
-                          <div className="grow">
-                            <div className="flex items-center justify-between mb-1">
-                              <h3 className="text-lg font-bold text-gray-800">
-                                {college.institute_short}
-                              </h3>
-                              <span
-                                className={`px-3 py-1 text-[10px] font-bold uppercase rounded-full tracking-wider ${getChanceBadgeStyle(
-                                  college.chance,
-                                )}`}
-                              >
-                                {getChanceText(college.chance)}
-                              </span>
-                            </div>
-
-                            {/* Program Name */}
-                            {college.program_name &&
-                              college.program_name.length > 0 && (
-                                <div className="mb-3">
-                                  <p className="text-sm font-medium text-gray-600">
-                                    {college.program_name.length}{" "}
-                                    {college.program_name.length === 1
-                                      ? "Program"
-                                      : "Programs"}
-                                  </p>
-
-                                  {/* Show All Programs Button */}
-                                  {hasMultiplePrograms && (
-                                    <button
-                                      onClick={() =>
-                                        togglePrograms(actualIndex)
-                                      }
-                                      className="mt-2 flex items-center gap-1 text-xs font-semibold text-[#2F43F2] hover:text-[#2F43F2]/80 transition-colors cursor-pointer"
-                                    >
-                                      {isExpanded ? (
-                                        <>
-                                          <ChevronUp className="h-3 w-3" />
-                                          Hide Programs
-                                        </>
-                                      ) : (
-                                        <>
-                                          <ChevronDown className="h-3 w-3" />
-                                          View All Programs
-                                        </>
-                                      )}
-                                    </button>
-                                  )}
-
-                                  {/* Expanded Programs List */}
-                                  {isExpanded && hasMultiplePrograms && (
-                                    <div className="mt-3 p-3 bg-gray-50 rounded-lg space-y-2">
-                                      {college.program_name.map(
-                                        (program, idx) => (
-                                          <div
-                                            key={idx}
-                                            className="text-sm text-gray-700"
-                                          >
-                                            {program}
-                                          </div>
-                                        ),
-                                      )}
-                                    </div>
-                                  )}
-                                </div>
-                              )}
-
-                            {/* Details Grid */}
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-                              <div>
-                                <p className="text-[10px] uppercase font-bold text-gray-400 mb-1">
-                                  Quota
-                                </p>
-                                <p className="text-xs font-semibold text-gray-900">
-                                  {quota}
-                                </p>
-                              </div>
-                              <div>
-                                <p className="text-[10px] uppercase font-bold text-gray-400 mb-1">
-                                  Category
-                                </p>
-                                <p className="text-xs font-semibold text-gray-900">
-                                  {category}
-                                </p>
-                              </div>
-                              <div>
-                                <p className="text-[10px] uppercase font-bold text-gray-400 mb-1">
-                                  Closing Rank
-                                </p>
-                                <p className="text-xs font-bold text-[#2F43F2]">
-                                  {formatRank(college.closing_rank)}
-                                </p>
-                              </div>
-                              <div>
-                                <p className="text-[10px] uppercase font-bold text-gray-400 mb-1">
-                                  NIRF Ranking
-                                </p>
-                                <p className="text-xs font-semibold text-gray-900">
-                                  -
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="text-center py-12 text-gray-500">
-                  No colleges found matching your criteria.
-                </div>
-              )}
-
-              {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 pt-4">
-                  <button
-                    onClick={() =>
-                      setCurrentPage((prev) => Math.max(1, prev - 1))
-                    }
-                    disabled={currentPage === 1}
-                    className="w-10 h-10 flex items-center justify-center rounded border border-gray-200 hover:bg-[#2F43F2]/5 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                    let pageNum;
-                    if (totalPages <= 5) {
-                      pageNum = i + 1;
-                    } else if (currentPage <= 3) {
-                      pageNum = i + 1;
-                    } else if (currentPage >= totalPages - 2) {
-                      pageNum = totalPages - 4 + i;
-                    } else {
-                      pageNum = currentPage - 2 + i;
-                    }
-                    return (
-                      <button
-                        key={pageNum}
-                        onClick={() => setCurrentPage(pageNum)}
-                        className={`w-10 h-10 flex items-center justify-center rounded text-sm font-medium transition-colors cursor-pointer ${
-                          currentPage === pageNum
-                            ? "bg-[#2F43F2] text-white"
-                            : "bg-white border border-gray-200 text-gray-700 hover:bg-[#2F43F2]/5"
-                        }`}
-                      >
-                        {pageNum}
-                      </button>
-                    );
-                  })}
-                  {totalPages > 5 && currentPage < totalPages - 2 && (
-                    <span className="px-2 text-gray-400">...</span>
-                  )}
-                  {totalPages > 5 && (
-                    <button
-                      onClick={() => setCurrentPage(totalPages)}
-                      className={`w-10 h-10 flex items-center justify-center rounded text-sm font-medium transition-colors cursor-pointer ${
-                        currentPage === totalPages
-                          ? "bg-[#2F43F2] text-white"
-                          : "bg-white border border-gray-200 text-gray-700 hover:bg-[#2F43F2]/5"
-                      }`}
-                    >
-                      {totalPages}
-                    </button>
-                  )}
-                  <button
-                    onClick={() =>
-                      setCurrentPage((prev) => Math.min(totalPages, prev + 1))
-                    }
-                    disabled={currentPage === totalPages}
-                    className="w-10 h-10 flex items-center justify-center rounded border border-gray-200 hover:bg-[#2F43F2]/5 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-                </div>
-              )}
-              </div>
-              </LoginGate>
-
-              {prediction && search && (
-                <PredictorLeadPrompt
-                  search={search}
-                  course="Engineering (B.Tech)"
-                  formId="jee_college_predictor"
-                />
-              )}
-            </section>
-          </div>
-        ) : (
-          /* Single Column Layout when no results */
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white rounded-lg shadow-lg p-6 sm:p-8 md:p-10">
-              <div className="bg-[#2F43F2] text-white rounded-lg p-4 mb-6 flex items-center gap-2">
-                <GraduationCap className="h-5 w-5" />
-                <h2 className="font-semibold text-lg">Enter Details</h2>
-              </div>
-
-              {/* Tabs */}
-              <div className="flex gap-4 mb-6 border-b border-gray-200">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode("marks");
-                    setPercentile("");
-                  }}
-                  className={`pb-3 px-1 text-base sm:text-lg font-medium transition-colors cursor-pointer ${
-                    mode === "marks"
-                      ? "text-[#2F43F2] border-b-2 border-[#2F43F2]"
-                      : "text-gray-500 hover:text-gray-700"
-                  }`}
-                >
-                  Marks Basis
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode("percentile");
-                    setMarks("");
-                  }}
-                  className={`pb-3 px-1 text-base sm:text-lg font-medium transition-colors cursor-pointer ${
-                    mode === "percentile"
-                      ? "text-[#2F43F2] border-b-2 border-[#2F43F2]"
-                      : "text-gray-500 hover:text-gray-700"
-                  }`}
-                >
-                  Percentile Basis
-                </button>
-              </div>
-
-              {/* Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Marks/Percentile Input */}
-                <div className="space-y-1.5">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    {mode === "marks"
-                      ? "Enter Your JEE Marks"
-                      : "Enter Your JEE Percentile"}
-                  </label>
-                  <input
-                    type="number"
-                    step={mode === "marks" ? "1" : "0.0000001"}
-                    min="0"
-                    max={mode === "percentile" ? "100" : undefined}
-                    value={mode === "marks" ? marks : percentile}
-                    onChange={(e) => {
-                      if (mode === "marks") {
-                        setMarks(e.target.value);
-                      } else {
-                        setPercentile(e.target.value);
-                      }
-                    }}
-                    placeholder={
-                      mode === "marks" ? "e.g. 300" : "e.g. 99.4523810"
-                    }
-                    className="w-full h-12 px-4 bg-white border border-[#13097D66] rounded-xl text-base text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-[#2F43F2] focus:ring-2 focus:ring-blue-100 transition-all"
-                    required
-                  />
+                  </JeeField>
                 </div>
 
-                {/* Shift Level Dropdown */}
-                <div className="space-y-1.5">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Shift Level
-                  </label>
+                <JeeField id={ids.shift} label="How hard was your shift?">
                   <Select value={shiftLevel} onValueChange={setShiftLevel}>
-                    <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                    <SelectTrigger id={ids.shift} className={JEE_SELECT_CLASS}>
                       <SelectValue placeholder="Select shift level" />
                     </SelectTrigger>
                     <SelectContent>
@@ -863,15 +397,11 @@ export default function JEECollegePredictor() {
                       <SelectItem value="difficult">Difficult</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
+                </JeeField>
 
-                {/* Category Dropdown */}
-                <div className="space-y-1.5">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Category
-                  </label>
+                <JeeField id={ids.category} label="Category">
                   <Select value={category} onValueChange={setCategory}>
-                    <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                    <SelectTrigger id={ids.category} className={JEE_SELECT_CLASS}>
                       <SelectValue placeholder="Select category" />
                     </SelectTrigger>
                     <SelectContent>
@@ -882,15 +412,11 @@ export default function JEECollegePredictor() {
                       <SelectItem value="EWS">EWS</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
+                </JeeField>
 
-                {/* Quota Dropdown */}
-                <div className="space-y-1.5">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Quota
-                  </label>
+                <JeeField id={ids.quota} label="Quota">
                   <Select value={quota} onValueChange={setQuota}>
-                    <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                    <SelectTrigger id={ids.quota} className={JEE_SELECT_CLASS}>
                       <SelectValue placeholder="Select quota" />
                     </SelectTrigger>
                     <SelectContent>
@@ -898,49 +424,294 @@ export default function JEECollegePredictor() {
                       <SelectItem value="Home State">Home State</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
+                </JeeField>
 
-                {/* Pool Dropdown */}
-                <div className="space-y-1.5">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Pool
-                  </label>
+                <JeeField id={ids.pool} label="Seat pool">
                   <Select value={pool} onValueChange={setPool}>
-                    <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                    <SelectTrigger id={ids.pool} className={JEE_SELECT_CLASS}>
                       <SelectValue placeholder="Select pool" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Gender-Neutral">
-                        Gender-Neutral
-                      </SelectItem>
+                      <SelectItem value="Gender-Neutral">Gender-Neutral</SelectItem>
                       <SelectItem value="Female-Only">Female-Only</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
+                </JeeField>
 
-                {/* Submit Button */}
-                <div className="pt-4 mt-2">
-                  <Button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full h-12 bg-[#2F43F2] hover:bg-[#2F43F2]/90 text-white text-base font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
-                  >
+                <JeeSubmitCell>
+                  <button type="submit" disabled={isLoading || !!scoreError} className={JEE_PRIMARY_CLASS}>
                     {isLoading ? (
                       <>
-                        <Loader2 className="h-5 w-5 animate-spin" />
-                        Predicting...
+                        <Loader2 className="h-5 w-5 animate-spin motion-reduce:animate-none" aria-hidden />
+                        Predicting
                       </>
                     ) : (
-                      <>
-                        Predict Colleges
-                        <GraduationCap className="h-4 w-4" />
-                      </>
+                      "Predict colleges"
                     )}
-                  </Button>
-                </div>
+                  </button>
+                </JeeSubmitCell>
               </form>
-            </div>
-            {predictionFailed && search && (
+            </section>
+
+            {/* Loading */}
+            {isLoading && (
+              <div aria-busy="true" aria-live="polite" className="mt-6 overflow-hidden rounded-2xl border border-[#E3E7F0] bg-white">
+                <span className="sr-only">Finding colleges for your rank</span>
+                <div className="border-b border-slate-100 p-5 sm:p-6">
+                  <SkeletonBlock className="h-6 w-52" />
+                  <SkeletonBlock className="mt-3 h-4 w-72 max-w-full" />
+                </div>
+                <ul className="divide-y divide-slate-100">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <li key={i} className="flex items-start justify-between gap-4 p-5 sm:px-6">
+                      <div className="min-w-0 flex-1">
+                        <SkeletonBlock className="h-5 w-1/2" />
+                        <SkeletonBlock className="mt-2 h-4 w-3/4" />
+                      </div>
+                      <div className="flex flex-col items-end gap-2">
+                        <SkeletonBlock className="h-6 w-20 rounded-full" />
+                        <SkeletonBlock className="h-4 w-16" />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Error */}
+            {predictionFailed && !isLoading && !prediction && (
+              <PredictionError onRetry={() => void runPrediction()} busy={isLoading} />
+            )}
+
+            {/* Results */}
+            {prediction && (
+              <LoginGate tool="jee_college_predictor" className="mt-6">
+                <section aria-labelledby={`${uid}-results`} className="overflow-hidden rounded-2xl border border-[#E3E7F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                  <div className="flex flex-col gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
+                    <div className="min-w-0">
+                      <h2 id={`${uid}-results`} className="font-[Poppins] text-[20px] font-semibold text-[#0E1629] sm:text-[22px]">
+                        Colleges for your rank
+                      </h2>
+                      <p className="mt-1.5 text-[14px] text-slate-600">
+                        {Number.isFinite(prediction.estimated_rank) && (
+                          <>
+                            Estimated rank{" "}
+                            <span className="font-semibold tabular-nums text-[#182452]">{formatRank(prediction.estimated_rank)}</span>
+                            {" · "}
+                          </>
+                        )}
+                        {category} · {quota} · {pool}
+                      </p>
+                      <p className="mt-1 text-[13px] text-slate-500">Closing ranks from JoSAA Round 6 and the CSAB special round</p>
+                    </div>
+                    <WhatsAppShare
+                      summary={`My JEE Main college prediction: ${prediction.colleges.length} NIT/IIIT/GFTI options${Number.isFinite(prediction.estimated_rank) ? ` at an estimated rank of ~${formatShareNumber(prediction.estimated_rank)}` : ""}. Check which colleges fit your rank:`}
+                      path="/jee-college-predictor"
+                      predictor="jee_college_predictor"
+                    />
+                  </div>
+
+                  {/* Toolbar: institute type and sort */}
+                  <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                    <div role="group" aria-label="Institute type" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                      {INSTITUTE_FILTERS.map((filter) => (
+                        <button
+                          key={filter}
+                          type="button"
+                          aria-pressed={instituteFilter === filter}
+                          onClick={() => {
+                            setInstituteFilter(filter);
+                            setCurrentPage(1);
+                          }}
+                          className={`inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F43F2]/30 ${
+                            instituteFilter === filter ? "bg-[#EEF0FE] text-[#2F43F2]" : "text-slate-600 hover:bg-slate-50 hover:text-[#0E1629]"
+                          }`}
+                        >
+                          {FILTER_LABEL[filter]}
+                          <span className="tabular-nums text-[13px] text-slate-400">{filterCounts[filter] ?? 0}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span id={`${uid}-sort`} className="text-[13px] text-slate-500">
+                        Closing rank
+                      </span>
+                      <Select
+                        value={sortBy}
+                        onValueChange={(value) => {
+                          setSortBy(value);
+                          setCurrentPage(1);
+                        }}
+                      >
+                        <SelectTrigger aria-labelledby={`${uid}-sort`} className="h-10 w-auto cursor-pointer gap-2 rounded-lg border-slate-200 px-3 text-[14px] font-medium text-[#0E1629]">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Ascending">Low to high</SelectItem>
+                          <SelectItem value="Descending">High to low</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  {paginatedColleges.length > 0 ? (
+                    <>
+                      <div className="px-5 pt-4 sm:px-6">
+                        <ChanceLegend />
+                      </div>
+                      <ul className="mt-2 divide-y divide-slate-100">
+                        {paginatedColleges.map((college, index) => {
+                          const actualIndex = startIndex + index;
+                          const isExpanded = expandedPrograms.has(actualIndex);
+                          const programs = college.program_name ?? [];
+                          const hasMultiplePrograms = programs.length > 1;
+
+                          return (
+                            <li key={actualIndex} className="grid gap-3 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6 sm:px-6">
+                              <div className="min-w-0">
+                                <h3 className="font-[Poppins] text-[16px] font-semibold leading-snug text-[#0E1629]">
+                                  {college.institute_short}
+                                </h3>
+                                {programs.length > 0 && (
+                                  <div className="mt-1">
+                                    {!isExpanded && <p className="text-[14px] leading-6 text-slate-600">{programs[0]}</p>}
+                                    {isExpanded && (
+                                      <ul className="space-y-1 text-[14px] leading-6 text-slate-600">
+                                        {programs.map((program, idx) => (
+                                          <li key={idx}>{program}</li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                    {hasMultiplePrograms && (
+                                      <button
+                                        type="button"
+                                        aria-expanded={isExpanded}
+                                        onClick={() => togglePrograms(actualIndex)}
+                                        className="mt-1 inline-flex min-h-9 cursor-pointer items-center gap-1 text-[13px] font-semibold text-[#2F43F2] hover:underline"
+                                      >
+                                        {isExpanded ? (
+                                          <>
+                                            <ChevronUp className="h-3.5 w-3.5" aria-hidden />
+                                            Show fewer programmes
+                                          </>
+                                        ) : (
+                                          <>
+                                            <ChevronDown className="h-3.5 w-3.5" aria-hidden />
+                                            {programs.length - 1} more {programs.length - 1 === 1 ? "programme" : "programmes"}
+                                          </>
+                                        )}
+                                      </button>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                              <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:justify-start sm:gap-2">
+                                <ChanceBadge chance={college.chance} />
+                                <p className="text-right text-[13px] text-slate-500">
+                                  Closing rank{" "}
+                                  <span className="block font-[Poppins] text-[16px] font-semibold tabular-nums text-[#182452] max-sm:inline">
+                                    {formatRank(college.closing_rank)}
+                                  </span>
+                                </p>
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </>
+                  ) : (
+                    <div className="px-5 py-10 text-center sm:px-6">
+                      <p className="font-[Poppins] text-[16px] font-semibold text-[#0E1629]">
+                        {instituteFilter === "All Institutes" ? "No colleges matched these details" : `No ${FILTER_LABEL[instituteFilter]} in this list`}
+                      </p>
+                      <p className="mx-auto mt-1.5 max-w-md text-[14px] leading-6 text-slate-600">
+                        {instituteFilter === "All Institutes"
+                          ? "Try another quota or seat pool, or ask a counsellor to look at your options with you."
+                          : "The other institute types still have options for your rank."}
+                      </p>
+                      {instituteFilter !== "All Institutes" && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setInstituteFilter("All Institutes");
+                            setCurrentPage(1);
+                          }}
+                          className="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-4 font-[Poppins] text-[14px] font-semibold text-[#0E1629] transition-colors hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
+                        >
+                          Show all institutes
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Pagination */}
+                  {totalPages > 1 && (
+                    <nav aria-label="Result pages" className="flex flex-col items-center gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row sm:justify-between sm:px-6">
+                      <p className="text-[13px] tabular-nums text-slate-500">
+                        Showing {startIndex + 1}–{Math.min(endIndex, filteredAndSortedColleges.length)} of {filteredAndSortedColleges.length}
+                      </p>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          aria-label="Previous page"
+                          onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                          disabled={currentPage === 1}
+                          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <ChevronLeft className="h-5 w-5" aria-hidden />
+                        </button>
+                        {pageNumbers.map((pageNum) => (
+                          <button
+                            key={pageNum}
+                            type="button"
+                            aria-current={currentPage === pageNum ? "page" : undefined}
+                            onClick={() => setCurrentPage(pageNum)}
+                            className={`flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg px-2 text-[14px] font-medium tabular-nums transition-colors ${
+                              currentPage === pageNum ? "bg-[#EEF0FE] text-[#2F43F2]" : "text-slate-600 hover:bg-slate-100"
+                            }`}
+                          >
+                            {pageNum}
+                          </button>
+                        ))}
+                        {totalPages > 5 && currentPage < totalPages - 2 && (
+                          <span aria-hidden className="px-1 text-slate-400">
+                            …
+                          </span>
+                        )}
+                        {totalPages > 5 && !pageNumbers.includes(totalPages) && (
+                          <button
+                            type="button"
+                            onClick={() => setCurrentPage(totalPages)}
+                            className="flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg px-2 text-[14px] font-medium tabular-nums text-slate-600 transition-colors hover:bg-slate-100"
+                          >
+                            {totalPages}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          aria-label="Next page"
+                          onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                          disabled={currentPage === totalPages}
+                          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <ChevronRight className="h-5 w-5" aria-hidden />
+                        </button>
+                      </div>
+                    </nav>
+                  )}
+                </section>
+              </LoginGate>
+            )}
+
+            {prediction && search && (
+              <PredictorLeadPrompt
+                search={search}
+                course="Engineering (B.Tech)"
+                formId="jee_college_predictor"
+                className="mt-6"
+              />
+            )}
+            {predictionFailed && !prediction && search && (
               <PredictorLeadPrompt
                 search={search}
                 course="Engineering (B.Tech)"
@@ -949,47 +720,14 @@ export default function JEECollegePredictor() {
                 className="mt-6"
               />
             )}
-          </div>
-        )}
+            <JeeToolContent copy={COPY} />
+          </>
+        </div>
 
-        {/* Information/SEO Section */}
-        <section className="mt-16 bg-white p-8 rounded-2xl border border-gray-200">
-          <h2 className="text-xl font-bold mb-6 text-gray-800">
-            About JEE Main College Predictor
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8 text-sm text-gray-600 leading-relaxed">
-            <div>
-              <h3 className="font-bold text-gray-800 mb-2">
-                How does it work?
-              </h3>
-              <p>
-                Our JEE Main College Predictor tool uses advanced algorithms to
-                compare your JEE rank against historical cutoff data from JoSAA
-                (Joint Seat Allocation Authority) and CSAB (Central Seat
-                Allocation Board). We analyze opening and closing ranks across
-                multiple rounds to provide the most accurate predictions
-                possible for NITs, IIITs, and GFTIs.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-bold text-gray-800 mb-2">Disclaimer</h3>
-              <p>
-                Please note that the predictions provided are based on previous
-                year trends and should be used for informational purposes only.
-                Actual seat allocation depends on various factors including the
-                total number of applicants, seat availability, and specific
-                preferences of other candidates in the current counseling year.
-              </p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <AdSenseUnit />
-      <CounsellingCTA accent="#2F43F2" exam="JEE" />
-      <OtherPredictors currentPath="/jee-college-predictor" accent="#2F43F2" />
-    </div>
+        <AdSenseUnit />
+        <CounsellingCTA accent="#2F43F2" exam="JEE" />
+        <OtherPredictors currentPath="/jee-college-predictor" accent="#2F43F2" />
+      </main>
     </>
   );
 }
-

@@ -54,7 +54,11 @@ const TestGroupDetails = lazy(() =>
 const CollegeDetailsPageNew = lazy(() => import('@/pages/CollegeDetailsPage'));
 const TestGroupCardDetails = lazy(() => import('@/components/Revamp/courses/TestGroupDetails'));
 const RevampAbout = lazy(() => import('@/components/Revamp/about/RevampAbout'));
-import Admissions from '@/pages/Revamp/Admissions';
+// Lazy like every other page: eager, it put the home page and its data
+// (counsellor snapshot, college cards, exam lists) into the entry chunk that
+// every page downloads. The prerendered home page lists this chunk as a
+// modulepreload, so it costs the home page no extra round trip.
+const Admissions = lazy(() => import('@/pages/Revamp/Admissions'));
 const ProBuddies = lazy(() => import('@/pages/Revamp/ProBuddies'));
 const BlogsPage = lazy(() => import('@/pages/Revamp/BlogsPage'));
 const BlogDetailPage = lazy(() => import('@/pages/Revamp/BlogDetailPage'));
@@ -162,7 +166,10 @@ const OptionFormFillingPage = lazy(() => import('@/pages/OptionFormFilling'));
 const StudyAbroadPage = lazy(() => import('@/pages/StudyAbroad'));
 const StudyAbroadPredictorPage = lazy(() => import('@/pages/StudyAbroadPredictor'));
 const StudyAbroadUniversitiesPage = lazy(() => import('@/pages/StudyAbroadUniversities'));
+const StudyAbroadUniversityPage = lazy(() => import('@/pages/StudyAbroadUniversity'));
 const CounsellingHubPage = lazy(() => import('@/pages/counselling/CounsellingHub'));
+const ExamsHubPage = lazy(() => import('@/pages/exams/ExamsHub'));
+const ExamGuidePage = lazy(() => import('@/pages/exams/ExamGuidePage'));
 const CounsellingCityPage = lazy(() => import('@/pages/counselling/CounsellingCityPage'));
 const CounsellingCategoryPage = lazy(() => import('@/pages/counselling/CounsellingCategoryPage'));
 // Slugs only — importing them from the page-data modules dragged 166 KB of
@@ -325,12 +332,15 @@ export default function AppRoutes() {
                         <Route path='/neet/rank-predictor' element={<Navigate to="/neet-rank-predictor" replace />} />
                         <Route path='/neet/college-predictor' element={<Navigate to="/neet-college-predictor" replace />} />
                         <Route path='/predictors' element={<PredictorsHubPage />} />
+                        <Route path='/exams' element={<ExamsHubPage />} />
+                        <Route path='/exams/:exam' element={<ExamGuidePage />} />
 
                         {/* Study abroad — lead-generation landing page (SEO + paid traffic) */}
                         <Route path='/study-abroad' element={<StudyAbroadPage />} />
                         <Route path='/study-abroad/university-predictor' element={<StudyAbroadPredictorPage />} />
                         <Route path='/study-abroad/universities' element={<StudyAbroadUniversitiesPage />} />
                         <Route path='/study-abroad/universities/:country' element={<StudyAbroadUniversitiesPage />} />
+                        <Route path='/study-abroad/universities/:country/:slug' element={<StudyAbroadUniversityPage />} />
 
                         {/* MBA (public, prerendered from src/data/mbaSnapshot.ts; official data only).
                             Each page checks isPublished() and sends the visitor up a level when
