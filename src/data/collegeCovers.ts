@@ -22,7 +22,6 @@ export const COLLEGE_COVERS: Readonly<Record<string, string>> = {
   "MPSTME_MUMBAI": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/MPSTME_MUMBAI/banner/MPSTME_MUMBAI_banner_20250830_123209_1697529530phpPLUO7S.jpeg",
   "MUICT_MUMBAI": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/MUICT_MUMBAI/banner/MUICT_MUMBAI_banner_20250829_102553_1570175420php5jG8OJ.jpeg",
   "NMIMS_MUMBAI": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/NMIMS_MUMBAI/banner/NMIMS_MUMBAI_banner_20250830_084138_Narsee%20Monjee%20Institute%20of%20Management%20Studies%20banner.jpg",
-  "RAIT_NAVI_MUMBAI": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/RAIT_NAVI_MUMBAI/banner/RAIT_NAVI_MUMBAI_banner_20250830_101625_banner.jpeg",
   "SCFMHRD_PUNE": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SCFMHRD_PUNE/banner/SCFMHRD_PUNE_banner_20250830_090412_Symbiosis%20Centre%20for%20Management%20%26%20Human%20Resource%20Development%20banner.jpg",
   "SIBM_PUNE": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SIBM_PUNE/banner/SIBM_PUNE_banner_20250830_084732_Symbiosis%20Institute%20of%20Business%20Management%20banner.jpg",
   "SJIMR_MUMBAI": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SJIMR_MUMBAI/banner/SJIMR_MUMBAI_banner_20250830_081850_S.P.%20Jain%20Institute%20of%20Management%20and%20Research%20banner.jpg",
