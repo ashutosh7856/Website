@@ -5,6 +5,7 @@ import AppRoutes from "./routes/AppRoutes";
 import ScrollToTop from "./components/ui/ScrollToTop";
 import NoInternet from "./components/common/NoInternet";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { LazyMotion, domAnimation } from "framer-motion";
 import { queryClient } from "./lib/queryClient";
 import { persistVisitSource } from "./lib/leadSource";
 import { flushPendingLeads } from "./api/leads";
@@ -122,6 +123,11 @@ export default function App(){
   useVisitorTracking();
   return(
     <HelmetProvider>
+      {/* The header and page transition use the light `m` components with the
+          DOM animation features below, so the full framer-motion bundle is not
+          on every page's critical path. Pages that import `motion` still get
+          every feature (it brings its own). */}
+      <LazyMotion features={domAnimation}>
       <QueryClientProvider client={queryClient}>
         <NoInternet />
         <BrowserRouter>
@@ -134,6 +140,7 @@ export default function App(){
           </Suspense>
         )}
       </QueryClientProvider>
+      </LazyMotion>
     </HelmetProvider>
   )
 }

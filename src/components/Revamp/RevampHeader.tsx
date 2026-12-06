@@ -1,7 +1,7 @@
 import { Fragment, useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate, useLocation, Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 
 // Real anchor (<a href>) that still navigates client-side via react-router — so
 // Googlebot can crawl the primary navigation as links (crucial for internal link
