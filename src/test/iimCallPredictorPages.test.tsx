@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { PARTNER_LINKS_QUERY_KEY } from "@/lib/partnerLinks";
 import { useAuthStore } from "@/store/AuthStore";
 import IimCallPredictor from "@/pages/mba-public/IimCallPredictor";
 import IimShortlistingCriteria from "@/pages/mba-public/IimShortlistingCriteria";
@@ -16,17 +18,22 @@ import { MBA_PATHS, shortlistingPath } from "@/lib/mbaRoutes.mjs";
 vi.mock("@/components/leads/QuickLeadForm", () => ({ default: () => <div data-testid="quick-lead-form" /> }));
 
 function renderAt(path: string) {
+  // The partner strip at the top reads the partner list: the bundled one here (no network).
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  client.setQueryData(PARTNER_LINKS_QUERY_KEY, []);
   return render(
-    <HelmetProvider>
-      <MemoryRouter initialEntries={[path]}>
-        <Routes>
-          <Route path="/iim-call-predictor" element={<IimCallPredictor />} />
-          <Route path="/mba-resources/iim-shortlisting-criteria" element={<IimShortlistingCriteria />} />
-          <Route path="/mba-colleges/:slug/shortlisting-criteria" element={<IimShortlistingCollege />} />
-          <Route path="/mba-colleges/:slug" element={<div data-testid="profile">profile</div>} />
-        </Routes>
-      </MemoryRouter>
-    </HelmetProvider>,
+    <QueryClientProvider client={client}>
+      <HelmetProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <Routes>
+            <Route path="/iim-call-predictor" element={<IimCallPredictor />} />
+            <Route path="/mba-resources/iim-shortlisting-criteria" element={<IimShortlistingCriteria />} />
+            <Route path="/mba-colleges/:slug/shortlisting-criteria" element={<IimShortlistingCollege />} />
+            <Route path="/mba-colleges/:slug" element={<div data-testid="profile">profile</div>} />
+          </Routes>
+        </MemoryRouter>
+      </HelmetProvider>
+    </QueryClientProvider>,
   );
 }
 

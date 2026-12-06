@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import LoginGate from "@/components/leads/LoginGate";
 import { useSignedIn } from "@/lib/loginGate";
@@ -240,7 +241,11 @@ export default function CatEligibilityTool() {
           }
         />
 
-        <Container className="mt-8 space-y-12">
+        <Container className="mt-5">
+          <PredictorPartnerStrip exam="mba" page="cat_college_predictor" />
+        </Container>
+
+        <Container className="mt-6 space-y-12">
           <Card>
             <h2 ref={formRef} className="scroll-mt-28 font-[Poppins] text-[18px] font-semibold">Check your percentile</h2>
             <div className="mt-4">

@@ -15,6 +15,7 @@ import { Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
 import CounsellingCTA from "@/components/predictors/CounsellingCTA";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
@@ -153,6 +154,7 @@ export default function JEERankPredictor() {
         </div>
 
         <div className="max-w-4xl mx-auto">
+          <PredictorPartnerStrip exam="jee" page="jee_rank_predictor" className="mb-5" />
           {/* Main Card */}
           <div className="bg-white rounded-lg shadow-lg p-6 sm:p-8 md:p-10">
           {/* Form */}

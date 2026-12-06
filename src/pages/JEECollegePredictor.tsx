@@ -26,6 +26,7 @@ import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import { readNumberParam } from "@/lib/predictorPrefill";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
 import CounsellingCTA from "@/components/predictors/CounsellingCTA";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
@@ -308,6 +309,7 @@ export default function JEECollegePredictor() {
       </div>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-[60px] py-6 sm:py-8">
+        <PredictorPartnerStrip exam="jee" page="jee_college_predictor" className="mb-6" />
 
         {/* Two Column Layout when results are available */}
         {prediction ? (

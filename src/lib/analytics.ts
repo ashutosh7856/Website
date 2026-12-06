@@ -27,6 +27,10 @@ export interface AnalyticsEvents {
   /** A WhatsApp, phone or email link was clicked (B11). */
   contact_click: { method: "whatsapp" | "phone" | "email"; page_path: string; location: string };
   partner_widget_click: { college: string; page: string; target: "apply_link" | "college_page" };
+  /** The "We help you get admission" strip at the top of a predictor page was shown. */
+  predictor_partner_strip_view: { exam: string; page: string; colleges: number };
+  /** A click in that strip: a college's Apply, its page, "See all", or the free counselling call. */
+  predictor_partner_strip_click: { exam: string; page: string; college: string; target: "apply" | "college_page" | "see_all" | "counselling" };
   home_exam_selected: { exam: string; location: string };
   home_tool_click: { exam: string; tool: string; location: string };
   home_quick_check: { exam: string; has_score: boolean };

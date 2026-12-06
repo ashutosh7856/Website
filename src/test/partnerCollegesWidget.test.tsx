@@ -91,9 +91,9 @@ describe("partner colleges widget", () => {
 
 describe("where the widget may appear", () => {
   const ALLOWED = [
+    // The CAT percentile predictor and score calculator list the partners in the
+    // strip at the top (PredictorPartnerStrip) instead, so not twice.
     "pages/mba-public/Cat2026AnswerKey.tsx",
-    "pages/mba-public/CatPercentilePredictor.tsx",
-    "pages/mba-public/CatScoreCalculator.tsx",
     "pages/mba-public/ExamPage.tsx",
     "pages/mba-public/MbaGuidePage.tsx",
   ];

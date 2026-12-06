@@ -1,0 +1,50 @@
+import type { StripCollegeEntry } from "@/data/predictorPartners";
+import type { CollegeApiResponse } from "@/types/academic";
+
+/** Helpers for the predictor pages' "We help you get admission" strip. */
+
+/** Colleges shown in the strip, at most. */
+export const STRIP_MAX_SHOWN = 6;
+
+/** "VJTI" from a name with an acronym in it, else up to three initials. */
+export function initialsOf(name: string): string {
+  const caps = name.split(/\s+/).find((w) => /^[A-Z]{2,5}$/.test(w));
+  if (caps) return caps;
+  return name
+    .split(/[\s.,]+/)
+    .filter((w) => w && !/^(of|and|the|for|&)$/i.test(w))
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 3)
+    .toUpperCase();
+}
+
+const EXAM_PATTERN: Record<"jee" | "mhtcet", RegExp> = {
+  jee: /\bJEE\s*Main/i,
+  mhtcet: /\bMHT[\s-]*CET\b/i,
+};
+
+/**
+ * Engineering colleges from the featured list: those that list the page's exam
+ * first, then by popularity; at most 6.
+ */
+export function engineeringCollegesFor(exam: "jee" | "mhtcet", colleges: CollegeApiResponse[]): StripCollegeEntry[] {
+  return colleges
+    .filter((c) => c.collegeId && c.collegeName)
+    .map((c) => {
+      const courses = (c.coursesOffered ?? []).map((x) => x.courseName ?? "").join(" ");
+      const exams = (c.coursesOffered ?? []).flatMap((x) => (x.examsAccepted ?? []).map((e) => e.examName ?? "")).join(" | ");
+      return { c, engineering: /engineering|b\.?\s?tech|m\.?\s?tech/i.test(courses), accepts: EXAM_PATTERN[exam].test(exams) };
+    })
+    .filter((r) => r.engineering)
+    .sort((a, b) => Number(b.accepts) - Number(a.accepts) || (b.c.popularityCount ?? 0) - (a.c.popularityCount ?? 0))
+    .slice(0, STRIP_MAX_SHOWN)
+    .map(({ c }) => ({
+      id: c.collegeId,
+      name: c.collegeName,
+      place: c.collegesLocationCity || null,
+      logoUrl: c.logoUrl && /^https:\/\//.test(c.logoUrl) ? c.logoUrl : null,
+      href: `/college-details/${c.collegeId}`,
+    }));
+}
+

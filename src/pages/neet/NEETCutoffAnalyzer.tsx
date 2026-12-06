@@ -19,6 +19,7 @@ import {
   Download,
 } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
 import SeoArticle from "@/components/SEO/SeoArticle";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
 import CollegeAutocomplete from "@/components/predictors/CollegeAutocomplete";
@@ -225,6 +226,7 @@ export default function NEETCutoffAnalyzer() {
               New: college-wise cutoffs, year by year — and a free PDF
               <ArrowRight className="h-4 w-4" />
             </Link>
+            <PredictorPartnerStrip exam="neet" page="neet_cutoffs" className="mx-auto mt-6 max-w-[1000px]" />
           </div>
         </div>
 

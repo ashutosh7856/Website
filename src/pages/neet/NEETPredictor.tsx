@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
 import IndiaStateMap from "@/components/neet/IndiaStateMap";
 import NEETCollegeCard from "@/components/neet/NEETCollegeCard";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
@@ -410,8 +411,12 @@ export default function NEETPredictor() {
           </p>
         </section>
 
+        <div className={`${SHELL} mt-5`}>
+          <PredictorPartnerStrip exam="neet" page="neet_college_predictor" />
+        </div>
+
         {/* Tabs — both tools named up front so neither sits below the fold. */}
-        <div className={`${SHELL} mt-8`}>
+        <div className={`${SHELL} mt-5`}>
           <div
             role="tablist"
             aria-label="NEET tools"

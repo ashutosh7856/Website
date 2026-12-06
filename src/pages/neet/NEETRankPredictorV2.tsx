@@ -20,6 +20,7 @@ import {
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
 import CounsellingCTA from "@/components/predictors/CounsellingCTA";
 import { persistPredictorSearch, type PredictorSearch } from "@/lib/predictorIntent";
@@ -121,6 +122,7 @@ export default function NEETRankPredictorV2() {
               Enter your expected NEET score and get an accurate All India Rank estimate,
               modelled on lakhs of past aspirants and verified NEET cutoff trends.
             </p>
+            <PredictorPartnerStrip exam="neet" page="neet_rank_predictor" className="mx-auto mt-6 max-w-[760px]" />
           </div>
         </div>
 

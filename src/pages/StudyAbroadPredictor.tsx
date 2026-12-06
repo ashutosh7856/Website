@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import PageSEO from "@/components/SEO/PageSEO";
+import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 // "Loading Dots" by Dheerendra, bundled from LottieFiles under its Simple License.
 import studyAbroadLoading from "@/assets/animations/study-abroad-loading.json";
@@ -351,6 +352,7 @@ export default function StudyAbroadPredictor() {
                 </div>
               </div>
             </div>
+            <PredictorPartnerStrip exam="abroad" page="study_abroad_predictor" className="mt-8" />
           </div>
         </section>
 
