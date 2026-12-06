@@ -310,7 +310,7 @@ export default function MHTCETCollegePredictor() {
         </div>
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-[60px] py-6 sm:py-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-6 sm:py-8">
 
         {prediction ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -380,7 +380,7 @@ export default function MHTCETCollegePredictor() {
                       Category
                     </label>
                     <Select value={category} onValueChange={setCategory}>
-                      <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                      <SelectTrigger className="w-full h-12 data-[size=default]:h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
                         <SelectValue placeholder="Select category" />
                       </SelectTrigger>
                       <SelectContent>
@@ -401,7 +401,7 @@ export default function MHTCETCollegePredictor() {
                       value={branch}
                       onValueChange={setBranch}
                     >
-                      <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                      <SelectTrigger className="w-full h-12 data-[size=default]:h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
                         <SelectValue placeholder="Select branch" />
                       </SelectTrigger>
                       <SelectContent>
@@ -422,7 +422,7 @@ export default function MHTCETCollegePredictor() {
                       value={String(topN)}
                       onValueChange={(v) => setTopN(Number(v))}
                     >
-                      <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                      <SelectTrigger className="w-full h-12 data-[size=default]:h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -723,8 +723,8 @@ export default function MHTCETCollegePredictor() {
             </section>
           </div>
         ) : (
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white rounded-lg shadow-lg p-6 sm:p-8 md:p-10">
+          <div>
+            <div className="bg-white rounded-2xl border border-[#E3E7F0] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 sm:p-7 lg:p-8">
               <div className="bg-[#2F43F2] text-white rounded-lg p-4 mb-6 flex items-center gap-2">
                 <GraduationCap className="h-5 w-5" />
                 <h2 className="font-semibold text-lg">Enter Details</h2>
@@ -758,8 +758,8 @@ export default function MHTCETCollegePredictor() {
                 ))}
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-1.5">
+              <form onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+                <div className="space-y-1.5 lg:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     {inputLabel}
                   </label>
@@ -787,7 +787,7 @@ export default function MHTCETCollegePredictor() {
                     Category
                   </label>
                   <Select value={category} onValueChange={setCategory}>
-                    <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                    <SelectTrigger className="w-full h-12 data-[size=default]:h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
                       <SelectValue placeholder="Select category" />
                     </SelectTrigger>
                     <SelectContent>
@@ -805,7 +805,7 @@ export default function MHTCETCollegePredictor() {
                     Branch
                   </label>
                   <Select value={branch} onValueChange={setBranch}>
-                    <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                    <SelectTrigger className="w-full h-12 data-[size=default]:h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
                       <SelectValue placeholder="Select branch" />
                     </SelectTrigger>
                     <SelectContent>
@@ -826,7 +826,7 @@ export default function MHTCETCollegePredictor() {
                     value={String(topN)}
                     onValueChange={(v) => setTopN(Number(v))}
                   >
-                    <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
+                    <SelectTrigger className="w-full h-12 data-[size=default]:h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -839,7 +839,7 @@ export default function MHTCETCollegePredictor() {
                   </Select>
                 </div>
 
-                <div className="pt-4 mt-2">
+                <div className="md:col-span-2 lg:col-span-5">
                   <Button
                     type="submit"
                     disabled={isLoading}

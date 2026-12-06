@@ -28,7 +28,9 @@ import {
   JEE_SELECT_CLASS,
   JeeField,
   JeeHero,
+  JeeSubmitCell,
   JeeToolContent,
+  JEE_CONTAINER_CLASS,
   PredictionError,
   SkeletonBlock,
 } from "@/components/jee/JeeUi";
@@ -155,37 +157,39 @@ export default function JEERankPredictor() {
           aside={<PredictorApplyCard exam="jee" page="jee_rank_predictor" />}
         />
 
-        <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6 sm:pt-8">
+        <div className={`${JEE_CONTAINER_CLASS} pt-6 sm:pt-8`}>
           <>
             {/* Input card */}
-            <section aria-labelledby={`${uid}-form`} className="rounded-2xl border border-[#E3E7F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7">
+            <section aria-labelledby={`${uid}-form`} className="rounded-2xl border border-[#E3E7F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7 lg:p-8">
               <h2 id={`${uid}-form`} className="font-[Poppins] text-[18px] font-semibold text-[#0E1629] sm:text-[20px]">
                 Your JEE Main score
               </h2>
-              <form onSubmit={handleSubmit} noValidate className="mt-5 grid gap-5 sm:grid-cols-2">
-                <JeeField
-                  id={marksId}
-                  label="Paper 1 marks"
-                  hint={`Out of ${MAX_MARKS}`}
-                  error={showMarksError ? marksError : null}
-                >
-                  <input
+              <form onSubmit={handleSubmit} noValidate className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="lg:col-span-2">
+                  <JeeField
                     id={marksId}
-                    type="number"
-                    inputMode="decimal"
-                    step="1"
-                    min="0"
-                    max={MAX_MARKS}
-                    value={marks}
-                    onChange={(e) => setMarks(e.target.value)}
-                    onBlur={() => setMarksTouched(true)}
-                    placeholder="e.g. 180"
-                    aria-invalid={showMarksError || undefined}
-                    aria-describedby={showMarksError ? `${marksId}-error` : `${marksId}-hint`}
-                    className={JEE_INPUT_CLASS}
-                    required
-                  />
-                </JeeField>
+                    label="Paper 1 marks"
+                    hint={`Out of ${MAX_MARKS}`}
+                    error={showMarksError ? marksError : null}
+                  >
+                    <input
+                      id={marksId}
+                      type="number"
+                      inputMode="decimal"
+                      step="1"
+                      min="0"
+                      max={MAX_MARKS}
+                      value={marks}
+                      onChange={(e) => setMarks(e.target.value)}
+                      onBlur={() => setMarksTouched(true)}
+                      placeholder="e.g. 180"
+                      aria-invalid={showMarksError || undefined}
+                      aria-describedby={showMarksError ? `${marksId}-error` : `${marksId}-hint`}
+                      className={JEE_INPUT_CLASS}
+                      required
+                    />
+                  </JeeField>
+                </div>
 
                 <JeeField id={shiftId} label="How hard was your shift?">
                   <Select value={shiftLevel} onValueChange={setShiftLevel}>
@@ -200,7 +204,7 @@ export default function JEERankPredictor() {
                   </Select>
                 </JeeField>
 
-                <div className="sm:col-span-2">
+                <JeeSubmitCell className="sm:col-span-2 lg:col-span-1">
                   <button type="submit" disabled={isLoading || !!marksError} className={JEE_PRIMARY_CLASS}>
                     {isLoading ? (
                       <>
@@ -211,7 +215,7 @@ export default function JEERankPredictor() {
                       "Predict my rank"
                     )}
                   </button>
-                </div>
+                </JeeSubmitCell>
               </form>
             </section>
 

@@ -33,6 +33,8 @@ import {
   JEE_PRIMARY_CLASS,
   JEE_SELECT_CLASS,
   JeeField,
+  JeeSubmitCell,
+  JEE_CONTAINER_CLASS,
   JeeHero,
   JeeToolContent,
   PredictionError,
@@ -319,18 +321,18 @@ export default function JEECollegePredictor() {
           aside={<PredictorApplyCard exam="jee" page="jee_college_predictor" />}
         />
 
-        <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6 sm:pt-8">
+        <div className={`${JEE_CONTAINER_CLASS} pt-6 sm:pt-8`}>
           <>
             {/* Input card */}
-            <section aria-labelledby={`${uid}-form`} className="rounded-2xl border border-[#E3E7F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7">
+            <section aria-labelledby={`${uid}-form`} className="rounded-2xl border border-[#E3E7F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7 lg:p-8">
               <h2 id={`${uid}-form`} className="font-[Poppins] text-[18px] font-semibold text-[#0E1629] sm:text-[20px]">
                 Your details
               </h2>
 
-              <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-5">
-                <fieldset>
+              <form onSubmit={handleSubmit} noValidate className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <fieldset className="min-w-0">
                   <legend className="mb-2 block text-[14px] font-medium text-slate-800">Predict with</legend>
-                  <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F1F3F9] p-1 sm:inline-grid sm:w-auto">
+                  <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F1F3F9] p-1">
                     {(
                       [
                         ["marks", "Marks"],
@@ -352,7 +354,7 @@ export default function JEECollegePredictor() {
                   </div>
                 </fieldset>
 
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="lg:col-span-2">
                   <JeeField
                     id={ids.score}
                     label={mode === "marks" ? "Paper 1 marks" : "NTA percentile"}
@@ -382,70 +384,72 @@ export default function JEECollegePredictor() {
                       required
                     />
                   </JeeField>
-
-                  <JeeField id={ids.shift} label="How hard was your shift?">
-                    <Select value={shiftLevel} onValueChange={setShiftLevel}>
-                      <SelectTrigger id={ids.shift} className={JEE_SELECT_CLASS}>
-                        <SelectValue placeholder="Select shift level" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="easy">Easy</SelectItem>
-                        <SelectItem value="moderate">Moderate</SelectItem>
-                        <SelectItem value="difficult">Difficult</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </JeeField>
-
-                  <JeeField id={ids.category} label="Category">
-                    <Select value={category} onValueChange={setCategory}>
-                      <SelectTrigger id={ids.category} className={JEE_SELECT_CLASS}>
-                        <SelectValue placeholder="Select category" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="General">General</SelectItem>
-                        <SelectItem value="OBC">OBC</SelectItem>
-                        <SelectItem value="SC">SC</SelectItem>
-                        <SelectItem value="ST">ST</SelectItem>
-                        <SelectItem value="EWS">EWS</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </JeeField>
-
-                  <JeeField id={ids.quota} label="Quota">
-                    <Select value={quota} onValueChange={setQuota}>
-                      <SelectTrigger id={ids.quota} className={JEE_SELECT_CLASS}>
-                        <SelectValue placeholder="Select quota" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="All India">All India</SelectItem>
-                        <SelectItem value="Home State">Home State</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </JeeField>
-
-                  <JeeField id={ids.pool} label="Seat pool">
-                    <Select value={pool} onValueChange={setPool}>
-                      <SelectTrigger id={ids.pool} className={JEE_SELECT_CLASS}>
-                        <SelectValue placeholder="Select pool" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Gender-Neutral">Gender-Neutral</SelectItem>
-                        <SelectItem value="Female-Only">Female-Only</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </JeeField>
                 </div>
 
-                <button type="submit" disabled={isLoading || !!scoreError} className={JEE_PRIMARY_CLASS}>
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="h-5 w-5 animate-spin motion-reduce:animate-none" aria-hidden />
-                      Predicting
-                    </>
-                  ) : (
-                    "Predict colleges"
-                  )}
-                </button>
+                <JeeField id={ids.shift} label="How hard was your shift?">
+                  <Select value={shiftLevel} onValueChange={setShiftLevel}>
+                    <SelectTrigger id={ids.shift} className={JEE_SELECT_CLASS}>
+                      <SelectValue placeholder="Select shift level" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="easy">Easy</SelectItem>
+                      <SelectItem value="moderate">Moderate</SelectItem>
+                      <SelectItem value="difficult">Difficult</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </JeeField>
+
+                <JeeField id={ids.category} label="Category">
+                  <Select value={category} onValueChange={setCategory}>
+                    <SelectTrigger id={ids.category} className={JEE_SELECT_CLASS}>
+                      <SelectValue placeholder="Select category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="General">General</SelectItem>
+                      <SelectItem value="OBC">OBC</SelectItem>
+                      <SelectItem value="SC">SC</SelectItem>
+                      <SelectItem value="ST">ST</SelectItem>
+                      <SelectItem value="EWS">EWS</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </JeeField>
+
+                <JeeField id={ids.quota} label="Quota">
+                  <Select value={quota} onValueChange={setQuota}>
+                    <SelectTrigger id={ids.quota} className={JEE_SELECT_CLASS}>
+                      <SelectValue placeholder="Select quota" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="All India">All India</SelectItem>
+                      <SelectItem value="Home State">Home State</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </JeeField>
+
+                <JeeField id={ids.pool} label="Seat pool">
+                  <Select value={pool} onValueChange={setPool}>
+                    <SelectTrigger id={ids.pool} className={JEE_SELECT_CLASS}>
+                      <SelectValue placeholder="Select pool" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Gender-Neutral">Gender-Neutral</SelectItem>
+                      <SelectItem value="Female-Only">Female-Only</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </JeeField>
+
+                <JeeSubmitCell>
+                  <button type="submit" disabled={isLoading || !!scoreError} className={JEE_PRIMARY_CLASS}>
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="h-5 w-5 animate-spin motion-reduce:animate-none" aria-hidden />
+                        Predicting
+                      </>
+                    ) : (
+                      "Predict colleges"
+                    )}
+                  </button>
+                </JeeSubmitCell>
               </form>
             </section>
 

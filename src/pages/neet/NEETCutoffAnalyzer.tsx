@@ -233,7 +233,7 @@ export default function NEETCutoffAnalyzer() {
         </div>
 
         {/* Filters */}
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 -mt-8 relative z-10">
           <div className="bg-white rounded-2xl shadow-xl ring-1 ring-emerald-900/5 p-5 sm:p-6">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
               <div className="md:col-span-4">
@@ -285,7 +285,7 @@ export default function NEETCutoffAnalyzer() {
         </div>
 
         {/* Results */}
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-6">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 mt-6">
           {/* What is this / how to read it */}
           <div className="mb-5 rounded-2xl border border-emerald-100 bg-white p-5 sm:p-6">
             <div className="flex items-start gap-2.5">
@@ -544,7 +544,7 @@ export default function NEETCutoffAnalyzer() {
             at what rank"; that one answers "which of those can I get" — and it
             is the only place with the year-wise, source-labelled cutoffs and the
             downloadable list, so it is worth saying so plainly. */}
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-8">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 mt-8">
           <div className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-7 shadow-sm">
             <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200">
               New

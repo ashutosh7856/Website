@@ -128,10 +128,10 @@ export default function NEETRankPredictorV2() {
           </div>
         </div>
 
-        <div className="max-w-[760px] mx-auto px-4 sm:px-6 -mt-9 relative z-10">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8 -mt-9 relative z-10">
           <div className="bg-white rounded-2xl shadow-xl ring-1 ring-emerald-900/5 p-6 sm:p-8">
-            <form onSubmit={handleSubmit} className="grid sm:grid-cols-2 gap-5">
-              <div className="space-y-1.5">
+            <form onSubmit={handleSubmit} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="space-y-1.5 lg:col-span-2">
                 <label className="block text-sm font-semibold text-gray-700">
                   Your NEET Marks <span className="text-gray-400 font-normal">(out of 720)</span>
                 </label>
@@ -151,7 +151,7 @@ export default function NEETRankPredictorV2() {
               <div className="space-y-1.5">
                 <label className="block text-sm font-semibold text-gray-700">Cutoff Reference Year</label>
                 <Select value={year} onValueChange={setYear}>
-                  <SelectTrigger className="w-full h-12 border border-emerald-200 rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-emerald-100 focus:border-emerald-500 cursor-pointer">
+                  <SelectTrigger className="w-full h-12 data-[size=default]:h-12 border border-emerald-200 rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-emerald-100 focus:border-emerald-500 cursor-pointer">
                     <SelectValue placeholder="Select year" />
                   </SelectTrigger>
                   <SelectContent>
@@ -161,7 +161,8 @@ export default function NEETRankPredictorV2() {
                 </Select>
               </div>
 
-              <div className="sm:col-span-2 pt-1">
+              <div className="sm:col-span-2 lg:col-span-1">
+                <span aria-hidden className="hidden lg:block text-sm leading-5 mb-1.5">&nbsp;</span>
                 <Button
                   type="submit"
                   disabled={isLoading}

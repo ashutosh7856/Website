@@ -14,10 +14,13 @@ import { JEE_PAGES, chanceTier, type ChanceTier, type JeeCrumb } from "@/lib/jee
 
 /* ------------------------------------------------------------- header */
 
+/** One width for the hero and everything under it, so their edges line up. */
+export const JEE_CONTAINER_CLASS = "mx-auto max-w-6xl px-4 sm:px-6 lg:px-10";
+
 export function JeeHero({ crumbs, title, lead, aside }: { crumbs: JeeCrumb[]; title: string; lead: string; aside?: ReactNode }) {
   return (
     <section className="border-b border-[#E3E7F0] bg-white">
-      <div className="mx-auto max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:pb-10 sm:pt-7 lg:px-10">
+      <div className={`${JEE_CONTAINER_CLASS} pb-8 pt-5 sm:pb-10 sm:pt-7`}>
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-slate-500 lg:mb-8">
           {crumbs.map((c, i) => (
             <span key={c.name} className="inline-flex items-center gap-1.5">
@@ -86,6 +89,21 @@ export function JeeField({
           {hint}
         </p>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * The submit button as a grid cell: on wide screens it sits in the last
+ * column, level with the fields beside it (an empty label line above it).
+ */
+export function JeeSubmitCell({ className = "", children }: { className?: string; children: ReactNode }) {
+  return (
+    <div className={className}>
+      <span aria-hidden className="mb-2 hidden text-[14px] font-medium lg:block">
+        &nbsp;
+      </span>
+      {children}
     </div>
   );
 }
