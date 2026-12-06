@@ -3,6 +3,8 @@ import { X } from "lucide-react";
 import toast from "react-hot-toast";
 import { useLocation } from "react-router-dom";
 import { captureLead } from "@/api/leads";
+import { sendAbroadQuickEnquiry } from "@/api/foreignStudent";
+import { ABROAD_ENQUIRY_COUNTRIES, isStudyAbroadPath } from "@/lib/abroadCountries";
 import { trackEvent } from "@/lib/analytics";
 import { getTrackedSource, markLeadCaptured } from "@/lib/leadSource";
 import { getPredictorSearch } from "@/lib/predictorIntent";
@@ -21,6 +23,12 @@ export default function EnquiryPopup() {
   const [course, setCourse] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { pathname } = useLocation();
+  const abroad = isStudyAbroadPath(pathname);
+  // The select holds a course on most pages and a country on study-abroad
+  // pages: start again when the visitor crosses between the two.
+  useEffect(() => {
+    setCourse("");
+  }, [abroad]);
 
   useEffect(() => {
     const hasAutoShown = sessionStorage.getItem(ENQUIRY_AUTO_SHOWN_KEY) === "true";
@@ -60,7 +68,43 @@ export default function EnquiryPopup() {
     const mobile = normalizeIndianMobile(phone);
 
     if (!trimmedName || !mobile || !course) {
-      toast.error("Please enter your name, a valid mobile number and the course you need help with.");
+      toast.error(
+        abroad
+          ? "Please enter your name, a valid mobile number and the country you are interested in."
+          : "Please enter your name, a valid mobile number and the course you need help with.",
+      );
+      return;
+    }
+
+    // On study-abroad pages the enquiry belongs to the study-abroad desk
+    // (admin: Study Abroad Leads), like every other form on those pages.
+    if (abroad) {
+      const { source, landingPage } = getTrackedSource();
+      const pagePath = canonicalPath(pathname);
+      setIsSubmitting(true);
+      try {
+        await sendAbroadQuickEnquiry({
+          name: trimmedName,
+          phone: mobile,
+          email: trimmedEmail,
+          country: course === "Not decided yet" ? "" : course,
+          remarks: [`Enquiry pop-up on ${pagePath}`, source ? `Source: ${source}` : "", landingPage ? `Landing page: ${landingPage}` : ""]
+            .filter(Boolean)
+            .join(". "),
+        });
+      } catch {
+        setIsSubmitting(false);
+        toast.error("That did not go through. Please try again, or phone +91 70047 89484.", { duration: 8000 });
+        return;
+      }
+      setIsSubmitting(false);
+      trackEvent("generate_lead", { form_id: "enquiry_popup_abroad", page_path: pagePath, course: "Study Abroad", lead_source: source || "direct" });
+      toast.success("Thanks. A study-abroad counsellor will contact you soon.");
+      setIsVisible(false);
+      setName("");
+      setPhone("");
+      setEmail("");
+      setCourse("");
       return;
     }
 
@@ -163,13 +207,13 @@ export default function EnquiryPopup() {
                 name="course"
                 value={course}
                 onChange={(event) => setCourse(event.target.value)}
-                aria-label="Course you need help with"
+                aria-label={abroad ? "Country you are interested in" : "Course you need help with"}
                 className={`h-12 rounded-xl border border-[#E5E7EB] bg-white px-4 font-poppins text-[14px] outline-none focus:border-[#2F43F2] ${course ? "text-[#0E1629]" : "text-[#9CA3AF]"}`}
               >
                 <option value="" disabled>
-                  Course you need help with
+                  {abroad ? "Country you are interested in" : "Course you need help with"}
                 </option>
-                {COURSE_CHOICES.map((c) => (
+                {(abroad ? ABROAD_ENQUIRY_COUNTRIES : COURSE_CHOICES).map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>

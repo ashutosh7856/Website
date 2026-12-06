@@ -4,6 +4,11 @@ import { MemoryRouter } from "react-router-dom";
 
 const captureLead = vi.hoisted(() => vi.fn(() => Promise.resolve({ ok: true })));
 vi.mock("@/api/leads", async (original) => ({ ...(await original<typeof import("@/api/leads")>()), captureLead }));
+const sendAbroadQuickEnquiry = vi.hoisted(() => vi.fn(() => Promise.resolve({ status: true })));
+vi.mock("@/api/foreignStudent", async (original) => ({
+  ...(await original<typeof import("@/api/foreignStudent")>()),
+  sendAbroadQuickEnquiry,
+}));
 
 import EnquiryPopup from "@/components/Revamp/shared/EnquiryPopup";
 import Chatbot from "@/components/chatbot/Chatbot";
@@ -14,6 +19,7 @@ import { useChatStore } from "@/store/ChatStore";
 
 afterEach(() => {
   captureLead.mockClear();
+  sendAbroadQuickEnquiry.mockClear();
   localStorage.clear();
   sessionStorage.clear();
   vi.unstubAllGlobals();
@@ -86,3 +92,61 @@ describe("chatbot guest step", () => {
     expect(localStorage.getItem("pc_chat_guest_lead")).toBe("1");
   });
 });
+
+describe("on study-abroad pages, every enquiry goes to the study-abroad desk", () => {
+  it("the Enquiry pop-up asks for the country and files a study-abroad enquiry, not a CRM lead", async () => {
+    render(
+      <MemoryRouter initialEntries={["/study-abroad/universities/uk"]}>
+        <EnquiryPopup />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Enquiry" }));
+    fireEvent.change(screen.getByPlaceholderText("Your name"), { target: { value: "Asha Patil" } });
+    fireEvent.change(screen.getByPlaceholderText("Phone number"), { target: { value: "7000000001" } });
+    fireEvent.change(screen.getByLabelText("Country you are interested in"), { target: { value: "United Kingdom" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    await waitFor(() => expect(sendAbroadQuickEnquiry).toHaveBeenCalledTimes(1));
+    expect(sendAbroadQuickEnquiry.mock.calls[0]).toEqual([
+      expect.objectContaining({
+        name: "Asha Patil",
+        phone: "7000000001",
+        country: "United Kingdom",
+        remarks: expect.stringContaining("Enquiry pop-up on /study-abroad/universities/uk/"),
+      }),
+    ]);
+    expect(captureLead).not.toHaveBeenCalled();
+  });
+
+  it("the chatbot's name-and-mobile step on a study-abroad page goes to the study-abroad desk", async () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    const sendMessage = vi.fn<(question: string) => Promise<void>>(async () => {});
+    useAuthStore.setState({ isAuthenticated: false, userId: null, role: null });
+    useChatStore.setState({
+      isChatbotOpen: true,
+      messages: ["Q1", "Q2", "Q3"].map((text) => ({ text, isUser: true })),
+      sendMessage,
+      visitorMessageCount: 3,
+    });
+    render(
+      <MemoryRouter initialEntries={["/study-abroad"]}>
+        <Chatbot />
+      </MemoryRouter>,
+    );
+    const box = screen.getByPlaceholderText("Ask me anything...");
+    fireEvent.change(box, { target: { value: "UK MS fees?" } });
+    await act(async () => {
+      fireEvent.keyPress(box, { key: "Enter", code: "Enter", charCode: 13 });
+    });
+    const form = screen.getByText("Keep chatting, free").closest("div")!.parentElement!;
+    fireEvent.change(within(form).getByLabelText("Your name"), { target: { value: "Asha Patil" } });
+    fireEvent.change(within(form).getByLabelText("Mobile number"), { target: { value: "7000000001" } });
+    fireEvent.click(within(form).getByRole("checkbox"));
+    fireEvent.click(within(form).getByRole("button", { name: "Continue chatting" }));
+    await waitFor(() => expect(sendAbroadQuickEnquiry).toHaveBeenCalledTimes(1));
+    expect(sendAbroadQuickEnquiry.mock.calls[0]).toEqual([
+      expect.objectContaining({ name: "Asha Patil", phone: "7000000001", remarks: expect.stringContaining("UK MS fees?") }),
+    ]);
+    expect(captureLead).not.toHaveBeenCalled();
+  });
+});
+

@@ -90,6 +90,12 @@ export const STATIC_ROUTES = [
   "/pro-buddies",
   "/study-abroad",
   "/study-abroad/university-predictor",
+  // Universities we can help students apply to (src/lib/abroadUniversities.ts ABROAD_UNIVERSITY_ROUTES).
+  "/study-abroad/universities",
+  "/study-abroad/universities/uk",
+  "/study-abroad/universities/usa",
+  "/study-abroad/universities/australia",
+  "/study-abroad/universities/ireland",
   "/about",
 
   // Admissions sub-pages

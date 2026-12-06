@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { captureLead } from "@/api/leads";
+import { captureLead, type CaptureLeadPayload } from "@/api/leads";
 import { MBA_LEAD_ADS_CONVERSION_SEND_TO, trackAdsConversion, trackEvent } from "@/lib/analytics";
 import { getTrackedSource, markLeadCaptured } from "@/lib/leadSource";
 import { getLoggedInPhone } from "@/lib/phone";
@@ -55,6 +55,11 @@ export interface QuickLeadFormProps {
   afterSubmit?: ReactNode;
   /** Called once the lead is saved, with the 10-digit mobile (e.g. the chatbot continues). */
   onSubmitted?: (phone: string) => void;
+  /**
+   * Where the lead goes. Default: the counselling CRM (captureLead). The
+   * chatbot on study-abroad pages sends to the study-abroad desk instead.
+   */
+  sendLead?: (payload: CaptureLeadPayload) => Promise<unknown>;
 }
 
 /**
@@ -81,6 +86,7 @@ export default function QuickLeadForm({
   submitLabel = "Request a call back",
   afterSubmit,
   onSubmitted,
+  sendLead = captureLead,
 }: QuickLeadFormProps) {
   const uid = useId();
   const { pathname } = useLocation();
@@ -130,7 +136,7 @@ export default function QuickLeadForm({
 
     setSubmitting(true);
     try {
-      await captureLead(payload);
+      await sendLead(payload);
     } catch (error) {
       console.error("[ProCounsel] Quick lead failed:", error);
       // captureLead already retried and kept the lead on this device; it is
