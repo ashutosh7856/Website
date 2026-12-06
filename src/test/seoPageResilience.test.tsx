@@ -132,6 +132,20 @@ describe("college detail pages survive a dead API", () => {
     },
   );
 
+  it("publishes CollegeOrUniversity and BreadcrumbList schema and links its exam guides", async () => {
+    const { default: CollegeDetailsPage } = await import("@/pages/CollegeDetailsPage");
+    const { container } = renderAt("/college-details/VJTI_MUMBAI", "/college-details/:id", <CollegeDetailsPage />);
+    await waitFor(() => expect(container.querySelector("h1")).not.toBeNull());
+
+    const types = [...document.querySelectorAll('script[type="application/ld+json"]')].map(
+      (s) => JSON.parse(s.textContent ?? "{}")["@type"],
+    );
+    expect(types).toEqual(expect.arrayContaining(["CollegeOrUniversity", "BreadcrumbList"]));
+    // VJTI accepts MHT-CET: its page links the MHT-CET exam guide.
+    const guides = screen.getByRole("navigation", { name: "Exam guides" });
+    expect(guides.querySelector('a[href="/exams/mht-cet"]')).not.toBeNull();
+  });
+
   it("still shows a real, noindex page for a college that genuinely does not exist", async () => {
     const { default: CollegeDetailsPage } = await import("@/pages/CollegeDetailsPage");
 
