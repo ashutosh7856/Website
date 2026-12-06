@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import type { AbroadImage } from "@/api/abroadUniversities";
 import { cleanCredit, monogram, needsCredit } from "@/lib/abroadUniversityView";
+import { IS_PRERENDER } from "@/lib/clientReady";
 
 /**
  * University photos with their attribution. Third-party photos (Wikimedia
@@ -99,8 +100,17 @@ export function UniversityPhoto({
           fetchPriority={eager ? "high" : undefined}
           width={image?.width ?? undefined}
           height={image?.height ?? undefined}
+          // A photo that finished loading before hydration fires no load event.
+          ref={(img) => {
+            if (img?.complete && img.naturalWidth > 0 && !loaded) setLoaded(true);
+          }}
           onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
+          // The prerender blocks third-party requests, so every photo "fails"
+          // there; saving the page without its <img> made the browser's first
+          // render differ and React threw the prerendered HTML away (error 418).
+          onError={() => {
+            if (!IS_PRERENDER) setFailed(true);
+          }}
           className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 ${
             loaded ? "opacity-100" : "opacity-0"
           }`}

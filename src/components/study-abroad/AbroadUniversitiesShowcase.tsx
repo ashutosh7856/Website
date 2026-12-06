@@ -5,6 +5,7 @@ import { PhotoCredit } from "@/components/study-abroad/UniversityPhoto";
 import { useAbroadShowcase, type ShowcaseUniversity } from "@/hooks/useAbroadShowcase";
 import { ABROAD_COUNTRIES, UNIVERSITIES_PATH, abroadCountry } from "@/lib/abroadCountries";
 import { universityPath } from "@/lib/abroadUniversityView";
+import { IS_PRERENDER } from "@/lib/clientReady";
 import { getDestination } from "@/lib/studyAbroad";
 
 /**
@@ -31,7 +32,12 @@ function Photo({ u }: { u: ShowcaseUniversity }) {
       loading="lazy"
       decoding="async"
       onLoad={() => setState("ok")}
-      onError={() => setState("failed")}
+      // The prerender blocks third-party requests, so every photo "fails"
+      // there; saving the page without its <img> made the browser's first
+      // render differ and React threw the prerendered HTML away (error 418).
+      onError={() => {
+        if (!IS_PRERENDER) setState("failed");
+      }}
       className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${state === "ok" ? "opacity-100" : "opacity-0"}`}
     />
   );
