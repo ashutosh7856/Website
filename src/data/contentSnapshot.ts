@@ -78,7 +78,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1887",
     "accreditation": "AICTE, NBA, NAAC",
     "collegeType": "Govt",
-    "popularityCount": 1047,
+    "popularityCount": 1138,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -115,7 +115,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1999",
     "accreditation": "NAAC, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 862,
+    "popularityCount": 924,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -160,7 +160,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1854",
     "accreditation": "AICTE, NBA, NAAC, UGC",
     "collegeType": "Govt",
-    "popularityCount": 779,
+    "popularityCount": 838,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -184,6 +184,26 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
+    "collegeId": "DJSCE_MUMBAI",
+    "collegeName": "D. J. Sanghvi College of Engineering",
+    "collegesLocationCity": "Mumbai",
+    "collegesLocationState": "Maharashtra",
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/DJSCE_MUMBAI/logo/DJSCE_MUMBAI_logo_20250830_120708_DJSCE_Logo.png",
+    "establishedYear": "1994",
+    "accreditation": "NAAC (A+), NBA, AICTE",
+    "collegeType": "Pvt",
+    "popularityCount": 425,
+    "coursesOffered": [
+      {
+        "courseId": "ENGINEERING",
+        "courseName": "Engineering",
+        "courseLevel": "UG",
+        "duration": "4 Years",
+        "examsAccepted": []
+      }
+    ]
+  },
+  {
     "collegeId": "SJIMR_MUMBAI",
     "collegeName": "S.P. Jain Institute of Management and Research",
     "collegesLocationCity": "Mumbai",
@@ -192,7 +212,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1981",
     "accreditation": "AACSB, AMBA, EQUIS",
     "collegeType": "Pvt",
-    "popularityCount": 371,
+    "popularityCount": 424,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -233,7 +253,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1983",
     "accreditation": "NAAC (A), NBA, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 347,
+    "popularityCount": 419,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -266,26 +286,6 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
-    "collegeId": "DJSCE_MUMBAI",
-    "collegeName": "D. J. Sanghvi College of Engineering",
-    "collegesLocationCity": "Mumbai",
-    "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/DJSCE_MUMBAI/logo/DJSCE_MUMBAI_logo_20250830_120708_DJSCE_Logo.png",
-    "establishedYear": "1994",
-    "accreditation": "NAAC (A+), NBA, AICTE",
-    "collegeType": "Pvt",
-    "popularityCount": 345,
-    "coursesOffered": [
-      {
-        "courseId": "ENGINEERING",
-        "courseName": "Engineering",
-        "courseLevel": "UG",
-        "duration": "4 Years",
-        "examsAccepted": []
-      }
-    ]
-  },
-  {
     "collegeId": "VNIT_NAGPUR",
     "collegeName": "Visvesvaraya National Institute of Technology",
     "collegesLocationCity": "Nagpur",
@@ -294,7 +294,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1960",
     "accreditation": "AICTE, UGC, NBA, NIRF",
     "collegeType": "Govt",
-    "popularityCount": 318,
+    "popularityCount": 383,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -331,7 +331,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "2021",
     "accreditation": "AICTE, NAAC, NBA",
     "collegeType": "Pvt",
-    "popularityCount": 307,
+    "popularityCount": 368,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -356,6 +356,43 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
+    "collegeId": "SPIT_MUMBAI",
+    "collegeName": "Sardar Patel Institute of Technology",
+    "collegesLocationCity": "Mumbai",
+    "collegesLocationState": "Maharashtra",
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SPIT_MUMBAI/logo/SPIT_MUMBAI_logo_20250829_133400_images.png",
+    "establishedYear": "2005",
+    "accreditation": "AICTE, NAAC, NBA",
+    "collegeType": "Pvt",
+    "popularityCount": 359,
+    "coursesOffered": [
+      {
+        "courseId": "ENGINEERING",
+        "courseName": "Engineering",
+        "courseLevel": "UG",
+        "duration": "4 Years",
+        "examsAccepted": [
+          {
+            "examId": "MHT_CET",
+            "examName": "MHT CET"
+          }
+        ]
+      },
+      {
+        "courseId": "MTECH",
+        "courseName": "Mtech",
+        "courseLevel": "PG",
+        "duration": "2 Years",
+        "examsAccepted": [
+          {
+            "examId": "otherExam1",
+            "examName": "GATE"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "collegeId": "MPSTME_MUMBAI",
     "collegeName": "Mukesh Patel School of Technology Management and Engineering",
     "collegesLocationCity": "Mumbai",
@@ -364,7 +401,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "2006",
     "accreditation": "NAAC (A+), AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 297,
+    "popularityCount": 348,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -397,43 +434,6 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
-    "collegeId": "SPIT_MUMBAI",
-    "collegeName": "Sardar Patel Institute of Technology",
-    "collegesLocationCity": "Mumbai",
-    "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SPIT_MUMBAI/logo/SPIT_MUMBAI_logo_20250829_133400_images.png",
-    "establishedYear": "2005",
-    "accreditation": "AICTE, NAAC, NBA",
-    "collegeType": "Pvt",
-    "popularityCount": 295,
-    "coursesOffered": [
-      {
-        "courseId": "ENGINEERING",
-        "courseName": "Engineering",
-        "courseLevel": "UG",
-        "duration": "4 Years",
-        "examsAccepted": [
-          {
-            "examId": "MHT_CET",
-            "examName": "MHT CET"
-          }
-        ]
-      },
-      {
-        "courseId": "MTECH",
-        "courseName": "Mtech",
-        "courseLevel": "PG",
-        "duration": "2 Years",
-        "examsAccepted": [
-          {
-            "examId": "otherExam1",
-            "examName": "GATE"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "collegeId": "WIMDR_MUMBAI",
     "collegeName": "Welingkar Institute of Management Development & Research",
     "collegesLocationCity": "Mumbai",
@@ -442,7 +442,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1977",
     "accreditation": "NBA, NAAC, AACSB (Membership), AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 276,
+    "popularityCount": 327,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -487,7 +487,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1991",
     "accreditation": "NAAC (A), NBA, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 269,
+    "popularityCount": 322,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -515,6 +515,31 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
+    "collegeId": "AIT_PUNE",
+    "collegeName": "Army Institute of Technology",
+    "collegesLocationCity": "Pune",
+    "collegesLocationState": "Maharashtra",
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/AIT_PUNE/logo/AIT_PUNE_logo_20250829_134130_army_institute_of_technology_ait_pune_logo.jpeg",
+    "establishedYear": "1994",
+    "accreditation": "AICTE, NAAC, NBA",
+    "collegeType": "Pvt",
+    "popularityCount": 319,
+    "coursesOffered": [
+      {
+        "courseId": "ENGINEERING",
+        "courseName": "Engineering",
+        "courseLevel": "UG",
+        "duration": "4 Years",
+        "examsAccepted": [
+          {
+            "examId": "JEE_MAIN",
+            "examName": "JEE Main"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "collegeId": "JBIMS_MUMBAI",
     "collegeName": "Jamnalal Bajaj Institute of Management Studies",
     "collegesLocationCity": "Mumbai",
@@ -523,7 +548,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1965",
     "accreditation": "AICTE, NAAC",
     "collegeType": "Govt",
-    "popularityCount": 264,
+    "popularityCount": 316,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -564,7 +589,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1996",
     "accreditation": "NBA, NAAC (A+), AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 259,
+    "popularityCount": 312,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -592,31 +617,6 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
-    "collegeId": "SIBM_PUNE",
-    "collegeName": "Symbiosis Institute of Business Management",
-    "collegesLocationCity": "Pune",
-    "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SIBM_PUNE/logo/SIBM_PUNE_logo_20250828_130758_Symbiosis%20Institute%20of%20Business%20Management%20logo.png",
-    "establishedYear": "1978",
-    "accreditation": "NAAC, NBA, AICTE",
-    "collegeType": "Pvt",
-    "popularityCount": 257,
-    "coursesOffered": [
-      {
-        "courseId": "MANAGEMENT",
-        "courseName": "Management",
-        "courseLevel": "PG",
-        "duration": "2 Years",
-        "examsAccepted": [
-          {
-            "examId": "SNAP",
-            "examName": "SNAP"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "collegeId": "IIM_PUNE",
     "collegeName": "Indira Institute of Management",
     "collegesLocationCity": "Pune",
@@ -625,7 +625,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1994",
     "accreditation": "NA",
     "collegeType": "Pvt",
-    "popularityCount": 255,
+    "popularityCount": 310,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -662,25 +662,25 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
-    "collegeId": "AIT_PUNE",
-    "collegeName": "Army Institute of Technology",
+    "collegeId": "SIBM_PUNE",
+    "collegeName": "Symbiosis Institute of Business Management",
     "collegesLocationCity": "Pune",
     "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/AIT_PUNE/logo/AIT_PUNE_logo_20250829_134130_army_institute_of_technology_ait_pune_logo.jpeg",
-    "establishedYear": "1994",
-    "accreditation": "AICTE, NAAC, NBA",
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SIBM_PUNE/logo/SIBM_PUNE_logo_20250828_130758_Symbiosis%20Institute%20of%20Business%20Management%20logo.png",
+    "establishedYear": "1978",
+    "accreditation": "NAAC, NBA, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 249,
+    "popularityCount": 307,
     "coursesOffered": [
       {
-        "courseId": "ENGINEERING",
-        "courseName": "Engineering",
-        "courseLevel": "UG",
-        "duration": "4 Years",
+        "courseId": "MANAGEMENT",
+        "courseName": "Management",
+        "courseLevel": "PG",
+        "duration": "2 Years",
         "examsAccepted": [
           {
-            "examId": "JEE_MAIN",
-            "examName": "JEE Main"
+            "examId": "SNAP",
+            "examName": "SNAP"
           }
         ]
       }
@@ -695,7 +695,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1995",
     "accreditation": "AMBA, AACSB, NBA",
     "collegeType": "Govt",
-    "popularityCount": 241,
+    "popularityCount": 303,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -720,7 +720,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "2017",
     "accreditation": "AICTE, NBA",
     "collegeType": "Pvt",
-    "popularityCount": 238,
+    "popularityCount": 290,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -745,7 +745,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1993",
     "accreditation": "NAAC, NBA, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 236,
+    "popularityCount": 285,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -762,130 +762,6 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
-    "collegeId": "IIMN_MUMBAI",
-    "collegeName": "Indian Institute of Management Nagpur",
-    "collegesLocationCity": "Mumbai",
-    "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/IIMN_MUMBAI/logo/IIMN_MUMBAI_logo_20250828_105610_Indian%20Institute%20of%20Management%20Nagpur%20logo.png",
-    "establishedYear": "1963",
-    "accreditation": "NAAC, AICTE",
-    "collegeType": "Govt",
-    "popularityCount": 232,
-    "coursesOffered": [
-      {
-        "courseId": "MANAGEMENT",
-        "courseName": "Management",
-        "courseLevel": "PG",
-        "duration": "2 Years",
-        "examsAccepted": [
-          {
-            "examId": "CAT",
-            "examName": "CAT"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "collegeId": "KSIMSR_MUMBAI",
-    "collegeName": "K.J. Somaiya Institute of Management Studies and Research",
-    "collegesLocationCity": "Mumbai",
-    "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/KSIMSR_MUMBAI/logo/KSIMSR_MUMBAI_logo_20250830_181356_K.J.%20Somaiya%20Institute%20of%20Management%20Studies%20and%20Research%20logo.png",
-    "establishedYear": "1981",
-    "accreditation": "NBA, NAAC, AACSB (Member), AICTE",
-    "collegeType": "Pvt",
-    "popularityCount": 229,
-    "coursesOffered": [
-      {
-        "courseId": "MANAGEMENT",
-        "courseName": "Management",
-        "courseLevel": "PG",
-        "duration": "2 Years",
-        "examsAccepted": [
-          {
-            "examId": "CAT",
-            "examName": "CAT"
-          },
-          {
-            "examId": "XAT",
-            "examName": "XAT"
-          },
-          {
-            "examId": "CMAT",
-            "examName": "CMAT"
-          },
-          {
-            "examId": "GMAT",
-            "examName": "GMAT"
-          },
-          {
-            "examId": "NMAT",
-            "examName": "NMAT"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "collegeId": "DMS_PUNE",
-    "collegeName": "Department of Management Sciences (PUMBA)",
-    "collegesLocationCity": "Pune",
-    "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/DMS_PUNE/logo/DMS_PUNE_logo_20250831_081008_Department%20of%20Management%20Sciences%20%28PUMBA%29%20LOGO.jpg",
-    "establishedYear": "1971",
-    "accreditation": "AICTE, NAAC, UGC, NBA",
-    "collegeType": "Govt",
-    "popularityCount": 228,
-    "coursesOffered": [
-      {
-        "courseId": "MANAGEMENT",
-        "courseName": "MBA",
-        "courseLevel": "PG",
-        "duration": "2 Years",
-        "examsAccepted": [
-          {
-            "examId": "MAH_MBA_CET",
-            "examName": "MAH MBA CET"
-          },
-          {
-            "examId": "CAT",
-            "examName": "CAT"
-          },
-          {
-            "examId": "CMAT",
-            "examName": "CMAT"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "collegeId": "TISS_MUMBAI",
-    "collegeName": "Tata Institute of Social Sciences",
-    "collegesLocationCity": "Mumbai",
-    "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/TISS_MUMBAI/logo/TISS_MUMBAI_logo_20250828_112403_Tata%20Institute%20of%20Social%20Sciences%20logo.png",
-    "establishedYear": "1936",
-    "accreditation": "NAAC, UGC",
-    "collegeType": "Deemed",
-    "popularityCount": 228,
-    "coursesOffered": [
-      {
-        "courseId": "MANAGEMENT",
-        "courseName": "Management",
-        "courseLevel": "PG",
-        "duration": "2 Years",
-        "examsAccepted": [
-          {
-            "examId": "TISSNET_MBA",
-            "examName": "TISS NET – MBA"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "collegeId": "MUICT_MUMBAI",
     "collegeName": "Institute of Chemical Technology",
     "collegesLocationCity": "Mumbai",
@@ -894,7 +770,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1933",
     "accreditation": "UGC, AICTE, NBA, NAAC",
     "collegeType": "Govt",
-    "popularityCount": 225,
+    "popularityCount": 283,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -927,6 +803,130 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
+    "collegeId": "DMS_PUNE",
+    "collegeName": "Department of Management Sciences (PUMBA)",
+    "collegesLocationCity": "Pune",
+    "collegesLocationState": "Maharashtra",
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/DMS_PUNE/logo/DMS_PUNE_logo_20250831_081008_Department%20of%20Management%20Sciences%20%28PUMBA%29%20LOGO.jpg",
+    "establishedYear": "1971",
+    "accreditation": "AICTE, NAAC, UGC, NBA",
+    "collegeType": "Govt",
+    "popularityCount": 281,
+    "coursesOffered": [
+      {
+        "courseId": "MANAGEMENT",
+        "courseName": "MBA",
+        "courseLevel": "PG",
+        "duration": "2 Years",
+        "examsAccepted": [
+          {
+            "examId": "MAH_MBA_CET",
+            "examName": "MAH MBA CET"
+          },
+          {
+            "examId": "CAT",
+            "examName": "CAT"
+          },
+          {
+            "examId": "CMAT",
+            "examName": "CMAT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "collegeId": "IIMN_MUMBAI",
+    "collegeName": "Indian Institute of Management Nagpur",
+    "collegesLocationCity": "Mumbai",
+    "collegesLocationState": "Maharashtra",
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/IIMN_MUMBAI/logo/IIMN_MUMBAI_logo_20250828_105610_Indian%20Institute%20of%20Management%20Nagpur%20logo.png",
+    "establishedYear": "1963",
+    "accreditation": "NAAC, AICTE",
+    "collegeType": "Govt",
+    "popularityCount": 281,
+    "coursesOffered": [
+      {
+        "courseId": "MANAGEMENT",
+        "courseName": "Management",
+        "courseLevel": "PG",
+        "duration": "2 Years",
+        "examsAccepted": [
+          {
+            "examId": "CAT",
+            "examName": "CAT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "collegeId": "KSIMSR_MUMBAI",
+    "collegeName": "K.J. Somaiya Institute of Management Studies and Research",
+    "collegesLocationCity": "Mumbai",
+    "collegesLocationState": "Maharashtra",
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/KSIMSR_MUMBAI/logo/KSIMSR_MUMBAI_logo_20250830_181356_K.J.%20Somaiya%20Institute%20of%20Management%20Studies%20and%20Research%20logo.png",
+    "establishedYear": "1981",
+    "accreditation": "NBA, NAAC, AACSB (Member), AICTE",
+    "collegeType": "Pvt",
+    "popularityCount": 281,
+    "coursesOffered": [
+      {
+        "courseId": "MANAGEMENT",
+        "courseName": "Management",
+        "courseLevel": "PG",
+        "duration": "2 Years",
+        "examsAccepted": [
+          {
+            "examId": "CAT",
+            "examName": "CAT"
+          },
+          {
+            "examId": "XAT",
+            "examName": "XAT"
+          },
+          {
+            "examId": "CMAT",
+            "examName": "CMAT"
+          },
+          {
+            "examId": "GMAT",
+            "examName": "GMAT"
+          },
+          {
+            "examId": "NMAT",
+            "examName": "NMAT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "collegeId": "TISS_MUMBAI",
+    "collegeName": "Tata Institute of Social Sciences",
+    "collegesLocationCity": "Mumbai",
+    "collegesLocationState": "Maharashtra",
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/TISS_MUMBAI/logo/TISS_MUMBAI_logo_20250828_112403_Tata%20Institute%20of%20Social%20Sciences%20logo.png",
+    "establishedYear": "1936",
+    "accreditation": "NAAC, UGC",
+    "collegeType": "Deemed",
+    "popularityCount": 279,
+    "coursesOffered": [
+      {
+        "courseId": "MANAGEMENT",
+        "courseName": "Management",
+        "courseLevel": "PG",
+        "duration": "2 Years",
+        "examsAccepted": [
+          {
+            "examId": "TISSNET_MBA",
+            "examName": "TISS NET – MBA"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "collegeId": "ISBM_PUNE",
     "collegeName": "International School of Business & Media",
     "collegesLocationCity": "Pune",
@@ -935,7 +935,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "2000",
     "accreditation": "AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 220,
+    "popularityCount": 276,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",

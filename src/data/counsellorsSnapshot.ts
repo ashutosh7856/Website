@@ -2861,13 +2861,13 @@ export const COUNSELLORS_SNAPSHOT: CounsellorSnapshotItem[] = [
       "Hindi",
       "Marathi"
     ],
-    "experience": 2,
+    "experience": 4,
     "rating": 4,
     "numberOfRatings": 0,
     "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/9146223245/1767803729648photo.jpg",
     "organisationName": "Procounsel",
-    "ratePerYear": 3000,
-    "plusAmount": 3000,
+    "ratePerYear": 5000,
+    "plusAmount": 5000,
     "proAmount": 10000,
     "eliteAmount": 50000,
     "bioLength": 562
