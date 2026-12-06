@@ -29,6 +29,7 @@ export function StudyAbroadPanel({ id, open, onNavigate }: { id: string; open: b
   return (
     <div
       id={id}
+      data-abroad-panel={open ? "open" : "closed"}
       className={`absolute left-1/2 top-full z-[60] -translate-x-1/2 pt-2 transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none ${
         open ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none -translate-y-1 opacity-0"
       }`}

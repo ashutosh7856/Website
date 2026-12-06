@@ -453,7 +453,7 @@ export default function RevampHeader() {
                 initial={false}
                 animate={{ marginTop: desktopTopRowMargin }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="hidden md:flex relative w-full px-[60px] justify-between items-center z-10"
+                className="hidden md:flex relative w-full px-[60px] justify-between items-center z-10 has-[[data-abroad-panel=open]]:z-30"
                 style={{ height: desktopTopRowHeight }}
             >
                 <Link
