@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, Check, ChevronDown, Info, Search, SlidersHorizontal } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
+import CrawlableIndex from "@/components/SEO/CrawlableIndex";
 import { AbroadApplyDialog } from "@/components/study-abroad/AbroadApplyDialog";
 import { AbroadCrumbs } from "@/components/study-abroad/AbroadCrumbs";
 import { UniversityCard } from "@/components/study-abroad/UniversityCard";
@@ -17,6 +18,7 @@ import {
   matchesFilter,
   matchesSearch,
   pathwayCentresIn,
+  universitiesIn,
   type AbroadCountry,
   type RouteFilter,
 } from "@/lib/abroadUniversities";
@@ -465,6 +467,20 @@ function UniversitiesPage({ country }: { country?: AbroadCountry }) {
             </div>
           </section>
         </div>
+        {/* Every university in the country as a plain link. The grid shows 24 at
+            a time behind "Show more", which a crawler never clicks, so without
+            this most university pages had no inbound link. */}
+        {country && (
+          <div className="mt-10">
+            <CrawlableIndex
+              title={`All universities in ${country.inSentence}, A to Z`}
+              ariaLabel={`All universities in ${country.inSentence}`}
+              links={universitiesIn(country.id)
+                .map((u) => ({ to: universityPath(u), label: u.name }))
+                .sort((a, b) => a.label.localeCompare(b.label))}
+            />
+          </div>
+        )}
       </div>
       {applying && <AbroadApplyDialog university={applying} onClose={() => setApplying(null)} />}
     </>

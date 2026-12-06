@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { SITE_ORIGIN, absoluteUrl } from "../src/lib/siteUrl.mjs";
 import { MBA_PROFILE_FOR_COLLEGE } from "../src/lib/collegeProfileAlias.mjs";
+import { abroadUniversityRoutes, indexableAbroadUniversityRoutes } from "./abroad-universities.mjs";
 
 export const SITE_URL = process.env.SITE_URL || SITE_ORIGIN;
 
@@ -411,6 +412,10 @@ export async function getDynamicRoutes() {
       .map((id) => `/college-details/${id}`),
     ...deadlines.map((id) => `/admissions/deadlines/${id}`),
     ...proBuddyIds.map((id) => `/pro-buddies/profile/${id}`),
+    // Study-abroad university pages: all are prerendered (getPrerenderRoutes),
+    // but only those whose build-time snapshot has a description are indexable
+    // (the page is noindex without one), so only those are listed.
+    ...indexableAbroadUniversityRoutes(),
   ];
 }
 
@@ -429,6 +434,12 @@ export function getPrerenderRoutes() {
       // at "/" — i.e. 120 URLs that told Google they were duplicates of the
       // home page. They are prerendered from the snapshot now.
       ...(snapshot.counsellors || []).map((id) => `/counsellor-details/${id}`),
+      // Every study-abroad university page (src/data/abroadUniversities.ts).
+      // Not prerendered, Cloudflare answered them with 404.html and a 404
+      // status; a "/study-abroad/*" -> /200 rule is not an option because it
+      // would shadow every prerendered study-abroad page. Pages without a
+      // description are prerendered too (noindex, but a 200 for visitors).
+      ...abroadUniversityRoutes(),
     ]),
   );
 }
@@ -522,6 +533,8 @@ export function routeToPriority(route) {
     route === "/mba-fees-roi-calculator" ||
     route === "/mba-admission-deadlines"
   ) return "0.85";
+  if (route.startsWith("/study-abroad/universities/") && route.split("/").length === 5) return "0.7";
+  if (route.startsWith("/study-abroad/universities")) return "0.8";
   if (route.startsWith("/mba-colleges/mba-colleges-at-")) return "0.8";
   if (route === "/mba-resources/iim-shortlisting-criteria" || route.endsWith("/shortlisting-criteria")) return "0.8";
   if (
