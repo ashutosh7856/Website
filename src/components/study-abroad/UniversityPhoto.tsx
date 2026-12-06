@@ -52,7 +52,6 @@ export function PhotoPlaceholder({ name, size = "md" }: { name: string; size?: "
       data-testid="university-placeholder"
       className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${gradientFor(name)}`}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.18),transparent_55%)]" />
       <span
         className={`relative font-[Poppins] font-semibold tracking-[0.08em] text-white/85 ${
           size === "lg" ? "text-[56px] md:text-[80px]" : "text-[34px]"

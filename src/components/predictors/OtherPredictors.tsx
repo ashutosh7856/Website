@@ -87,7 +87,7 @@ export default function OtherPredictors({
               <li key={g.to}>
                 <Link
                   to={g.to}
-                  className="inline-block rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[13px] font-medium text-gray-700 hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-gray-200 bg-white px-4 text-[14px] font-medium text-gray-700 transition-colors hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
                 >
                   {g.label}
                 </Link>

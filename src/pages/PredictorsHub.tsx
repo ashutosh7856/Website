@@ -89,14 +89,14 @@ export default function PredictorsHub() {
               Exam guides
             </h2>
             <p className="mt-1 text-sm text-gray-600">
-              Eligibility, exam pattern, dates as announced, colleges and cut-offs for each exam.
+              Eligibility, exam pattern, dates, colleges and cut-offs for each exam.
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {EXAM_GUIDE_LINKS.map((g) => (
                 <li key={g.to}>
                   <Link
                     to={g.to}
-                    className="inline-block rounded-lg border border-gray-200 px-3 py-1.5 text-[13px] font-medium text-gray-700 hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
+                    className="inline-flex min-h-11 items-center rounded-lg border border-gray-200 px-4 text-[14px] font-medium text-gray-700 transition-colors hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
                   >
                     {g.label}
                   </Link>

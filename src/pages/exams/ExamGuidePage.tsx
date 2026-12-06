@@ -1,5 +1,5 @@
 import { Navigate, useParams } from "react-router-dom";
-import { CalendarClock, ExternalLink, Info } from "lucide-react";
+import { CalendarClock, ExternalLink } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
@@ -16,8 +16,8 @@ import {
   Td,
   Th,
 } from "@/components/mba-public/MbaPublicUi";
-import { DATES_CHECKED_LABEL, EXAM_GUIDES, OTHER_EXAM_GUIDES, examGuide, type ExamGuide } from "@/content/examGuides";
-import { INSTITUTE_TOTALS, STATE_INSTITUTE_SUMMARY } from "@/data/neetDirectory";
+import { EXAM_GUIDES, OTHER_EXAM_GUIDES, examGuide, type ExamGuide } from "@/content/examGuides";
+import { STATE_INSTITUTE_SUMMARY } from "@/data/neetDirectory";
 import { DIRECTORY_EXAM_IDS, engineeringCollegesAccepting } from "@/lib/examGuideColleges";
 import { EXAMS_HUB_PATH, examGuidePath } from "@/lib/examGuideRoutes.mjs";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
@@ -25,8 +25,8 @@ import { ADMISSION_YEAR } from "@/lib/admissionYear";
 
 /**
  * /exams/<slug>: one entrance exam (NEET UG, JEE Main, JEE Advanced, MHT-CET).
- * Overview, eligibility, pattern, dates (announced ones from our data only,
- * otherwise the usual timeline in words, always with the official site),
+ * Overview, eligibility, pattern, dates (announced ones from EXAM_DATES only,
+ * otherwise the usual timeline in words, plus one line to the official site),
  * colleges that accept it, cut-offs and the matching predictors, FAQs
  * (published as FAQPage), and the partner colleges strip. Copy lives in
  * src/content/examGuides.ts.
@@ -94,24 +94,18 @@ function DatesSection({ guide }: { guide: ExamGuide }) {
   const { announced, usual } = guide.dates;
   return (
     <Section id="dates" title={`${guide.name} ${ADMISSION_YEAR} important dates`}>
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[13.5px] leading-6 text-amber-900">
-        <p className="flex items-start gap-2">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-          <span>
-            <strong>As announced; check the official site.</strong> We only show a date once the {guide.conductedBy}{" "}
-            has announced it. Dates can change: confirm every date on <OfficialSiteLink guide={guide} /> before you rely
-            on it.
-          </span>
-        </p>
-      </div>
+      <p className="text-[14px] leading-6 text-slate-600">
+        {announced.length === 0 && `${guide.name} ${ADMISSION_YEAR} dates are not announced yet. `}
+        Check the official website for the latest dates: <OfficialSiteLink guide={guide} />
+      </p>
 
       {announced.length > 0 && (
         <div className="mt-4">
-          <TableWrap caption={`${guide.name} ${ADMISSION_YEAR} announced dates`} fit>
+          <TableWrap caption={`${guide.name} ${ADMISSION_YEAR} dates`} fit>
             <thead>
               <tr>
                 <Th>Event</Th>
-                <Th>Date (as announced)</Th>
+                <Th>Date</Th>
               </tr>
             </thead>
             <tbody>
@@ -123,21 +117,15 @@ function DatesSection({ guide }: { guide: ExamGuide }) {
               ))}
             </tbody>
           </TableWrap>
-          <p className="mt-2 text-[12.5px] text-slate-500">
-            From the official site, last checked by us on {DATES_CHECKED_LABEL}.
-          </p>
         </div>
       )}
 
       <Card className="mt-4">
         <h3 className="flex items-center gap-2 font-[Poppins] text-[16px] font-semibold">
-          <CalendarClock className="h-4.5 w-4.5 text-[#2F43F2]" aria-hidden />
-          {announced.length > 0 ? "The usual timeline for the rest of the cycle" : `${guide.name} ${ADMISSION_YEAR} dates: not announced yet. The usual timeline`}
+          <CalendarClock className="h-4 w-4 text-slate-500" aria-hidden />
+          {announced.length > 0 ? "Usual timeline for the rest of the cycle" : "Usual timeline, based on recent years"}
         </h3>
-        <p className="mt-1 text-[13px] text-slate-500">
-          Based on recent years. These are not the {ADMISSION_YEAR} dates.
-        </p>
-        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-7 text-slate-700">
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-[14px] leading-7 text-slate-700">
           {usual.map((line) => (
             <li key={line}>{line}</li>
           ))}
@@ -162,7 +150,7 @@ function CollegesSection({ guide }: { guide: ExamGuide }) {
       {colleges.length > 0 && (
         <div className="mt-5">
           <h3 className="mb-3 font-[Poppins] text-[16px] font-semibold">
-            {guide.name} colleges with a ProCounsel profile
+            Explore {guide.name} colleges
           </h3>
           <LinkCards
             label={`Colleges that accept ${guide.name}`}
@@ -173,7 +161,7 @@ function CollegesSection({ guide }: { guide: ExamGuide }) {
 
       {topStates.length > 0 && (
         <div className="mt-5">
-          <TableWrap caption="States with the most medical colleges in our NEET directory" fit>
+          <TableWrap caption="States with the most medical colleges" fit>
             <thead>
               <tr>
                 <Th>State</Th>
@@ -191,12 +179,7 @@ function CollegesSection({ guide }: { guide: ExamGuide }) {
               ))}
             </tbody>
           </TableWrap>
-          <p className="mt-2 text-[12.5px] text-slate-500">
-            Our NEET directory lists {INSTITUTE_TOTALS.colleges.toLocaleString("en-IN")} colleges with{" "}
-            {INSTITUTE_TOTALS.seats.toLocaleString("en-IN")} seats across {INSTITUTE_TOTALS.states} states and union
-            territories. Browse them all on the MBBS colleges page.
-          </p>
-          <div className="mt-3">
+          <div className="mt-4">
             <LinkChips
               label="Medical college pages"
               items={[
@@ -228,9 +211,7 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
             <Crumbs items={crumbs} />
             <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-10">
               <div className="min-w-0">
-                <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2F43F2]">
-                  Entrance exam guide · {guide.fullName}
-                </p>
+                <p className="mt-6 text-[14px] text-slate-500">{guide.fullName}</p>
                 <h1 className="mt-2 max-w-3xl font-[Poppins] text-[28px] font-semibold leading-tight sm:text-[36px]">
                   {guide.h1}
                 </h1>
@@ -238,9 +219,7 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
                 <p className="mt-4 text-[13px] text-slate-600">
                   Conducted by {guide.conductedBy}. Official site: <OfficialSiteLink guide={guide} />
                 </p>
-                <p className="mt-1 text-[12px] text-slate-500">
-                  By the ProCounsel Editorial Team · Reviewed by the ProCounsel counselling team
-                </p>
+                <p className="mt-1 text-[13px] text-slate-500">By the ProCounsel counselling team</p>
               </div>
               <aside aria-label={`Get ${guide.name} counselling help`} className="mt-6">
                 <QuickLeadForm
@@ -249,7 +228,7 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
                   exam={guide.leadExam}
                   formId={`exam-guide-${guide.slug}`}
                   heading={`Free ${guide.name} counselling call`}
-                  subheading="Tell us where you stand and a counsellor will call you back about colleges, counselling and choice filling. Free, no login needed."
+                  subheading="A counsellor calls you back about colleges, counselling and choice filling. Free, no login."
                 />
               </aside>
             </div>
@@ -258,10 +237,10 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
 
         <nav aria-label={`${guide.name} guide sections`} className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
           <Container>
-            <ul className="flex gap-1 overflow-x-auto py-2 text-[13px] font-medium [scrollbar-width:none]">
+            <ul className="flex gap-1 overflow-x-auto py-1 text-[14px] font-medium [scrollbar-width:none]">
               {TABS.map((t) => (
                 <li key={t.anchor} className="shrink-0">
-                  <a href={`#${t.anchor}`} className="inline-block rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#2F43F2]">
+                  <a href={`#${t.anchor}`} className="inline-flex min-h-11 items-center rounded-lg px-3 text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#2F43F2]">
                     {t.label}
                   </a>
                 </li>
@@ -302,10 +281,6 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <p className="mt-3 text-[13px] text-slate-500">
-                The {ADMISSION_YEAR} information bulletin on <OfficialSiteLink guide={guide} /> is the final word on
-                eligibility.
-              </p>
             </Card>
           </Section>
 

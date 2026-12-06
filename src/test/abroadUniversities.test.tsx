@@ -98,18 +98,19 @@ describe("university pages", () => {
     }
   });
 
-  it("a country page lists its universities, filters them, and says a listing is not a partnership", () => {
+  it("a country page lists its universities, filters them, and never calls a listed university a partner", () => {
     renderAt("/study-abroad/universities/ireland");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Universities in Ireland for Indian students");
     const list = screen.getAllByRole("listitem").filter((li) => within(li).queryByRole("button", { name: /^Get help applying to/ }));
     expect(list).toHaveLength(ABROAD_UNIVERSITY_COUNTS.ireland);
-    // The only mention of partners says a listing is not one.
-    expect(document.body.textContent).toMatch(/does not mean the university is a ProCounsel\s+partner/);
-    expect((document.body.textContent ?? "").match(/partner/gi)).toHaveLength(1);
+    // Being listed must never read as a partnership.
+    expect(document.body.textContent).not.toMatch(/partner/i);
+    // No stats row or compilation notes for visitors.
+    expect(document.body.textContent).not.toMatch(/How to read this list|World-ranked|as published/i);
     // Each card's "Apply with us" button is named for its university, so no bare "Apply" button.
     expect(screen.queryByRole("button", { name: /^Apply/ })).toBeNull();
     expect(screen.getAllByText("Apply with us")).toHaveLength(ABROAD_UNIVERSITY_COUNTS.ireland);
-    fireEvent.change(screen.getByPlaceholderText(/Search \d+ universities/), { target: { value: "Trinity" } });
+    fireEvent.change(screen.getByPlaceholderText("Search by university or city"), { target: { value: "Trinity" } });
     expect(screen.getByRole("button", { name: "Get help applying to Trinity College Dublin" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Get help applying to University College Dublin" })).toBeNull();
   });

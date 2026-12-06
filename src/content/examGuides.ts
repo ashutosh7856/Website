@@ -1,4 +1,4 @@
-import { EXAM_DATES, EXAM_DATES_CHECKED } from "@/data/homeExams";
+import { EXAM_DATES } from "@/data/homeExams";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import type { ExamGuideSlug } from "@/lib/examGuideRoutes.mjs";
 
@@ -12,9 +12,9 @@ import type { ExamGuideSlug } from "@/lib/examGuideRoutes.mjs";
  *   in src/data/homeExams.ts (EXAM_DATES, checked against the official sites);
  *   everything else is the usual timeline in words, labelled as such, with a
  *   link to the official site.
- * - Pattern and eligibility describe the most recent official information
- *   bulletins and say so: the conducting body can change them in any year,
- *   so every page points to the current bulletin.
+ * - Pattern and eligibility describe recent years ("In recent years"); the
+ *   page links the official site once, in a single short line, rather than
+ *   repeating disclaimers in the copy.
  * - No invented cut-offs, fees, seat counts or admission promises.
  */
 
@@ -83,8 +83,6 @@ function announced(name: string): { event: string; when: string }[] {
 
 const JEE_MAIN_DATES = announced(`JEE Main ${Y}`);
 
-export const DATES_CHECKED_LABEL = EXAM_DATES_CHECKED.label;
-
 export const EXAM_GUIDES: ExamGuide[] = [
   {
     slug: "neet-ug",
@@ -115,7 +113,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
     ],
     eligibility: {
       intro:
-        "The rules come from the National Medical Commission and are restated in each year's NTA information bulletin. In recent years they have been:",
+        "The rules are set by the National Medical Commission. In recent years they have been:",
       points: [
         "Age: at least 17 years on 31 December of the year of admission. There is no upper age limit at present.",
         "Qualification: Class 12 (or equivalent) passed, or appearing in the year of the exam, with Physics, Chemistry, Biology/Biotechnology and English.",
@@ -125,7 +123,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
       ],
     },
     pattern: {
-      intro: "The pattern in the most recent NEET UG information bulletins:",
+      intro: "The pattern in recent years:",
       rows: [
         { part: "Physics", questions: "45", marks: "180" },
         { part: "Chemistry", questions: "45", marks: "180" },
@@ -137,7 +135,6 @@ export const EXAM_GUIDES: ExamGuide[] = [
         "A correct answer earns 4 marks; a wrong answer costs 1 mark; an unanswered question scores 0.",
         "The syllabus is set by the National Medical Commission and is based on Class 11 and 12 Physics, Chemistry and Biology.",
         "The exam is offered in English, Hindi and several regional languages.",
-        `NTA can change the pattern in any year. The NEET UG ${Y} information bulletin on neet.nta.nic.in is the final word.`,
       ],
     },
     dates: {
@@ -226,7 +223,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
       { label: "Official site", value: "jeemain.nta.nic.in" },
     ],
     eligibility: {
-      intro: "In recent information bulletins:",
+      intro: "In recent years:",
       points: [
         "Qualification: Class 12 (or equivalent) passed, or appearing in the year of the exam. For B.E./B.Tech admission, Physics and Mathematics are compulsory, with one of Chemistry, Biology, Biotechnology or a technical vocational subject.",
         "Attempts: JEE Main can be taken in the year of passing Class 12 and the next two years, so in three consecutive years, with both sessions in each year.",
@@ -246,7 +243,6 @@ export const EXAM_GUIDES: ExamGuide[] = [
         "Every question is compulsory. There is no longer a choice of numerical questions.",
         "A correct answer earns 4 marks and a wrong answer costs 1 mark, for numerical questions as well as multiple choice.",
         "Scores are normalised across shifts and reported as NTA percentiles.",
-        `NTA can change the pattern in any year. The JEE Main ${Y} information bulletin on jeemain.nta.nic.in is the final word.`,
       ],
     },
     dates: {
@@ -319,7 +315,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
     title: `JEE Advanced ${Y}: Eligibility, Exam Pattern, Dates & IITs`,
     description: `JEE Advanced ${Y}: who can register after JEE Main, the two-paper format, attempt and age rules, the usual timeline, and how IIT seats are allotted through JoSAA.`,
     h1: `JEE Advanced ${Y}: Eligibility, Exam Pattern, Dates and IITs`,
-    answer: `JEE Advanced is the entrance test for the IITs. Only the top candidates in JEE Main Paper 1 can register. It has two compulsory 3-hour papers, each covering Physics, Chemistry and Mathematics, and IIT seats are then allotted on JEE Advanced ranks through JoSAA. JEE Advanced ${Y} dates are not in our data yet: check jeeadv.ac.in.`,
+    answer: `JEE Advanced is the entrance test for the IITs. Only the top candidates in JEE Main Paper 1 can register. It has two compulsory 3-hour papers, each covering Physics, Chemistry and Mathematics, and IIT seats are then allotted on JEE Advanced ranks through JoSAA. JEE Advanced ${Y} dates are not announced yet: check jeeadv.ac.in.`,
     overview: [
       "JEE Advanced is organised each year by one of the IITs, in rotation, on behalf of the Joint Admission Board. That IIT publishes the information brochure, the syllabus and the dates on jeeadv.ac.in.",
       "The exam is known for changing its question types and marking from year to year, so past papers are good practice but not a guide to the exact format. Both papers are compulsory, and your rank comes from the total of the two.",
@@ -336,7 +332,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
       { label: "Official site", value: "jeeadv.ac.in" },
     ],
     eligibility: {
-      intro: "Set by the information brochure each year. In recent years:",
+      intro: "In recent years:",
       points: [
         "JEE Main: you must be among the top candidates in JEE Main Paper 1 (B.E./B.Tech), about 2.5 lakh in recent years, split by category.",
         "Attempts: a limited number of attempts in consecutive years (two in recent years). Check the brochure for your year.",
@@ -355,7 +351,6 @@ export const EXAM_GUIDES: ExamGuide[] = [
         "Both papers are compulsory and 3 hours long; your rank is based on the total of both.",
         "Questions mix single-correct and multiple-correct choices, numerical answers and matching types, with partial and negative marking for some types. The mix changes every year.",
         "You need a minimum in each subject as well as in total to be included in the rank list.",
-        `The JEE Advanced ${Y} information brochure on jeeadv.ac.in sets the syllabus and rules.`,
       ],
     },
     dates: {
@@ -383,7 +378,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
     faqs: [
       {
         q: `When is JEE Advanced ${Y}?`,
-        a: `The JEE Advanced ${Y} date is not in our data yet. In recent years the exam has been held on a Sunday in late May or early June, after the JEE Main results. Check jeeadv.ac.in for the official schedule.`,
+        a: `The JEE Advanced ${Y} date is not announced yet. In recent years the exam has been held on a Sunday in late May or early June, after the JEE Main results. Check jeeadv.ac.in for the official schedule.`,
       },
       {
         q: "Who can take JEE Advanced?",
@@ -421,7 +416,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
     title: `MHT-CET ${Y}: Exam Pattern, Eligibility, Dates & Colleges`,
     description: `MHT-CET ${Y} (PCM) explained: eligibility, the paper pattern and marking, the usual timeline, engineering colleges in Maharashtra that admit through CAP, cut-offs and a free MHT-CET college predictor.`,
     h1: `MHT-CET ${Y}: Exam Pattern, Eligibility, Dates and Colleges`,
-    answer: `MHT-CET is Maharashtra's entrance test for engineering, pharmacy and agriculture degrees, conducted by the State CET Cell. The PCM group has two papers: Mathematics (50 questions, 100 marks) and Physics with Chemistry (100 questions, 100 marks), 90 minutes each, with no negative marking. Seats are then allotted through CAP counselling. MHT-CET ${Y} dates are not in our data yet: check cetcell.mahacet.org.`,
+    answer: `MHT-CET is Maharashtra's entrance test for engineering, pharmacy and agriculture degrees, conducted by the State CET Cell. The PCM group has two papers: Mathematics (50 questions, 100 marks) and Physics with Chemistry (100 questions, 100 marks), 90 minutes each, with no negative marking. Seats are then allotted through CAP counselling. MHT-CET ${Y} dates are not announced yet: check cetcell.mahacet.org.`,
     overview: [
       "MHT-CET is held in two groups: PCM (Physics, Chemistry, Mathematics) for engineering and technology, and PCB (Physics, Chemistry, Biology) for pharmacy, agriculture and allied courses. Students who want both take both groups.",
       "The test runs over several days and shifts, so scores are normalised and reported as percentiles. Your percentile, category and home-university status then decide your CAP options.",
@@ -458,7 +453,6 @@ export const EXAM_GUIDES: ExamGuide[] = [
         "Each paper is 90 minutes; Mathematics and Physics-with-Chemistry are timed separately.",
         "All questions are multiple choice and there is no negative marking, so attempt every question.",
         "Questions follow the Maharashtra State Board syllabus, with roughly 20% from Class 11 and 80% from Class 12.",
-        `The CET Cell can change the pattern in any year. The MHT-CET ${Y} information brochure is the final word.`,
       ],
     },
     dates: {
@@ -487,7 +481,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
     faqs: [
       {
         q: `When is MHT-CET ${Y}?`,
-        a: `The MHT-CET ${Y} dates are not in our data yet. In recent years the PCM and PCB groups have been held in April and May over several days, with registration from around the start of the year. Check cetcell.mahacet.org for the official schedule.`,
+        a: `The MHT-CET ${Y} dates are not announced yet. In recent years the PCM and PCB groups have been held in April and May over several days, with registration from around the start of the year. Check cetcell.mahacet.org for the official schedule.`,
       },
       {
         q: "Is there negative marking in MHT-CET?",

@@ -126,9 +126,10 @@ describe("exam guide page", () => {
     for (const id of ["overview", "eligibility", "pattern", "dates", "colleges", "cutoffs", "faq"]) {
       expect(document.getElementById(id), id).not.toBeNull();
     }
-    // Dates are labelled and point at the official site.
+    // Dates point at the official site in one short line.
     const dates = document.getElementById("dates")!;
-    expect(dates).toHaveTextContent(/As announced; check the official site/);
+    expect(dates).toHaveTextContent(/Check the official website for the latest dates/);
+    expect(dates).not.toHaveTextContent(/last checked|as announced/i);
     expect(within(dates).getAllByRole("link", { name: new RegExp(g.officialSite.label) })[0]).toHaveAttribute("href", g.officialSite.url);
 
     // Every predictor/tool for the exam is a real link.
@@ -150,7 +151,7 @@ describe("exam guide page", () => {
     await screen.findByRole("heading", { level: 1 });
     const dates = document.getElementById("dates")!;
     expect(dates).toHaveTextContent(/not announced yet/);
-    expect(dates).toHaveTextContent(/These are not the \d{4} dates/);
+    expect(dates).toHaveTextContent(/Usual timeline, based on recent years/);
   });
 
   it("links JEE Main and MHT-CET to the directory colleges that accept them", async () => {

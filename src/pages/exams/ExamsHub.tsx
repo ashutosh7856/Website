@@ -3,15 +3,15 @@ import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { Container, Crumbs, LinkCards, LinkChips, PageShell, Section, TableWrap, Td, Th } from "@/components/mba-public/MbaPublicUi";
 import { EXAM_GUIDES, OTHER_EXAM_GUIDES } from "@/content/examGuides";
-import { EXAM_DATES, EXAM_DATES_CHECKED } from "@/data/homeExams";
+import { EXAM_DATES } from "@/data/homeExams";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import { EXAMS_HUB_PATH, examGuidePath } from "@/lib/examGuideRoutes.mjs";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
 /**
  * /exams: the entrance exam guides in one place (NEET UG, JEE Main, JEE
- * Advanced, MHT-CET, and CAT on its existing MBA page), plus the exam dates we
- * hold, each linked to its official site. The hub is how crawlers and the
+ * Advanced, MHT-CET, and CAT on its existing MBA page), plus the announced exam
+ * dates, each linked to its official site. The hub is how crawlers and the
  * footer reach every guide.
  */
 
@@ -66,11 +66,10 @@ export default function ExamsHub() {
             <Crumbs items={[{ name: "Home", to: "/" }, { name: "Entrance exams" }]} />
             <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-10">
               <div className="min-w-0">
-                <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2F43F2]">Entrance exam guides</p>
-                <h1 className="mt-2 max-w-3xl font-[Poppins] text-[28px] font-semibold leading-tight sm:text-[36px]">{TITLE}</h1>
+                <h1 className="mt-6 max-w-3xl font-[Poppins] text-[28px] font-semibold leading-tight sm:text-[36px]">{TITLE}</h1>
                 <p className="mt-4 max-w-3xl text-[15px] leading-7 text-slate-700">
-                  One page per exam: who can take it, the exam pattern, the dates as announced (with a link to the
-                  official site), the colleges that accept it, cut-offs, and the free predictor to check your options.
+                  Eligibility, exam pattern, dates, colleges and cut-offs for each exam, with a free predictor to check
+                  your options.
                 </p>
               </div>
               <aside aria-label="Get admission help" className="mt-6">
@@ -79,7 +78,7 @@ export default function ExamsHub() {
                   formId="exam-guides-hub"
                   askCourse
                   heading="Free admission counselling call"
-                  subheading="Tell us your exam and where you stand, and a counsellor will call you back. Free, no login needed."
+                  subheading="Tell us your exam and a counsellor calls you back. Free, no login."
                 />
               </aside>
             </div>
@@ -93,19 +92,14 @@ export default function ExamsHub() {
 
           <Section
             id="dates"
-            title="Exam dates as announced"
-            lead={
-              <>
-                Only dates the conducting body has announced, last checked on {EXAM_DATES_CHECKED.label}. Always confirm on
-                the official site.
-              </>
-            }
+            title="Exam dates"
+            lead="Check the official website for the latest dates."
           >
-            <TableWrap caption="Entrance exam dates as announced">
+            <TableWrap caption="Entrance exam dates">
               <thead>
                 <tr>
                   <Th>Exam</Th>
-                  <Th>Date (as announced)</Th>
+                  <Th>Date</Th>
                   <Th>Conducted by</Th>
                   <Th>Official site</Th>
                 </tr>
@@ -121,7 +115,7 @@ export default function ExamsHub() {
                         href={e.site}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#2F43F2] underline decoration-dotted underline-offset-2"
+                        className="inline-flex min-h-11 items-center gap-1 text-[#2F43F2] underline decoration-dotted underline-offset-2"
                       >
                         {new URL(e.site).host.replace(/^www\./, "")}
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden />

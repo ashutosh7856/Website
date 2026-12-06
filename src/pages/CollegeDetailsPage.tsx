@@ -283,7 +283,7 @@ const CollegeDetailsPageNew = () => {
                 <Link
                   key={g.to}
                   to={g.to}
-                  className="rounded-lg border border-[#E3E8F4] px-2.5 py-1 font-medium text-[#13097D] hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-[#E3E8F4] px-3 font-medium text-[#13097D] transition-colors hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
                 >
                   {g.label}
                 </Link>

@@ -1,13 +1,12 @@
 import { Suspense, lazy, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Handshake, PhoneCall } from "lucide-react";
+import { ArrowRight, PhoneCall } from "lucide-react";
 import { academicApi } from "@/api/academic";
 import { PartnerApplyTrigger } from "@/components/mba-public/PartnerApplyDialog";
 import LeadDialog from "@/components/Revamp/home/LeadDialog";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import { MBA_COLLEGE_CARDS } from "@/data/mbaCollegeCards";
-import { ABROAD_UNIVERSITY_TOTAL } from "@/data/abroadUniversityCounts";
 import type { AbroadCountryId } from "@/data/abroadUniversities";
 import { ABROAD_STRIP_UNIVERSITIES, MEDICAL_PARTNERS, type StripCollegeEntry } from "@/data/predictorPartners";
 import { STRIP_MAX_SHOWN as MAX_SHOWN, engineeringCollegesFor, initialsOf } from "@/lib/predictorPartners";
@@ -56,43 +55,44 @@ interface ExamCopy {
 const COPY: Record<PredictorStripExam, ExamCopy> = {
   mba: {
     title: "We help you get admission",
-    subtitle: "Applications are open at ProCounsel partner colleges. A counsellor helps you apply, free.",
+    subtitle: "Applications are open at our partner colleges. We help you apply, free.",
     seeAll: { to: "/mba-colleges", label: "See all" },
     course: "MBA",
     leadExam: "CAT",
   },
   jee: {
     title: "We help you get admission",
-    subtitle: "Featured engineering colleges. A ProCounsel counsellor helps you apply, free.",
+    subtitle: "Engineering colleges across India. We help you apply, free.",
     seeAll: { to: "/colleges", label: "See all" },
     course: "Engineering (B.Tech)",
     leadExam: "JEE Main",
   },
   mhtcet: {
     title: "We help you get admission",
-    subtitle: "Featured Maharashtra engineering colleges. A ProCounsel counsellor helps you apply, free.",
+    subtitle: "Engineering colleges in Maharashtra. We help you apply, free.",
     seeAll: { to: "/colleges", label: "See all" },
     course: "Engineering (B.Tech)",
     leadExam: "MHT-CET",
   },
   neet: {
     title: "We help you get admission",
-    subtitle: "MBBS and BDS: your college list, MCC and state quota rounds, choice filling. Free counselling call.",
+    subtitle: "MBBS and BDS: we plan your college list, MCC and state rounds and choice filling, free.",
     seeAll: null,
     course: "Medical (MBBS/BDS)",
     leadExam: "NEET",
   },
   abroad: {
     title: "We help you apply to universities abroad",
-    subtitle: `${ABROAD_UNIVERSITY_TOTAL} universities in the UK, USA, Australia and Ireland. A counsellor helps you apply, free.`,
+    subtitle: "Universities in the UK, USA, Australia and Ireland. We help you apply, free.",
     seeAll: { to: UNIVERSITIES_PATH, label: "See all" },
   },
 };
 
+/* Compact on screen (32px) with a 44px hit area: the strip must stay short on phones. */
 const APPLY_CLASS =
-  "mt-1 inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#2F43F2] px-2.5 font-[Poppins] text-[12px] font-semibold text-white hover:bg-[#2335d0]";
+  "relative mt-1 inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#2F43F2] px-3 font-[Poppins] text-[12px] font-semibold text-white transition-colors after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-[''] hover:bg-[#2335d0]";
 const CLOSED_CLASS =
-  "mt-1 inline-flex h-7 shrink-0 items-center rounded-lg bg-slate-100 px-2.5 font-[Poppins] text-[11.5px] font-semibold text-slate-500";
+  "mt-1 inline-flex h-8 shrink-0 items-center rounded-lg bg-slate-100 px-3 font-[Poppins] text-[12px] font-semibold text-slate-500";
 
 export default function PredictorPartnerStrip({
   exam,
@@ -151,21 +151,16 @@ function StripShell({
       data-exam={exam}
       className={`rounded-2xl border border-[#E3E7F0] bg-white p-3 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-4 ${className}`}
     >
-      <div className="flex items-center gap-2">
-        <span className="hidden h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-100 text-emerald-700 sm:flex">
-          <Handshake className="h-3.5 w-3.5" aria-hidden />
-        </span>
-        <h2 id={headingId} className="font-[Poppins] text-[14.5px] font-semibold leading-snug text-[#0E1629] sm:text-[16px]">
-          {copy.title}
-        </h2>
-      </div>
-      <div className="mt-0.5 flex items-center gap-3">
+      <h2 id={headingId} className="font-[Poppins] text-[15px] font-semibold leading-snug text-[#0E1629] sm:text-[16px]">
+        {copy.title}
+      </h2>
+      <div className="mt-1 flex items-center gap-3">
         <p className="min-w-0 flex-1 truncate text-[12px] leading-5 text-slate-600 sm:whitespace-normal sm:text-[13px]">{copy.subtitle}</p>
         {copy.seeAll && count > 0 && (
           <Link
             to={copy.seeAll.to}
             onClick={() => trackEvent("predictor_partner_strip_click", { exam, page, college: "", target: "see_all" })}
-            className="inline-flex shrink-0 items-center gap-0.5 font-[Poppins] text-[12.5px] font-semibold text-[#2F43F2] hover:underline"
+            className="relative inline-flex shrink-0 items-center gap-1 font-[Poppins] text-[13px] font-semibold text-[#2F43F2] after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:underline"
           >
             {copy.seeAll.label}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -173,7 +168,7 @@ function StripShell({
         )}
       </div>
       {children && (
-        <ul className="mt-2.5 flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{children}</ul>
+        <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{children}</ul>
       )}
       {footer}
     </section>
@@ -200,7 +195,7 @@ function CollegeCard({
 }) {
   return (
     <li className="w-[218px] shrink-0 lg:w-auto lg:min-w-[180px] lg:flex-1">
-      <div className="flex h-full items-center gap-2.5 rounded-xl border border-[#EEF0F5] bg-[#FAFBFF] p-2.5">
+      <div className="flex h-full items-center gap-3 rounded-xl border border-[#EEF0F5] bg-[#FAFBFF] p-3">
         <Link
           to={href}
           aria-hidden
@@ -431,7 +426,7 @@ function CounsellingCall({ exam, page }: { exam: PredictorStripExam; page: strin
   const [open, setOpen] = useState(false);
   const copy = COPY[exam];
   return (
-    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
       <button
         type="button"
         aria-haspopup="dialog"
@@ -439,12 +434,12 @@ function CounsellingCall({ exam, page }: { exam: PredictorStripExam; page: strin
           setOpen(true);
           trackEvent("predictor_partner_strip_click", { exam, page, college: "", target: "counselling" });
         }}
-        className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl bg-[#2F43F2] px-4 font-[Poppins] text-[13.5px] font-semibold text-white hover:bg-[#2335d0]"
+        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-[#2F43F2] px-4 font-[Poppins] text-[14px] font-semibold text-white transition-colors hover:bg-[#2335d0]"
       >
         <PhoneCall className="h-4 w-4" aria-hidden />
         Get a free counselling call
       </button>
-      <span className="text-[12px] text-slate-500">Free, no login needed</span>
+      <span className="text-[12px] text-slate-500">Free, no login</span>
       {open && (
         <LeadDialog
           title={`Free ${copy.leadExam ?? ""} admission counselling`.replace(/\s+/g, " ")}

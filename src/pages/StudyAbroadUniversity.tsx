@@ -27,9 +27,9 @@ import { absoluteUrl } from "@/lib/siteUrl.mjs";
  */
 
 const PROMISES = [
-  "Course shortlist and entry requirements checked for you",
+  "The right course, with entry requirements checked",
   "Application, SOP and documents reviewed",
-  "Offer, visa and departure: one counsellor throughout",
+  "One counsellor from offer to visa and departure",
 ];
 
 function websiteHost(url: string) {
@@ -129,7 +129,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
             <AbroadCrumbs trail={trail.map((t, i) => (i === trail.length - 1 ? { name: t.name } : t))} tone="dark" />
             <div className="mt-auto pb-8 md:pb-10">
               {u.ranking && <RankingBadge ranking={u.ranking} />}
-              <h1 className="mt-3 max-w-3xl font-[Poppins] text-[28px] font-semibold leading-[1.12] tracking-[-0.015em] drop-shadow md:text-[44px]">
+              <h1 className="mt-3 max-w-3xl font-[Poppins] text-[28px] font-semibold leading-[1.12] tracking-[-0.015em] md:text-[44px]">
                 {u.name}
               </h1>
               <p className="mt-2 flex items-center gap-1.5 text-[14.5px] text-white/85">
@@ -147,7 +147,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
 
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:px-10 lg:py-10 xl:px-12">
           <div className="min-w-0">
-            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Fact icon={MapPin} label="Location">{place}</Fact>
               {u.founded ? <Fact icon={CalendarDays} label="Founded">{u.founded}</Fact> : null}
               {u.ranking ? (
@@ -158,7 +158,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
               {u.tuitionUsdApprox ? (
                 <Fact icon={Wallet} label="Approximate tuition">
                   {formatTuition(u.tuitionUsdApprox)}
-                  <span className="block text-[11.5px] font-normal text-gray-500">Indicative; varies by course. A counsellor confirms yours.</span>
+                  <span className="block text-[12px] font-normal text-gray-500">Varies by course</span>
                 </Fact>
               ) : null}
               {u.website ? (
@@ -176,7 +176,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
             </dl>
 
             <section aria-labelledby="about-heading" className="mt-10">
-              <h2 id="about-heading" className="font-[Poppins] text-[21px] font-semibold text-[#0E1629]">
+              <h2 id="about-heading" className="font-[Poppins] text-[22px] font-semibold text-[#0E1629]">
                 About {u.name}
               </h2>
               <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-gray-700">
@@ -211,7 +211,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
             </section>
 
             <section aria-labelledby="ways-heading" className="mt-10">
-              <h2 id="ways-heading" className="font-[Poppins] text-[21px] font-semibold text-[#0E1629]">
+              <h2 id="ways-heading" className="font-[Poppins] text-[22px] font-semibold text-[#0E1629]">
                 Study levels and ways in
               </h2>
               {levels.length > 0 && (
@@ -238,7 +238,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
 
             {u.gallery.length > 0 && (
               <section aria-labelledby="gallery-heading" className="mt-10">
-                <h2 id="gallery-heading" className="font-[Poppins] text-[21px] font-semibold text-[#0E1629]">
+                <h2 id="gallery-heading" className="font-[Poppins] text-[22px] font-semibold text-[#0E1629]">
                   Campus gallery
                 </h2>
                 <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -259,12 +259,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
               </section>
             )}
 
-            <p className="mt-10 rounded-xl border border-[#E3E7F0] bg-white/70 px-4 py-3 text-[12.5px] leading-relaxed text-gray-600">
-              {u.name} sets its own entry requirements and makes its own admission decisions. Listing a university here is not
-              a recommendation; a ProCounsel counsellor confirms requirements, fees and deadlines for the course you choose.
-            </p>
-
-            <Link to={country.path} className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#2F43F2] hover:underline">
+            <Link to={country.path} className="mt-10 inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-[#2F43F2] hover:underline">
               <ArrowLeft className="h-4 w-4" aria-hidden /> All universities in {country.inSentence}
             </Link>
           </div>
@@ -272,13 +267,13 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="overflow-hidden rounded-3xl border border-[#E3E7F0] bg-white shadow-[0_24px_60px_-34px_rgba(14,22,41,0.5)]">
               <div className="bg-[#182452] px-6 py-5 text-white">
-                <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-white/60">Free counselling</p>
-                <h2 className="mt-1 font-[Poppins] text-[19px] font-semibold leading-snug">Apply to {u.name} with ProCounsel</h2>
+                <h2 className="font-[Poppins] text-[20px] font-semibold leading-snug">Apply to {u.name}</h2>
+                <p className="mt-1 text-[14px] text-white/70">We help you apply, free</p>
               </div>
               <div className="p-6">
-                <ul className="space-y-2.5">
+                <ul className="space-y-3">
                   {PROMISES.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-[13.5px] text-gray-700">
+                    <li key={p} className="flex items-start gap-3 text-[14px] text-gray-700">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2F43F2]" aria-hidden />
                       {p}
                     </li>
@@ -289,17 +284,17 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
                   onClick={() => apply("detail")}
                   aria-haspopup="dialog"
                   aria-label={`Get help applying to ${u.name}`}
-                  className="mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2F43F2] font-[Poppins] text-[15px] font-semibold text-white hover:bg-[#2335d0]"
+                  className="mt-6 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2F43F2] font-[Poppins] text-[15px] font-semibold text-white transition-colors hover:bg-[#2335d0]"
                 >
                   Apply with us <ArrowRight className="h-4 w-4" aria-hidden />
                 </button>
+                <p className="mt-3 text-center text-[13px] text-gray-500">Free, no login. A counsellor calls you back.</p>
                 <Link
                   to="/study-abroad#lead-form"
-                  className="mt-2.5 inline-flex h-11 w-full items-center justify-center rounded-xl border border-gray-200 text-[14px] font-semibold text-[#0E1629] hover:border-[#2F43F2]"
+                  className="mt-2 flex min-h-11 w-full items-center justify-center text-[14px] font-medium text-[#2F43F2] hover:underline"
                 >
-                  Get a free shortlist instead
+                  Or get a free shortlist
                 </Link>
-                <p className="mt-3 text-center text-[11.5px] text-gray-500">Free. No login. A counsellor calls you.</p>
               </div>
             </div>
           </aside>
@@ -309,7 +304,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
       {/* Phones: the Apply button stays in reach. */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-xl items-center gap-3">
-          <p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#0E1629]">{u.name}</p>
+          <p className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[#0E1629]">{u.name}</p>
           <button
             type="button"
             onClick={() => apply("detail_bar")}
