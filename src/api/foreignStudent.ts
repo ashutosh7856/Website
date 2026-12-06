@@ -34,12 +34,14 @@ export interface ForeignStudentPayload {
   /** Four-digit year they want to start, e.g. "2027". */
   startYear: string
   /**
-   * Everything the form asks that has no column of its own — intake, level,
-   * field, budget, city, test status. Unknown properties are ignored by the
-   * backend's deserializer today, so this is free to send and starts showing
-   * up the moment a column exists for it.
+   * Everything the form asks that has no column of its own: intake, level,
+   * field, budget, city, test status, lead source. Stored on the record and
+   * shown in the admin panel's Study Abroad Leads (the backend dropped it
+   * before Dec 2026).
    */
   remarks?: string
+  /** The university the student clicked Apply on (/study-abroad/universities pages). */
+  interestedUniversity?: string
 }
 
 export async function createForeignStudent(payload: ForeignStudentPayload) {
@@ -62,4 +64,28 @@ export async function createForeignStudent(payload: ForeignStudentPayload) {
   } catch {
     return text
   }
+}
+
+/**
+ * A short enquiry (name and mobile, maybe email or a country) from a site-wide
+ * form used on a study-abroad page: the Enquiry pop-up or the chatbot. It goes
+ * to the study-abroad desk like every other enquiry on those pages, never to
+ * the counselling CRM; the backend fills what the short form did not ask.
+ */
+export async function sendAbroadQuickEnquiry(input: {
+  name: string
+  phone: string
+  email?: string
+  country?: string
+  remarks: string
+}) {
+  return createForeignStudent({
+    name: input.name,
+    phone: input.phone,
+    email: input.email ?? '',
+    qualification: '',
+    interestedCountry: input.country ?? '',
+    startYear: '',
+    remarks: input.remarks,
+  })
 }

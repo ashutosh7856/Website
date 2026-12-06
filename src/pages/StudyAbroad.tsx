@@ -15,6 +15,8 @@ import {
   type Destination,
 } from "@/lib/studyAbroad";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
+import { ABROAD_UNIVERSITY_TOTAL } from "@/data/abroadUniversityCounts";
+import { ABROAD_COUNTRIES, abroadCountry } from "@/lib/abroadCountries";
 
 const ACCENT = "#2F43F2";
 const INK = "#0E1629";
@@ -233,6 +235,28 @@ export default function StudyAbroad() {
               Fees and visa rules change every year and per course. Your counsellor confirms the
               current figures for the programmes on your shortlist.
             </p>
+
+            <div className="mt-6 rounded-2xl border border-gray-200/80 bg-white p-5">
+              <h3 className="font-[Poppins] text-[16px] font-semibold" style={{ color: INK }}>
+                Explore universities by country
+              </h3>
+              <p className="mt-1 text-[13.5px] text-gray-600">
+                {ABROAD_UNIVERSITY_TOTAL} universities and colleges, with study levels and pathway, online and India-start routes.
+                A reference list, not a ranking; a counsellor helps you shortlist.
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {ABROAD_COUNTRIES.map((c) => (
+                  <li key={c.id}>
+                    <Link
+                      to={c.path}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3.5 py-1.5 text-[13px] font-semibold text-[#182452] hover:border-[#182452]"
+                    >
+                      {c.short} <span className="font-normal text-gray-500">{c.count}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         </div>
 
@@ -586,6 +610,15 @@ function DestinationRow({ destination: d, checked, onCheck, open, onOpen }: RowP
             </dd>
           </div>
         </dl>
+        {abroadCountry(d.slug) && (
+          <Link
+            to={abroadCountry(d.slug)!.path}
+            className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#182452] hover:underline"
+          >
+            Explore {abroadCountry(d.slug)!.count} universities in {abroadCountry(d.slug)!.inSentence}
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        )}
       </div>
     </li>
   );

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   User2,
   LogOut,
@@ -21,6 +21,9 @@ import { useChatStore } from "@/store/ChatStore";
 import { useAuthStore } from "@/store/AuthStore";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { CHAT_GUEST_LEAD_KEY, chatLeadIntent } from "@/lib/chatLead";
+import { sendAbroadQuickEnquiry } from "@/api/foreignStudent";
+import { isStudyAbroadPath } from "@/lib/abroadCountries";
+import type { CaptureLeadPayload } from "@/api/leads";
 import ReactMarkdown from "react-markdown";
 import type { AllCounselor } from "@/types/academic";
 import remarkGfm from "remark-gfm";
@@ -81,8 +84,19 @@ const WelcomeMessage = () => (
   </div>
 );
 
+/** A chatbot visitor on a study-abroad page: their lead goes to the study-abroad desk. */
+function sendChatLeadToAbroadDesk(p: CaptureLeadPayload) {
+  return sendAbroadQuickEnquiry({
+    name: [p.firstName, p.lastName].filter(Boolean).join(" "),
+    phone: p.phoneNumber,
+    remarks: p.remarks ?? "Chatbot on a study-abroad page",
+  });
+}
+
 export default function Chatbot() {
   const navigate = useNavigate();
+  // The chatbot opens over the page the visitor was on.
+  const onAbroadPage = isStudyAbroadPath(useLocation().pathname);
   const {
     messages,
     toggleChatbot,
@@ -263,7 +277,9 @@ export default function Chatbot() {
               heading="Keep chatting, free"
               subheading="Share your name and mobile to continue. A ProCounsel counsellor can also call you back about your questions. No login needed."
               intent={chatLeadIntent(messages, pendingQuestion)}
-              formId="chatbot_guest"
+              formId={onAbroadPage ? "chatbot_guest_abroad" : "chatbot_guest"}
+              course={onAbroadPage ? "Study Abroad" : undefined}
+              sendLead={onAbroadPage ? sendChatLeadToAbroadDesk : undefined}
               compact
               submitLabel="Continue chatting"
               className="border-0 shadow-none"

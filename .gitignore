@@ -44,3 +44,6 @@ dist.env.production
 # Firebase CLI debug output
 firebase-debug.log
 firebase-debug.*.log
+
+# Review output of scripts/build-abroad-universities.py (from confidential partner sheets)
+scripts/abroad-universities-review.csv
