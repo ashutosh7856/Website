@@ -303,6 +303,7 @@ describe("cleanCredit", () => {
     ["California Lutheran University. The original uploader was Drdemartino at English Wikipedia ..", "California Lutheran University"],
     ["Bubba73 (Jud McCranie)", "Bubba73 (Jud McCranie)"],
     ["Jane Doe", "Jane Doe"],
+    ["Original uploader was Mattbuck at English Wikipedia .", "Mattbuck"],
   ])("%s -> %s", (raw, clean) => {
     expect(cleanCredit(raw)).toBe(clean);
   });

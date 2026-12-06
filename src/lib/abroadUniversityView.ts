@@ -55,6 +55,7 @@ export function cleanCredit(raw: string): string {
   s = s.replace(/\(\s*User:\s*([^)]+?)\s*\)/gi, "$1");
   s = s.replace(/\(\s*talk\s*\)\s*(self)?/gi, "");
   s = s.replace(/\s*\d{1,2}:\d{2},\s*\d{1,2}\s+\w+\s+\d{4}\s*\(UTC\)/g, "");
+  s = s.replace(/^\s*(?:The\s+)?original uploader was\s+(.+?)\s+at\s+\S+\s+Wiki\w*.*$/i, "$1");
   s = s.replace(/\.?\s*The original uploader was .*$/i, "");
   s = s.replace(/\s+at English Wiki\w*\b.*$/i, "");
   s = s.replace(/^\(\s*([^()]+?)\s*\)$/, "$1");

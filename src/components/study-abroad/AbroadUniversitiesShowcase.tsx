@@ -48,11 +48,12 @@ function CountryCard({ id, cover }: { id: (typeof ABROAD_COUNTRIES)[number]["id"
         className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-b from-[#1E2B5C] to-[#141D3F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#182452]/50 focus-visible:ring-offset-2"
       >
         {cover && <Photo u={cover} />}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#0E1629]/85 via-[#0E1629]/35 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-4">
-          <p className="font-[Poppins] text-[17px] font-semibold leading-tight text-white md:text-[18px]">{country.name}</p>
-          <p className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-medium text-white/80 transition-colors group-hover:text-white">
-            Browse universities
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0E1629]/90 via-[#0E1629]/55 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+          <p className="font-[Poppins] text-[18px] font-semibold leading-tight text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.35)] md:text-[20px]">{country.short}</p>
+          <p className="mt-1 inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-medium text-white/85 transition-colors group-hover:text-white">
+            <span className="sm:hidden">Explore</span>
+            <span className="hidden sm:inline">Browse universities</span>
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
               aria-hidden
