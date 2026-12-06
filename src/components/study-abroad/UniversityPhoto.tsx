@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import type { AbroadImage } from "@/api/abroadUniversities";
-import { monogram, needsCredit } from "@/lib/abroadUniversityView";
+import { cleanCredit, monogram, needsCredit } from "@/lib/abroadUniversityView";
 
 /**
  * University photos with their attribution. Third-party photos (Wikimedia
@@ -28,7 +28,7 @@ function gradientFor(name: string) {
 
 export function PhotoCredit({ image, className = "" }: { image: AbroadImage; className?: string }) {
   if (!needsCredit(image)) return null;
-  const text = `Photo: ${[image.credit, image.license].filter(Boolean).join(", ")}`;
+  const text = `Photo: ${[image.credit ? cleanCredit(image.credit) : null, image.license].filter(Boolean).join(", ")}`;
   return image.sourceUrl ? (
     <a
       href={image.sourceUrl}

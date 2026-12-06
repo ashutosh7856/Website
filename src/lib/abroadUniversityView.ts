@@ -44,6 +44,26 @@ export function displayableImage(image: AbroadImage | null | undefined): AbroadI
   return image.credit?.trim() && image.license?.trim() ? image : null;
 }
 
+/**
+ * Commons author fields often carry wiki leftovers: "Name ( talk )",
+ * "(User: Name )", signatures with "(UTC)" timestamps, "at English Wikipedia"
+ * upload notes or a whole paragraph. Keep the person's name; the link on the
+ * credit still opens the Commons page with the full original attribution.
+ */
+export function cleanCredit(raw: string): string {
+  let s = raw.replace(/\s+/g, " ").trim();
+  s = s.replace(/\(\s*User:\s*([^)]+?)\s*\)/gi, "$1");
+  s = s.replace(/\(\s*talk\s*\)\s*(self)?/gi, "");
+  s = s.replace(/\s*\d{1,2}:\d{2},\s*\d{1,2}\s+\w+\s+\d{4}\s*\(UTC\)/g, "");
+  s = s.replace(/\.?\s*The original uploader was .*$/i, "");
+  s = s.replace(/\s+at English Wiki\w*\b.*$/i, "");
+  s = s.replace(/^\(\s*([^()]+?)\s*\)$/, "$1");
+  s = s.replace(/,\s*releases all rights.*$/i, "");
+  s = s.replace(/\s+/g, " ").replace(/^[\s,.;:—-]+|[\s,;:—-]+$/g, "").trim();
+  if (s.length > 60) s = `${s.slice(0, 57).replace(/[\s,.;:]+\S*$/, "")}…`;
+  return s || raw.trim().slice(0, 60);
+}
+
 /** Third-party images carry a visible "Photo: credit, licence" line. */
 export function needsCredit(image: AbroadImage): boolean {
   return image.source !== "upload";

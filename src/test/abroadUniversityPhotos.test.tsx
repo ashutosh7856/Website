@@ -1,3 +1,4 @@
+import { cleanCredit } from "@/lib/abroadUniversityView";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -287,5 +288,28 @@ describe("university page", () => {
     api.fetchAbroadUniversities.mockRejectedValue(new Error("offline"));
     renderAt("/study-abroad/universities/ireland/no-such-university");
     expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("Universities in Ireland for Indian students");
+  });
+});
+
+
+describe("cleanCredit", () => {
+  it.each([
+    ["(User: Wgreaves )", "Wgreaves"],
+    ["Americasroof ( talk )", "Americasroof"],
+    ["DavidOaks ( talk )self", "DavidOaks"],
+    ["Alekjds 18:46, 12 September 2007 (UTC)", "Alekjds"],
+    ["(Oinkers42)", "Oinkers42"],
+    ["Ephilli2 at English Wikipedia : 8 August 2006 (original upload date)", "Ephilli2"],
+    ["California Lutheran University. The original uploader was Drdemartino at English Wikipedia ..", "California Lutheran University"],
+    ["Bubba73 (Jud McCranie)", "Bubba73 (Jud McCranie)"],
+    ["Jane Doe", "Jane Doe"],
+  ])("%s -> %s", (raw, clean) => {
+    expect(cleanCredit(raw)).toBe(clean);
+  });
+
+  it("shortens very long credits", () => {
+    const long = "CZmarlin — Christopher Ziemnowicz, releases all rights but a photo credit would be appreciated if this image is used anywhere";
+    expect(cleanCredit(long)).toBe("CZmarlin — Christopher Ziemnowicz");
+    expect(cleanCredit("x".repeat(30) + " " + "y".repeat(40)).length).toBeLessThanOrEqual(61);
   });
 });
