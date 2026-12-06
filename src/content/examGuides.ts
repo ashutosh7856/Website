@@ -260,11 +260,11 @@ export const EXAM_GUIDES: ExamGuide[] = [
     ],
     cutoffs: [
       "JEE Main has two kinds of cut-off. The qualifying cut-off (a percentile, by category) decides who can register for JEE Advanced. The JoSAA opening and closing ranks decide which institute and branch you can get, and they change every year and every round.",
-      "Use our JEE rank predictor to turn your percentile into an expected rank, then the JEE college predictor to see the NITs, IIITs and GFTIs that rank has reached in recent JoSAA rounds.",
+      "Use our JEE Main rank predictor to turn your expected marks into an expected rank, then the JEE Main college predictor (marks or percentile) to see the NITs, IIITs and GFTIs that rank has reached in recent JoSAA rounds.",
     ],
     tools: [
-      { label: "JEE rank predictor", to: "/jee-rank-predictor", detail: "Your expected rank from your percentile" },
-      { label: "JEE college predictor", to: "/jee-college-predictor", detail: "NITs, IIITs and GFTIs for your rank" },
+      { label: "JEE Main rank predictor", to: "/jee-rank-predictor", detail: "Your expected rank from your marks" },
+      { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs, IIITs and GFTIs by marks or percentile" },
       { label: "JEE counselling guide", to: "/jee-counselling", detail: "JoSAA, CSAB and state counselling" },
       { label: "Engineering colleges", to: "/colleges", detail: "Verified college profiles" },
     ],
@@ -370,8 +370,8 @@ export const EXAM_GUIDES: ExamGuide[] = [
       "Our JEE tools work on JEE Main ranks: use them to see your NIT, IIIT and GFTI options, which go into the same JoSAA choice list as the IITs.",
     ],
     tools: [
-      { label: "JEE college predictor", to: "/jee-college-predictor", detail: "NIT, IIIT and GFTI options for your JEE Main rank" },
-      { label: "JEE rank predictor", to: "/jee-rank-predictor", detail: "Your JEE Main rank from your percentile" },
+      { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NIT, IIIT and GFTI options for your JEE Main rank" },
+      { label: "JEE Main rank predictor", to: "/jee-rank-predictor", detail: "Your JEE Main rank from your marks" },
       { label: "JEE counselling guide", to: "/jee-counselling", detail: "JoSAA choice filling, round by round" },
       { label: "JEE Main guide", to: "/exams/jee-main", detail: "The qualifying exam" },
     ],

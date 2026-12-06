@@ -1,4 +1,5 @@
 import type { CounsellingCategory } from "@/lib/counsellingCategories";
+import { ADMISSION_YEAR } from "@/lib/admissionYear";
 
 /**
  * Exam-specific counselling landing pages — `/mht-cet-counselling`,
@@ -339,15 +340,16 @@ export const COUNSELLING_EXAMS: CounsellingCategory[] = [
     ],
     leadOffer: "Free JoSAA choice-list review before you lock your preferences",
     tools: [
-      { label: "JEE college predictor", to: "/jee-college-predictor" },
-      { label: "JEE rank predictor", to: "/jee-rank-predictor" },
+      { label: "JEE Main college predictor", to: "/jee-college-predictor" },
+      { label: "JEE Main rank predictor", to: "/jee-rank-predictor" },
+      { label: "JEE Main exam guide", to: "/exams/jee-main" },
+      { label: "JEE Advanced exam guide", to: "/exams/jee-advanced" },
     ],
     cities: ["delhi", "mumbai", "pune", "bangalore", "kota"],
     priority: "core",
-    title: "JEE Counselling 2027 – College Selection & Admission Guide | ProCounsel",
-    description:
-      "Get expert JEE counselling 2027 guidance for college selection, JoSAA counselling, choice filling, cutoffs, branch selection and engineering admissions based on your JEE rank.",
-    h1: "JEE Counselling 2027 – College Selection & Admission Guide",
+    title: `JEE Counselling ${ADMISSION_YEAR}: JoSAA, Choice Filling & College Selection | ProCounsel`,
+    description: `JEE counselling ${ADMISSION_YEAR}: how JoSAA and state counselling work after JEE Main, how to order your choices, and picking a branch and college for your rank. Free expert help.`,
+    h1: `JEE Counselling ${ADMISSION_YEAR}: JoSAA, Choice Filling and College Selection`,
     intro:
       "Your JEE Main result is finally out. You check your percentile, then your rank, and for a little while you feel relieved. Then someone asks: “So, which college are you getting?” And suddenly you are confused again. You know your rank, but not what it actually means for your options. Should you go through JoSAA? Is there state counselling too? Which branch should you choose? If those questions are running around in your head, you are not alone — the period after JEE Main can be almost as confusing as the preparation itself.",
     sections: [
