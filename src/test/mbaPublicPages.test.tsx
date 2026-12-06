@@ -47,6 +47,7 @@ import {
   percentilePath,
 } from "@/lib/mbaRoutes.mjs";
 import { STATIC_ROUTES } from "../../scripts/site-routes.mjs";
+import CollegeTabPage from "@/pages/mba-public/CollegeTabPage";
 import ROUTES_JSON from "../../scripts/mba-routes.json";
 
 /**
@@ -79,6 +80,7 @@ function MbaRoutes() {
       <Route path="/mba-colleges/compare" element={<MbaCompare />} />
       <Route path="/mba-colleges/:slug" element={<MbaCollegeSlug />} />
       <Route path="/mba-colleges/:slug/shortlisting-criteria" element={<IimShortlistingCollege />} />
+      <Route path="/mba-colleges/:slug/:tab" element={<CollegeTabPage />} />
       <Route path="/mba-colleges-in/:city" element={<MbaCollegesInCity />} />
       <Route path="/mba-entrance-exams" element={<EntranceExamsHub />} />
       <Route path="/mba-entrance-exams/cat" element={<CatExamPattern />} />

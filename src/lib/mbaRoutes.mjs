@@ -47,6 +47,44 @@ export const specialisationPath = (slug) => `/mba-specialisations/${slug}`;
 /** One IIM's interview-shortlisting formula, under its profile: /mba-colleges/iim-ahmedabad/shortlisting-criteria. */
 export const shortlistingPath = (slug) => `/mba-colleges/${slug}/shortlisting-criteria`;
 
+// ── College tab pages (/mba-colleges/<slug>/<tab>) ───────────────────────────
+
+/**
+ * One page per question students search a college for ("<college> fees",
+ * "<college> cut-off", ...). A tab is published only when the college's
+ * official data answers that question; an empty template never gets a URL.
+ */
+export const COLLEGE_TABS = Object.freeze([
+  { id: "fees", label: "Courses & Fees" },
+  { id: "cutoff", label: "Cut-off" },
+  { id: "placements", label: "Placements" },
+  { id: "admission", label: "Admission" },
+]);
+
+export const collegeTabPath = (slug, tab) => `/mba-colleges/${slug}/${tab}`;
+
+/** Published CAT cut-off records for a profile (cat-cutoffs/), any category. */
+export function catCutoffRecordsFor(snapshot, slug) {
+  return (snapshot?.catCutoffs ?? []).filter((set) => set.profileSlug === slug).flatMap((set) => set.records ?? []);
+}
+
+/** The tab ids a college's data supports, in display order. */
+export function collegeTabsFor(snapshot, college) {
+  if (!college) return [];
+  const programs = college.programs ?? [];
+  const has = {
+    fees: programs.some((p) => p.feeTotal !== null && p.feeTotal !== undefined),
+    cutoff: (college.cutoffs ?? []).length > 0 || catCutoffRecordsFor(snapshot, college.slug).length > 0,
+    placements: programs.some((p) => p.medianSalary !== null && p.medianSalary !== undefined),
+    // An admission page needs more than one line: the exams plus the steps or the dates.
+    admission:
+      (college.acceptedExams ?? []).length > 0 &&
+      ((college.selectionProcess ?? []).length > 0 ||
+        !!(college.keyDates && (college.keyDates.applicationDeadline || college.keyDates.applicationOpens || college.keyDates.examDate))),
+  };
+  return COLLEGE_TABS.filter((t) => has[t.id]).map((t) => t.id);
+}
+
 /** "mba-colleges-at-95-percentile" → 95; anything else → null. */
 export function percentileFromSlug(slug) {
   const m = /^mba-colleges-at-(\d{2})-percentile$/.exec(String(slug ?? ""));
@@ -508,6 +546,7 @@ export function mbaPublishedRoutes(snapshot) {
     MBA_PATHS.iimCutoffs,
     ...publishedPercentiles(snapshot).map(percentilePath),
     ...publishedCollegeSlugs(snapshot).map(collegePath),
+    ...colleges.flatMap((c) => collegeTabsFor(snapshot, c).map((tab) => collegeTabPath(c.slug, tab))),
     ...(shortlistingLive ? shortlisting.map(shortlistingPath) : []),
     ...publishedCities(snapshot).map(cityPath),
     MBA_PATHS.exams,

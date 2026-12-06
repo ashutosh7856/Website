@@ -12,6 +12,7 @@ export interface RoutableCollege {
   programs?: { name: string; feeTotal: number | null; medianSalary: number | null }[];
   cutoffs?: BandRecord[];
   nirfInstituteId?: string | null;
+  selectionProcess?: unknown[];
 }
 export interface RoutableSource {
   kind: "official";
@@ -108,6 +109,12 @@ export declare const MBA_PATHS: Readonly<{
 
 export declare function collegePath(slug: string): string;
 export declare function shortlistingPath(slug: string): string;
+
+export type CollegeTabId = "fees" | "cutoff" | "placements" | "admission";
+export declare const COLLEGE_TABS: ReadonlyArray<{ id: CollegeTabId; label: string }>;
+export declare function collegeTabPath(slug: string, tab: CollegeTabId | string): string;
+export declare function catCutoffRecordsFor(snapshot: RoutableSnapshot, slug: string): BandRecord[];
+export declare function collegeTabsFor(snapshot: RoutableSnapshot, college: RoutableCollege | undefined | null): CollegeTabId[];
 export declare function publishedShortlistingSlugs(snapshot: RoutableSnapshot): string[];
 export declare const MIN_SHORTLISTING_POLICIES: number;
 export declare function percentilePath(p: number): string;

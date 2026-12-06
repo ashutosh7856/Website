@@ -371,10 +371,12 @@ export function RelatedMbaPages({ current }: { current: string }) {
   );
 }
 
-export function TableWrap({ children, caption }: { children: ReactNode; caption?: string }) {
+export function TableWrap({ children, caption, fit = false }: { children: ReactNode; caption?: string; fit?: boolean }) {
+  // Wide data tables keep a 640px minimum and scroll sideways on phones; label/value
+  // tables (fit) wrap to the screen instead, so nothing is cut off.
   return (
     <div className="relative overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-      <table className="w-full min-w-[640px] border-collapse text-left text-[13.5px]">
+      <table className={`w-full ${fit ? "table-fixed sm:table-auto" : "min-w-[640px]"} border-collapse text-left text-[13.5px] ${fit ? "[overflow-wrap:anywhere]" : ""}`}>
         {caption && <caption className="sr-only">{caption}</caption>}
         {children}
       </table>
