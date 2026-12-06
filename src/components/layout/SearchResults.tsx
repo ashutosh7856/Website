@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useSearchStore } from "@/store/SearchStore";
 import type { SearchResult } from "@/store/SearchStore";
 import { Building2, Loader2, Users } from "lucide-react";
-import { encodeCounselorId } from "@/lib/utils";
+import { encodeCounselorId } from "@/lib/counselorId";
 import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
 
 interface SearchResultsProps {

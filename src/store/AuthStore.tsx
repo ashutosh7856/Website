@@ -4,7 +4,10 @@ import { checkUrl, sendOtp, verifyOtp as apiVerifyOtp } from "@/api/auth";
 import { trackEvent } from "@/lib/analytics";
 import type { SchoolStudentSignupPayload, SchoolStudentSignupResponse } from "@/api/auth";
 import { getUserProfile } from "@/api/user";
-import { getCounselorProfileById } from "@/api/counselor-Dashboard";
+// The counsellor dashboard API module is large and only counsellors need it:
+// loaded on demand rather than in the entry chunk every visitor downloads.
+const getCounselorProfileById = async (counsellorId: string, token: string) =>
+  (await import("@/api/counselor-Dashboard")).getCounselorProfileById(counsellorId, token);
 import type { User } from "@/types/user";
 import type { CounselorProfileData } from "@/types/counselorProfile";
 import type { Transaction as UserTransaction } from "@/types/user";

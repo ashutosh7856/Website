@@ -54,7 +54,11 @@ const TestGroupDetails = lazy(() =>
 const CollegeDetailsPageNew = lazy(() => import('@/pages/CollegeDetailsPage'));
 const TestGroupCardDetails = lazy(() => import('@/components/Revamp/courses/TestGroupDetails'));
 const RevampAbout = lazy(() => import('@/components/Revamp/about/RevampAbout'));
-import Admissions from '@/pages/Revamp/Admissions';
+// Lazy like every other page: eager, it put the home page and its data
+// (counsellor snapshot, college cards, exam lists) into the entry chunk that
+// every page downloads. The prerendered home page lists this chunk as a
+// modulepreload, so it costs the home page no extra round trip.
+const Admissions = lazy(() => import('@/pages/Revamp/Admissions'));
 const ProBuddies = lazy(() => import('@/pages/Revamp/ProBuddies'));
 const BlogsPage = lazy(() => import('@/pages/Revamp/BlogsPage'));
 const BlogDetailPage = lazy(() => import('@/pages/Revamp/BlogDetailPage'));
