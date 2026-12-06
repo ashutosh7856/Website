@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { MBA_PUBLIC_ROUTES, STATIC_ROUTES } from "../../scripts/site-routes.mjs";
 
 // Cloudflare Pages counts every rule from the first dynamic (splat/placeholder)
 // one onward against a 100-rule cap and silently ignores everything after it.
@@ -32,6 +33,17 @@ describe("public/_redirects", () => {
     for (const path of ["/promo", "/subscribe", "/pro-buddies/register", "/mba/dashboard", "/take-test/*", "/t/*"]) {
       expect(ok.has(path), path).toBe(true);
     }
+  });
+
+  it("never redirects a page the sitemap publishes", () => {
+    // A stale "/exams -> /admissions/deadlines/" rule once hid the new exam
+    // guides hub: the page shipped and sat in the sitemap, but every visit
+    // (and Google) was sent elsewhere.
+    const redirected = new Set(
+      rules.filter((r) => /^30[1278]$/.test(r.status ?? "301")).map((r) => r.from.replace(/\/$/, "") || "/")
+    );
+    const published = [...STATIC_ROUTES, ...MBA_PUBLIC_ROUTES];
+    expect(published.filter((route) => redirected.has(route.replace(/\/$/, "") || "/"))).toEqual([]);
   });
 
   it("never rewrites a prerendered section to the bare SPA shell", () => {
