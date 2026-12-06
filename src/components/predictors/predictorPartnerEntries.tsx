@@ -180,31 +180,3 @@ export function PartnerLogo({ src, mark, size = 40 }: { src: string | null; mark
     />
   );
 }
-
-/**
- * The campus photo, or a designed fallback when there is none or it fails:
- * a quiet brand-tinted surface with the college's initials set large and
- * faint, so a card without a photo still looks finished and stays light.
- */
-export function PartnerCover({ src, name, mark }: { src: string | null; name: string; mark: string }) {
-  const [failed, setFailed] = useState(false);
-  if (src && !failed) {
-    return (
-      <img
-        src={src}
-        alt={`${name} campus`}
-        loading="lazy"
-        decoding="async"
-        onError={() => {
-          if (!IS_PRERENDER) setFailed(true);
-        }}
-        className="h-full w-full object-cover"
-      />
-    );
-  }
-  return (
-    <div aria-hidden className="flex h-full w-full items-center justify-end overflow-hidden bg-[linear-gradient(135deg,#F1F4FF_0%,#E4E9FB_100%)] px-5">
-      <span className="font-[Poppins] text-[56px] font-semibold leading-none tracking-[-0.02em] text-[#182452]/[0.07]">{mark}</span>
-    </div>
-  );
-}

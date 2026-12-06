@@ -1,4 +1,5 @@
 import type { StripCollegeEntry } from "@/data/predictorPartners";
+import { COLLEGE_COVERS } from "@/data/collegeCovers";
 import type { CollegeApiResponse } from "@/types/academic";
 
 /** Helpers for the predictor pages' "We help you get admission" strip. */
@@ -51,6 +52,7 @@ export function engineeringCollegesFor(exam: "jee" | "mhtcet", colleges: College
       name: c.collegeName,
       place: c.collegesLocationCity || null,
       logoUrl: c.logoUrl && /^https:\/\//.test(c.logoUrl) ? c.logoUrl : null,
+      coverUrl: COLLEGE_COVERS[c.collegeId] ?? null,
       href: `/college-details/${c.collegeId}`,
     }));
 }

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, ty
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { CounsellingCall } from "./PredictorPartnerStrip";
-import { PartnerApply, PartnerCover, PartnerLogo } from "./predictorPartnerEntries";
+import { PartnerApply, PartnerLogo } from "./predictorPartnerEntries";
+import { IS_PRERENDER } from "@/lib/clientReady";
 import {
   PARTNER_COPY,
   trackPartnerClick,
@@ -27,8 +28,21 @@ const CALL_BENEFITS: Record<PredictorStripExam, string[]> = {
   abroad: ["A university shortlist for your profile", "Intakes, entry rules and documents", "Applications, step by step"],
 };
 
+function matches(query: string): boolean {
+  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches;
+}
+
 function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return matches("(prefers-reduced-motion: reduce)");
+}
+
+/**
+ * Auto-advance only where the card sits beside the hero text (1024px and up).
+ * On phones and tablets the visitor swipes; content that moves on its own
+ * under a thumb is more annoying than helpful.
+ */
+function canAutoAdvance(): boolean {
+  return matches("(min-width: 1024px)") && !prefersReducedMotion();
 }
 
 /**
@@ -39,9 +53,9 @@ function prefersReducedMotion(): boolean {
  *
  * The carousel is a native scroll-snap row, so it swipes and drags on touch.
  * Arrow buttons (from 640px) and dots move it, as do the arrow keys inside it.
- * It advances on its own every 6 seconds, except while a pointer or focus is
- * inside it, while the tab is hidden, or when the visitor prefers reduced
- * motion. NEET has no partner colleges yet: the card offers the free
+ * On desktop it advances on its own every 6 seconds, except while a pointer or
+ * focus is inside it, while the tab is hidden, or when the visitor prefers
+ * reduced motion. Phones and tablets never auto-advance. NEET has no partner colleges yet: the card offers the free
  * counselling call instead.
  */
 export default function PredictorApplyCard({
@@ -91,7 +105,7 @@ export default function PredictorApplyCard({
   };
 
   useEffect(() => {
-    if (paused || count < 2 || prefersReducedMotion()) return;
+    if (paused || count < 2 || !canAutoAdvance()) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState === "hidden") return;
       goTo(active + 1);
@@ -116,13 +130,23 @@ export default function PredictorApplyCard({
       data-exam={exam}
       className={`min-w-0 rounded-[24px] bg-white p-4 text-left text-[#0E1629] shadow-[0_24px_60px_-28px_rgba(14,22,41,0.45)] ring-1 ring-[#0E1629]/[0.06] sm:p-5 ${className}`}
     >
-      <div>
+      <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h2 id={headingId} className="font-[Poppins] text-[16px] font-semibold leading-snug sm:text-[18px]">
             {count > 0 && exam === "neet" ? "Get admission help at these colleges" : copy.panelTitle}
           </h2>
-          <p className={`mt-0.5 text-[13px] leading-5 text-slate-600 sm:text-[14px] ${count === 0 ? "hidden sm:block" : ""}`}>{copy.panelSubtitle}</p>
+          <p className={`mt-0.5 text-pretty text-[13px] leading-5 text-slate-600 sm:text-[14px] ${count === 0 ? "hidden sm:block" : ""}`}>{copy.panelSubtitle}</p>
         </div>
+        {count > 1 && (
+          <div className="hidden shrink-0 gap-1.5 sm:flex">
+            <ArrowButton label="Previous college" onClick={() => goTo(active - 1)}>
+              <ChevronLeft className="h-4 w-4" aria-hidden />
+            </ArrowButton>
+            <ArrowButton label="Next college" onClick={() => goTo(active + 1)}>
+              <ChevronRight className="h-4 w-4" aria-hidden />
+            </ArrowButton>
+          </div>
+        )}
       </div>
 
       {count > 0 ? (
@@ -143,7 +167,7 @@ export default function PredictorApplyCard({
           <ul
             ref={listRef}
             onScroll={onScroll}
-            className="relative -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+            className="relative -mr-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pr-4 [scrollbar-width:none] sm:mr-0 sm:pr-0 [&::-webkit-scrollbar]:hidden"
           >
             {entries.map((e, i) => (
               <li
@@ -151,14 +175,14 @@ export default function PredictorApplyCard({
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${count}`}
-                className="w-[86%] shrink-0 snap-start sm:w-full"
+                className="flex w-[86%] shrink-0 snap-start [scroll-snap-stop:always] sm:w-full"
               >
-                <Slide entry={e} exam={exam} page={page} />
+                <Slide entry={e} exam={exam} page={page} first={i === 0} />
               </li>
             ))}
           </ul>
           {count > 1 && (
-            <div className="mt-3 flex items-center justify-between gap-3">
+            <div className="mt-2 flex items-center justify-between gap-3">
               <div className="flex items-center gap-1">
                 {entries.map((e, i) => (
                   <button
@@ -178,15 +202,6 @@ export default function PredictorApplyCard({
                   </button>
                 ))}
               </div>
-              <div className="flex items-center gap-1">
-                <div className="mr-2 hidden gap-1 sm:flex">
-                  <ArrowButton label="Previous college" onClick={() => goTo(active - 1)}>
-                    <ChevronLeft className="h-4 w-4" aria-hidden />
-                  </ArrowButton>
-                  <ArrowButton label="Next college" onClick={() => goTo(active + 1)}>
-                    <ChevronRight className="h-4 w-4" aria-hidden />
-                  </ArrowButton>
-                </div>
               {copy.seeAll && (
                 <Link
                   to={copy.seeAll.to}
@@ -197,7 +212,6 @@ export default function PredictorApplyCard({
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </Link>
               )}
-              </div>
             </div>
           )}
         </div>
@@ -233,43 +247,72 @@ function ArrowButton({ label, onClick, children }: { label: string; onClick: () 
   );
 }
 
-function Slide({ entry, exam, page }: { entry: PartnerEntry; exam: PredictorStripExam; page: string }) {
+/**
+ * One college. With a campus photo: photo on top on phones, on the left from
+ * 640px. Without one (or if it fails to load): the same details with no photo
+ * block at all. Slides stretch to the tallest one, with Apply pinned to the
+ * bottom, so the carousel never changes height between slides.
+ */
+function Slide({ entry, exam, page, first }: { entry: PartnerEntry; exam: PredictorStripExam; page: string; first: boolean }) {
+  const [coverFailed, setCoverFailed] = useState(false);
+  const cover = entry.coverUrl && !coverFailed ? entry.coverUrl : null;
   const onOpenPage = () => trackPartnerClick(exam, page, "hero", entry.key, "college_page");
   return (
-    <article className="overflow-hidden rounded-[18px] border border-[#EEF0F5] bg-white">
-      <Link to={entry.href} aria-hidden tabIndex={-1} onClick={onOpenPage} className="block aspect-[16/5] overflow-hidden bg-[#E4E9FB]">
-        <PartnerCover src={entry.coverUrl} name={entry.name} mark={entry.mark} />
-      </Link>
-      <div className="flex items-start gap-3 px-3.5 pb-3.5 sm:px-4 sm:pb-4">
-        <div className="-mt-5 flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EEF0F5] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.08)]">
-          <PartnerLogo src={entry.logoUrl} mark={entry.mark} size={44} />
-        </div>
-        <div className="min-w-0 flex-1 pt-2">
-          <Link
-            to={entry.href}
-            onClick={onOpenPage}
-            title={entry.name}
-            className="block truncate font-[Poppins] text-[15px] font-semibold leading-snug text-[#0E1629] hover:text-[#2F43F2]"
-          >
-            {entry.name}
-          </Link>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+    <article className="flex w-full flex-col overflow-hidden rounded-[18px] border border-[#EEF0F5] bg-white sm:flex-row">
+      {cover && (
+        <Link
+          to={entry.href}
+          aria-hidden
+          tabIndex={-1}
+          onClick={onOpenPage}
+          className="relative block h-28 shrink-0 overflow-hidden bg-[#E4E9FB] sm:h-auto sm:min-h-[168px] sm:w-[40%]"
+        >
+          <img
+            src={cover}
+            alt=""
+            loading={first ? "eager" : "lazy"}
+            decoding="async"
+            onError={() => {
+              if (!IS_PRERENDER) setCoverFailed(true);
+            }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </Link>
+      )}
+      <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">
+        <div className="flex items-start gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EEF0F5] bg-white">
+            <PartnerLogo src={entry.logoUrl} mark={entry.mark} size={44} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <Link
+              to={entry.href}
+              onClick={onOpenPage}
+              title={entry.name}
+              className="line-clamp-2 font-[Poppins] text-[15px] font-semibold leading-snug text-[#0E1629] hover:text-[#2F43F2]"
+            >
+              {entry.name}
+            </Link>
             {entry.place && (
-              <span className="inline-flex min-w-0 items-center gap-1 text-[13px] text-slate-500">
+              <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[13px] text-slate-500">
                 <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 <span className="truncate">{entry.place}</span>
-              </span>
+              </p>
             )}
+          </div>
+        </div>
+        {entry.chips.length > 0 && (
+          <div className="mt-2.5 flex flex-nowrap gap-1.5 overflow-hidden">
             {entry.chips.slice(0, 2).map((c) => (
-              <span key={c} className="rounded-md bg-[#F1F3F9] px-2 py-0.5 text-[12px] font-medium leading-5 text-slate-600">
+              <span key={c} className="shrink-0 whitespace-nowrap rounded-md bg-[#F1F3F9] px-2 py-0.5 text-[12px] font-medium leading-5 text-slate-600">
                 {c}
               </span>
             ))}
           </div>
+        )}
+        <div className="mt-auto pt-3">
+          <PartnerApply entry={entry} exam={exam} page={page} placement="hero" size="solid" label="Apply now" />
         </div>
-      </div>
-      <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4">
-        <PartnerApply entry={entry} exam={exam} page={page} placement="hero" size="solid" label="Apply now" />
       </div>
     </article>
   );
