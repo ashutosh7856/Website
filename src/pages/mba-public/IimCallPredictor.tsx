@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { Link } from "react-router-dom";
 import { Calculator } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
-import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import LoginGate from "@/components/leads/LoginGate";
 import WhatsAppShare from "@/components/predictors/WhatsAppShare";
@@ -366,6 +366,7 @@ export default function IimCallPredictor() {
       <PageShell>
         <Hero
           lead={false}
+          aside={<PredictorApplyCard exam="mba" page="iim_call_predictor" />}
           crumbs={CRUMBS}
           eyebrow="Free tool · estimate"
           title="IIM Call Predictor: Your Composite Score at Every IIM"
@@ -382,10 +383,6 @@ export default function IimCallPredictor() {
             An estimate from official policies, not an IIM call. Every formula is linked to its source.
           </p>
         </Hero>
-
-        <Container className="mt-5">
-          <PredictorPartnerStrip exam="mba" page="iim_call_predictor" />
-        </Container>
 
         <Container className="mt-6 space-y-12">
           <Card>

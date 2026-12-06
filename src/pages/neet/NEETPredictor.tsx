@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import PageSEO from "@/components/SEO/PageSEO";
-import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import IndiaStateMap from "@/components/neet/IndiaStateMap";
 import NEETCollegeCard from "@/components/neet/NEETCollegeCard";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
@@ -396,7 +396,8 @@ export default function NEETPredictor() {
 
       <main className="min-h-screen bg-[#F6F8FE] pb-16">
         {/* Hero */}
-        <section className={`${SHELL} pt-8 md:pt-12`}>
+        <section className={`${SHELL} pt-8 md:pt-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12`}>
+          <div className="min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-[12px] font-semibold uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200">
             <Stethoscope className="h-3.5 w-3.5" aria-hidden />
             NEET 2027
@@ -409,11 +410,9 @@ export default function NEETPredictor() {
             see which of them you can realistically target — with round-wise closing ranks, seat
             counts and fees on every card.
           </p>
+          </div>
+          <PredictorApplyCard exam="neet" page="neet_college_predictor" className="mt-6 lg:mt-0" />
         </section>
-
-        <div className={`${SHELL} mt-5`}>
-          <PredictorPartnerStrip exam="neet" page="neet_college_predictor" />
-        </div>
 
         {/* Tabs — both tools named up front so neither sits below the fold. */}
         <div className={`${SHELL} mt-5`}>

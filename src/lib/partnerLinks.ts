@@ -110,12 +110,13 @@ export function resolvePartnerList(live: LivePartner[] | undefined): LivePartner
   }));
 }
 
-export function usePartnerList(): LivePartner[] {
+export function usePartnerList(enabled = true): LivePartner[] {
   const { data } = useQuery({
     queryKey: PARTNER_LINKS_QUERY_KEY,
     queryFn: ({ signal }) => fetchLivePartners(signal),
     staleTime: 5 * 60_000,
     retry: 1,
+    enabled,
   });
   return resolvePartnerList(data);
 }

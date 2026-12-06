@@ -75,6 +75,7 @@ export function Hero({
   leadExam = "CAT",
   leadHeading = "Get a free MBA counselling call",
   leadSubheading = "Tell us where you stand and an MBA counsellor will call you back. Free, no login needed.",
+  aside,
   children,
 }: {
   crumbs: Crumb[];
@@ -97,6 +98,8 @@ export function Hero({
   /** Heading and line on the top callback form, when the page has a sharper offer than a general call. */
   leadHeading?: string;
   leadSubheading?: string;
+  /** The right half of the hero on tool pages (e.g. the partner-college card); takes the place of the lead form. */
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
   const formId = `mba-top-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
@@ -104,7 +107,15 @@ export function Hero({
     <section className="border-b border-slate-200 bg-white">
       <Container className="pb-9 pt-7 md:pb-12 md:pt-9">
         <Crumbs items={crumbs} />
-        <div className={lead ? "lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-10" : ""}>
+        <div
+          className={
+            aside
+              ? "lg:grid lg:grid-cols-2 lg:items-center lg:gap-12"
+              : lead
+                ? "lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-10"
+                : ""
+          }
+        >
           <div className="min-w-0">
             <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2F43F2]">{eyebrow}</p>
             <h1 className="mt-2 max-w-3xl font-[Poppins] text-[28px] font-semibold leading-tight sm:text-[36px]">
@@ -115,7 +126,9 @@ export function Hero({
             {officialData && <VerifiedNote className="ml-0 mt-1 sm:ml-4 sm:mt-0" />}
             {children}
           </div>
-          {lead && (
+          {aside ? (
+            <div className="mt-6 min-w-0">{aside}</div>
+          ) : lead && (
             <aside aria-label="Get MBA admission help" className="mt-6 lg:mt-6">
               <QuickLeadForm
                 intent={title}

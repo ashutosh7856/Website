@@ -50,7 +50,7 @@ import {
   type PercentileRange,
   type PredictorSection,
 } from "@/lib/catPercentile";
-import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 
 const PATH = MBA_PATHS.percentilePredictor;
 const CRUMBS = mbaCrumbs({ name: "Entrance exams", to: "/mba-entrance-exams" }, { name: "CAT percentile predictor" });
@@ -179,6 +179,7 @@ export default function CatPercentilePredictor() {
       <PageShell>
         <Hero
           lead={false}
+          aside={<PredictorApplyCard exam="mba" page="percentile_predictor" />}
           officialData={false}
           crumbs={CRUMBS}
           eyebrow="Free tool · estimate"
@@ -199,10 +200,6 @@ export default function CatPercentilePredictor() {
             An estimate, not an official figure. The IIMs publish percentiles only with the result.
           </p>
         </Hero>
-
-        <Container className="mt-5">
-          <PredictorPartnerStrip exam="mba" page="percentile_predictor" />
-        </Container>
 
         <Container className="mt-6 space-y-12">
           <Card>

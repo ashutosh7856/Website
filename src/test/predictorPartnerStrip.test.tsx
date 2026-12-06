@@ -8,12 +8,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentType } from "react";
 
 /**
- * "We help you get admission": the first block under the hero of every
- * predictor page, above the tool. Partner colleges for the page's exam (MBA
- * partners on CAT / IIM tools, featured engineering colleges on JEE and
- * MHT-CET, study-abroad universities on the abroad predictor) or, for NEET
- * until there are medical partners, the free counselling call. Never on the
- * home page or hub pages.
+ * Partner colleges for the page's exam (MBA partners on CAT / IIM tools,
+ * featured engineering colleges on JEE and MHT-CET, study-abroad universities
+ * on the abroad predictor) or, for NEET until there are medical partners, the
+ * free counselling call. The exam guides show them as a strip; every predictor
+ * shows them as a card in the right half of its hero (PredictorApplyCard),
+ * above the tool. Never on the home page or hub pages.
  */
 
 const captureLead = vi.hoisted(() => vi.fn(() => Promise.resolve({ ok: true })));
@@ -27,7 +27,9 @@ vi.mock("@/api/academic", async (original) => {
 vi.mock("@/api/foreignStudent", () => ({ createForeignStudent: vi.fn(() => Promise.resolve({})) }));
 vi.mock("lottie-react", () => ({ default: () => null }));
 
-import PredictorPartnerStrip, { type PredictorStripExam } from "@/components/predictors/PredictorPartnerStrip";
+import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
+import type { PredictorStripExam } from "@/lib/predictorPartnerData";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import { ABROAD_UNIVERSITIES } from "@/data/abroadUniversities";
 import { ABROAD_STRIP_UNIVERSITIES } from "@/data/predictorPartners";
@@ -189,7 +191,39 @@ describe("the strip, by exam", () => {
   });
 });
 
-describe("on every predictor page, first under the hero and above the tool", () => {
+describe("the hero card", () => {
+  it("lists the exam's colleges, one slide each with Apply now, and files the same lead", async () => {
+    renderNode(<PredictorApplyCard exam="jee" page="test_page" />, "/test-predictor");
+    const card = screen.getByTestId("predictor-apply-card");
+    const slides = within(card).getAllByRole("group");
+    expect(slides).toHaveLength(6);
+    expect(slides[0]).toHaveAttribute("aria-label", "1 of 6");
+    expect(within(card).getAllByRole("button", { name: /^Apply to / })).toHaveLength(6);
+    expect(within(card).getAllByRole("button", { name: /^Apply to / })[0]).toHaveTextContent("Apply now");
+    expect(within(card).getAllByRole("button", { name: /^Show / })).toHaveLength(6);
+    expect(within(card).getByRole("button", { name: "Next college" })).toBeInTheDocument();
+    const first = slides[0].querySelector("a[title]")!.getAttribute("title")!;
+    fireEvent.click(within(card).getByRole("button", { name: `Apply to ${first}` }));
+    const lead = await submitLead();
+    expect(lead).toMatchObject({ interestedCourseName: "Engineering (B.Tech)", interestedExamName: "JEE Main", interestedCollegeName: first });
+    const events = (window as unknown as { dataLayer: Record<string, unknown>[] }).dataLayer;
+    expect(events).toContainEqual(expect.objectContaining({ event: "predictor_partner_strip_view", exam: "jee", page: "test_page", placement: "hero" }));
+    expect(events).toContainEqual(expect.objectContaining({ event: "predictor_partner_strip_click", target: "apply", placement: "hero" }));
+  });
+
+  it("NEET: no colleges yet, a free counselling call card that files a NEET lead", async () => {
+    renderNode(<PredictorApplyCard exam="neet" page="neet_test" />);
+    const card = screen.getByTestId("predictor-apply-card");
+    expect(within(card).queryAllByRole("group")).toHaveLength(0);
+    expect(within(card).getByRole("heading", { level: 2 })).toHaveTextContent("Free NEET counselling call");
+    expect(within(card).getAllByRole("listitem")).toHaveLength(3);
+    fireEvent.click(within(card).getByRole("button", { name: "Get a free counselling call" }));
+    const lead = await submitLead();
+    expect(lead).toMatchObject({ interestedCourseName: "Medical (MBBS/BDS)", interestedExamName: "NEET" });
+  });
+});
+
+describe("on every predictor page, a card in the hero, above the tool", () => {
   const PAGES: [string, PredictorStripExam, ComponentType, string][] = [
     ["/neet-rank-predictor", "neet", NEETRankPredictorV2, "pages/neet/NEETRankPredictorV2.tsx"],
     ["/neet-college-predictor", "neet", NEETPredictor, "pages/neet/NEETPredictor.tsx"],
@@ -204,24 +238,25 @@ describe("on every predictor page, first under the hero and above the tool", () 
     ["/study-abroad/university-predictor", "abroad", StudyAbroadPredictor, "pages/StudyAbroadPredictor.tsx"],
   ];
 
-  it.each(PAGES)("%s shows the %s strip once, before any form field of the tool", (path, exam, Page) => {
+  it.each(PAGES)("%s shows the %s apply card once, in the hero, before any form field of the tool", (path, exam, Page) => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {}))); // no page data: only the static page renders
     const { container } = renderNode(<Page />, path);
-    const strips = screen.getAllByTestId("predictor-partner-strip");
-    expect(strips).toHaveLength(1);
-    expect(strips[0]).toHaveAttribute("data-exam", exam);
-    expect(within(strips[0]).getByRole("heading", { level: 2 })).toHaveTextContent(/We help you (get admission|apply)/);
-    const h1 = container.querySelector("h1");
-    expect(h1).not.toBeNull();
-    // The H1 comes first; the tool (any form, field or tab list) comes after the strip.
-    expect(h1!.compareDocumentPosition(strips[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByTestId("predictor-partner-strip")).toBeNull(); // the card replaces the strip
+    const cards = screen.getAllByTestId("predictor-apply-card");
+    expect(cards).toHaveLength(1);
+    expect(cards[0]).toHaveAttribute("data-exam", exam);
+    expect(within(cards[0]).getByRole("heading", { level: 2 })).toHaveTextContent(/Get (admission help|help applying)|Free NEET counselling call/);
+    const h1 = container.querySelectorAll("h1");
+    expect(h1).toHaveLength(1);
+    // The H1 comes first; the tool (any form, field or tab list) comes after the card.
+    expect(h1[0].compareDocumentPosition(cards[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const tool = container.querySelector("form, input, select, textarea, [role=tablist]");
     expect(tool).not.toBeNull();
-    expect(strips[0].compareDocumentPosition(tool!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(strips[0].contains(tool)).toBe(false);
+    expect(cards[0].compareDocumentPosition(tool!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cards[0].contains(tool)).toBe(false);
   });
 
-  it("is used on the predictor pages and exam guides only (never the home page or hub pages)", () => {
+  it("the card is on the predictor pages only, the strip on the exam guides only (never the home page or hub pages)", () => {
     function files(dir: string): string[] {
       return readdirSync(dir).flatMap((f) => {
         const p = join(dir, f);
@@ -229,13 +264,15 @@ describe("on every predictor page, first under the hero and above the tool", () 
       });
     }
     const src = join(process.cwd(), "src");
-    const users = files(src)
-      .filter((f) => !f.includes(join("src", "test")) && !f.endsWith("PredictorPartnerStrip.tsx"))
-      .filter((f) => readFileSync(f, "utf8").includes('from "@/components/predictors/PredictorPartnerStrip"'))
-      .map((f) => relative(src, f).split("\\").join("/"))
-      .sort();
-    // The exam guides (/exams/<slug>) show the strip for their exam too: a
-    // student reading about NEET or JEE is as close to applying as one on a predictor.
-    expect(users).toEqual([...PAGES.map((p) => p[3]), "pages/exams/ExamGuidePage.tsx"].sort());
+    const usersOf = (module: string) =>
+      files(src)
+        .filter((f) => !f.includes(join("src", "test")) && !f.includes(join("components", "predictors")))
+        .filter((f) => readFileSync(f, "utf8").includes(`from "@/components/predictors/${module}"`))
+        .map((f) => relative(src, f).split("\\").join("/"))
+        .sort();
+    expect(usersOf("PredictorApplyCard")).toEqual(PAGES.map((p) => p[3]).sort());
+    // The exam guides (/exams/<slug>) show the strip for their exam: a student
+    // reading about NEET or JEE is as close to applying as one on a predictor.
+    expect(usersOf("PredictorPartnerStrip")).toEqual(["pages/exams/ExamGuidePage.tsx"]);
   });
 });

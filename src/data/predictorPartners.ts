@@ -23,6 +23,10 @@ export interface StripCollegeEntry {
   logoUrl: string | null;
   /** The college's own page on this site. */
   href: string;
+  /** Exams the college admits through, e.g. "JEE Main" (shown as chips). */
+  exams?: string[];
+  /** https campus photo; null shows the designed fallback. */
+  coverUrl?: string | null;
 }
 
 /**

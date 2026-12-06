@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
-import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import LoginGate from "@/components/leads/LoginGate";
 import { useSignedIn } from "@/lib/loginGate";
@@ -227,6 +227,7 @@ export default function CatEligibilityTool() {
       <PageShell>
         <Hero
           lead={false}
+          aside={<PredictorApplyCard exam="mba" page="cat_college_predictor" />}
           crumbs={CRUMBS}
           eyebrow="Free tool"
           title="CAT College Predictor: Which IIMs' Minimums Does Your Percentile Clear?"
@@ -240,10 +241,6 @@ export default function CatEligibilityTool() {
             </p>
           }
         />
-
-        <Container className="mt-5">
-          <PredictorPartnerStrip exam="mba" page="cat_college_predictor" />
-        </Container>
 
         <Container className="mt-6 space-y-12">
           <Card>

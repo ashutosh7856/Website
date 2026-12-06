@@ -4,6 +4,7 @@ import { useAuthStore } from "@/store/AuthStore";
 import userEvent from "@testing-library/user-event";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import StudyAbroadPredictor from "@/pages/StudyAbroadPredictor";
 
 const predictStudyAbroadColleges = vi.hoisted(() => vi.fn());
@@ -54,12 +55,15 @@ beforeEach(() => {
   window.scrollTo = vi.fn();
 });
 function renderPage() {
+  // The hero's university card shares the site's query client (src/lib/predictorPartnerData.ts).
   return render(
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
     <HelmetProvider>
       <MemoryRouter initialEntries={["/study-abroad/university-predictor"]}>
         <StudyAbroadPredictor />
       </MemoryRouter>
-    </HelmetProvider>,
+    </HelmetProvider>
+    </QueryClientProvider>,
   );
 }
 

@@ -33,14 +33,21 @@ export function engineeringCollegesFor(exam: "jee" | "mhtcet", colleges: College
     .filter((c) => c.collegeId && c.collegeName)
     .map((c) => {
       const courses = (c.coursesOffered ?? []).map((x) => x.courseName ?? "").join(" ");
-      const exams = (c.coursesOffered ?? []).flatMap((x) => (x.examsAccepted ?? []).map((e) => e.examName ?? "")).join(" | ");
-      return { c, engineering: /engineering|b\.?\s?tech|m\.?\s?tech/i.test(courses), accepts: EXAM_PATTERN[exam].test(exams) };
+      const examNames = (c.coursesOffered ?? []).flatMap((x) => (x.examsAccepted ?? []).map((e) => (e.examName ?? "").trim()));
+      const exams = examNames.join(" | ");
+      return {
+        c,
+        examNames: examChips(examNames, EXAM_PATTERN[exam]),
+        engineering: /engineering|b\.?\s?tech|m\.?\s?tech/i.test(courses),
+        accepts: EXAM_PATTERN[exam].test(exams),
+      };
     })
     .filter((r) => r.engineering)
     .sort((a, b) => Number(b.accepts) - Number(a.accepts) || (b.c.popularityCount ?? 0) - (a.c.popularityCount ?? 0))
     .slice(0, STRIP_MAX_SHOWN)
-    .map(({ c }) => ({
+    .map(({ c, examNames }) => ({
       id: c.collegeId,
+      exams: examNames,
       name: c.collegeName,
       place: c.collegesLocationCity || null,
       logoUrl: c.logoUrl && /^https:\/\//.test(c.logoUrl) ? c.logoUrl : null,
@@ -48,3 +55,15 @@ export function engineeringCollegesFor(exam: "jee" | "mhtcet", colleges: College
     }));
 }
 
+
+/** Up to 3 distinct exam names, the page's exam first. */
+export function examChips(names: string[], first: RegExp): string[] {
+  const seen = new Set<string>();
+  const unique = names.filter((n) => {
+    const k = n.toLowerCase();
+    if (!n || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  return unique.sort((a, b) => Number(first.test(b)) - Number(first.test(a))).slice(0, 3);
+}
