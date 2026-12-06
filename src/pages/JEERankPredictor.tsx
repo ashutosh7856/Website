@@ -1,8 +1,6 @@
-import { ADMISSION_YEAR } from "../lib/admissionYear";
+import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import LoginGate from "@/components/leads/LoginGate";
-import { useState, useEffect, useRef } from "react";
-import { Button } from "@/components/ui/button";
-// import { Input } from "@/components/ui/input";
+import { useState, useEffect, useRef, useId } from "react";
 import {
   Select,
   SelectContent,
@@ -11,11 +9,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { predictJEERank, type JEERankPredictionResponse } from "@/api/jee";
-import { Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import PageSEO from "@/components/SEO/PageSEO";
-import PredictorPartnerStrip from "@/components/predictors/PredictorPartnerStrip";
+import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import OtherPredictors from "@/components/predictors/OtherPredictors";
 import CounsellingCTA from "@/components/predictors/CounsellingCTA";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
@@ -23,10 +21,28 @@ import PredictorLeadPrompt from "@/components/predictors/PredictorLeadPrompt";
 import WhatsAppShare from "@/components/predictors/WhatsAppShare";
 import { formatShareNumber } from "@/lib/predictorShare";
 import { persistPredictorSearch, type PredictorSearch } from "@/lib/predictorIntent";
+import { JEE_RANK_PREDICTOR as COPY } from "@/content/jeePredictors";
+import {
+  JEE_INPUT_CLASS,
+  JEE_PRIMARY_CLASS,
+  JEE_SELECT_CLASS,
+  JeeField,
+  JeeHero,
+  JeeToolContent,
+  PredictionError,
+  SkeletonBlock,
+} from "@/components/jee/JeeUi";
+import { jeeCrumbs, jeeToolJsonLd } from "@/lib/jeeTools";
+
+/** JEE Main Paper 1 is marked out of 300 (src/content/examGuides.ts). */
+const MAX_MARKS = 300;
+
+const SHIFT_LABEL: Record<string, string> = { easy: "Easy", moderate: "Moderate", difficult: "Difficult" };
 
 export default function JEERankPredictor() {
-  const navigate = useNavigate();
+  const uid = useId();
   const [marks, setMarks] = useState<string>("");
+  const [marksTouched, setMarksTouched] = useState(false);
   const [shiftLevel, setShiftLevel] = useState<string>("moderate");
   const [isLoading, setIsLoading] = useState(false);
   const [prediction, setPrediction] = useState<JEERankPredictionResponse | null>(null);
@@ -35,7 +51,6 @@ export default function JEERankPredictor() {
   // still shows the call-back form, so the visitor isn't left at a dead end.
   const [predictionFailed, setPredictionFailed] = useState(false);
 
-  // Helper function to fetch actual API data
   // Track last submitted values to avoid unnecessary API calls
   const lastParamsRef = useRef<{ marks: string; shiftLevel: string } | null>(null);
 
@@ -44,9 +59,16 @@ export default function JEERankPredictor() {
     setPrediction(null);
   }, [shiftLevel]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const marksValue = parseFloat(marks);
+  const marksError =
+    marks.trim() === ""
+      ? "Enter your marks"
+      : isNaN(marksValue) || marksValue < 0 || marksValue > MAX_MARKS
+        ? `Enter marks between 0 and ${MAX_MARKS}`
+        : null;
+  const showMarksError = marksTouched && marks.trim() !== "" && !!marksError;
 
+  const runPrediction = async () => {
     // Validation
     if (!marks) {
       toast.error("Please enter your JEE marks");
@@ -86,7 +108,6 @@ export default function JEERankPredictor() {
       setPrediction(response);
       setPredictionFailed(false);
       lastParamsRef.current = currentParams;
-      toast.success("Rank predicted successfully!");
     } catch (error) {
       // A raw "Network Error" told the student nothing (the service was down).
       console.error("[ProCounsel] JEE rank prediction failed:", error);
@@ -96,6 +117,12 @@ export default function JEERankPredictor() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setMarksTouched(true);
+    void runPrediction();
   };
 
   const formatRank = (rank: number | null) => {
@@ -108,205 +135,185 @@ export default function JEERankPredictor() {
     return percentile.toFixed(4);
   };
 
+  const marksId = `${uid}-marks`;
+  const shiftId = `${uid}-shift`;
+
   return (
     <>
       <PageSEO
-        title={`JEE Rank Predictor ${ADMISSION_YEAR} – Predict Your JEE Main Rank`}
-        description="Use ProCounsel's free JEE Rank Predictor to estimate your JEE Main rank from your percentile score. Get accurate rank predictions based on latest NTA data."
-        canonical="/jee-rank-predictor"
-        keywords={`JEE rank predictor, JEE Main rank calculator, JEE percentile to rank, NTA JEE rank, JEE ${ADMISSION_YEAR} rank prediction`}
+        title={COPY.title}
+        description={COPY.description}
+        canonical={COPY.path}
+        keywords={`JEE Main rank predictor, JEE Main marks vs rank, JEE rank calculator, JEE percentile to rank, JEE Main ${ADMISSION_YEAR} rank prediction`}
+        jsonLd={jeeToolJsonLd(COPY)}
       />
-    <div className="min-h-screen bg-gray-50 pb-8">
-      <div className="sm:hidden w-full bg-white border-b border-[#E3E8F4]">
-        <div className="flex items-center gap-2 px-4 py-3">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className="text-(--text-main) cursor-pointer text-[16px] font-semibold"
-            aria-label="Go back"
-          >
-            {"<"}
-          </button>
-          <span className="text-[16px] font-semibold text-(--text-main) truncate">
-            JEE Rank Predictor
-          </span>
-        </div>
-      </div>
+      <main className="min-h-screen bg-[#F4F6FC] pb-8 text-[#0E1629]">
+        <JeeHero
+          crumbs={jeeCrumbs(COPY.name)}
+          title={COPY.h1}
+          lead={COPY.lead}
+          aside={<PredictorApplyCard exam="jee" page="jee_rank_predictor" />}
+        />
 
-      <div className="hidden sm:block w-full border-b border-[#E3E8F4] bg-white">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[60px] pt-3 pb-3 text-[0.875rem] text-(--text-muted) font-medium">
-          <Link to="/" className="hover:underline cursor-pointer">Home</Link>
-          <span className="mx-1">{">"}</span>
-          <span className="text-(--text-main)">JEE Rank Predictor</span>
-        </div>
-      </div>
-
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-[60px] py-6 sm:py-8">
-
-        {/* Header Section */}
-        <div className="mb-6 md:mb-8 text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
-            JEE Main Rank Predictor
-          </h1>
-          <p className="text-gray-500 text-sm md:text-base max-w-3xl mx-auto">
-            Get highly accurate rank estimates based on the latest NTA trends and historical data from over 10 lakh aspirants. Start your college journey with precision.
-          </p>
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          <PredictorPartnerStrip exam="jee" page="jee_rank_predictor" className="mb-5" />
-          {/* Main Card */}
-          <div className="bg-white rounded-lg shadow-lg p-6 sm:p-8 md:p-10">
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Marks Input */}
-            <div className="space-y-1.5">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Enter Your JEE Marks
-              </label>
-              <input
-                type="number"
-                step="1"
-                min="0"
-                value={marks}
-                onChange={(e) => setMarks(e.target.value)}
-                placeholder="e.g. 300"
-                className="w-full h-12 px-4 bg-white border border-[#13097D66] rounded-xl text-base text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-[#2F43F2] focus:ring-2 focus:ring-blue-100 transition-all"
-                required
-              />
-            </div>
-
-            {/* Shift Level Dropdown */}
-            <div className="space-y-1.5">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Shift Level
-              </label>
-              <Select value={shiftLevel} onValueChange={setShiftLevel}>
-                <SelectTrigger className="w-full h-12 border border-[#13097D66] rounded-xl text-base text-gray-800 bg-white focus:ring-2 focus:ring-blue-100 focus:border-[#2F43F2] cursor-pointer">
-                  <SelectValue placeholder="Select shift level" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="easy">Easy</SelectItem>
-                  <SelectItem value="moderate">Moderate</SelectItem>
-                  <SelectItem value="difficult">Difficult</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Submit Button */}
-            <div className="pt-4 mt-2">
-              <Button
-                type="submit"
-                disabled={isLoading}
-                className="w-full h-12 bg-[#2F43F2] hover:bg-[#2F43F2]/90 text-white text-base font-semibold rounded-xl transition-all cursor-pointer"
-              >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                    Predicting...
-                  </>
-                ) : (
-                  "Predict My Rank"
-                )}
-              </Button>
-            </div>
-          </form>
-
-          {/* Prediction Result */}
-          {prediction && (
-            <LoginGate tool="jee_rank_predictor">
-            <div className="mt-8" aria-live="polite">
-              {isLoading ? (
-                <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
-                  <div className="h-8 bg-gray-300 rounded w-1/3 mb-6 animate-pulse" />
-                  <div className="space-y-4">
-                    <div className="h-10 bg-gray-300 rounded w-1/2 animate-pulse" />
-                    <div className="h-6 bg-gray-300 rounded w-2/3 animate-pulse" />
-                    <div className="h-6 bg-gray-300 rounded w-2/3 animate-pulse" />
-                    <div className="h-6 bg-gray-300 rounded w-2/3 animate-pulse" />
-                  </div>
-                </div>
-              ) : (
-              <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
-                <h3 className="text-xl font-bold text-gray-800 mb-4">
-                  Your Prediction Results
-                </h3>
-                {Number.isFinite(prediction.estimated_rank) && (
-                  <WhatsAppShare
-                    summary={`My JEE Main rank estimate: ~${formatShareNumber(prediction.estimated_rank)} (score ${prediction.marks}). Check your rank and NIT/IIIT chances:`}
-                    path="/jee-rank-predictor"
-                    predictor="jee_rank_predictor"
-                    className="mb-4"
+        <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6 sm:pt-8">
+          <>
+            {/* Input card */}
+            <section aria-labelledby={`${uid}-form`} className="rounded-2xl border border-[#E3E7F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7">
+              <h2 id={`${uid}-form`} className="font-[Poppins] text-[18px] font-semibold text-[#0E1629] sm:text-[20px]">
+                Your JEE Main score
+              </h2>
+              <form onSubmit={handleSubmit} noValidate className="mt-5 grid gap-5 sm:grid-cols-2">
+                <JeeField
+                  id={marksId}
+                  label="Paper 1 marks"
+                  hint={`Out of ${MAX_MARKS}`}
+                  error={showMarksError ? marksError : null}
+                >
+                  <input
+                    id={marksId}
+                    type="number"
+                    inputMode="decimal"
+                    step="1"
+                    min="0"
+                    max={MAX_MARKS}
+                    value={marks}
+                    onChange={(e) => setMarks(e.target.value)}
+                    onBlur={() => setMarksTouched(true)}
+                    placeholder="e.g. 180"
+                    aria-invalid={showMarksError || undefined}
+                    aria-describedby={showMarksError ? `${marksId}-error` : `${marksId}-hint`}
+                    className={JEE_INPUT_CLASS}
+                    required
                   />
-                )}
-                <div className="space-y-4">
-                  {/* Estimated Rank */}
-                  <div>
-                    <div className="text-sm text-gray-600 mb-1">Estimated Rank</div>
-                    <div className="text-3xl font-bold text-[#2F43F2]">
-                      {formatRank(prediction.estimated_rank)}
-                    </div>
-                  </div>
+                </JeeField>
 
-                  {/* Rank Range */}
-                  {prediction.rank_range && (prediction.rank_range[0] !== null || prediction.rank_range[1] !== null) && (
-                    <div>
-                      <div className="text-sm text-gray-600 mb-1">Rank Range</div>
-                      <div className="text-lg font-semibold text-gray-800">
-                        {formatRank(prediction.rank_range[0])} - {formatRank(prediction.rank_range[1])}
-                      </div>
-                    </div>
-                  )}
+                <JeeField id={shiftId} label="How hard was your shift?">
+                  <Select value={shiftLevel} onValueChange={setShiftLevel}>
+                    <SelectTrigger id={shiftId} className={JEE_SELECT_CLASS}>
+                      <SelectValue placeholder="Select shift level" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="easy">Easy</SelectItem>
+                      <SelectItem value="moderate">Moderate</SelectItem>
+                      <SelectItem value="difficult">Difficult</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </JeeField>
 
-                  {/* Percentile Range */}
-                  {prediction.percentile_range && (prediction.percentile_range[0] !== null || prediction.percentile_range[1] !== null) && (
-                    <div>
-                      <div className="text-sm text-gray-600 mb-1">Percentile Range</div>
-                      <div className="text-lg font-semibold text-gray-800">
-                        {formatPercentile(prediction.percentile_range[0])} - {formatPercentile(prediction.percentile_range[1])}
-                      </div>
-                    </div>
-                  )}
+                <div className="sm:col-span-2">
+                  <button type="submit" disabled={isLoading || !!marksError} className={JEE_PRIMARY_CLASS}>
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="h-5 w-5 animate-spin motion-reduce:animate-none" aria-hidden />
+                        Predicting
+                      </>
+                    ) : (
+                      "Predict my rank"
+                    )}
+                  </button>
+                </div>
+              </form>
+            </section>
 
-                  {/* Confidence */}
-                  {prediction.confidence && (
-                    <div>
-                      <div className="text-sm text-gray-600 mb-1">Confidence</div>
-                      <div className="text-base font-medium text-gray-800 capitalize">
-                        {prediction.confidence}
-                      </div>
-                    </div>
-                  )}
+            {/* Loading */}
+            {isLoading && (
+              <div aria-busy="true" aria-live="polite" className="mt-6 rounded-2xl border border-[#E3E7F0] bg-white p-5 sm:p-7">
+                <span className="sr-only">Predicting your rank</span>
+                <SkeletonBlock className="h-4 w-40" />
+                <SkeletonBlock className="mt-3 h-10 w-56" />
+                <SkeletonBlock className="mt-3 h-4 w-48" />
+                <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
+                  <SkeletonBlock className="h-12" />
+                  <SkeletonBlock className="h-12" />
                 </div>
               </div>
-              )}
+            )}
 
-            </div>
-            </LoginGate>
-          )}
-          </div>
+            {/* Error */}
+            {predictionFailed && !isLoading && !prediction && (
+              <PredictionError onRetry={() => void runPrediction()} busy={isLoading} />
+            )}
 
-          {(prediction || predictionFailed) && search && (
-            <PredictorLeadPrompt
-              search={search}
-              course="Engineering (B.Tech)"
-              formId="jee_rank_predictor"
-              heading={
-                prediction
-                  ? "Want a counsellor to review your rank with you?"
-                  : "Our predictor is busy. A counsellor can work out your rank with you."
-              }
-              className="mt-6"
-            />
-          )}
+            {/* Result */}
+            {prediction && (
+              <LoginGate tool="jee_rank_predictor" className="mt-6">
+                <section aria-live="polite" aria-labelledby={`${uid}-result`} className="rounded-2xl border border-[#E3E7F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7">
+                  <h2 id={`${uid}-result`} className="text-[14px] font-medium text-slate-500">
+                    Estimated JEE Main rank
+                  </h2>
+                  <p className="mt-1 font-[Poppins] text-[40px] font-semibold leading-none tracking-[-0.01em] tabular-nums text-[#182452] sm:text-[48px]">
+                    {formatRank(prediction.estimated_rank)}
+                  </p>
+                  <p className="mt-3 text-[14px] text-slate-500">
+                    For {prediction.marks} marks in a {(SHIFT_LABEL[prediction.shift_level] ?? prediction.shift_level).toLowerCase()} shift
+                    {prediction.confidence && (
+                      <>
+                        {" · "}
+                        <span className="capitalize">{prediction.confidence}</span> confidence
+                      </>
+                    )}
+                  </p>
+
+                  <dl className="mt-6 grid gap-5 border-t border-slate-100 pt-5 sm:grid-cols-2">
+                    {prediction.rank_range && (prediction.rank_range[0] !== null || prediction.rank_range[1] !== null) && (
+                      <div>
+                        <dt className="text-[13px] text-slate-500">Likely rank range</dt>
+                        <dd className="mt-1 font-[Poppins] text-[20px] font-semibold tabular-nums text-[#0E1629]">
+                          {formatRank(prediction.rank_range[0])} – {formatRank(prediction.rank_range[1])}
+                        </dd>
+                      </div>
+                    )}
+                    {prediction.percentile_range && (prediction.percentile_range[0] !== null || prediction.percentile_range[1] !== null) && (
+                      <div>
+                        <dt className="text-[13px] text-slate-500">Percentile range</dt>
+                        <dd className="mt-1 font-[Poppins] text-[20px] font-semibold tabular-nums text-[#0E1629]">
+                          {formatPercentile(prediction.percentile_range[0])} – {formatPercentile(prediction.percentile_range[1])}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+
+                  <div className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <Link
+                      to="/jee-college-predictor"
+                      className="group inline-flex min-h-11 items-center gap-1.5 font-[Poppins] text-[15px] font-semibold text-[#2F43F2] hover:underline"
+                    >
+                      See colleges for this rank
+                      <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
+                    </Link>
+                    {Number.isFinite(prediction.estimated_rank) && (
+                      <WhatsAppShare
+                        summary={`My JEE Main rank estimate: ~${formatShareNumber(prediction.estimated_rank)} (score ${prediction.marks}). Check your rank and NIT/IIIT chances:`}
+                        path="/jee-rank-predictor"
+                        predictor="jee_rank_predictor"
+                      />
+                    )}
+                  </div>
+                </section>
+              </LoginGate>
+            )}
+
+            {(prediction || predictionFailed) && search && (
+              <PredictorLeadPrompt
+                search={search}
+                course="Engineering (B.Tech)"
+                formId="jee_rank_predictor"
+                heading={
+                  prediction
+                    ? "Want a counsellor to review your rank with you?"
+                    : "Our predictor is busy. A counsellor can work out your rank with you."
+                }
+                className="mt-6"
+              />
+            )}
+            <JeeToolContent copy={COPY} />
+          </>
         </div>
-      </div>
 
-      <AdSenseUnit />
-      <CounsellingCTA accent="#2F43F2" exam="JEE" />
-      <OtherPredictors currentPath="/jee-rank-predictor" accent="#2F43F2" />
-    </div>
+        <AdSenseUnit />
+        <CounsellingCTA accent="#2F43F2" exam="JEE" />
+        <OtherPredictors currentPath="/jee-rank-predictor" accent="#2F43F2" />
+      </main>
     </>
   );
 }
-

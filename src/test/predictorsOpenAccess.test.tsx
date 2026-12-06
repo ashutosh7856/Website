@@ -125,8 +125,11 @@ describe("predictors: result behind a free login", () => {
     });
     renderPage(<JEERankPredictor />);
 
-    fireEvent.change(screen.getByPlaceholderText("e.g. 300"), { target: { value: "200" } });
-    fireEvent.click(screen.getByRole("button", { name: "Predict My Rank" }));
+    const predict = screen.getByRole("button", { name: /predict my rank/i });
+    expect(predict).toBeDisabled(); // nothing entered yet
+    fireEvent.change(screen.getByLabelText("Paper 1 marks"), { target: { value: "200" } });
+    expect(predict).toBeEnabled();
+    fireEvent.click(predict);
 
     expect(await screen.findByText("15,432")).toBeInTheDocument();
     expect(predictJEERank).toHaveBeenCalledWith({ marks: 200, shift_level: "moderate" });
