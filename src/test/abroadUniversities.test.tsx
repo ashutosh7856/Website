@@ -4,11 +4,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const createForeignStudent = vi.hoisted(() => vi.fn(() => Promise.resolve({ status: true })));
 vi.mock("@/api/foreignStudent", () => ({ createForeignStudent }));
 const captureLead = vi.hoisted(() => vi.fn(() => Promise.resolve({})));
 vi.mock("@/api/leads", () => ({ captureLead }));
+// The abroad-universities API is not reachable in tests: the pages fall back to the bundled list.
+vi.mock("@/api/abroadUniversities", () => ({
+  fetchAbroadUniversities: vi.fn(() => Promise.reject(new Error("offline"))),
+  fetchAbroadUniversity: vi.fn(() => Promise.reject(new Error("offline"))),
+}));
 
 import StudyAbroadUniversities from "@/pages/StudyAbroadUniversities";
 import StudyAbroad from "@/pages/StudyAbroad";
@@ -25,15 +31,17 @@ import { STATIC_ROUTES } from "../../scripts/site-routes.mjs";
 
 function renderAt(path: string) {
   return render(
-    <HelmetProvider>
-      <MemoryRouter initialEntries={[path]}>
-        <Routes>
-          <Route path="/study-abroad" element={<StudyAbroad />} />
-          <Route path="/study-abroad/universities" element={<StudyAbroadUniversities />} />
-          <Route path="/study-abroad/universities/:country" element={<StudyAbroadUniversities />} />
-        </Routes>
-      </MemoryRouter>
-    </HelmetProvider>,
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <HelmetProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <Routes>
+            <Route path="/study-abroad" element={<StudyAbroad />} />
+            <Route path="/study-abroad/universities" element={<StudyAbroadUniversities />} />
+            <Route path="/study-abroad/universities/:country" element={<StudyAbroadUniversities />} />
+          </Routes>
+        </MemoryRouter>
+      </HelmetProvider>
+    </QueryClientProvider>,
   );
 }
 
@@ -98,8 +106,9 @@ describe("university pages", () => {
     // The only mention of partners says a listing is not one.
     expect(document.body.textContent).toMatch(/does not mean the university is a ProCounsel\s+partner/);
     expect((document.body.textContent ?? "").match(/partner/gi)).toHaveLength(1);
-    // No big "Apply" button per card: a quiet "Get help applying" link.
+    // Each card's "Apply with us" button is named for its university, so no bare "Apply" button.
     expect(screen.queryByRole("button", { name: /^Apply/ })).toBeNull();
+    expect(screen.getAllByText("Apply with us")).toHaveLength(ABROAD_UNIVERSITY_COUNTS.ireland);
     fireEvent.change(screen.getByPlaceholderText(/Search \d+ universities/), { target: { value: "Trinity" } });
     expect(screen.getByRole("button", { name: "Get help applying to Trinity College Dublin" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Get help applying to University College Dublin" })).toBeNull();

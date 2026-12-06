@@ -31,6 +31,8 @@ export interface AnalyticsEvents {
   predictor_partner_strip_view: { exam: string; page: string; colleges: number };
   /** A click in that strip: a college's Apply, its page, "See all", or the free counselling call. */
   predictor_partner_strip_click: { exam: string; page: string; college: string; target: "apply" | "college_page" | "see_all" | "counselling" };
+  /** "Apply with us" on a study-abroad university card or page opened the enquiry form. */
+  abroad_university_apply_open: { university: string; country: string; location: "card" | "detail" | "detail_bar" };
   home_exam_selected: { exam: string; location: string };
   home_tool_click: { exam: string; tool: string; location: string };
   home_quick_check: { exam: string; has_score: boolean };

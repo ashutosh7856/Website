@@ -39,13 +39,29 @@ export function routeLabel(route: AbroadRoute): string {
 }
 
 /** The quick filters on a country page. */
-export type RouteFilter = "all" | "Undergraduate" | "Postgraduate" | "PhD" | "pathway" | "online" | "india";
+export type RouteFilter = "all" | "Undergraduate" | "Postgraduate" | "PhD" | "direct" | "pathway" | "online" | "india";
 
 export const ROUTE_FILTERS: { id: RouteFilter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "Undergraduate", label: "Undergraduate" },
   { id: "Postgraduate", label: "Postgraduate" },
   { id: "PhD", label: "PhD" },
+  { id: "pathway", label: "Pathway / foundation" },
+  { id: "online", label: "Online" },
+  { id: "india", label: "Start in India" },
+];
+
+/** The two filter groups on the university lists: study level, and the way in. */
+export const LEVEL_FILTERS: { id: RouteFilter; label: string }[] = [
+  { id: "all", label: "Any level" },
+  { id: "Undergraduate", label: "Undergraduate" },
+  { id: "Postgraduate", label: "Postgraduate" },
+  { id: "PhD", label: "PhD" },
+];
+
+export const WAY_FILTERS: { id: RouteFilter; label: string }[] = [
+  { id: "all", label: "Any route" },
+  { id: "direct", label: "Direct entry" },
   { id: "pathway", label: "Pathway / foundation" },
   { id: "online", label: "Online" },
   { id: "india", label: "Start in India" },
@@ -58,6 +74,8 @@ export function matchesFilter(u: AbroadUniversity, filter: RouteFilter): boolean
       return true;
     case "pathway":
       return u.routes.some((r) => r.type === "pathway") || u.levels.some((l) => l.endsWith("pathway"));
+    case "direct":
+      return u.routes.some((r) => r.type === "direct");
     case "online":
       return u.routes.some((r) => r.type === "online");
     case "india":
@@ -67,10 +85,10 @@ export function matchesFilter(u: AbroadUniversity, filter: RouteFilter): boolean
   }
 }
 
-/** Search by name or campus, ignoring case and punctuation. */
-export function matchesSearch(u: AbroadUniversity, query: string): boolean {
+/** Search by name, city or campus, ignoring case and punctuation. */
+export function matchesSearch(u: AbroadUniversity & { city?: string | null }, query: string): boolean {
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const q = norm(query);
   if (!q) return true;
-  return norm([u.name, ...u.campuses, ...u.routes.map((r) => r.via ?? "")].join(" ")).includes(q);
+  return norm([u.name, u.city ?? "", ...u.campuses, ...u.routes.map((r) => r.via ?? "")].join(" ")).includes(q);
 }

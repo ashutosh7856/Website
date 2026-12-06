@@ -162,6 +162,7 @@ const OptionFormFillingPage = lazy(() => import('@/pages/OptionFormFilling'));
 const StudyAbroadPage = lazy(() => import('@/pages/StudyAbroad'));
 const StudyAbroadPredictorPage = lazy(() => import('@/pages/StudyAbroadPredictor'));
 const StudyAbroadUniversitiesPage = lazy(() => import('@/pages/StudyAbroadUniversities'));
+const StudyAbroadUniversityPage = lazy(() => import('@/pages/StudyAbroadUniversity'));
 const CounsellingHubPage = lazy(() => import('@/pages/counselling/CounsellingHub'));
 const CounsellingCityPage = lazy(() => import('@/pages/counselling/CounsellingCityPage'));
 const CounsellingCategoryPage = lazy(() => import('@/pages/counselling/CounsellingCategoryPage'));
@@ -331,6 +332,7 @@ export default function AppRoutes() {
                         <Route path='/study-abroad/university-predictor' element={<StudyAbroadPredictorPage />} />
                         <Route path='/study-abroad/universities' element={<StudyAbroadUniversitiesPage />} />
                         <Route path='/study-abroad/universities/:country' element={<StudyAbroadUniversitiesPage />} />
+                        <Route path='/study-abroad/universities/:country/:slug' element={<StudyAbroadUniversityPage />} />
 
                         {/* MBA (public, prerendered from src/data/mbaSnapshot.ts; official data only).
                             Each page checks isPublished() and sends the visitor up a level when
