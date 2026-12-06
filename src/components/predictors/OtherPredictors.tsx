@@ -1,6 +1,16 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { PREDICTORS } from "./predictorList";
+
+/** Exam guides (src/content/examGuides.ts): every predictor page links to them. */
+const EXAM_GUIDE_LINKS = [
+  { label: "NEET UG exam guide", to: "/exams/neet-ug" },
+  { label: "JEE Main exam guide", to: "/exams/jee-main" },
+  { label: "JEE Advanced exam guide", to: "/exams/jee-advanced" },
+  { label: "MHT-CET exam guide", to: "/exams/mht-cet" },
+  { label: "CAT exam guide", to: "/mba-entrance-exams/cat" },
+  { label: "All entrance exams", to: "/exams" },
+];
 
 interface OtherPredictorsProps {
   /** Path of the current predictor, so it's excluded from the suggestions. */
@@ -14,13 +24,14 @@ interface OtherPredictorsProps {
 /**
  * "Explore other predictors" cross-link section shown at the bottom of every
  * predictor page so users can hop between rank/college tools for each exam.
+ * Real links (not buttons), so crawlers follow them too, plus a row of exam
+ * guide links.
  */
 export default function OtherPredictors({
   currentPath,
   accent = "#2F43F2",
   containerClass = "max-w-[1100px]",
 }: OtherPredictorsProps) {
-  const navigate = useNavigate();
   const others = PREDICTORS.filter((p) => p.path !== currentPath);
 
   if (others.length === 0) return null;
@@ -37,11 +48,10 @@ export default function OtherPredictors({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {others.map((p) => (
-            <button
+            <Link
               key={p.path}
-              type="button"
-              onClick={() => navigate(p.path)}
-              className="group text-left rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-5 cursor-pointer"
+              to={p.path}
+              className="group block text-left rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-5 cursor-pointer"
               style={{ background: p.tint }}
             >
               <div className="flex items-center justify-between">
@@ -66,9 +76,25 @@ export default function OtherPredictors({
                 Open
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
-            </button>
+            </Link>
           ))}
         </div>
+
+        <nav aria-label="Exam guides" className="mt-6">
+          <h3 className="mb-3 text-[14px] font-semibold text-[#0E1629]">Exam guides: pattern, eligibility, dates and colleges</h3>
+          <ul className="flex flex-wrap gap-2">
+            {EXAM_GUIDE_LINKS.map((g) => (
+              <li key={g.to}>
+                <Link
+                  to={g.to}
+                  className="inline-block rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[13px] font-medium text-gray-700 hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
+                >
+                  {g.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

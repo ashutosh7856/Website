@@ -22,6 +22,7 @@ import ImportantDatesTab from '@/components/college/tabs/ImportantDatesTab';
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
+import { EXAM_GUIDE_FOR_EXAM_ID } from "@/lib/examGuideColleges";
 
 const COLLEGES_SEED = COLLEGES_SNAPSHOT as unknown as CollegeApiResponse[];
 
@@ -69,6 +70,13 @@ const CollegeDetailsPageNew = () => {
     [allColleges, id],
   );
   const coursesOffered = useMemo(() => listEntry?.coursesOffered ?? [], [listEntry]);
+  // The exam guide for each exam this college accepts (JEE Main, MHT-CET, CAT).
+  const examGuides = useMemo(() => {
+    const ids = new Set(coursesOffered.flatMap((c) => (c.examsAccepted ?? []).map((e) => e.examId)));
+    return Object.entries(EXAM_GUIDE_FOR_EXAM_ID)
+      .filter(([examId]) => ids.has(examId))
+      .map(([, guide]) => guide);
+  }, [coursesOffered]);
 
   // Only surface tabs that actually have content for this college — an empty
   // tab is thin content, and the hard-coded filler they used to show made every
@@ -220,7 +228,7 @@ const CollegeDetailsPageNew = () => {
         }
         canonical={canonicalPath}
         image={collegeData.bannerUrl || undefined}
-        jsonLd={{
+        jsonLd={[{
           '@context': 'https://schema.org',
           '@type': 'CollegeOrUniversity',
           name: collegeData.collegeName,
@@ -236,7 +244,15 @@ const CollegeDetailsPageNew = () => {
             postalCode: collegeData.pincode || undefined,
             addressCountry: 'IN',
           },
-        }}
+        }, {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+            { '@type': 'ListItem', position: 2, name: 'Colleges', item: absoluteUrl('/colleges') },
+            { '@type': 'ListItem', position: 3, name: collegeData.collegeName, item: absoluteUrl(canonicalPath) },
+          ],
+        }]}
       />
       <div className="max-w-7xl mx-auto md:mt-14 px-4 md:px-8 md:pt-10">
         <div className="mb-6 md:mb-8">
@@ -259,6 +275,20 @@ const CollegeDetailsPageNew = () => {
             >
               See verified cut-offs, fees and placements for {collegeData.collegeName} →
             </Link>
+          )}
+          {examGuides.length > 0 && (
+            <nav aria-label="Exam guides" className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
+              <span className="text-[#6B7280]">Admission through:</span>
+              {examGuides.map((g) => (
+                <Link
+                  key={g.to}
+                  to={g.to}
+                  className="rounded-lg border border-[#E3E8F4] px-2.5 py-1 font-medium text-[#13097D] hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
+                >
+                  {g.label}
+                </Link>
+              ))}
+            </nav>
           )}
         </div>
 

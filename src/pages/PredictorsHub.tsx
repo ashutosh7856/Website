@@ -3,6 +3,15 @@ import { ArrowRight } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import { PREDICTORS } from "@/components/predictors/predictorList";
 
+const EXAM_GUIDE_LINKS = [
+  { label: "NEET UG", to: "/exams/neet-ug" },
+  { label: "JEE Main", to: "/exams/jee-main" },
+  { label: "JEE Advanced", to: "/exams/jee-advanced" },
+  { label: "MHT-CET", to: "/exams/mht-cet" },
+  { label: "CAT", to: "/mba-entrance-exams/cat" },
+  { label: "All entrance exams", to: "/exams" },
+];
+
 export default function PredictorsHub() {
   return (
     <>
@@ -74,6 +83,27 @@ export default function PredictorsHub() {
               </Link>
             ))}
           </div>
+
+          <section aria-labelledby="exam-guides-heading" className="mt-12 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+            <h2 id="exam-guides-heading" className="text-lg font-bold text-gray-900">
+              Exam guides
+            </h2>
+            <p className="mt-1 text-sm text-gray-600">
+              Eligibility, exam pattern, dates as announced, colleges and cut-offs for each exam.
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {EXAM_GUIDE_LINKS.map((g) => (
+                <li key={g.to}>
+                  <Link
+                    to={g.to}
+                    className="inline-block rounded-lg border border-gray-200 px-3 py-1.5 text-[13px] font-medium text-gray-700 hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
+                  >
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </div>
     </>

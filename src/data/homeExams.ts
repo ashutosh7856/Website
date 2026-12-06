@@ -54,8 +54,8 @@ export const EXAM_DATES: ExamDate[] = [
   { name: "CMAT 2027", stream: "mba", short: "Dates awaited", long: "Not announced yet", start: null, end: null, body: "National Testing Agency (NTA)", site: "https://cmat.nta.nic.in/", to: "/mba-entrance-exams/cmat" },
   // NTA public notice of 24.10.2026: Session 1 on 20, 21, 22, 23, 24 and 28
   // January 2027 (city slip 30 Dec 2026, admit card 13 Jan 2027); Session 2 in April 2027.
-  { name: "JEE Main 2027", stream: "jee", short: "20–24 & 28 Jan", long: "Session 1: 20, 21, 22, 23, 24 and 28 January 2027", start: "2027-01-20", end: "2027-01-28", body: "National Testing Agency (NTA)", site: "https://jeemain.nta.nic.in/", to: "/jee-rank-predictor" },
-  { name: "NEET UG 2027", stream: "neet", short: "Dates awaited", long: "Not announced yet", start: null, end: null, body: "National Testing Agency (NTA)", site: "https://neet.nta.nic.in/", to: "/neet-counselling" },
+  { name: "JEE Main 2027", stream: "jee", short: "20–24 & 28 Jan", long: "Session 1: 20, 21, 22, 23, 24 and 28 January 2027", start: "2027-01-20", end: "2027-01-28", body: "National Testing Agency (NTA)", site: "https://jeemain.nta.nic.in/", to: "/exams/jee-main" },
+  { name: "NEET UG 2027", stream: "neet", short: "Dates awaited", long: "Not announced yet", start: null, end: null, body: "National Testing Agency (NTA)", site: "https://neet.nta.nic.in/", to: "/exams/neet-ug" },
 ];
 
 /** Upcoming MBA entrance tests for the hero card. `date` (ISO) drives hiding past entries. */
@@ -112,12 +112,16 @@ export const QUICK_LINKS: Record<ExamKey, { label: string; to: string }[]> = {
     { label: "MBA deadlines", to: "/mba-admission-deadlines" },
   ],
   neet: [
+    { label: "NEET UG exam guide", to: "/exams/neet-ug" },
     { label: "NEET cut-offs", to: "/neet-cutoffs" },
     { label: "State counselling", to: "/neet-counselling" },
     { label: "MBBS colleges", to: "/mbbs-colleges" },
     { label: "Admission deadlines", to: "/admissions/deadlines" },
   ],
   jee: [
+    { label: "JEE Main exam guide", to: "/exams/jee-main" },
+    { label: "JEE Advanced guide", to: "/exams/jee-advanced" },
+    { label: "MHT-CET exam guide", to: "/exams/mht-cet" },
     { label: "MHT-CET predictor", to: "/mhtcet-college-predictor" },
     { label: "JEE rank predictor", to: "/jee-rank-predictor" },
     { label: "JoSAA & CAP help", to: "/counsellor-listing" },
