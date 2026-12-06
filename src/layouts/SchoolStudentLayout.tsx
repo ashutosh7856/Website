@@ -4,6 +4,17 @@ import { ChevronDown, LogOut, Menu } from 'lucide-react';
 import { Icon } from '@/components/school-student/assets';
 import ShellClock from '@/components/school-student/ShellClock';
 import '@/styles/schoolTheme.css';
+
+// The school shell's display and number faces (schoolTheme.css). Only this
+// shell uses them, so they are requested when it loads rather than from
+// index.html on every page of the site.
+if (typeof document !== 'undefined' && !document.getElementById('school-fonts')) {
+  const link = document.createElement('link');
+  link.id = 'school-fonts';
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap';
+  document.head.appendChild(link);
+}
 import DashboardSidebar from '@/components/school-student/DashboardSidebar';
 import { useAuthStore } from '@/store/AuthStore';
 import {
