@@ -11,6 +11,8 @@ const DESCRIPTION =
   "Free MBA and CAT guides: CAT, XAT, SNAP and NMAT preparation, GDPI and interview answers, MBA vs PGDM, choosing a college and admission.";
 
 const DATA_PAGES = [
+  { to: MBA_PATHS.catResult, label: "CAT 2026 result", detail: "Status, scorecard download and what to do next" },
+  { to: MBA_PATHS.shortlists2027, label: "IIM shortlists 2027 tracker", detail: "Interview call status for all 21 IIMs" },
   { to: MBA_PATHS.hub, label: "MBA Admission Guide 2027", detail: "Exams, dates, colleges and the process" },
   { to: MBA_PATHS.colleges, label: "Best MBA colleges in India", detail: "NIRF ranking and verified profiles" },
   { to: MBA_PATHS.iimCutoffs, label: "IIM CAT cut-offs", detail: "Official minimums by category" },

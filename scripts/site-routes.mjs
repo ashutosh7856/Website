@@ -525,6 +525,8 @@ export function routeToPriority(route) {
     route === "/cat-college-predictor" ||
     route === "/cat-score-calculator" ||
     route === "/cat-2026-answer-key" ||
+    route === "/cat-2026-result" ||
+    route === "/iim-shortlists-2027" ||
     route === "/cat-percentile-predictor" ||
     route === "/mba-mock-interview" ||
     route === "/iim-call-predictor" ||
@@ -575,6 +577,8 @@ export function routeToPriority(route) {
 
 export function routeToChangeFreq(route) {
   if (route === "/" || route === "/admissions/blogs" || route === "/admissions/deadlines") return "daily";
+  // Status trackers updated daily through the CAT result and IIM shortlist season.
+  if (route === "/cat-2026-result" || route === "/iim-shortlists-2027") return "daily";
   if (route === "/admissions" || route === "/colleges" || route === "/study-abroad") return "weekly";
   if (route.startsWith("/admissions/blogs/slug/")) return "weekly";
   if (route.startsWith("/admissions/blog-authors")) return "weekly";
