@@ -22,6 +22,9 @@ import {
 } from "@/components/mba-public/MbaPublicUi";
 import { MBA_EXAM_OVERVIEW } from "@/content/mbaExamsOverview";
 import { MBA_GUIDES } from "@/content/mbaGuides";
+import { GDPI_PLAN_PATH, IIMA_POLICY } from "@/content/mbaInterviewGuides";
+import { BUILD_DATE } from "@/lib/clientReady";
+import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld, catPhase, type CatDateRow } from "@/lib/catSeason";
 import {
   ALL_COLLEGES,
   CAT_2026_KEY_DATES,
@@ -37,6 +40,7 @@ import {
   articleJsonLd,
   breadcrumbJsonLd,
   faqJsonLd,
+  getInstitute,
   isPublished,
   overallRange,
   joinNames,
@@ -60,15 +64,56 @@ const perSection = CAT_LATEST.sections[0]?.durationMinutes;
 const GENERAL = overallRange("General");
 const TOP5 = NIRF?.rankings.slice(0, 5) ?? [];
 
+/** Pages are built daily, so "held" follows the build date (the prerender and the first render agree). */
+const HELD = catHeld(BUILD_DATE);
+const PHASE = catPhase(BUILD_DATE);
+const examDay = examDate ? examDate.value.split(",").slice(0, 2).join(",") : "late November";
+
+const MDI = getInstitute("mdi-gurgaon");
+const MDI_WINDOW = MDI?.selectionProcess.some((s) => s.detail && /WAT-GD-PI between February and April 2027/.test(s.detail))
+  ? MDI
+  : undefined;
+
+/**
+ * The admission calendar: CAT 2026's official dates, then what comes after
+ * the exam (CAT Centre announcements), then the selection rounds as institutes
+ * publish them. No date here is a guess; the result row is the bulletin's own
+ * wording and stays marked tentative.
+ */
+const pick = (label: string) => CAT_2026_KEY_DATES.filter((d) => d.label === label);
+const CALENDAR: CatDateRow[] = [
+  ...CAT_2026_KEY_DATES.filter((d) => d.label !== "Result" && d.label !== "Score valid until"),
+  ...CAT_2026_AFTER_EXAM,
+  ...pick("Result").map((d) => ({ ...d, label: "Result (awaited)" })),
+  {
+    label: "IIM shortlists (interview calls)",
+    value:
+      "From January 2027, after the result; each institute announces its own. IIM Ahmedabad's 2027-29 policy: shortlist emails tentatively by the second week of January 2027",
+    tentative: true,
+    source: IIMA_POLICY,
+  },
+  ...(MDI_WINDOW?.selectionSource
+    ? [
+        {
+          label: "WAT, GD and interviews",
+          value: `Institute by institute, after shortlists; ${MDI_WINDOW.shortName} lists WAT-GD-PI between February and April 2027`,
+          source: MDI_WINDOW.selectionSource,
+        },
+      ]
+    : []),
+  ...pick("Score valid until"),
+];
 const CRUMBS: Crumb[] = [{ name: "Home", to: "/" }, { name: "MBA Admission 2027" }];
 const TITLE = "MBA Admission 2027: Exams, Colleges, Fees and Process";
 const DESCRIPTION =
-  "MBA admission 2027 guide: CAT 2026 dates, which entrance exam to take, official IIM cut-offs, fees and placements, and how shortlisting and interviews work";
+  "MBA admission 2027: CAT 2026 answer key and result dates, which exam to take, official IIM cut-offs, fees, placements, shortlists and interviews";
 
 const STEPS = [
   {
     title: "Take an entrance exam",
-    text: `CAT for the IIMs and most top B-schools; XAT, SNAP, NMAT, CMAT or MAH-CET for the institutes that use them. CAT ${CAT_LATEST.year} is ${examDate ? examDate.value.split(",").slice(0, 2).join(",") : "scheduled for late November"}.`,
+    text: HELD
+      ? `CAT for the IIMs and most top B-schools; XAT, SNAP, NMAT, CMAT or MAH-CET for the institutes that use them. CAT ${CAT_LATEST.year} was held on ${examDay}; its result is awaited.`
+      : `CAT for the IIMs and most top B-schools; XAT, SNAP, NMAT, CMAT or MAH-CET for the institutes that use them. CAT ${CAT_LATEST.year} is on ${examDay}.`,
   },
   {
     title: "Apply to each institute",
@@ -96,7 +141,9 @@ const FEATURES = [
 const FAQS: Faq[] = [
   {
     q: "When is CAT 2026, and when will the result come out?",
-    a: `CAT ${CAT_LATEST.year} is on ${examDate?.value ?? "the date in the official bulletin"}. ${resultDate ? `The bulletin says the result is ${resultDate.value}.` : ""} The score is used for admission to the 2027–29 MBA batch.`,
+    a: HELD
+      ? `CAT ${CAT_LATEST.year} was held on ${examDate?.value ?? "29 Nov 2026"}. Response sheets and the provisional answer key were released on 3 Dec 2026 on iimcat.ac.in, with objections from ${CAT_2026_OBJECTION_WINDOW}; the final key and the result are awaited. No result date is announced: ${resultDate ? `the bulletin says the result is ${resultDate.value}` : "check iimcat.ac.in"}. The score is used for admission to the 2027–29 MBA batch; CAT 2027 dates are not announced yet.`
+      : `CAT ${CAT_LATEST.year} is on ${examDate?.value ?? "the date in the official bulletin"}. ${resultDate ? `The bulletin says the result is ${resultDate.value}.` : ""} The score is used for admission to the 2027–29 MBA batch.`,
   },
   {
     q: "Which entrance exam should I take for MBA admission in 2027?",
@@ -145,10 +192,12 @@ export default function MbaAdmissionGuide() {
           answer={
             <p>
               MBA admission for the 2027–29 batch starts with an entrance exam &mdash; CAT for the {COUNT} IIMs and most top
-              B-schools, or XAT, SNAP, NMAT, CMAT and MAH-CET for the institutes that use them. CAT {CAT_LATEST.year} is{" "}
-              {examDate ? `on ${examDate.value.split(",").slice(0, 2).join(",")}` : "in late November"}. Clearing an
-              institute&rsquo;s minimum percentile gets you considered; a composite score, written test and interview
-              decide the offer.
+              B-schools, or XAT, SNAP, NMAT, CMAT and MAH-CET for the institutes that use them.{" "}
+              {HELD
+                ? `CAT ${CAT_LATEST.year} was held on ${examDay}; the result is awaited, and IIM shortlists follow from January 2027.`
+                : `CAT ${CAT_LATEST.year} is on ${examDay}.`}{" "}
+              Clearing an institute&rsquo;s minimum percentile gets you considered; a composite score, written test and
+              interview decide the offer.
             </p>
           }
         >
@@ -169,6 +218,43 @@ export default function MbaAdmissionGuide() {
         </Hero>
 
         <Container className="mt-8 space-y-12">
+          {HELD && PHASE !== "selection" && (
+            <Card className="border-[#2F43F2]/20 bg-[#F5F7FF]">
+              <h2 className="font-[Poppins] text-[18px] font-semibold">
+                Where you are now{BUILD_DATE.startsWith("2026-12") ? " (December 2026)" : ""}
+              </h2>
+              <p className="mt-1.5 max-w-3xl text-[14px] leading-7 text-slate-700">
+                CAT {CAT_LATEST.year} is done. The provisional answer key and your response sheet are on iimcat.ac.in
+                {PHASE === "resultAwaited" ? "; the objection window has closed" : `; objections run ${CAT_2026_OBJECTION_WINDOW}`}.
+                The result is awaited, and interview calls come after it, so use these weeks well:
+              </p>
+              <ul className="mt-3 grid gap-2 text-[14px] sm:grid-cols-2">
+                <li>
+                  <Link to={MBA_PATHS.percentilePredictor} className="font-medium text-[#2F43F2] underline">
+                    Estimate your CAT percentile
+                  </Link>{" "}
+                  from your response-sheet score
+                </li>
+                <li>
+                  <Link to={MBA_PATHS.callPredictor} className="font-medium text-[#2F43F2] underline">
+                    Check your IIM call chances
+                  </Link>{" "}
+                  against each IIM&rsquo;s published criteria
+                </li>
+                <li>
+                  <Link to={GDPI_PLAN_PATH} className="font-medium text-[#2F43F2] underline">
+                    Start the December-to-April GD-PI plan
+                  </Link>
+                </li>
+                <li>
+                  <Link to={MBA_PATHS.mockInterview} className="font-medium text-[#2F43F2] underline">
+                    Take a free AI mock interview
+                  </Link>
+                </li>
+              </ul>
+            </Card>
+          )}
+
           <Section id="process" title="How does MBA admission work in India?">
             <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
               {STEPS.map((s, i) => (
@@ -229,10 +315,14 @@ export default function MbaAdmissionGuide() {
             </p>
           </Section>
 
-          <Section id="cat-dates" title={`What are the key CAT ${CAT_LATEST.year} dates?`}>
-            <TableWrap caption={`CAT ${CAT_LATEST.year} key dates`}>
+          <Section
+            id="cat-dates"
+            title={`What are the key CAT ${CAT_LATEST.year} and MBA 2027 admission dates?`}
+            lead={<p>Official dates only; rows marked tentative have no fixed date yet.</p>}
+          >
+            <TableWrap caption={`CAT ${CAT_LATEST.year} and MBA 2027 admission dates`}>
               <tbody>
-                {CAT_2026_KEY_DATES.map((d) => (
+                {CALENDAR.map((d) => (
                   <tr key={d.label}>
                     <Td className="w-[190px] font-medium text-slate-600">{d.label}</Td>
                     <Td>
@@ -381,7 +471,7 @@ export default function MbaAdmissionGuide() {
 
           <SourcesList
             sources={[
-              ...CAT_2026_KEY_DATES.map((d) => d.source),
+              ...CALENDAR.map((d) => d.source),
               CAT_LATEST.source,
               ...(NIRF ? [NIRF.source] : []),
               ...ALL_COLLEGES.flatMap((c) => [c.programs[0]?.feeSource, c.programs[0]?.salarySource]).filter((x) => !!x).map((x) => x!),

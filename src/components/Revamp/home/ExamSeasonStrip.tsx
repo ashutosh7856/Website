@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { IS_PRERENDER } from "@/lib/clientReady";
+import { useToday } from "@/lib/clientReady";
 import { Link } from "react-router-dom";
-import { NEXT_EXAM, daysUntil, formatExamDay, type ExamKey } from "@/data/homeExams";
+import { NEXT_EXAM, formatExamDay, type ExamKey } from "@/data/homeExams";
+import { CAT_2026_DATES, catPhase, isoDaysBetween } from "@/lib/catSeason";
 
 interface StripContent {
   text: string;
@@ -13,38 +13,51 @@ interface StripContent {
 const CAT_ISO = NEXT_EXAM.mba.date ?? "";
 const CHECKLIST = { label: "Exam-day checklist", to: "/?exam=mba#daily-boost" };
 
-/** The pre-exam strip without the day count: identical in the prerender and the first client render. */
-const BEFORE: StripContent = {
-  text: CAT_ISO ? `${NEXT_EXAM.mba.name} · ${formatExamDay(CAT_ISO)}` : NEXT_EXAM.mba.name,
-  links: [
-    { label: "Free mocks", to: "/free-cat-mock-test" },
-    { label: "Past papers", to: "/cat-previous-year-papers" },
-    CHECKLIST,
-  ],
-};
+/** After the exam: check answers, estimate the percentile and IIM calls, start GD-PI. */
+const AFTER_LINKS = [
+  { label: "CAT 2026 answer key", to: "/cat-2026-answer-key" },
+  { label: "Percentile predictor", to: "/cat-percentile-predictor" },
+  { label: "IIM call predictor", to: "/iim-call-predictor" },
+  { label: "GD-PI plan", to: "/mba-resources/how-to-prepare-for-gdpi-after-cat" },
+];
 
 /**
- * What the CAT strip says on a given day: a countdown before the exam, good
- * luck on the day, and the score calculator for 60 days after it. Outside that
- * window the strip is not shown.
+ * What the CAT strip says on a given day (YYYY-MM-DD): a countdown before the
+ * exam, good luck on the day, then the post-exam steps in order (exam held →
+ * response sheet and provisional key → objections → result awaited), and
+ * nothing once the season is over. The exam-day checklist is never offered
+ * after the exam.
  */
-function catStrip(now: Date): StripContent | null {
-  if (!CAT_ISO) return null;
-  const d = daysUntil(CAT_ISO, now);
-  if (d > 1) return { ...BEFORE, badge: `${d} days to go` };
-  if (d === 1) return { text: `${NEXT_EXAM.mba.name} is tomorrow. You've got this.`, badge: "Tomorrow", links: [CHECKLIST] };
-  if (d === 0) return { text: `All the best for ${NEXT_EXAM.mba.name} today!`, badge: "Today", links: [CHECKLIST, { label: "CAT 2026 answer key", to: "/cat-2026-answer-key" }] };
-  if (d >= -60) {
-    return {
-      text: "CAT done? Check your answers and estimate your percentile",
-      links: [
-        { label: "CAT 2026 answer key", to: "/cat-2026-answer-key" },
-        { label: "Percentile predictor", to: "/cat-percentile-predictor" },
-        { label: "CAT score calculator", to: "/cat-score-calculator" },
-      ],
-    };
+function catStrip(today: string): StripContent | null {
+  if (!CAT_ISO || today > CAT_2026_DATES.seasonEnds) return null;
+  const name = NEXT_EXAM.mba.name;
+  switch (catPhase(today)) {
+    case "before": {
+      const d = isoDaysBetween(today, CAT_ISO);
+      if (d === 1) return { text: `${name} is tomorrow. You've got this.`, badge: "Tomorrow", links: [CHECKLIST] };
+      return {
+        text: `${name} · ${formatExamDay(CAT_ISO)}`,
+        badge: `${d} days to go`,
+        links: [
+          { label: "Free mocks", to: "/free-cat-mock-test" },
+          { label: "Past papers", to: "/cat-previous-year-papers" },
+          CHECKLIST,
+        ],
+      };
+    }
+    case "examDay":
+      return { text: `All the best for ${name} today!`, badge: "Today", links: [CHECKLIST, AFTER_LINKS[0]] };
+    case "held":
+      return { text: `${name} was held on 29 Nov. Response sheets and the provisional key come next`, badge: "Exam held", links: AFTER_LINKS };
+    case "keyOut":
+      return { text: `${name} response sheets and provisional answer key are out. Objections: 8–10 Dec`, badge: "Key out", links: AFTER_LINKS };
+    case "objections":
+      return { text: `${name} answer key objections are open till 10 Dec, 11:55 PM`, badge: "Objections open", links: AFTER_LINKS };
+    case "resultAwaited":
+      return { text: `${name} result awaited. Use the wait to start GD-PI preparation`, badge: "Result awaited", links: AFTER_LINKS };
+    default:
+      return { text: "After CAT 2026: IIM shortlists and WAT-PI season", links: AFTER_LINKS.slice(1) };
   }
-  return null;
 }
 
 /** NEET/JEE: dates not announced yet, so the strip points at their tools instead of a countdown. */
@@ -66,23 +79,16 @@ const OTHER: Record<"neet" | "jee", StripContent> = {
 };
 
 /**
- * Thin strip at the top of the home page. The prerendered HTML and the first
- * client render show the date-independent pre-exam text (no hydration
- * mismatch); the day count — or the after-exam message — is filled in after
- * mount. Height is reserved for the wrapped mobile layout so the badge
- * arriving doesn't push the page down.
+ * Thin strip at the top of the home page. The first render (prerender and
+ * browser alike) follows BUILD_DATE, so a build after the exam ships the
+ * post-exam strip and the HTML hydrates; after mount useToday() moves it to the
+ * visitor's date. Height is reserved for the wrapped mobile layout so a change
+ * doesn't push the page down.
  */
 export default function ExamSeasonStrip({ exam = "mba" }: { exam?: ExamKey }) {
-  const [catContent, setCatContent] = useState<StripContent | null>(CAT_ISO ? BEFORE : null);
-
-  useEffect(() => {
-    // Prerender keeps the date-independent first render (see lib/clientReady).
-    if (IS_PRERENDER) return;
-    setCatContent(catStrip(new Date()));
-  }, []);
-
+  const today = useToday();
   // Follows the exam the student picked (MBA by default, which is also what the prerender shows).
-  const content = exam === "mba" ? catContent : OTHER[exam];
+  const content = exam === "mba" ? catStrip(today) : OTHER[exam];
 
   if (!content) return null;
 

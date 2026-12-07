@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { IS_PRERENDER } from "@/lib/clientReady";
+import { IS_PRERENDER, useToday } from "@/lib/clientReady";
+import { isoDaysBetween } from "@/lib/catSeason";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { revealProps } from "./reveal";
@@ -16,7 +17,6 @@ import {
   WHATSAPP_CHAT_ENABLED,
   whatsappHref,
   dayIndex,
-  daysUntil,
   type ExamKey,
 } from "@/data/homeExams";
 import { trackEvent } from "@/lib/analytics";
@@ -183,22 +183,22 @@ const CAT_BEFORE = [
 ];
 
 const CAT_AFTER = [
-  { text: "Download your response sheet when the IIMs release it.", to: undefined },
+  { text: "Download your response sheet from your iimcat.ac.in login.", to: undefined },
   { text: "Work out your score with the CAT score calculator.", to: "/cat-score-calculator" },
-  { text: "Check which IIMs' minimum percentiles you clear.", to: "/cat-college-predictor" },
+  { text: "Estimate your percentile and your IIM calls.", to: "/cat-percentile-predictor" },
+  { text: "Start GD-PI preparation before shortlists arrive.", to: "/mba-resources/how-to-prepare-for-gdpi-after-cat" },
   { text: "Apply to B-schools whose deadlines are still open.", to: "/mba-admission-deadlines" },
 ];
 
 function SeasonCard({ exam, onReadiness }: { exam: ExamKey; onReadiness: () => void }) {
-  const [days, setDays] = useState<number | null>(null);
   const [ticked, setTicked] = useState<number[]>([]);
   const [remind, setRemind] = useState(false);
-  useEffect(() => {
-    // Prerender keeps the date-independent first render (see lib/clientReady).
-    if (IS_PRERENDER) return;
-    const iso = NEXT_EXAM.mba.date;
-    setDays(iso ? daysUntil(iso) : null);
-  }, []);
+  // Build date on the first render (prerender and browser agree), the
+  // visitor's date after mount: a build after the exam never ships the
+  // exam-day checklist.
+  const today = useToday();
+  const iso = NEXT_EXAM.mba.date;
+  const days = iso ? isoDaysBetween(today, iso) : null;
 
   // Outside CAT season (more than 60 days after the exam) the MBA card falls
   // back to the same "next big date" card as NEET/JEE.

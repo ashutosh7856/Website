@@ -9,6 +9,8 @@ import {
   CAT_MARKING_SOURCE,
   examInfo,
 } from "@/lib/mbaPublic";
+import { BUILD_DATE } from "@/lib/clientReady";
+import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld } from "@/lib/catSeason";
 import { MBA_PATHS, examPath, percentilePath } from "@/lib/mbaRoutes.mjs";
 
 /**
@@ -44,6 +46,10 @@ const CAT_ADMIT = CAT_2026_KEY_DATES.find((d) => d.label === "Admit card downloa
 const CAT_RESULT = CAT_2026_KEY_DATES.find((d) => d.label === "Result");
 const CAT_INFO = examInfo("cat");
 const CAT_PWD_160 = Boolean(CAT_INFO?.patternNotes?.includes("160 minutes"));
+/** Once a build is past CAT 2026's exam day, the prep guides plan for CAT 2027 (date not announced: never guess it). */
+const CAT_HELD = catHeld(BUILD_DATE);
+const NEXT = YEAR + 1;
+const CAT_DAY = CAT_DATE ? CAT_DATE.value.split(",").slice(0, 2).join(",").trim() : null;
 
 const markingLine = (): string =>
   MCQ && TITA
@@ -178,12 +184,17 @@ export const CAT_PREP_GUIDES: MbaGuide[] = [
   {
     path: "/mba-resources/cat-preparation-strategy",
     group: "prep",
-    seoTitle: "CAT Preparation Strategy: 12, 6 & 3-Month Plans",
-    description:
-      "A CAT preparation strategy that works: what to do in 12, 6 or 3 months, how to split time across VARC, DILR and Quant, and when to start mocks.",
-    h1: "CAT Preparation Strategy: 12-Month, 6-Month and 3-Month Plans",
-    answer: `Prepare for CAT in three phases: build concepts in all three sections, practise timed sets, then take full mocks and review them hard. With 12 months you can go slowly and fix basics; with 6 you overlap the phases; with 3 you lean on mocks and your strongest areas. CAT gives ${PER_SECTION ?? 40} minutes per section, so speed matters in every section.`,
-    cardDetail: "Phase-by-phase plans for 12, 6 and 3 months",
+    seoTitle: CAT_HELD ? `CAT ${NEXT} Preparation Strategy: 12-Month Plan` : "CAT Preparation Strategy: 12, 6 & 3-Month Plans",
+    description: CAT_HELD
+      ? `CAT ${NEXT} preparation strategy: a December ${YEAR} to November ${NEXT} plan, 6- and 3-month versions, time across VARC, DILR and Quant, and a plan for retakers.`
+      : "A CAT preparation strategy that works: what to do in 12, 6 or 3 months, how to split time across VARC, DILR and Quant, and when to start mocks.",
+    h1: CAT_HELD
+      ? `CAT ${NEXT} Preparation Strategy: A 12-Month Plan from December ${YEAR}, plus 6- and 3-Month Plans`
+      : "CAT Preparation Strategy: 12-Month, 6-Month and 3-Month Plans",
+    answer: CAT_HELD
+      ? `Prepare for CAT ${NEXT} in three phases: concepts in all three sections, timed sets, then full mocks with hard reviews. Starting in December ${YEAR} gives you about a year: concepts to March, timed practice to July, mocks from August. CAT ${NEXT}'s date is not announced yet${CAT_DAY ? ` (CAT ${YEAR} was on ${CAT_DAY})` : ""}, so plan to the month and adjust when the notice is out. CAT gives ${PER_SECTION ?? 40} minutes per section, so speed matters in every section.`
+      : `Prepare for CAT in three phases: build concepts in all three sections, practise timed sets, then take full mocks and review them hard. With 12 months you can go slowly and fix basics; with 6 you overlap the phases; with 3 you lean on mocks and your strongest areas. CAT gives ${PER_SECTION ?? 40} minutes per section, so speed matters in every section.`,
+    cardDetail: CAT_HELD ? `A CAT ${NEXT} plan from December ${YEAR}, plus a retaker plan` : "Phase-by-phase plans for 12, 6 and 3 months",
     updated: UPDATED,
     takeaways: [
       "Every plan has the same three phases: concepts, timed practice, full mocks with review. Only the length of each phase changes.",
@@ -195,23 +206,28 @@ export const CAT_PREP_GUIDES: MbaGuide[] = [
       {
         h2: "What does CAT test, and how is it timed?",
         paragraphs: [
-          `CAT ${YEAR} has ${CAT_LATEST.sections.length} sections in a fixed order (${SECTION_ORDER})${SAME_SECTION_TIME && PER_SECTION ? `, ${PER_SECTION} minutes each` : ""}, ${CAT_LATEST.totalDurationMinutes} minutes in all${CAT_LATEST.sectionOrderLocked ? ", and you cannot move between sections" : ""}. ${markingLine()}`,
+          `CAT ${YEAR} ${CAT_HELD ? "had" : "has"} ${CAT_LATEST.sections.length} sections in a fixed order (${SECTION_ORDER})${SAME_SECTION_TIME && PER_SECTION ? `, ${PER_SECTION} minutes each` : ""}, ${CAT_LATEST.totalDurationMinutes} minutes in all${CAT_LATEST.sectionOrderLocked ? ", and you cannot move between sections" : ""}. ${markingLine()}`,
           COUNTED && COUNTED_TOTAL ? `The CAT Centre announces question counts only after the exam; CAT ${COUNTED.year} had ${COUNTED_TOTAL} questions.` : "",
         ].filter(Boolean),
         table: CAT_PATTERN_TABLE,
         links: [L.catPattern, L.syllabus],
       },
       {
-        h2: "What is the 12-month CAT plan?",
-        paragraphs: ["Twelve months is enough to learn every topic properly, including the ones you skipped at school. Use the time to build habits, not to cram."],
+        h2: CAT_HELD ? `What is the 12-month CAT ${NEXT} plan (December ${YEAR} to November ${NEXT})?` : "What is the 12-month CAT plan?",
+        paragraphs: [
+          "Twelve months is enough to learn every topic properly, including the ones you skipped at school. Use the time to build habits, not to cram.",
+          ...(CAT_HELD
+            ? [`The calendar below assumes CAT ${NEXT} falls at the end of November ${NEXT}, as CAT ${YEAR} did. Its actual date is not announced; when the CAT ${NEXT} notice is out, shift the last two phases to fit it.`]
+            : []),
+        ],
         table: {
-          caption: "A 12-month CAT plan",
-          head: ["Months", "Focus", "What a week looks like"],
+          caption: CAT_HELD ? `A 12-month CAT ${NEXT} plan` : "A 12-month CAT plan",
+          head: [CAT_HELD ? "When" : "Months", "Focus", "What a week looks like"],
           rows: [
-            ["1–4", "Concepts in all three sections", "Quant topics one at a time; daily reading of long-form articles; 2–3 DILR sets a week to learn set types"],
-            ["5–8", "Timed sectional practice", "Timed RC passages and DILR sets; mixed Quant practice; one sectional test a week"],
-            ["9–10", "Full mocks begin", "One full mock every week or two, with a full review; fix the weakest topic between mocks"],
-            ["11–12", "Mock-led revision", "One or two full mocks a week; revise formulas and error notes; settle a section strategy"],
+            [CAT_HELD ? `Dec ${YEAR} – Mar ${NEXT}` : "1–4", "Concepts in all three sections", "Quant topics one at a time; daily reading of long-form articles; 2–3 DILR sets a week to learn set types"],
+            [CAT_HELD ? `Apr – Jul ${NEXT}` : "5–8", "Timed sectional practice", "Timed RC passages and DILR sets; mixed Quant practice; one sectional test a week"],
+            [CAT_HELD ? `Aug – Sep ${NEXT}` : "9–10", "Full mocks begin", "One full mock every week or two, with a full review; fix the weakest topic between mocks"],
+            [CAT_HELD ? `Oct ${NEXT} – exam day` : "11–12", "Mock-led revision", "One or two full mocks a week; revise formulas and error notes; settle a section strategy"],
           ],
         },
         links: [L.varc, L.dilr, L.quant],
@@ -239,6 +255,23 @@ export const CAT_PREP_GUIDES: MbaGuide[] = [
           "Throughout: sleep and a fixed study slot matter more than extra hours.",
         ],
       },
+        ...(CAT_HELD
+          ? [
+              {
+                h2: `Retaking CAT in ${NEXT}? Start from your CAT ${YEAR} response sheet`,
+                paragraphs: [
+                  `If CAT ${YEAR} did not go the way you wanted, the most useful document you have is your own response sheet: it shows every question you saw, what you marked and the provisional key.`,
+                ],
+                bullets: [
+                  "Score it section by section and find where the marks went: wrong MCQs, skipped questions or a section that ran out of time.",
+                  "Sort your mistakes by reason (concept gap, misreading, speed, guessing) and plan the first three months around the biggest one.",
+                  "Do not restart from zero: keep a short daily practice of your strong section while you rebuild the weak one.",
+                  `Meanwhile, finish this season well: if CAT ${YEAR} gets you calls, prepare for them seriously; a seat this year and a retake are separate decisions.`,
+                ],
+                links: [L.score, L.mocks, L.pyq],
+              },
+            ]
+          : []),
       {
         h2: "How should you split time across VARC, DILR and Quant?",
         paragraphs: [
@@ -279,10 +312,10 @@ export const CAT_PREP_GUIDES: MbaGuide[] = [
   {
     path: "/mba-resources/cat-syllabus",
     group: "prep",
-    seoTitle: `CAT Syllabus ${YEAR}: Section-wise Topics`,
-    description: `CAT syllabus ${YEAR}: the three official sections, their timing and marking, and the topics to prepare in VARC, DILR and Quantitative Ability.`,
-    h1: `CAT Syllabus ${YEAR}: Section-wise Topics for VARC, DILR and Quant`,
-    answer: `The CAT Centre publishes no detailed syllabus — its documents name only the three sections: Verbal Ability and Reading Comprehension, Data Interpretation and Logical Reasoning, and Quantitative Ability. Below are the topics those sections draw on, the ${YEAR} timing and marking from the official notice, and how to plan your preparation around them.`,
+    seoTitle: `CAT Syllabus ${CAT_HELD ? NEXT : YEAR}: Section-wise Topics`,
+    description: `CAT syllabus ${CAT_HELD ? NEXT : YEAR}: the three official sections, their timing and marking, and the topics to prepare in VARC, DILR and Quantitative Ability.`,
+    h1: `CAT Syllabus ${CAT_HELD ? NEXT : YEAR}: Section-wise Topics for VARC, DILR and Quant`,
+    answer: `${CAT_HELD ? `CAT ${NEXT}'s notice is not out yet, so this follows the CAT ${YEAR} notice, the latest official one. ` : ""}The CAT Centre publishes no detailed syllabus — its documents name only the three sections: Verbal Ability and Reading Comprehension, Data Interpretation and Logical Reasoning, and Quantitative Ability. Below are the topics those sections draw on, the ${YEAR} timing and marking from the official notice, and how to plan your preparation around them.`,
     cardDetail: "Sections, timing and the topics to prepare",
     updated: UPDATED,
     takeaways: [
@@ -614,7 +647,7 @@ export const CAT_PREP_GUIDES: MbaGuide[] = [
     description:
       "How to prepare for CAT with a full-time job: a weekly timetable, what to do on weekdays and weekends, using short breaks, and planning mocks around work.",
     h1: "CAT Preparation for Working Professionals: A Plan That Fits a Job",
-    answer: `Prepare for CAT alongside a job by fixing a short daily slot on weekdays for concepts and reading, and using weekends for longer timed practice and mocks. Consistency matters more than long hours. Plan backwards from the exam date${CAT_DATE ? ` (${CAT_DATE.value.split(",").slice(0, 2).join(",").trim()})` : ""}, and keep the last month mostly for mocks and review.`,
+    answer: `Prepare for CAT alongside a job by fixing a short daily slot on weekdays for concepts and reading, and using weekends for longer timed practice and mocks. Consistency matters more than long hours. Plan backwards from the exam date${CAT_HELD ? ` (CAT ${NEXT}'s is not announced yet; CAT ${YEAR} was on ${CAT_DAY ?? "29 Nov 2026"})` : CAT_DAY ? ` (${CAT_DAY})` : ""}, and keep the last month mostly for mocks and review.`,
     cardDetail: "Weekday and weekend plan around a full-time job",
     updated: UPDATED,
     takeaways: [
@@ -779,14 +812,19 @@ export const CAT_PREP_GUIDES: MbaGuide[] = [
     ],
     sections: [
       {
-        h2: `When is CAT ${YEAR} and what are the key dates?`,
+        h2: CAT_HELD ? `CAT ${YEAR} key dates, from the exam to the result` : `When is CAT ${YEAR} and what are the key dates?`,
         table: {
           caption: `CAT ${YEAR} key dates (official)`,
           head: ["Event", "Date"],
-          rows: CAT_2026_KEY_DATES.map((d) => [d.label, d.value]),
+          rows: [
+            ...CAT_2026_KEY_DATES.filter((d) => d.label !== "Result" && d.label !== "Score valid until"),
+            ...(CAT_HELD ? CAT_2026_AFTER_EXAM : []),
+            ...CAT_2026_KEY_DATES.filter((d) => d.label === "Result" || d.label === "Score valid until"),
+          ].map((d) => [d.label, d.value]),
         },
         paragraphs: present([
-          CAT_ADMIT ? `Download the admit card in the window (${CAT_ADMIT.value}) and read its instructions in full: they say what to carry, reporting time and what is not allowed.` : null,
+          CAT_HELD ? `CAT ${YEAR} has been held. CAT ${NEXT}'s dates are not announced yet; this guide's strategy applies to it unchanged until its notice says otherwise.` : null,
+          !CAT_HELD && CAT_ADMIT ? `Download the admit card in the window (${CAT_ADMIT.value}) and read its instructions in full: they say what to carry, reporting time and what is not allowed.` : null,
           CAT_PWD_160 ? "PwD candidates get 160 minutes in total, as stated in the CAT Centre's media release." : null,
         ]),
         links: [L.catPattern],
@@ -835,7 +873,9 @@ export const CAT_PREP_GUIDES: MbaGuide[] = [
       {
         h2: "What should you do after the exam?",
         paragraphs: present([
-          "When the response sheet and answer key are released, count your answers and work out your raw score. Then plan applications: other exams, college shortlists and interview preparation.",
+          CAT_HELD
+            ? `The CAT ${YEAR} response sheets and provisional answer key were released on 3 Dec ${YEAR}, with objections from ${CAT_2026_OBJECTION_WINDOW}. Count your answers and work out your raw score; then plan applications: other exams, college shortlists and interview preparation.`
+            : "When the response sheet and answer key are released, count your answers and work out your raw score. Then plan applications: other exams, college shortlists and interview preparation.",
           CAT_RESULT ? `The official result is ${CAT_RESULT.value.replace(/\s*\(no exact date published\)/, "")}.` : null,
         ]),
         links: [L.score, L.predictor, L.band90, L.deadlines, L.interview],
@@ -863,7 +903,7 @@ export const CAT_PREP_GUIDES: MbaGuide[] = [
         a: "Exactly what your admit card's instructions list; they include the printed admit card and an accepted photo ID. Read them a few days before so there is time to arrange anything missing.",
       },
     ],
-    sources: present([...catSources(), CAT_PWD_160 ? CAT_2025_MEDIA_RELEASE : null, ...CAT_2026_KEY_DATES.map((d) => d.source)]),
+    sources: present([...catSources(), CAT_PWD_160 ? CAT_2025_MEDIA_RELEASE : null, ...CAT_2026_KEY_DATES.map((d) => d.source), ...(CAT_HELD ? CAT_2026_AFTER_EXAM.map((d) => d.source) : [])]),
   },
 
   {

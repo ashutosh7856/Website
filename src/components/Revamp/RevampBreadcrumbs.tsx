@@ -27,6 +27,12 @@ export default function RevampBreadcrumbs() {
       return [];
     }
 
+    // The /exams hub and the exam guides render their own breadcrumb trail and
+    // BreadcrumbList schema; a second one here duplicated both.
+    if (path === '/exams' || path.startsWith('/exams/')) {
+      return [];
+    }
+
     // Dashboard pages themselves should stay clean.
     if (path === '/pro-buddies/dashboard' || path.startsWith('/pro-buddies/dashboard/')) {
       return [];
@@ -126,15 +132,6 @@ export default function RevampBreadcrumbs() {
     else if (path.includes('/counsellor/')) {
       crumbs.push({ label: 'Counsellors', path: '/counsellor-listing' });
       crumbs.push({ label: 'Profile' });
-    }
-    // Exams listing
-    else if (path === '/exams') {
-      crumbs.push({ label: 'Exams' });
-    }
-    // Exam details
-    else if (path.includes('/exams/')) {
-      crumbs.push({ label: 'Exams', path: '/exams' });
-      crumbs.push({ label: 'Details' });
     }
     // Counselor test group detail page
     else if (path.includes('/counselor/test-groups/')) {

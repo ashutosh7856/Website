@@ -43,6 +43,8 @@ import { MBA_PATHS, MBA_PERCENTILES, percentilePath } from "@/lib/mbaRoutes.mjs"
 import { ExamTabNav, type ExamTab } from "@/components/mba-public/ExamSections";
 import { LeadHooks } from "@/components/mba-public/LeadHooks";
 import { officialBrochure } from "@/lib/mbaCollegeText";
+import { BUILD_DATE } from "@/lib/clientReady";
+import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld } from "@/lib/catSeason";
 
 /** The CAT pages, as one row: this page's sections, then the CAT tools and data pages that are live. */
 const CAT_TABS: ExamTab[] = [
@@ -87,6 +89,15 @@ const resultDate = CAT_2026_KEY_DATES.find((d) => d.label === "Result");
 const sectionOrder = CAT_LATEST.sections.map((s) => s.id).join(", ");
 const perSection = CAT_LATEST.sections[0]?.durationMinutes;
 const sameDuration = CAT_LATEST.sections.every((s) => s.durationMinutes === perSection);
+/** Follows the build date, so the page turns to the past tense once the exam is over. */
+const HELD = catHeld(BUILD_DATE);
+const examDay = examDate ? examDate.value.split(",").slice(0, 2).join(",") : "";
+/** Official dates in order: before the exam, the exam, after it (CAT Centre announcements), the result, score validity. */
+const DATE_ROWS = [
+  ...CAT_2026_KEY_DATES.filter((d) => d.label !== "Result" && d.label !== "Score valid until"),
+  ...CAT_2026_AFTER_EXAM,
+  ...CAT_2026_KEY_DATES.filter((d) => d.label === "Result" || d.label === "Score valid until"),
+];
 
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 const markingLabel = (m: MarkingRule) => (m.type === "TITA" ? "TITA (type in the answer)" : "MCQ (multiple choice)");
@@ -95,10 +106,10 @@ const CRUMBS = mbaCrumbs({ name: "Entrance exams", to: MBA_PATHS.exams }, { name
 
 const FAQS: Faq[] = [
   {
-    q: `How many questions will CAT ${YEAR} have?`,
+    q: HELD ? `How many questions did CAT ${YEAR} have?` : `How many questions will CAT ${YEAR} have?`,
     a: countsAnnounced
-      ? `CAT ${YEAR} has ${CAT_LATEST.sections.map((s) => `${s.questionCount} in ${s.id}`).join(", ")}.`
-      : `The CAT Centre has not announced it. Question counts are published only after the test.${COUNTED ? ` CAT ${COUNTED.year} had ${countedTotal} questions: ${COUNTED.sections.map((s) => `${s.id} ${s.questionCount}`).join(", ")}, and the official mock says the number of questions may vary from year to year.` : ""}`,
+      ? `CAT ${YEAR} had ${CAT_LATEST.sections.map((s) => `${s.questionCount} in ${s.id}`).join(", ")}.`
+      : `The CAT Centre has not published it yet; it states question counts only after the test, usually with the result.${COUNTED ? ` CAT ${COUNTED.year} had ${countedTotal} questions: ${COUNTED.sections.map((s) => `${s.id} ${s.questionCount}`).join(", ")}, and the official mock says the number of questions may vary from year to year.` : ""}`,
   },
   {
     q: "Is there negative marking in CAT?",
@@ -115,9 +126,17 @@ const FAQS: Faq[] = [
   {
     q: `When will the CAT ${YEAR} result be declared?`,
     a: resultDate
-      ? `The CAT ${YEAR} Information Bulletin says the result is ${resultDate.value}. Treat this as tentative until the CAT Centre announces a date.`
+      ? `No date is announced. The CAT ${YEAR} Information Bulletin says the result is ${resultDate.value}. Before it come the response sheets and provisional answer key (released 3 Dec 2026), the objection window (${CAT_2026_OBJECTION_WINDOW}) and the final answer key.`
       : "No result date has been published.",
   },
+  ...(HELD
+    ? [
+        {
+          q: "When is CAT 2027?",
+          a: "Not announced. The IIM conducting CAT 2027 publishes the notification, dates and registration window on iimcat.ac.in; until then any date you see is a guess. Your CAT 2026 score stays valid until 31 Dec 2027 for the institutes that accept it.",
+        },
+      ]
+    : []),
   {
     q: "How much time do PwD candidates get?",
     a: "In CAT 2024 and CAT 2025 the official media releases gave PwD candidates 160 minutes in total instead of 120. Check your own admit card for the time allowed this year.",
@@ -125,8 +144,12 @@ const FAQS: Faq[] = [
 ];
 
 export default function CatExamPattern() {
-  const title = `CAT ${YEAR} Exam: Dates, Pattern, Syllabus and Marking Scheme`;
-  const description = `CAT ${YEAR} from official CAT Centre documents: ${CAT_LATEST.totalDurationMinutes} minutes, ${CAT_LATEST.sections.length} fixed-order sections, marking scheme, dates and colleges that accept CAT.`;
+  const title = HELD
+    ? `CAT ${YEAR} Exam (Held ${examDay.replace(/^\w+, /, "").replace(/ \d{4}$/, "")}): Pattern, Answer Key, Result and CAT ${YEAR + 1}`
+    : `CAT ${YEAR} Exam: Dates, Pattern, Syllabus and Marking Scheme`;
+  const description = HELD
+    ? `CAT ${YEAR} was held on ${examDay}: official pattern, marking scheme, answer key and objection dates, result status, and CAT ${YEAR + 1} plans.`
+    : `CAT ${YEAR} from official CAT Centre documents: ${CAT_LATEST.totalDurationMinutes} minutes, ${CAT_LATEST.sections.length} fixed-order sections, marking scheme, dates and colleges that accept CAT.`;
   const jsonLd = [
     articleJsonLd({ headline: title, description, path: CAT_PATTERN_PATH, dateModified: LAST_VERIFIED_ISO }),
     breadcrumbJsonLd(CRUMBS, CAT_PATTERN_PATH),
@@ -136,7 +159,7 @@ export default function CatExamPattern() {
   return (
     <>
       <PageSEO
-        title={`CAT ${YEAR} Exam: Dates, Pattern & Marking Scheme`}
+        title={HELD ? `CAT ${YEAR} Held: Pattern, Answer Key & CAT ${YEAR + 1}` : `CAT ${YEAR} Exam: Dates, Pattern & Marking Scheme`}
         description={description}
         canonical={CAT_PATTERN_PATH}
         jsonLd={jsonLd}
@@ -149,14 +172,17 @@ export default function CatExamPattern() {
           title={title}
           answer={
             <p>
-              CAT {YEAR} is a {CAT_LATEST.totalDurationMinutes}-minute computer-based test
-              {examDate ? ` on ${examDate.value.split(",").slice(0, 2).join(",")}` : ""}, with {CAT_LATEST.sections.length}{" "}
+              CAT {YEAR} {HELD ? "was" : "is"} a {CAT_LATEST.totalDurationMinutes}-minute computer-based test
+              {examDay ? `${HELD ? " held" : ""} on ${examDay}` : ""}, with {CAT_LATEST.sections.length}{" "}
               sections in a fixed order ({sectionOrder}){sameDuration ? ` and exactly ${perSection} minutes for each` : ""}.
               {mcq && tita
                 ? ` A correct answer earns ${signed(mcq.correct)}; a wrong multiple-choice answer costs ${Math.abs(mcq.incorrect)} mark and a wrong type-in answer costs nothing, per the latest official statement of the marking scheme.`
                 : ""}
               {!countsAnnounced && COUNTED
-                ? ` Question counts for ${YEAR} are published only after the test; CAT ${COUNTED.year} had ${countedTotal}.`
+                ? ` Official question counts for ${YEAR} are not published yet; CAT ${COUNTED.year} had ${countedTotal}.`
+                : ""}
+              {HELD
+                ? ` The provisional answer key and response sheets came out on 3 Dec 2026, objections run ${CAT_2026_OBJECTION_WINDOW}, and the final key and result are awaited. CAT ${YEAR + 1} dates are not announced yet.`
                 : ""}
             </p>
           }
@@ -267,10 +293,13 @@ export default function CatExamPattern() {
             </p>
           </Section>
 
-          <Section id="dates" title={`When is CAT ${YEAR}, and when is the result?`}>
+          <Section
+            id="dates"
+            title={HELD ? `CAT ${YEAR} dates: answer key, objections and result` : `When is CAT ${YEAR}, and when is the result?`}
+          >
             <TableWrap caption={`CAT ${YEAR} key dates`}>
               <tbody>
-                {CAT_2026_KEY_DATES.map((d) => (
+                {DATE_ROWS.map((d) => (
                   <tr key={d.label}>
                     <Td className="w-[190px] font-medium text-slate-600">{d.label}</Td>
                     <Td>
@@ -288,6 +317,17 @@ export default function CatExamPattern() {
                 ))}
               </tbody>
             </TableWrap>
+            {HELD && (
+              <p className="mt-3 text-[13.5px]">
+                <Link to={MBA_PATHS.answerKey} className="font-medium text-[#2F43F2] hover:underline">
+                  CAT {YEAR} answer key: check your responses and raise objections
+                </Link>
+                {" · "}
+                <Link to={MBA_PATHS.percentilePredictor} className="font-medium text-[#2F43F2] hover:underline">
+                  Estimate your percentile
+                </Link>
+              </p>
+            )}
             {isPublished(MBA_PATHS.deadlines) && (
               <p className="mt-3 text-[13.5px]">
                 <Link to={MBA_PATHS.deadlines} className="font-medium text-[#2F43F2] hover:underline">
@@ -413,7 +453,7 @@ export default function CatExamPattern() {
               ...CAT_EXAM.versions.map((v) => v.source),
               CAT_MARKING_SOURCE,
               CAT_2025_MEDIA_RELEASE,
-              ...CAT_2026_KEY_DATES.map((d) => d.source),
+              ...DATE_ROWS.map((d) => d.source),
               ...CAT_FACTS.map((f) => f.source),
             ]}
             intro={<>Official CAT Centre documents ({CAT_EXAM.officialUrl}), last checked on {LAST_VERIFIED}.</>}

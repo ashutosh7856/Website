@@ -254,7 +254,7 @@ export default function MHTCETCollegePredictor() {
   return (
     <>
       <PageSEO
-        title="MHT-CET College Predictor 2026 – Maharashtra Engineering Colleges by Percentile"
+        title="MHT-CET College Predictor 2027 – Maharashtra Engineering Colleges by Percentile"
         description="Predict which Maharashtra engineering colleges you can get with your MHT-CET percentile, marks or rank, by category and CAP round. Free MHT-CET college predictor by ProCounsel."
         canonical="/mhtcet-college-predictor"
         keywords="MHT-CET college predictor, Maharashtra engineering colleges, MHT CET rank predictor, CAP round Maharashtra, engineering admission Maharashtra"
@@ -295,7 +295,7 @@ export default function MHTCETCollegePredictor() {
           <div className="min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-xs font-semibold text-indigo-50 ring-1 ring-white/25">
             <GraduationCap className="h-3.5 w-3.5" />
-            MHT-CET 2026 · Maharashtra Engineering College Predictor
+            MHT-CET 2027 · Maharashtra Engineering College Predictor
           </span>
           <h1 className="mt-5 text-3xl md:text-[42px] font-bold text-white leading-tight">
             MHT-CET College Predictor

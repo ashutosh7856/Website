@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
-import { IS_PRERENDER } from "@/lib/clientReady";
+import { useToday } from "@/lib/clientReady";
 import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
-import { EXAM_DATES, EXAM_DATES_CHECKED, EXAM_LABEL, daysUntil } from "@/data/homeExams";
+import { EXAM_DATES, EXAM_DATES_CHECKED, EXAM_LABEL, examStatus, type ExamStatus } from "@/data/homeExams";
 import SectionLabel from "./SectionLabel";
 
 const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
@@ -13,18 +12,19 @@ const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(
  * answer students (and answer engines) look for. Same data as the hero card
  * and the Event structured data (EXAM_DATES), so they never disagree.
  *
- * The table text is fixed at build time; the "Over" tag is added after mount
- * so the prerendered HTML and the first client render match.
+ * Each row's status (held, upcoming, awaited) is worked out from the build
+ * date on the first render, so the prerendered HTML and the browser's first
+ * render match, then from the visitor's date after mount (useToday).
  */
-export default function ExamDates() {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    // Prerender keeps the date-independent first render (see lib/clientReady).
-    if (IS_PRERENDER) return;
-    setNow(new Date());
-  }, []);
+const STATUS_STYLE: Record<ExamStatus, string> = {
+  Held: "bg-[#F3F4F6] text-[#4B5563]",
+  Ongoing: "bg-[#ECFDF3] text-[#146C43]",
+  Upcoming: "bg-[#EEF2FF] text-[#3730A3]",
+  Awaited: "bg-[#FFF7ED] text-[#9A3412]",
+};
 
-  const isOver = (end: string | null) => (now && end ? daysUntil(end, now) < 0 : false);
+export default function ExamDates() {
+  const today = useToday();
 
   return (
     <section id="exam-dates" aria-labelledby="home-exam-dates-heading" className="w-full bg-white py-8 md:py-14 scroll-mt-24">
@@ -46,13 +46,14 @@ export default function ExamDates() {
               <tr>
                 <th scope="col" className="px-3 md:px-5 py-3 font-semibold">Exam</th>
                 <th scope="col" className="px-3 md:px-5 py-3 font-semibold">Date</th>
+                <th scope="col" className="px-3 md:px-5 py-3 font-semibold">Status</th>
                 <th scope="col" className="hidden md:table-cell px-5 py-3 font-semibold">Conducted by</th>
                 <th scope="col" className="hidden sm:table-cell px-3 md:px-5 py-3 font-semibold">Official website</th>
               </tr>
             </thead>
             <tbody className="text-[13px] md:text-[15px] text-[#0E1629]">
               {EXAM_DATES.map((e) => {
-                const over = isOver(e.end);
+                const status = examStatus(e, today);
                 return (
                   <tr key={e.name} className="border-t border-[#EEF0F5] align-top">
                     <th scope="row" className="px-3 md:px-5 py-3 font-semibold">
@@ -66,9 +67,11 @@ export default function ExamDates() {
                     </th>
                     <td className={`px-3 md:px-5 py-3 ${e.start || e.end ? "" : "text-[#6B7280]"}`}>
                       {e.long}
-                      {over && (
-                        <span className="ml-2 rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[11px] font-semibold text-[#4B5563]">Over</span>
-                      )}
+                    </td>
+                    <td className="px-3 md:px-5 py-3">
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold ${STATUS_STYLE[status]}`}>
+                        {status}
+                      </span>
                     </td>
                     <td className="hidden md:table-cell px-5 py-3 text-[#374151]">{e.body}</td>
                     <td className="hidden sm:table-cell px-3 md:px-5 py-3">

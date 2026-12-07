@@ -1,3 +1,6 @@
+import { BUILD_DATE } from "@/lib/clientReady";
+import { CAT_2026_OBJECTION_WINDOW, catPhase } from "@/lib/catSeason";
+
 /**
  * Everything the home page says about MBA, NEET and JEE lives here, so the
  * season strip, the free-tools section and the daily cards stay in sync and a
@@ -57,6 +60,21 @@ export const EXAM_DATES: ExamDate[] = [
   { name: "JEE Main 2027", stream: "jee", short: "20–24 & 28 Jan", long: "Session 1: 20, 21, 22, 23, 24 and 28 January 2027", start: "2027-01-20", end: "2027-01-28", body: "National Testing Agency (NTA)", site: "https://jeemain.nta.nic.in/", to: "/exams/jee-main" },
   { name: "NEET UG 2027", stream: "neet", short: "Dates awaited", long: "Not announced yet", start: null, end: null, body: "National Testing Agency (NTA)", site: "https://neet.nta.nic.in/", to: "/exams/neet-ug" },
 ];
+
+export type ExamStatus = "Held" | "Ongoing" | "Upcoming" | "Awaited";
+
+/**
+ * Where an exam stands on `today` (YYYY-MM-DD): held once its last day has
+ * passed, ongoing inside its dates or testing window, awaited while no date is
+ * announced. Tables pass BUILD_DATE (or useToday()) so a past exam is never
+ * shown as upcoming, and the prerender matches the first client render.
+ */
+export function examStatus(e: Pick<ExamDate, "start" | "end">, today: string = BUILD_DATE): ExamStatus {
+  if (!e.start && !e.end) return "Awaited";
+  if (e.end && e.end < today) return "Held";
+  if (!e.start || e.start <= today) return "Ongoing";
+  return "Upcoming";
+}
 
 /** Upcoming MBA entrance tests for the hero card. `date` (ISO) drives hiding past entries. */
 export const UPCOMING_MBA_EXAMS: { name: string; when: string; date: string | null; to: string }[] = EXAM_DATES
@@ -194,19 +212,46 @@ export const MYTHS: Record<ExamKey, { myth: string; question: string; lead: stri
   ],
 };
 
+/** The answer to "When is CAT 2026?", in the tense the build date calls for. */
+export function catWhenAnswer(today: string = BUILD_DATE): string {
+  const cat = EXAM_DATES[0];
+  const host = cat.site.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const held = `${cat.name} was held on ${cat.long}, in three sessions, by IIM Indore for the IIMs.`;
+  const result =
+    "The result date is not announced: the CAT 2026 bulletin says it is likely by the first week of January 2027.";
+  switch (catPhase(today)) {
+    case "before":
+      return `${cat.name} is on ${cat.long}. It is run by the ${cat.body}; admit cards and slot timings are on ${host}.`;
+    case "examDay":
+      return `${cat.name} is today, ${cat.long}, in three sessions. It is run by the ${cat.body}.`;
+    case "held":
+      return `${held} Response sheets and the provisional answer key come next on ${host}. ${result}`;
+    case "keyOut":
+    case "objections":
+      return `${held} Response sheets and the provisional answer key were released on 3 Dec 2026 on ${host}; objections to the key can be raised from ${CAT_2026_OBJECTION_WINDOW}. The final key and the result are awaited. ${result} CAT 2027 dates are not announced yet.`;
+    case "resultAwaited":
+      return `${held} The answer key objection window closed on 10 Dec 2026; the final key and the result are awaited. ${result} CAT 2027 dates are not announced yet.`;
+    default:
+      return `${held} The result and scorecards are published in the candidate login on ${host}. CAT 2027 dates are not announced yet.`;
+  }
+}
+
 /** Exam-date and myth-buster questions for the home FAQ (visible list + FAQPage schema). */
-export function examFaqs(): { question: string; answer: string }[] {
+export function examFaqs(today: string = BUILD_DATE): { question: string; answer: string }[] {
   const mba = EXAM_DATES.filter((e) => e.stream === "mba");
   const cat = mba[0];
-  const host = cat.site.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const tag = (e: ExamDate) => {
+    const s = examStatus(e, today);
+    return s === "Held" ? " (held)" : s === "Ongoing" ? " (window open)" : "";
+  };
   return [
     {
       question: `When is ${cat.name}?`,
-      answer: `${cat.name} is on ${cat.long}. It is run by the ${cat.body}; admit cards and slot timings are on ${host}.`,
+      answer: catWhenAnswer(today),
     },
     {
       question: "What are the MBA entrance exam dates for 2026–27?",
-      answer: `${mba.map((e) => `${e.name}: ${e.long}`).join(". ")}. Dates were last checked on ${EXAM_DATES_CHECKED.label} against the official websites; always confirm on the exam's own site.`,
+      answer: `${mba.map((e) => `${e.name}: ${e.long}${tag(e)}`).join(". ")}. Dates were last checked on ${EXAM_DATES_CHECKED.label} against the official websites; always confirm on the exam's own site.`,
     },
     ...EXAM_KEYS.flatMap((k) => MYTHS[k].map((m) => ({ question: m.question, answer: `${m.lead} ${m.fact}` }))),
   ];

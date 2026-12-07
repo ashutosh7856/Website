@@ -681,7 +681,7 @@ export default function OptionFormFilling() {
   return (
     <>
       <PageSEO
-        title="MHT-CET Option Form Filling 2026 — Expert CAP Round Choice Filling Help"
+        title="MHT-CET Option Form Filling 2027 — Expert CAP Round Choice Filling Help"
         description={`Get your MHT-CET option form filled by an admission counsellor. Full preference list built from scratch at ${rupees(OPTION_FORM_PRICE.NEW)}, or an expert revision of your existing form at ${rupees(OPTION_FORM_PRICE.REVISED)}. A counsellor contacts you on call or WhatsApp within 4 hours.`}
         canonical="/mhtcet-option-form-filling"
         keywords="mht cet option form filling, option form filling, mhtcet choice filling, cap round option form, mht cet option form help, option form filling service, mht cet cap round counselling, maharashtra engineering admission counselling, mhtcet form filling near me, how to fill mht cet option form, home university quota mht cet"
