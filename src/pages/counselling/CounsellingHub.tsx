@@ -1,3 +1,4 @@
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { Link, useNavigate } from "react-router-dom";
 import { MapPin, ArrowRight, Users, Stethoscope, GraduationCap } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
@@ -25,7 +26,7 @@ export default function CounsellingHub() {
       "@context": "https://schema.org",
       "@type": "Service",
       serviceType: "College admission & career counselling",
-      provider: { "@type": "Organization", name: "ProCounsel", url: absoluteUrl("/") },
+      provider: ORGANIZATION_REF,
       areaServed: { "@type": "Country", name: "India" },
       description:
         "Expert college admission and career counselling across India — connect with verified counsellors and college seniors for JEE, NEET, CUET, state exams, study abroad and course selection.",

@@ -40,7 +40,7 @@ function ExamTabIcon({ exam, className }: { exam: 'mba' | 'neet' | 'jee'; classN
 }
 
 const tabs: NavTab[] = [
-    { id: 1, name: 'Admission', iconPath: '/Admissions.webp', path: '/admissions' },
+    { id: 1, name: 'Admission', iconPath: '/Admissions.webp', path: '/' },
     { id: 7, name: 'MBA', iconPath: '', path: '/?exam=mba#exam-tools', exam: 'mba' },
     { id: 8, name: 'NEET', iconPath: '', path: '/?exam=neet#exam-tools', exam: 'neet' },
     { id: 9, name: 'JEE', iconPath: '', path: '/?exam=jee#exam-tools', exam: 'jee' },
@@ -143,8 +143,9 @@ export default function RevampHeader() {
         }
         const currentTab = visibleTabs.find(tab => {
             if (tab.exam) return false;
-            if (tab.path === "/admissions") {
-                return location.pathname === "/" || location.pathname === tab.path;
+            // Home: "/" and its old alias /admissions (still a route) both count.
+            if (tab.path === "/") {
+                return location.pathname === "/" || location.pathname === "/admissions";
             }
 
             return location.pathname === tab.path || location.pathname.startsWith(`${tab.path}/`);
@@ -276,7 +277,7 @@ export default function RevampHeader() {
     const handleLogout = () => {
         logout();
         setIsDropdownOpen(false);
-        navigate("/admissions");
+        navigate("/");
         toast.success("Logged out successfully!", { duration: 3000 });
     };
 

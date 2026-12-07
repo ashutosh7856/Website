@@ -24,3 +24,113 @@
 # (poppins-v24-..., montserrat-v31-...), so an update is a new URL.
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Signed-in app screens. They are SPA shells (no title, no content without a
+# login) and robots.txt already disallows them; the header also keeps them out
+# of the index if a link to one is ever followed. Each path is listed with and
+# without a splat, never as "/mba/*": the bare /mba and /mba/ 301 to the public
+# /mba-admission-2027/ page. Keep in step with the Disallow list in robots.txt.
+/dashboard-student
+  X-Robots-Tag: noindex, nofollow
+/dashboard-student/*
+  X-Robots-Tag: noindex, nofollow
+/profile
+  X-Robots-Tag: noindex, nofollow
+/profile/*
+  X-Robots-Tag: noindex, nofollow
+/wallet
+  X-Robots-Tag: noindex, nofollow
+/wallet/*
+  X-Robots-Tag: noindex, nofollow
+/notifications
+  X-Robots-Tag: noindex, nofollow
+/notifications/*
+  X-Robots-Tag: noindex, nofollow
+/counsellor-dashboard
+  X-Robots-Tag: noindex, nofollow
+/counsellor-dashboard/*
+  X-Robots-Tag: noindex, nofollow
+/counselor-dashboard
+  X-Robots-Tag: noindex, nofollow
+/counselor-dashboard/*
+  X-Robots-Tag: noindex, nofollow
+/pro-buddies/dashboard
+  X-Robots-Tag: noindex, nofollow
+/pro-buddies/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+/mba/onboarding
+  X-Robots-Tag: noindex, nofollow
+/mba/onboarding/*
+  X-Robots-Tag: noindex, nofollow
+/mba/dashboard
+  X-Robots-Tag: noindex, nofollow
+/mba/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+/mba/practice
+  X-Robots-Tag: noindex, nofollow
+/mba/practice/*
+  X-Robots-Tag: noindex, nofollow
+/mba/mocks
+  X-Robots-Tag: noindex, nofollow
+/mba/mocks/*
+  X-Robots-Tag: noindex, nofollow
+/mba/exam
+  X-Robots-Tag: noindex, nofollow
+/mba/exam/*
+  X-Robots-Tag: noindex, nofollow
+/mba/results
+  X-Robots-Tag: noindex, nofollow
+/mba/results/*
+  X-Robots-Tag: noindex, nofollow
+/mba/mistakes
+  X-Robots-Tag: noindex, nofollow
+/mba/mistakes/*
+  X-Robots-Tag: noindex, nofollow
+/mba/daily
+  X-Robots-Tag: noindex, nofollow
+/mba/daily/*
+  X-Robots-Tag: noindex, nofollow
+/mba/colleges
+  X-Robots-Tag: noindex, nofollow
+/mba/colleges/*
+  X-Robots-Tag: noindex, nofollow
+/mba/shortlist
+  X-Robots-Tag: noindex, nofollow
+/mba/shortlist/*
+  X-Robots-Tag: noindex, nofollow
+/mba/profile
+  X-Robots-Tag: noindex, nofollow
+/mba/profile/*
+  X-Robots-Tag: noindex, nofollow
+/mba/gdpi
+  X-Robots-Tag: noindex, nofollow
+/mba/gdpi/*
+  X-Robots-Tag: noindex, nofollow
+/mba/pyq
+  X-Robots-Tag: noindex, nofollow
+/mba/pyq/*
+  X-Robots-Tag: noindex, nofollow
+/mba/learn
+  X-Robots-Tag: noindex, nofollow
+/mba/learn/*
+  X-Robots-Tag: noindex, nofollow
+/mba/planner
+  X-Robots-Tag: noindex, nofollow
+/mba/planner/*
+  X-Robots-Tag: noindex, nofollow
+/mba/insights
+  X-Robots-Tag: noindex, nofollow
+/mba/insights/*
+  X-Robots-Tag: noindex, nofollow
+/mba/community
+  X-Robots-Tag: noindex, nofollow
+/mba/community/*
+  X-Robots-Tag: noindex, nofollow
+/mba/coach
+  X-Robots-Tag: noindex, nofollow
+/mba/coach/*
+  X-Robots-Tag: noindex, nofollow
+/mba/help
+  X-Robots-Tag: noindex, nofollow
+/mba/help/*
+  X-Robots-Tag: noindex, nofollow

@@ -38,7 +38,7 @@ export default function RevampBreadcrumbs() {
 
     // Only non-restricted roles use Home as the breadcrumb root.
     if (!isRestrictedDashboardRole) {
-      crumbs.push({ label: 'Home', path: '/admissions' });
+      crumbs.push({ label: 'Home', path: '/' });
     }
 
     // Revamp course listing pages

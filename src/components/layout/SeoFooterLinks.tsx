@@ -74,7 +74,7 @@ const EXPLORE_LINKS: { name: string; to: string }[] = [
   { name: "Law Counselling", to: "/law-counselling" },
   { name: "Career Counselling", to: "/career-counselling" },
   { name: "Study Abroad Consultants", to: "/study-abroad" },
-  { name: "Admission Counselling", to: "/admissions" },
+  { name: "Admission Counselling", to: "/counselling" },
   { name: "Browse Colleges", to: "/colleges" },
   { name: "ProBuddies (College Seniors)", to: "/pro-buddies" },
   { name: "Find a Counsellor", to: "/counsellor-listing" },

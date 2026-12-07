@@ -1,3 +1,4 @@
+import { wholeYearsExperience } from "@/lib/counsellorExperience";
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
@@ -26,7 +27,7 @@ function adaptApiDataToCardData(apiCounselor: AllCounselor) {
         apiCounselor.photoUrlSmall ||
         `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=0E1629&color=ffffff&size=400`;
 
-    const experience = apiCounselor.experience || "0";
+    const experience = wholeYearsExperience(apiCounselor.experience) || "0";
     const experienceText = experience === "0" ? "Entry Level" : experience.toLowerCase().includes("year") ? experience : `${experience} Years`;
 
     return {

@@ -31,7 +31,7 @@ import {
 } from "@/lib/mbaPublic";
 import { CAP_META, capInstitutes } from "@/lib/mahCap";
 import { MBA_SNAPSHOT } from "@/data/mbaSnapshot";
-import { MBA_CITIES, MBA_PATHS, cityPath, citySlugFor, examPath, institutesInCity } from "@/lib/mbaRoutes.mjs";
+import { MBA_CITIES, MBA_PATHS, MBA_PERCENTILES, cityPath, citySlugFor, examPath, institutesInCity, percentilePath } from "@/lib/mbaRoutes.mjs";
 
 function CityPage({ slug }: { slug: string }) {
   const city = MBA_CITIES.find((c) => c.slug === slug)!;
@@ -175,6 +175,22 @@ function CityPage({ slug }: { slug: string }) {
               <CapCutoffTable citySlug={slug} />
             </Section>
           )}
+
+          <Section id="shortlist" title={`Shortlisting MBA colleges in ${city.name}`}>
+            <p className="mb-3 text-[14.5px] leading-7 text-slate-700">
+              Put {city.name} colleges side by side, or see which programmes&rsquo; published figures your CAT percentile clears.
+            </p>
+            <LinkChips
+              label="Compare and shortlist"
+              items={[
+                ...(isPublished(MBA_PATHS.compare) ? [{ to: MBA_PATHS.compare, label: "Compare MBA colleges" }] : []),
+                ...MBA_PERCENTILES.filter((p) => isPublished(percentilePath(p))).map((p) => ({
+                  to: percentilePath(p),
+                  label: `Colleges at ${p} percentile`,
+                })),
+              ]}
+            />
+          </Section>
 
           <Section id="faq" title="Frequently asked questions">
             <FaqList faqs={faqs} />

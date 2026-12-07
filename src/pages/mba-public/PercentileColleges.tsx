@@ -226,6 +226,23 @@ export default function PercentileColleges({ p }: { p: number }) {
             </Link>
             <span className="text-[12.5px] text-slate-500">Your exact overall and sectional percentiles and category, against every IIM.</span>
           </div>
+          {/* The sibling bands and the compare tool near the top, so a reader at
+              a different percentile (and a crawler) reaches them in one step. */}
+          {(siblings.length > 0 || isPublished(MBA_PATHS.compare)) && (
+            <nav aria-label="Other CAT percentiles" className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px]">
+              <span className="text-slate-500">Other percentiles:</span>
+              {siblings.map((x) => (
+                <Link key={x} to={percentilePath(x)} className="font-medium text-[#2F43F2] underline decoration-[#2F43F2]/30 underline-offset-2 hover:decoration-[#2F43F2]">
+                  {x} percentile
+                </Link>
+              ))}
+              {isPublished(MBA_PATHS.compare) && (
+                <Link to={MBA_PATHS.compare} className="font-medium text-[#2F43F2] underline decoration-[#2F43F2]/30 underline-offset-2 hover:decoration-[#2F43F2]">
+                  Compare MBA colleges
+                </Link>
+              )}
+            </nav>
+          )}
         </Hero>
 
         <Container className="mt-8 space-y-12">

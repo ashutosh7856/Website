@@ -17,6 +17,7 @@ export default function NotFound() {
         title="Page Not Found – ProCounsel"
         description="The page you're looking for doesn't exist. Return to ProCounsel home."
         noIndex
+        canonical={false}
       />
       <div className="w-full min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F5F7FA] to-[#E8ECF1] px-4">
         <div className="text-center max-w-md">

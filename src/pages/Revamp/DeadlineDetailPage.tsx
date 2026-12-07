@@ -119,7 +119,7 @@ export default function DeadlineDetailPage() {
               All admission deadlines
             </Link>
             <Link
-              to="/admissions"
+              to="/"
               className="rounded-xl border border-[#0E1629] px-5 py-2.5 text-sm font-semibold text-[#0E1629]"
             >
               Admissions home
@@ -171,7 +171,7 @@ export default function DeadlineDetailPage() {
       {/* Breadcrumb */}
       <div className="w-full bg-white border-b border-[#E3E8F4]">
         <div className="max-w-[1440px] mx-auto px-[20px] md:px-[60px] py-4 text-[0.875rem] text-[#6B7280] font-medium flex items-center overflow-x-auto whitespace-nowrap [&::-webkit-scrollbar]:hidden">
-          <button type="button" onClick={() => navigate("/admissions")} className="hover:text-[#0E1629] transition-colors cursor-pointer shrink-0">
+          <button type="button" onClick={() => navigate("/")} className="hover:text-[#0E1629] transition-colors cursor-pointer shrink-0">
             Admission
           </button>
           <span className="mx-3 shrink-0">{">"}</span>

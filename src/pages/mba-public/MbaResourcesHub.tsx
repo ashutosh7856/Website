@@ -1,7 +1,9 @@
 import PageSEO from "@/components/SEO/PageSEO";
 import { Container, Hero, LinkCards, MbaConversion, PageShell, Section } from "@/components/mba-public/MbaPublicUi";
 import { MBA_GUIDES } from "@/content/mbaGuides";
-import { LAST_VERIFIED_ISO, articleJsonLd, breadcrumbJsonLd, isPublished, itemListJsonLd, mbaCrumbs } from "@/lib/mbaPublic";
+import { LAST_VERIFIED_ISO, breadcrumbJsonLd, isPublished, itemListJsonLd, mbaCrumbs } from "@/lib/mbaPublic";
+import { ORGANIZATION_REF, WEBSITE_ID } from "@/lib/organizationSchema";
+import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import { MBA_PATHS, examPath, percentilePath } from "@/lib/mbaRoutes.mjs";
 
 const PATH = MBA_PATHS.resources;
@@ -46,9 +48,22 @@ export default function MbaResourcesHub() {
         description={DESCRIPTION}
         canonical={PATH}
         jsonLd={[
-          articleJsonLd({ headline: TITLE, description: DESCRIPTION, path: PATH, dateModified: LAST_VERIFIED_ISO }),
+          // A hub of links, not an article: CollectionPage whose main entity is
+          // the list of guides it shows.
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "@id": `${absoluteUrl(PATH)}#webpage`,
+            url: absoluteUrl(PATH),
+            name: TITLE,
+            description: DESCRIPTION,
+            inLanguage: "en-IN",
+            isPartOf: { "@id": WEBSITE_ID },
+            publisher: ORGANIZATION_REF,
+            ...(LAST_VERIFIED_ISO ? { dateModified: LAST_VERIFIED_ISO } : {}),
+            mainEntity: itemListJsonLd("MBA guides", guides.map((g) => ({ name: g.h1, path: g.path }))),
+          },
           breadcrumbJsonLd(CRUMBS, PATH),
-          itemListJsonLd("MBA guides", guides.map((g) => ({ name: g.h1, path: g.path }))),
         ]}
       />
       <PageShell>

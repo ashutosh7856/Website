@@ -16,6 +16,7 @@ import {
   universityPath,
   type AbroadUniversityDetailView,
 } from "@/lib/abroadUniversityView";
+import { abroadUniversityTitle, similarUniversities } from "@/lib/abroadSimilar";
 import { trackEvent } from "@/lib/analytics";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
@@ -76,6 +77,7 @@ function universityLd(u: AbroadUniversityDetailView, country: AbroadCountry) {
     ...(u.founded ? { foundingDate: String(u.founded) } : {}),
     ...(u.description ? { description: u.description.slice(0, 500) } : {}),
     ...(u.coverImage ? { image: u.coverImage.url } : {}),
+    ...(u.logoUrl ? { logo: u.logoUrl } : {}),
     address: {
       "@type": "PostalAddress",
       addressCountry: country.name,
@@ -105,6 +107,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
     setApplying(true);
   };
   const levels = u.levels.filter((l) => l !== "All study levels");
+  const similar = similarUniversities(u);
   const description =
     u.description ??
     `${u.name} is in ${place}. ProCounsel's study-abroad counsellors help Indian students choose the right course here, check entry requirements, fees and deadlines for their intake, and prepare the application.`;
@@ -113,7 +116,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
   return (
     <>
       <PageSEO
-        title={`${u.name}: Admission for Indian Students`}
+        title={abroadUniversityTitle(u, country.short)}
         description={metaDescription}
         canonical={path}
         image={u.coverImage?.url}
@@ -250,6 +253,32 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
                       </figure>
                     </li>
                   ))}
+                </ul>
+              </section>
+            )}
+
+            {similar.length > 0 && (
+              <section aria-labelledby="similar-heading" className="mt-10">
+                <h2 id="similar-heading" className="font-[Poppins] text-[22px] font-semibold text-[#0E1629]">
+                  Similar universities in {country.inSentence}
+                </h2>
+                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {similar.map((s) => {
+                    const sLevels = s.levels.filter((l) => l !== "All study levels");
+                    return (
+                      <li key={s.slug}>
+                        <Link
+                          to={universityPath(s)}
+                          className="block rounded-xl border border-[#E3E7F0] bg-white px-4 py-3 transition-colors hover:border-[#182452]/40"
+                        >
+                          <span className="block text-[14.5px] font-semibold text-[#0E1629]">{s.name}</span>
+                          {sLevels.length > 0 && (
+                            <span className="mt-0.5 block text-[12.5px] text-gray-500">{sLevels.join(" · ")}</span>
+                          )}
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             )}

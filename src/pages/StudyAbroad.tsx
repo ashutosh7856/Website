@@ -1,3 +1,4 @@
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -90,7 +91,7 @@ export default function StudyAbroad() {
       "@type": "Service",
       serviceType: "Study Abroad Counselling",
       name: "Study abroad counselling for Indian students",
-      provider: { "@type": "Organization", name: "ProCounsel", url: absoluteUrl("/") },
+      provider: ORGANIZATION_REF,
       areaServed: { "@type": "Country", name: "India" },
       description: DESCRIPTION,
       url: absoluteUrl("/study-abroad"),

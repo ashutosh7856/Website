@@ -1,3 +1,4 @@
+import { webPageJsonLd } from "@/lib/webPageSchema";
 import { useState, useMemo, useEffect, useRef } from "react";
 import LoginGate from "@/components/leads/LoginGate";
 import { Button } from "@/components/ui/button";
@@ -257,6 +258,12 @@ export default function MHTCETCollegePredictor() {
         title="MHT-CET College Predictor 2026 – Maharashtra Engineering Colleges by Percentile"
         description="Predict which Maharashtra engineering colleges you can get with your MHT-CET percentile, marks or rank, by category and CAP round. Free MHT-CET college predictor by ProCounsel."
         canonical="/mhtcet-college-predictor"
+        jsonLd={webPageJsonLd({
+          name: "MHT-CET college predictor",
+          description: "Predict which Maharashtra engineering colleges you can get with your MHT-CET percentile, marks or rank, by category and CAP round.",
+          path: "/mhtcet-college-predictor",
+          crumbs: [{ name: "Predictors", path: "/predictors" }, { name: "MHT-CET college predictor" }],
+        })}
         keywords="MHT-CET college predictor, Maharashtra engineering colleges, MHT CET rank predictor, CAP round Maharashtra, engineering admission Maharashtra"
       />
     <div className="min-h-screen bg-gray-50 pb-8">

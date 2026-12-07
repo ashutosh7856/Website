@@ -1,3 +1,4 @@
+import { wholeYearsExperience } from "@/lib/counsellorExperience";
 import type { CounselorDetails } from '@/types/academic';
 import type { SubscribedCounsellor, User } from '@/types/user';
 import { Bookmark, Lock, Star, Share2, Check, MessageCircle, Phone } from 'lucide-react';
@@ -99,7 +100,7 @@ export function RevampCounselorProfileCard({
           </div>
 
           <p className="text-[14px] sm:text-[16px] font-semibold text-[#2F43F2] leading-[125%]">
-            {counselor.fullOfficeAddress?.city || 'Location'} • {counselor.experience || '0'}+ Years of experience
+            {counselor.fullOfficeAddress?.city || 'Location'} • {wholeYearsExperience(counselor.experience) || '0'}+ Years of experience
           </p>
 
           {/* Languages & Rating Row */}
@@ -134,7 +135,7 @@ export function RevampCounselorProfileCard({
             </div>
 
             <div className="text-[11px] sm:text-[12px] text-[#6B7280] font-medium">
-              {counselor.experience || '0'}+ years exp.
+              {wholeYearsExperience(counselor.experience) || '0'}+ years exp.
             </div>
           </div>
         </div>

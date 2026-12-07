@@ -14,7 +14,6 @@ export default function SitemapPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               { to: "/", label: "Home", icon: "🏠" },
-              { to: "/admissions", label: "Admissions", icon: "🎓" },
               { to: "/colleges", label: "Colleges", icon: "🏫" },
               { to: "/pro-buddies", label: "ProBuddies", icon: "🤝" },
               { to: "/study-abroad", label: "Study Abroad", icon: "🌍" },

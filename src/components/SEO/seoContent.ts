@@ -121,55 +121,38 @@ export const probuddiesContent: {
 };
 
 export const aboutContent: { title: string; intro: string; sections: SeoSection[] } = {
-  title: "ProCounsel Overview — Expert Career Guidance and Counselling for Ambitious Students",
+  title: "About ProCounsel: what we do and how we work",
   intro:
-    "ProCounsel connects determined students with seasoned education counsellors who deliver exceptional career guidance and counselling. We stand out as one of the best abroad education consultants in India, featuring top study abroad consultants in India who provide the best counselling for abroad studies in India.",
+    "ProCounsel is an admission counselling platform for students in India. It connects students with admission counsellors and with seniors from the colleges they are considering, and publishes free predictors, cut-offs and admission guides for MBA (CAT), NEET, JEE, MHT-CET and study abroad.",
   sections: [
     {
-      heading: "Our Core Purpose",
-      paragraphs: [
-        "Through our established career counselling website, we showcase professionals from the top 10 educational consultants in India, helping you chart a clear path through higher education and professional growth. As the best site for career guidance, ProCounsel ensures every student receives accessible, high-quality career guidance and counselling tailored to their goals.",
-      ],
-    },
-    {
-      heading: "What We Offer",
-      subheading: "Student Services",
+      heading: "What ProCounsel does",
       bullets: [
-        "Detailed insights into Indian colleges, courses and exams on our reliable career counselling website, recognised as the best site for career guidance.",
-        "Thorough counsellor profiles from top study abroad consultants in India, covering experience, expertise and scheduling for personalised career guidance and counselling.",
-        "Direct booking with the best abroad education consultants in India and key players among the top 10 educational consultants in India.",
-        "Subscription options for sustained best counselling for abroad studies in India and comprehensive career guidance and counselling.",
-        "Private, secure communication channels.",
+        "Counselling: students book sessions with counsellors, or subscribe to one for support through an admission cycle, and chat with them on the platform.",
+        "College seniors (ProBuddies): students can talk to current students of a college for a first-hand view before they choose.",
+        "Free tools: college and rank predictors, cut-off lookups, CAT score and percentile tools, and an AI mock interview for MBA aspirants.",
+        "Guides: exam, eligibility, fee and selection-process pages for MBA, NEET, JEE, MHT-CET and study abroad.",
       ],
     },
     {
-      subheading: "Counsellor Opportunities",
-      bullets: [
-        "Create standout profiles positioning you within the top 10 educational consultants in India and as the best site for career guidance.",
-        "Streamline appointment management while offering specialised career guidance and counselling.",
-        "Engage students actively seeking the best abroad education consultants in India and top study abroad consultants in India.",
-        "Implement subscription models for ongoing best counselling for abroad studies in India.",
-        "Build meaningful, long-term partnerships via consistent career guidance and counselling.",
-      ],
-    },
-    {
-      heading: "Platform Highlights",
+      heading: "How counselling works",
       paragraphs: [
-        "💰 ProCoins Payment System — Efficient transactions using ProCoins (₹1 = 1 ProCoin), secured by Razorpay and streamlined for work with top study abroad consultants in India.",
-        "🔒 Privacy First — Advanced security measures protect all career guidance and counselling exchanges with the best abroad education consultants in India.",
-        "📚 Comprehensive Resources — An extensive database covering colleges, exams and admissions, drawing from the top 10 educational consultants in India and leaders in best counselling for abroad studies in India.",
+        "You leave your number or book a counsellor. A counsellor looks at your exam, score or rank, budget and preferences, and helps you build a shortlist, fill choice and option forms, and keep track of deadlines. Paid sessions use ProCoins (₹1 = 1 ProCoin), with payments handled by Razorpay.",
+        "We guide and explain. Admission decisions are made by the institutes and counselling authorities, and we never promise a seat.",
       ],
     },
     {
-      heading: "Company Background",
+      heading: "How we check our information",
       paragraphs: [
-        "Operated by CATALYSTAI TECHNOLOGY PRIVATE LIMITED, focused on technology-enabled education solutions. Subject to Indian regulations, with exclusive jurisdiction in Pune, Maharashtra.",
+        "Our MBA pages take fees, intake, cut-offs and selection criteria from each institute's or exam body's own published documents, link the source next to the figure and show the date it was last checked. When an official figure is not published, the page says so instead of estimating.",
+        "Exam dates come from the official exam websites. NEET cut-offs are compiled from MCC and state counselling result sheets. Predictors give estimates from past data: use them for planning, not as a guarantee of a call or admission.",
       ],
     },
     {
-      heading: "Our Vision",
+      heading: "Who runs ProCounsel",
       paragraphs: [
-        "To become India's most trusted platform for education counselling, where every student can access personalised guidance to unlock their full potential.",
+        "ProCounsel is operated by CATALYSTAI TECHNOLOGY PRIVATE LIMITED, The Address Commercia, Shop No. 427, Near Hinjewadi Bridge, Wakad, Pune 411057, Maharashtra, India. It is subject to Indian law, with exclusive jurisdiction in Pune, Maharashtra.",
+        "You can reach us at support@procounsel.co.in or +91 7004789484; all contact options are on the contact page.",
       ],
     },
   ],

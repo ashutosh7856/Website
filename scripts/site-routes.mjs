@@ -87,7 +87,7 @@ export const STATIC_ROUTES = [
   "/",
   ...COUNSELLING_CATEGORY_SLUGS.map((s) => `/${s}`),
   ...COUNSELLING_EXAM_SLUGS.map((s) => `/${s}`),
-  "/admissions",
+  // "/admissions" is not listed: it 301s to "/" (public/_redirects).
   "/colleges",
   "/pro-buddies",
   "/study-abroad",
@@ -468,8 +468,6 @@ export function getPrerenderRoutes() {
  * Keep this in sync with the `noIndex`/`canonical` props in the page components.
  */
 export const SITEMAP_EXCLUDED_ROUTES = new Set([
-  // Renders the home page component; PageSEO sets canonical to "/".
-  "/admissions",
   "/pro-buddies/listing",
   "/pro-buddies/college-listing",
   "/admissions/blog-authors",
@@ -505,7 +503,6 @@ export async function getPublicRoutes() {
 export function routeToPriority(route) {
   if (route === "/") return "1.0";
   // The 5 sitelink target pages — all get high priority
-  if (route === "/admissions") return "1.0";
   if (route === "/colleges" || route === "/pro-buddies" || route === "/study-abroad") return "0.95";
   if (route === "/about") return "0.9";
   if (route === "/counsellor-listing") return "0.85";
@@ -575,7 +572,7 @@ export function routeToPriority(route) {
 
 export function routeToChangeFreq(route) {
   if (route === "/" || route === "/admissions/blogs" || route === "/admissions/deadlines") return "daily";
-  if (route === "/admissions" || route === "/colleges" || route === "/study-abroad") return "weekly";
+  if (route === "/colleges" || route === "/study-abroad") return "weekly";
   if (route.startsWith("/admissions/blogs/slug/")) return "weekly";
   if (route.startsWith("/admissions/blog-authors")) return "weekly";
   if (route.startsWith("/admissions/deadlines/")) return "monthly";
@@ -586,9 +583,10 @@ export function routeToChangeFreq(route) {
   return "monthly";
 }
 
-// No <lastmod>: it used to be the build date on every URL, which Google learns
-// to ignore (and then distrusts for the whole sitemap). A lastmod belongs here
-// only once it is each page's real content date.
+// No <lastmod> here: it used to be the build date on every URL, which Google
+// learns to ignore (and then distrusts for the whole sitemap). The real
+// per-page dates are added after the prerender by scripts/sitemap-lastmod.mjs,
+// from each page's JSON-LD dateModified; pages without one get none.
 export function buildSitemapXml(routes) {
   const urls = routes
     .map((route) => {

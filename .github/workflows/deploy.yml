@@ -89,3 +89,13 @@ jobs:
           fi
 
           pnpm dlx wrangler@3.114.17 pages deploy dist --project-name=website --commit-dirty=true
+
+      # IndexNow (Bing, Yandex and others): submit every sitemap URL once the
+      # deploy above has succeeded. The key file is public/<key>.txt (see
+      # scripts/indexnow.mjs). This step can never fail the deploy: the script
+      # exits 0 on any error, and continue-on-error / `|| true` cover the rest.
+      - name: Ping IndexNow
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node scripts/indexnow.mjs dist/sitemap.xml || true

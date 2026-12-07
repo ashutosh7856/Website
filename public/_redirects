@@ -37,6 +37,12 @@
 
 /favicon.ico    /favicon.png    301
 
+# /admissions/ rendered a copy of the home page (canonical "/"). Every internal
+# link now points at "/"; send old links and bookmarks there in one hop.
+# Exact paths only: /admissions/blogs/, /admissions/deadlines/... are untouched.
+/admissions     /    301
+/admissions/    /    301
+
 # ---------------------------------------------------------------------------
 # Deadline pages removed from the admin. Each kept rankings until it 404'd;
 # send it to the closest live page instead (Search Console "Not found (404)").

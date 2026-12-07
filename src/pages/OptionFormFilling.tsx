@@ -1,3 +1,4 @@
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import toast from "react-hot-toast";
@@ -624,12 +625,7 @@ export default function OptionFormFilling() {
     name: "MHT-CET Option Form Filling by ProCounsel",
     description:
       "Expert MHT-CET CAP round option form filling and revision. A counsellor builds and orders your college preference list and fills the form with you before the deadline.",
-    provider: {
-      "@type": "Organization",
-      name: "ProCounsel",
-      url: absoluteUrl("/"),
-      telephone: "+91-7004789484",
-    },
+    provider: ORGANIZATION_REF,
     areaServed: { "@type": "State", name: "Maharashtra" },
     url: absoluteUrl("/mhtcet-option-form-filling"),
     offers: PLANS.map((p) => ({
@@ -666,12 +662,6 @@ export default function OptionFormFilling() {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Admissions",
-        item: absoluteUrl("/admissions"),
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
         name: "MHT-CET Option Form Filling",
         item: absoluteUrl("/mhtcet-option-form-filling"),
       },

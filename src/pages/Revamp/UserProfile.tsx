@@ -56,7 +56,7 @@ export default function UserProfile(){
                 <div className="max-w-7xl mx-auto px-4 py-3">
                     <p className="text-[0.875rem] text-(--text-muted) font-medium">
                         <Link
-                            to="/admissions"
+                            to="/"
                             className="hover:text-(--text-main) transition-colors"
                         >
                             Admission
