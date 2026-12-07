@@ -426,6 +426,16 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://procounsel.co.in/cat-2026-result/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://procounsel.co.in/iim-shortlists-2027/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://procounsel.co.in/cat-percentile-predictor/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -2361,6 +2371,21 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://procounsel.co.in/mba-resources/mba-interview-questions/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://procounsel.co.in/mba-resources/wat-topics-2027/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://procounsel.co.in/mba-resources/iim-cap-2027/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://procounsel.co.in/mba-resources/cat-response-sheet/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -2969,96 +2994,6 @@
     <loc>https://procounsel.co.in/college-details/ISBM_PUNE/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/_iiser_aptitude_test_iat/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/aeee_2026_phase_2_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/ap_eapcet_2026_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/caiib__certified_associate_of_iib__f__/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/cuet_ug_2026_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/kcet_2026_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/keam_2026_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/mah_mhtcet_2026_attempt_1_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/mah_mhtcet_2026_attempt_2_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/met_2026_phase_1_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/nda_/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/nest_niser__2026/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/srmjeee_2026_phase_1_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/srmjeee_2026_phase_2_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/srmjeee_2026_phase_2_registration/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/srmjeee_2026_phase_3_examination/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/srmjeee_2026_phase_3_registration/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://procounsel.co.in/admissions/deadlines/upsc__/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://procounsel.co.in/study-abroad/universities/australia/adelaide-university/</loc>
