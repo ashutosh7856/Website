@@ -37,7 +37,9 @@ export interface SlotAnalysis {
   sections: { id: CatSection; difficulty: string; points: string[] }[];
 }
 
-export const KEY_UPDATED = "29 Nov 2026";
+/** Last content review: the official key's status and the objection window were added on 7 Dec 2026. */
+export const KEY_UPDATED = "7 Dec 2026";
+export const KEY_UPDATED_ISO = "2026-12-07";
 
 export const SLOT_1_QUESTIONS: KeyQuestion[] = [
   {

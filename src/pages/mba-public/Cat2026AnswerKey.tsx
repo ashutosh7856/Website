@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BellRing, Calculator, CheckCircle2, Lock, MessageCircle, Target } from "lucide-react";
+import { BellRing, Calculator, CheckCircle2, ExternalLink, Lock, MessageCircle, Target } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { useOpenLogin, useSignedIn } from "@/lib/loginGate";
@@ -34,6 +34,7 @@ import { MBA_PATHS } from "@/lib/mbaRoutes.mjs";
 import { whatsappMessageHref } from "@/data/homeExams";
 import {
   KEY_UPDATED,
+  KEY_UPDATED_ISO,
   SLOT_1_99_PERCENTILE_ESTIMATE,
   SLOT_1_QUESTIONS,
   SLOT_2_EXTRA_QUESTIONS,
@@ -42,12 +43,35 @@ import {
   type KeyQuestion,
 } from "@/content/cat2026AnswerKey";
 import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
+import { BUILD_DATE } from "@/lib/clientReady";
+import { CAT_2026_OBJECTION_WINDOW, catPhase } from "@/lib/catSeason";
 
 const PATH = MBA_PATHS.answerKey;
 const CRUMBS = mbaCrumbs({ name: "Entrance exams", to: "/mba-entrance-exams" }, { name: "CAT 2026 answer key" });
-const TITLE = "CAT 2026 Answer Key: Memory-Based, All Slots";
+const TITLE = "CAT 2026 Answer Key: Official & Memory-Based";
 const DESCRIPTION =
-  "CAT 2026 answer key from memory-based questions with step-by-step solutions, plus Slot 1, 2 and 3 analysis: difficulty, good attempts and topics.";
+  "CAT 2026 answer key: official provisional key and objection window (8–10 Dec), memory-based questions with solutions, slot analysis and your score.";
+
+/** Where the official key stands, by build date (so the prerender and the first render agree). */
+const PHASE = catPhase(BUILD_DATE);
+const OBJECTIONS_STATUS =
+  PHASE === "objections"
+    ? `Open now: ${CAT_2026_OBJECTION_WINDOW}`
+    : PHASE === "resultAwaited" || PHASE === "selection"
+      ? `Closed (the window ran ${CAT_2026_OBJECTION_WINDOW})`
+      : CAT_2026_OBJECTION_WINDOW;
+const RESULT_STATUS =
+  PHASE === "selection"
+    ? "Check iimcat.ac.in: the bulletin said likely by the first week of January 2027"
+    : "Awaited; no date announced (the bulletin says likely by the first week of January 2027)";
+
+/** The official key's status, one row per step. Dates are the CAT Centre's announcements on iimcat.ac.in. */
+const OFFICIAL_STATUS: { step: string; status: string }[] = [
+  { step: "Response sheets and provisional answer key", status: "Released on 3 Dec 2026 in the candidate login" },
+  { step: "Objection window", status: OBJECTIONS_STATUS },
+  { step: "Final answer key", status: "Awaited; published after objections are reviewed" },
+  { step: "CAT 2026 result", status: RESULT_STATUS },
+];
 
 const SECTION_NAME: Record<CatSection, string> = {
   VARC: "Verbal Ability and Reading Comprehension",
@@ -64,8 +88,12 @@ const FAQS: Faq[] = [
     a: "No. It is an unofficial key: the questions were recalled by candidates after the exam and solved by our team, so wording and numbers can differ from the actual paper. The official provisional answer key and every candidate's response sheet are published by the CAT Centre on iimcat.ac.in.",
   },
   {
-    q: "When will the official CAT 2026 answer key be released?",
-    a: "The CAT Centre has not announced a date. In recent years the response sheets and provisional key came out about a week after the exam, followed by a short window to raise objections. We will update this page when it is out.",
+    q: "Has the official CAT 2026 answer key been released?",
+    a: `Yes, the provisional one. The CAT Centre released candidates' response sheets with the provisional answer key on 3 Dec 2026 on iimcat.ac.in, and objections to the key can be raised from ${CAT_2026_OBJECTION_WINDOW}. The final answer key comes after the objections are reviewed and has not been released yet; the result follows it.`,
+  },
+  {
+    q: "How do I raise an objection to the CAT 2026 answer key?",
+    a: `Log in at iimcat.ac.in with your CAT user ID and password during the objection window (${CAT_2026_OBJECTION_WINDOW}), open the answer key objection link, choose the question by its question ID, explain why the key is wrong and pay the fee shown on the form for each question. Check the exact closing time in your login: the window closes on time.`,
   },
   {
     q: "How do I calculate my CAT 2026 score from the answer key?",
@@ -77,7 +105,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "What score is needed for 99 percentile in CAT 2026?",
-    a: "There is no official table. After Slot 1, candidates estimated around 90+ raw marks overall for 99 percentile, but that is a guess from one slot; the real figure is known only when results come out, likely in the first week of January 2027.",
+    a: "There is no official table. After Slot 1, candidates estimated around 90+ raw marks overall for 99 percentile, but that is a guess from one slot; the real figure is known only when results come out. No result date is announced; the CAT 2026 bulletin says it is likely by the first week of January 2027.",
   },
 ];
 
@@ -165,7 +193,7 @@ function WhatsAppAlert({ location }: { location: string }) {
 export default function Cat2026AnswerKey() {
   const qaCount = SLOT_1_QUESTIONS.filter((q) => q.section === "QA").length;
   const jsonLd = [
-    articleJsonLd({ headline: TITLE, description: DESCRIPTION, path: PATH, dateModified: "2026-11-29", datePublished: "2026-11-29" }),
+    articleJsonLd({ headline: TITLE, description: DESCRIPTION, path: PATH, dateModified: KEY_UPDATED_ISO, datePublished: "2026-11-29" }),
     faqJsonLd(FAQS),
     breadcrumbJsonLd(CRUMBS, PATH),
   ];
@@ -192,13 +220,14 @@ export default function Cat2026AnswerKey() {
         >
           <p className="mt-3 max-w-3xl text-[11.5px] leading-5 text-slate-500">
             Unofficial, memory-based key: questions recalled by candidates and solved by the ProCounsel team. The official
-            provisional key is published by the CAT Centre on{" "}
+            provisional key was released by the CAT Centre with your response sheet on 3 Dec 2026 on{" "}
             <a href={CAT_EXAM.officialUrl} target="_blank" rel="noopener noreferrer" className="underline">
               iimcat.ac.in
             </a>
-            . Your own response sheet (with the provisional key) is out:{" "}
+            ; objections: {OBJECTIONS_STATUS.replace(/^Open now: /, "open now, ")}; the final key and the result are
+            awaited.{" "}
             <Link to="/mba-resources/cat-response-sheet" className="underline">
-              how to download it and calculate your score
+              How to download your response sheet and calculate your score
             </Link>
             .
           </p>
@@ -231,6 +260,112 @@ export default function Cat2026AnswerKey() {
         </Hero>
 
         <Container className="mt-8 space-y-12">
+          <Section
+            id="official-key"
+            title="Official CAT 2026 answer key and objections"
+            lead={
+              <p>
+                The official key is the one that decides your score. Our memory-based key below helps you recheck questions,
+                but objections can only be raised against the CAT Centre&rsquo;s provisional key, in its own portal.
+              </p>
+            }
+          >
+            <TableWrap caption="CAT 2026 official answer key status">
+              <thead>
+                <tr>
+                  <Th>Step</Th>
+                  <Th>Status</Th>
+                </tr>
+              </thead>
+              <tbody>
+                {OFFICIAL_STATUS.map((r) => (
+                  <tr key={r.step}>
+                    <Td className="font-medium">{r.step}</Td>
+                    <Td>{r.status}</Td>
+                  </tr>
+                ))}
+              </tbody>
+            </TableWrap>
+            <p className="mt-2 text-[12px] text-slate-500">
+              Dates as announced by the CAT Centre on iimcat.ac.in, which we cannot check automatically: confirm the exact
+              times in your candidate login.
+            </p>
+            <h3 className="mb-2 mt-6 font-[Poppins] text-[16px] font-semibold">How to check your responses against the official key</h3>
+            <ol className="list-decimal space-y-1.5 pl-5 text-[14px] leading-7 text-slate-700">
+              <li>Log in at iimcat.ac.in with your CAT user ID and password and open your response sheet.</li>
+              <li>
+                For each question, compare the option you chose (or the value you typed) with the provisional key shown
+                beside it. Note the question ID of any answer you think the key gets wrong.
+              </li>
+              <li>
+                Save a PDF copy of the response sheet, then work out your score from it (steps below).
+              </li>
+            </ol>
+            <h3 className="mb-2 mt-6 font-[Poppins] text-[16px] font-semibold">How to raise an objection</h3>
+            <ol className="list-decimal space-y-1.5 pl-5 text-[14px] leading-7 text-slate-700">
+              <li>During the window ({CAT_2026_OBJECTION_WINDOW}), log in and open the answer key objection link.</li>
+              <li>Pick the question by its question ID and explain, with your working or a reference, why the key is wrong.</li>
+              <li>Pay the fee shown on the form for each question you challenge, and keep the confirmation.</li>
+              <li>The IIMs review every objection and publish the final key; recalculate your score once it is out.</li>
+            </ol>
+            <p className="mt-4">
+              <a
+                href={CAT_EXAM.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("cat_answer_key_click", { cta: "official_site" })}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
+              >
+                Open iimcat.ac.in
+                <ExternalLink className="h-4 w-4" aria-hidden />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </p>
+          </Section>
+
+          <Section id="calculate-score" title="Calculate your CAT 2026 score and percentile">
+            <ol className="grid gap-3 md:grid-cols-3">
+              <li className="rounded-2xl border border-slate-200 bg-white p-5">
+                <p className="text-[13px] font-semibold text-[#2F43F2]">Step 1</p>
+                <p className="mt-1 text-[14px] leading-6 text-slate-700">
+                  Paste your response sheet link into the{" "}
+                  <Link
+                    to={SCORE_CALCULATOR_PATH}
+                    onClick={() => trackEvent("cat_answer_key_click", { cta: "score_calculator_steps" })}
+                    className="font-medium text-[#2F43F2] underline"
+                  >
+                    CAT score calculator
+                  </Link>{" "}
+                  for your section-wise raw score: +3 for a correct answer, −1 for a wrong MCQ, 0 for a wrong TITA.
+                </p>
+              </li>
+              <li className="rounded-2xl border border-slate-200 bg-white p-5">
+                <p className="text-[13px] font-semibold text-[#2F43F2]">Step 2</p>
+                <p className="mt-1 text-[14px] leading-6 text-slate-700">
+                  Turn that score into an estimated percentile range with the{" "}
+                  <Link
+                    to={MBA_PATHS.percentilePredictor}
+                    onClick={() => trackEvent("cat_answer_key_click", { cta: "percentile_predictor_steps" })}
+                    className="font-medium text-[#2F43F2] underline"
+                  >
+                    CAT percentile predictor
+                  </Link>
+                  .
+                </p>
+              </li>
+              <li className="rounded-2xl border border-slate-200 bg-white p-5">
+                <p className="text-[13px] font-semibold text-[#2F43F2]">Step 3</p>
+                <p className="mt-1 text-[14px] leading-6 text-slate-700">
+                  See which IIMs&rsquo; published minimums that percentile clears in the{" "}
+                  <Link to={ELIGIBILITY_TOOL_PATH} className="font-medium text-[#2F43F2] underline">
+                    CAT college predictor
+                  </Link>
+                  . Your exact percentile comes only with the official result.
+                </p>
+              </li>
+            </ol>
+          </Section>
+
           <Section id="slot-comparison" title="CAT 2026 difficulty: which slot was toughest?">
             <TableWrap caption="CAT 2026 section-wise difficulty by slot (candidate feedback)">
               <thead>
@@ -304,10 +439,10 @@ export default function Cat2026AnswerKey() {
               <div className="flex items-start gap-3">
                 <BellRing className="mt-1 h-5 w-5 shrink-0 text-[#2F43F2]" aria-hidden />
                 <div>
-                  <h2 className="font-[Poppins] text-[17px] font-semibold">Don&rsquo;t miss the official answer key</h2>
+                  <h2 className="font-[Poppins] text-[17px] font-semibold">Don&rsquo;t miss the final key and the result</h2>
                   <p className="mt-1 text-[14px] leading-6 text-slate-700">
-                    Get a WhatsApp message when the CAT Centre releases the response sheet, the provisional key and the
-                    result, with help reading your score.
+                    Get a WhatsApp message when the CAT Centre releases the final answer key and the result, with help
+                    reading your score.
                   </p>
                 </div>
               </div>
