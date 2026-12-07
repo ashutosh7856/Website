@@ -5,6 +5,7 @@ Allow: /
 Disallow: /dashboard-student
 Disallow: /wallet
 Disallow: /profile
+Disallow: /notifications
 Disallow: /counsellor-dashboard
 Disallow: /counselor-dashboard/
 Disallow: /pro-buddies/dashboard

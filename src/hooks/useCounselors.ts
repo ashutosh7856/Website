@@ -1,3 +1,4 @@
+import { wholeYearsExperience } from "@/lib/counsellorExperience";
 import { useQuery } from "@tanstack/react-query";
 import { academicApi } from '@/api/academic';
 import type { Counselor, AllCounselor, CounsellorApiResponse } from '@/types/academic';
@@ -19,7 +20,7 @@ export const COUNSELLORS_SNAPSHOT_LIST: AllCounselor[] = COUNSELLORS_SNAPSHOT.ma
   photoUrlSmall: c.photoUrl || null,
   rating: c.rating,
   ratePerYear: c.ratePerYear,
-  experience: c.experience ? String(c.experience) : null,
+  experience: c.experience ? wholeYearsExperience(c.experience) : null,
   languagesKnow: c.languagesKnow,
   city: c.city,
   states: c.states,
@@ -80,8 +81,9 @@ export function useCounsellorsList() {
 function transformCounselorData(apiData: CounsellorApiResponse): Counselor {
   const fullName = `${apiData.firstName} ${apiData.lastName}`;
   const specialization = apiData.languagesKnow.slice(0, 2).join(', ');
-  const experience = apiData.experience ?
-    (apiData.experience.includes('year') ? apiData.experience : `${apiData.experience} Yrs`) :
+  const years = wholeYearsExperience(apiData.experience);
+  const experience = years ?
+    (years.includes('year') ? years : `${years} Yrs`) :
     'N/A';
 
   const imageUrl = apiData.photoUrlSmall || `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=6B7280&color=ffffff&size=400`;
@@ -104,7 +106,7 @@ function transformAllCounselorData(apiData: AllCounselor): AllCounselor {
     photoUrlSmall: apiData.photoUrlSmall || null,
     rating: apiData.rating || 0,
     ratePerYear: apiData.ratePerYear || 0,
-    experience: apiData.experience || "0",
+    experience: wholeYearsExperience(apiData.experience) || "0",
     languagesKnow: apiData.languagesKnow || [],
     city: apiData.city || "",
     workingDays: apiData.workingDays || [],

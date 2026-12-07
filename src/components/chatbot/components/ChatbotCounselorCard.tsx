@@ -1,3 +1,4 @@
+import { wholeYearsExperience } from "@/lib/counsellorExperience";
 import type { AllCounselor, CounselorDetails } from "@/types/academic";
 import { Star } from "lucide-react";
 import { useState } from "react";
@@ -65,7 +66,7 @@ export function ChatbotCounselorCard({ counselor }: ChatbotCounselorCardProps) {
 
                 <p className="flex items-center gap-0.5 md:gap-1 shrink-0 text-[0.875rem] md:text-[1rem] font-normal">
                   <img loading="lazy" decoding="async" src="/exp.svg" alt="" className="shrink-0 w-3 h-3 md:w-4 md:h-4" />
-                  {counselor?.experience}+ Yrs
+                  {wholeYearsExperience(counselor?.experience)}+ Yrs
                 </p>
               </div>
             </div>
