@@ -8,7 +8,8 @@ import PageSEO from "@/components/SEO/PageSEO";
 import { DEADLINES_SNAPSHOT } from "@/data/contentSnapshot";
 import { deadlineStaticPath, withStaticFallback } from "@/lib/staticContent";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
-import { useToday } from "@/lib/clientReady";
+import { BUILD_DATE, useToday } from "@/lib/clientReady";
+import { isDeadlinePast } from "@/lib/deadlineStatus.mjs";
 
 const DEADLINES_SEED = DEADLINES_SNAPSHOT as unknown as EventItem[];
 
@@ -43,11 +44,12 @@ export default function DeadlineDetailPage() {
     initialDataUpdatedAt: 0,
   });
 
+  // Upcoming deadlines first; past ones only fill the row when nothing is upcoming.
   const otherDeadlines = useMemo(() => {
-    return allEvents
-      .filter((e: EventItem) => !e.isDeleted && e.id !== id)
-      .slice(0, 4);
-  }, [allEvents, id]);
+    const others = allEvents.filter((e: EventItem) => !e.isDeleted && e.id !== id);
+    const upcoming = others.filter((e: EventItem) => !isDeadlinePast(e, today));
+    return (upcoming.length ? upcoming : others).slice(0, 4);
+  }, [allEvents, id, today]);
 
   const breadcrumbTitle = event && event.title.length > 42
     ? `${event.title.slice(0, 42)}…`
@@ -133,6 +135,15 @@ export default function DeadlineDetailPage() {
   const startSchedule = formatScheduleDate(event.startDate, event.startTime);
   const endSchedule = formatScheduleDate(event.endDate, event.endTime);
 
+  // An exam already held by the build day: the page stays up for anyone who
+  // follows a link, but it is noindex,follow, carries no Event schema (a past
+  // Event is misleading in search) and is left out of the sitemap
+  // (scripts/site-routes.mjs uses the same check). Build-date based, so the
+  // prerendered head is deterministic for a given build.
+  const pastAtBuild = isDeadlinePast(event, BUILD_DATE);
+  // The visible note follows the visitor's day after mount (BUILD_DATE on the first render).
+  const pastNow = isDeadlinePast(event, today);
+
   return (
     <div className="min-h-screen bg-[#F3F7FF] font-[Poppins] pb-20">
       <PageSEO
@@ -146,7 +157,8 @@ export default function DeadlineDetailPage() {
         canonical={`/admissions/deadlines/${event.id}`}
         image={event.photoUrl || undefined}
         type="article"
-        jsonLd={{
+        noIndex={pastAtBuild}
+        jsonLd={pastAtBuild ? undefined : {
           '@context': 'https://schema.org',
           '@type': 'Event',
           name: event.title,
@@ -184,6 +196,15 @@ export default function DeadlineDetailPage() {
       </div>
 
       <div className="max-w-[1440px] mx-auto px-[20px] md:px-[60px] pt-[24px] md:pt-[40px]">
+        {pastNow && (
+          <div role="note" className="mb-[24px] rounded-[12px] border border-[#FDE68A] bg-[#FFFBEB] px-[16px] py-[12px] text-[14px] md:text-[16px] text-[#92400E]">
+            {/exam/i.test(event.typeOfEvent || "") ? "This exam has been held" : "This deadline has passed"}, so the dates below are past.{" "}
+            <Link to="/admissions/deadlines" className="font-semibold underline">
+              See upcoming deadlines
+            </Link>
+            .
+          </div>
+        )}
         
         {/* Main Details Section
             The title and the badges each render exactly once. They used to be

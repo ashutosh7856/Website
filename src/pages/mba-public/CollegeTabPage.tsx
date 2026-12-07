@@ -626,7 +626,7 @@ function AdmissionPage({ inst, partner }: { inst: MbaCollege; partner: boolean }
               ))}
             </tbody>
           </TableWrap>
-          {kd!.notes && <p className="mt-2 max-w-3xl text-[13.5px] leading-6 text-slate-600">{kd!.notes}</p>}
+          {kd!.notes && <p className="mt-2 max-w-3xl text-[13.5px] leading-6 text-slate-600">{publicKeyDateNote(kd!.notes)}</p>}
           <p className="mt-2">
             <Cite source={kd!.source} />
           </p>
@@ -718,6 +718,11 @@ function TabPage({ inst, tab }: { inst: MbaCollege; tab: Tab }) {
     case "admission":
       return <AdmissionPage inst={inst} partner={partner} />;
   }
+}
+
+/** Key-date notes are public copy, but some carry the data team's field mapping, e.g. "(examDate = CAT)": drop those asides. */
+function publicKeyDateNote(note: string): string {
+  return note.replace(/\s*\([^()]*\bexamDate\b[^()]*\)/g, "").trim();
 }
 
 export default function CollegeTabPage() {

@@ -10,6 +10,7 @@ import CatScoreCalculator from "@/pages/mba-public/CatScoreCalculator";
 import FreeCatMockTest from "@/pages/mba-public/FreeCatMockTest";
 import CatPreviousYearPapers from "@/pages/mba-public/CatPreviousYearPapers";
 import { CAT_MARKING_SOURCE } from "@/lib/mbaPublic";
+import { BUILD_DATE } from "@/lib/clientReady";
 
 /** Both pages are prerendered with the API blocked: everything comes from the snapshot. */
 
@@ -120,7 +121,8 @@ describe("/free-cat-mock-test", () => {
   it("renders the offer, the pattern table and FAQ + breadcrumb schema without network", async () => {
     const get = vi.spyOn(procounselApi, "get");
     renderAt("/free-cat-mock-test", <FreeCatMockTest />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Free CAT Mock Tests 2026");
+    // After CAT 2026 (build date past 29 Nov 2026) the page is titled for the next cycle.
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(BUILD_DATE > "2026-11-29" ? "Free CAT Mock Tests 2027" : "Free CAT Mock Tests 2026");
     expect(screen.getAllByText(/not past CAT papers/).length).toBeGreaterThan(0);
     expect(screen.getByRole("table", { name: /sections and timing/ })).toHaveTextContent("120 min");
     expect(screen.getAllByRole("button", { name: /Start a free mock/ }).length).toBeGreaterThan(0);

@@ -15,6 +15,8 @@ import {
   WHY_MBA_PATH,
 } from "@/content/mbaInterviewGuides";
 import { MBA_SNAPSHOT } from "@/data/mbaSnapshot";
+import { BUILD_DATE } from "@/lib/clientReady";
+import { catHeld } from "@/lib/catSeason";
 import type { MbaCollege } from "@/data/mbaSnapshotTypes";
 import {
   ALL_COLLEGES,
@@ -185,6 +187,8 @@ const CAT_ELIGIBILITY_SAYS_50 = Boolean(CAT_ELIGIBILITY?.value.includes("50%") &
 const CAT_ACCEPTS_PROFESSIONAL = Boolean(CAT_ELIGIBILITY?.value.includes("CA/CS/ICWA"));
 const CAT_DATE = CAT_2026_KEY_DATES.find((d) => d.label === "Exam date");
 const CAT_RESULT = CAT_2026_KEY_DATES.find((d) => d.label === "Result");
+/** Guides switch to the after-CAT wording once a build is past the exam day. */
+const CAT_HELD = catHeld(BUILD_DATE);
 const MCQ_MARKING = CAT_LATEST.marking.find((m) => m.type === "MCQ");
 const TITA_MARKING = CAT_LATEST.marking.find((m) => m.type === "TITA");
 
@@ -1341,7 +1345,7 @@ export const MBA_GUIDES: MbaGuide[] = [
           caption: "How IIM admission works (from the IIMs' published admission policies)",
           head: ["Step", "What happens"],
           rows: [
-            ["1. Take CAT", `${CAT_DATE ? `CAT ${CAT_LATEST.year}: ${CAT_DATE.value}.` : `Take CAT ${CAT_LATEST.year}.`}${catFact("How often it is held")?.value.includes("paid once") ? " One registration fee covers every IIM programme you apply to." : ""}`],
+            ["1. Take CAT", `${CAT_DATE ? (CAT_HELD ? `CAT ${CAT_LATEST.year} was held on ${CAT_DATE.value.replace(/, in three sessions$/, "")}, in three sessions; the result is awaited.` : `CAT ${CAT_LATEST.year}: ${CAT_DATE.value}.`) : `Take CAT ${CAT_LATEST.year}.`}${catFact("How often it is held")?.value.includes("paid once") ? " One registration fee covers every IIM programme you apply to." : ""}`],
             ["2. Meet the eligibility", CAT_ELIGIBILITY_SAYS_50 ? "Bachelor's degree with at least 50% (45% for SC, ST and PwBD); some IIMs add Class X, XII or graduation minimums" : "A bachelor's degree with the minimum marks in CAT's eligibility rules"],
             ["3. Clear the minimum percentiles", "Overall and sectional minimums for your category; many IIMs also need a positive score in every section"],
             ["4. Composite-score shortlist", "CAT combined with Class X, XII and graduation marks, work experience and diversity factors, as weighted by each IIM"],
@@ -1409,7 +1413,28 @@ export const MBA_GUIDES: MbaGuide[] = [
         ]),
         links: present([IIM_BODH_GAYA, IIM_RAIPUR].map((c) => (c ? { to: collegePath(c.slug), label: `${c.shortName} profile` } : null))),
       },
-      {
+      CAT_HELD
+        ? {
+            h2: "What can you still improve after CAT?",
+            paragraphs: [
+              "Your CAT score is fixed once the final answer key is out, but most of what decides an IIM offer is still ahead: the shortlist adds your profile, and the written test and interview carry real weight in the final merit list.",
+            ],
+            bullets: [
+              "Interview readiness: your academic subjects, your work, current affairs and your own application form, which interviewers read closely.",
+              "Writing: timed essays for the written ability test (WAT or AWT) that some IIMs use, reviewed for structure and clarity.",
+              "Your story: why an MBA, why now, and what you did in college or at work that shows it.",
+              "Documents: mark sheets, work-experience letters and category certificates ready before calls arrive.",
+              "A back-up plan: other entrance exams still ahead this season, and CAT 2027 if you decide to retake.",
+            ],
+            links: [
+              { to: GDPI_PLAN_PATH, label: "GD-PI preparation plan after CAT" },
+              { to: MBA_PATHS.mockInterview, label: "Free AI mock interview" },
+              { to: MBA_PATHS.callPredictor, label: "IIM call predictor" },
+              { to: LOW_ACADEMICS_PATH, label: "IIM calls with low academics" },
+              { to: MBA_PATHS.counselling, label: "MBA counselling" },
+            ],
+          }
+        : {
         h2: "What can you still improve before CAT?",
         bullets: [
           "Sectional balance: a weak section can rule you out regardless of your overall percentile.",

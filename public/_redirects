@@ -43,6 +43,31 @@
 /admissions     /    301
 /admissions/    /    301
 
+# Directory colleges with a verified MBA profile (src/lib/collegeProfileAlias.mjs).
+# The /college-details/ copy duplicated the profile (and IIMN_MUMBAI mixed IIM
+# Nagpur's name with IIM Mumbai's address and history), so send both forms
+# straight to the canonical /mba-colleges/ page. Keep in sync with the alias map.
+/college-details/SJIMR_MUMBAI    /mba-colleges/spjimr-mumbai/    301
+/college-details/SJIMR_MUMBAI/   /mba-colleges/spjimr-mumbai/    301
+/college-details/JBIMS_MUMBAI    /mba-colleges/jbims-mumbai/    301
+/college-details/JBIMS_MUMBAI/   /mba-colleges/jbims-mumbai/    301
+/college-details/SIBM_PUNE    /mba-colleges/sibm-pune/    301
+/college-details/SIBM_PUNE/   /mba-colleges/sibm-pune/    301
+/college-details/SJMSM_MUMBAI    /mba-colleges/sjmsom-iit-bombay/    301
+/college-details/SJMSM_MUMBAI/   /mba-colleges/sjmsom-iit-bombay/    301
+/college-details/NMIMS_MUMBAI    /mba-colleges/nmims-mumbai/    301
+/college-details/NMIMS_MUMBAI/   /mba-colleges/nmims-mumbai/    301
+/college-details/SCFMHRD_PUNE    /mba-colleges/scmhrd-pune/    301
+/college-details/SCFMHRD_PUNE/   /mba-colleges/scmhrd-pune/    301
+/college-details/IIMN_MUMBAI    /mba-colleges/iim-nagpur/    301
+/college-details/IIMN_MUMBAI/   /mba-colleges/iim-nagpur/    301
+/college-details/KSIMSR_MUMBAI    /mba-colleges/kjsim-mumbai/    301
+/college-details/KSIMSR_MUMBAI/   /mba-colleges/kjsim-mumbai/    301
+/college-details/TISS_MUMBAI    /mba-colleges/tiss-mumbai/    301
+/college-details/TISS_MUMBAI/   /mba-colleges/tiss-mumbai/    301
+/college-details/WIMDR_MUMBAI    /mba-colleges/welingkar-mumbai/    301
+/college-details/WIMDR_MUMBAI/   /mba-colleges/welingkar-mumbai/    301
+
 # ---------------------------------------------------------------------------
 # Deadline pages removed from the admin. Each kept rankings until it 404'd;
 # send it to the closest live page instead (Search Console "Not found (404)").

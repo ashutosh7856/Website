@@ -34,8 +34,13 @@ import {
   type Faq,
   type HowToStep,
 } from "@/lib/mbaPublic";
+import { BUILD_DATE } from "@/lib/clientReady";
+import { catHeld } from "@/lib/catSeason";
 
 const YEAR = CAT_LATEST.year;
+/** After CAT 2026 the page targets the next cycle; the pattern stays CAT 2026's until a CAT 2027 notice says otherwise. */
+const HELD = catHeld(BUILD_DATE);
+const CYCLE = HELD ? YEAR + 1 : YEAR;
 const SECTIONS = CAT_LATEST.sections;
 const perSection = SECTIONS[0]?.durationMinutes;
 const sameDuration = SECTIONS.every((s) => s.durationMinutes === perSection);
@@ -120,8 +125,8 @@ const FAQS: Faq[] = [
     a: "No. Every question is an original written by ProCounsel in the CAT pattern: the same sections, question types (multiple choice and type-in) and timing. They are not past CAT papers and not official IIM material.",
   },
   {
-    q: "Do the mocks follow the CAT 2026 pattern?",
-    a: `They follow the pattern in the CAT ${YEAR} press release: ${SECTIONS.length} sections in a fixed order${sameDuration ? `, ${perSection} minutes each` : ""}, ${CAT_LATEST.totalDurationMinutes} minutes in all${mcq && tita ? `, marked ${signed(mcq.correct)} for a correct answer, ${signed(mcq.incorrect)} for a wrong MCQ and ${tita.incorrect} for a wrong type-in answer` : ""}. The number of questions per section in CAT ${YEAR} is announced only after the exam.`,
+    q: `Do the mocks follow the CAT ${YEAR} pattern?`,
+    a: `They follow the pattern in the CAT ${YEAR} press release: ${SECTIONS.length} sections in a fixed order${sameDuration ? `, ${perSection} minutes each` : ""}, ${CAT_LATEST.totalDurationMinutes} minutes in all${mcq && tita ? `, marked ${signed(mcq.correct)} for a correct answer, ${signed(mcq.incorrect)} for a wrong MCQ and ${tita.incorrect} for a wrong type-in answer` : ""}. ${HELD ? ` CAT ${YEAR + 1}'s pattern is not announced yet; the mocks follow CAT ${YEAR}'s until it is.` : ` The number of questions per section in CAT ${YEAR} is announced only after the exam.`}`,
   },
   {
     q: "Can I pause a mock and come back later?",
@@ -133,7 +138,9 @@ const FAQS: Faq[] = [
   },
   {
     q: "How many mocks should I take before CAT?",
-    a: `With the exam${examDate ? ` on ${examDate.value.split(",").slice(0, 2).join(",")}` : " close"}, take a full-length mock every few days, then spend at least as long reviewing it as taking it. The review, not the number of mocks, is where scores improve.`,
+    a: HELD
+      ? `There is no magic number. Start with one full mock to see the format, take one every week or two once your concepts are done, and one every few days in the last two months before CAT ${YEAR + 1} (its date is not announced yet). Spend at least as long reviewing each mock as taking it: the review, not the number of mocks, is where scores improve.`
+      : `With the exam${examDate ? ` on ${examDate.value.split(",").slice(0, 2).join(",")}` : " close"}, take a full-length mock every few days, then spend at least as long reviewing it as taking it. The review, not the number of mocks, is where scores improve.`,
   },
 ];
 
@@ -147,16 +154,16 @@ export default function FreeCatMockTest() {
   return (
     <>
       <PageSEO
-        title={`Free CAT Mock Tests ${YEAR} with Solutions`}
-        description={`${FULL_MOCKS} free full-length CAT ${YEAR} mocks and ${SECTIONALS} sectionals in the official pattern: ${QUESTIONS} original questions with step-by-step solutions.`}
+        title={`Free CAT Mock Tests ${CYCLE} with Solutions`}
+        description={`${FULL_MOCKS} free full-length CAT ${CYCLE} mocks and ${SECTIONALS} sectionals in the official pattern: ${QUESTIONS} original questions with step-by-step solutions.`}
         canonical={FREE_MOCKS_PATH}
         jsonLd={jsonLd}
       />
       <PageShell>
         <Hero
           crumbs={CRUMBS}
-          eyebrow={`Free CAT prep · CAT ${YEAR}`}
-          title={`Free CAT Mock Tests ${YEAR}`}
+          eyebrow={`Free CAT prep · CAT ${CYCLE}`}
+          title={`Free CAT Mock Tests ${CYCLE}`}
           officialData={false}
           answer={
             <p>

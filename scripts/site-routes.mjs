@@ -4,9 +4,35 @@ import path from "node:path";
 import { SITE_ORIGIN, absoluteUrl } from "../src/lib/siteUrl.mjs";
 import { MBA_PROFILE_FOR_COLLEGE } from "../src/lib/collegeProfileAlias.mjs";
 import { EXAM_GUIDE_ROUTES } from "../src/lib/examGuideRoutes.mjs";
+import { isDeadlinePast } from "../src/lib/deadlineStatus.mjs";
 import { abroadUniversityRoutes, indexableAbroadUniversityRoutes } from "./abroad-universities.mjs";
 
 export const SITE_URL = process.env.SITE_URL || SITE_ORIGIN;
+
+/**
+ * The build day (YYYY-MM-DD), the same value vite.config.ts bakes into the
+ * bundle as __BUILD_DATE__. BUILD_DATE overrides it (tests, reproducible builds).
+ */
+export const BUILD_DAY = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+
+/**
+ * Deadline ids still open on `today`. A deadline whose last day is before the
+ * build day is an exam already held: its page stays prerendered (noindex,follow,
+ * no Event schema, see DeadlineDetailPage) but leaves the sitemap. `readDeadline`
+ * returns the stored deadline (or null when unknown, which keeps the id).
+ */
+export function liveDeadlineIds(ids, readDeadline, today = BUILD_DAY) {
+  return ids.filter((id) => !isDeadlinePast(readDeadline(id), today));
+}
+
+/** The deadline JSON the content snapshot wrote to public/data/deadlines/<id>.json, or null. */
+function readDeadlineFile(id) {
+  try {
+    return JSON.parse(readFileSync(path.resolve(process.cwd(), "public/data/deadlines", `${id}.json`), "utf8"));
+  } catch {
+    return null;
+  }
+}
 
 // Shared with the app (src/hooks/useCounselors.ts reads the same file) so the
 // sitemap and each page's robots tag can never disagree about whether
@@ -324,7 +350,7 @@ export async function fetchDeadlineIds() {
     // Most rows come back soft-deleted. Publishing those produced sitemap URLs
     // that rendered "Could not load this deadline" — soft 404s to a crawler.
     const ids = rows
-      .filter((item) => !item?.isDeleted)
+      .filter((item) => !item?.isDeleted && !isDeadlinePast(item, BUILD_DAY))
       .map((item) => item?.id || item?.eventId || "")
       .filter(Boolean);
     console.log(`[sitemap] Fetched ${ids.length} live deadline IDs (of ${rows.length} rows).`);
@@ -396,7 +422,9 @@ export async function getDynamicRoutes() {
   // URLs came to serve the home page shell. The API is only a fallback for when
   // the snapshot is missing entirely.
   const colleges = snapshot.colleges?.length ? snapshot.colleges : collegeIds;
-  const deadlines = snapshot.deadlines?.length ? snapshot.deadlines : deadlineIds;
+  // Past deadlines (exams already held by the build day) are left out; the
+  // API fallback is already filtered in fetchDeadlineIds.
+  const deadlines = snapshot.deadlines?.length ? liveDeadlineIds(snapshot.deadlines, readDeadlineFile) : deadlineIds;
   // Profiles are still PRERENDERED (see getPrerenderRoutes) so the URLs serve
   // real HTML and stay useful to anyone who follows a link — they are simply not
   // submitted to Google while counsellorProfilesIndexable is off.
@@ -410,7 +438,7 @@ export async function getDynamicRoutes() {
   return [
     ...blogSlugs.map((slug) => `/admissions/blogs/slug/${slug}`),
     ...counsellors.map((id) => `/counsellor-details/${id}`),
-    // Colleges with a verified MBA profile canonicalise there — list that URL only.
+    // Colleges with a verified MBA profile 301 to it (public/_redirects) — list that URL only.
     ...colleges
       .filter((id) => !MBA_PROFILE_FOR_COLLEGE[id])
       .map((id) => `/college-details/${id}`),
@@ -431,7 +459,9 @@ export function getPrerenderRoutes() {
   return Array.from(
     new Set([
       ...STATIC_ROUTES,
-      ...(snapshot.colleges || []).map((id) => `/college-details/${id}`),
+      // Colleges with a verified MBA profile are 301-redirected there (public/_redirects),
+      // so their /college-details/ copy is not prerendered.
+      ...(snapshot.colleges || []).filter((id) => !MBA_PROFILE_FOR_COLLEGE[id]).map((id) => `/college-details/${id}`),
       ...(snapshot.deadlines || []).map((id) => `/admissions/deadlines/${id}`),
       // Counsellor profiles. These sat in the sitemap for months while serving
       // the home page shell — same title, same description, canonical pointing

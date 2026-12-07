@@ -177,13 +177,9 @@ export function CutoffMinimums({ inst }: { inst: MbaCollege }) {
         const pwdRows = MBA_CATEGORIES.map((c) => thresholdRows(inst, c.id, true).find((r) => r.programCode === code)!);
         const program = inst.programs.find((p) => p.code === code);
         const latest = nonPwd[0];
-        const notes = [
-          ...new Set(
-            inst.cutoffs
-              .filter((c) => c.programCode === code && c.policyBatch === latest.policyBatch && c.notes)
-              .map((c) => c.notes as string),
-          ),
-        ];
+        // Cut-off records' `notes` are the data team's research notes (how a row
+        // was coded, conflicts between documents), not copy: they are never
+        // rendered. What a reader needs is in the table and the cited policy.
         return (
           <div key={code}>
             {codes.length > 1 && <h3 className="mb-2 font-[Poppins] text-[16px] font-semibold">{program?.name ?? code}</h3>}
@@ -212,13 +208,6 @@ export function CutoffMinimums({ inst }: { inst: MbaCollege }) {
             <p className="mt-2 text-[12.5px] text-slate-500">
               Policy batch {latest.policyBatch}. <Cite source={latest.source} />
             </p>
-            {notes.length > 0 && (
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-6 text-slate-600">
-                {notes.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-            )}
           </div>
         );
       })}
@@ -269,7 +258,7 @@ const pct = (v: number | null) => (v === null ? "—" : v.toFixed(2).replace(/\.
 export function PublishedCutoffTable({ inst, records }: { inst: MbaCollege; records: CatCutoffRecord[] }) {
   const sectional = records.some((r) => r.varc !== null || r.dilr !== null || r.qa !== null);
   const sources = records.map((r) => r.source).filter((s, i, all) => all.findIndex((o) => o.url === s.url) === i);
-  const notes = [...new Set(records.map((r) => r.notes).filter((n): n is string => !!n))];
+  // records' `notes` are internal research notes and are not rendered (see CutoffMinimums).
   return (
     <div>
       <TableWrap caption={`${inst.shortName} CAT cut-offs, ${records[0]?.label ?? ""}`}>
@@ -318,13 +307,6 @@ export function PublishedCutoffTable({ inst, records }: { inst: MbaCollege; reco
           </span>
         ))}
       </p>
-      {notes.length > 0 && (
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-6 text-slate-600">
-          {notes.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }

@@ -10,6 +10,7 @@ import ErrorState from "@/components/common/ErrorState";
 import { academicApi } from "@/api/academic";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import type { CollegeApiResponse } from "@/types/academic";
+import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
 
 // Same build-time seed the home page section uses. The API is blocked during
 // prerender, so without it this page would ship as filter chrome with no
@@ -109,8 +110,10 @@ function CollegeGridCard({ college }: { college: CollegeApiResponse }) {
           <h2 className="font-[Poppins] text-[14px] leading-snug font-medium text-[#0E1629] md:text-[16px]">
             {/* A real href — the crawl path to every college detail page runs
                 through this listing now, not through the home page reveal. */}
+            {/* Colleges with a verified MBA profile link straight to it: their
+                /college-details/ page 301s there (public/_redirects). */}
             <Link
-              to={`/college-details/${college.collegeId}`}
+              to={mbaProfilePathFor(college.collegeId) ?? `/college-details/${college.collegeId}`}
               className="line-clamp-2 after:absolute after:inset-0 after:content-[''] hover:underline"
             >
               {college.collegeName}
