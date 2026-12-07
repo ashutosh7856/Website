@@ -1,3 +1,5 @@
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
+import { wholeYearsExperience } from "@/lib/counsellorExperience";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { useMemo } from "react";
 import { Link, useNavigate, useParams, Navigate } from "react-router-dom";
@@ -45,7 +47,7 @@ export default function CounsellingCityPage() {
       "@context": "https://schema.org",
       "@type": "Service",
       serviceType: "College admission & career counselling",
-      provider: { "@type": "Organization", name: "ProCounsel", url: absoluteUrl("/") },
+      provider: ORGANIZATION_REF,
       areaServed: { "@type": "City", name: cityData.city, containedInPlace: { "@type": "State", name: cityData.state } },
       description: content.metaDescription,
       url: absoluteUrl(`/counselling/${cityData.slug}`),
@@ -199,7 +201,8 @@ export default function CounsellingCityPage() {
 function CounsellorCard({ c, href }: { c: AllCounselor; href: string }) {
   const name = `${c.firstName} ${c.lastName}`.trim();
   const img = c.photoUrlSmall || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2F43F2&color=fff&size=200`;
-  const exp = c.experience ? (c.experience.includes("year") ? c.experience : `${c.experience} yrs`) : null;
+  const years = wholeYearsExperience(c.experience);
+  const exp = years && years !== "0" ? (years.includes("year") ? years : `${years} yrs`) : null;
   return (
     <Link
       to={href}

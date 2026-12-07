@@ -123,7 +123,7 @@ export default function Footer() {
                 {/* Main sections — crawlable internal links that reinforce site
                     structure for search engines (and help brand sitelinks). */}
                 <li>
-                  <Link to="/admissions" className="block font-montserrat font-normal text-sm sm:text-base leading-none text-white hover:text-[#FA660F] transition-colors">Admissions</Link>
+                  <Link to="/" className="block font-montserrat font-normal text-sm sm:text-base leading-none text-white hover:text-[#FA660F] transition-colors">Admissions</Link>
                 </li>
                 <li>
                   <Link to="/colleges" className="block font-montserrat font-normal text-sm sm:text-base leading-none text-white hover:text-[#FA660F] transition-colors">Colleges</Link>

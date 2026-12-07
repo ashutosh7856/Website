@@ -1,3 +1,6 @@
+import AfterCatLinks from "@/components/mba-public/AfterCatLinks";
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
+import { wholeYearsExperience } from "@/lib/counsellorExperience";
 import { useMemo } from "react";
 import { Link, useNavigate, useParams, Navigate } from "react-router-dom";
 import { ArrowRight, CheckCircle2, GraduationCap, MapPin, Star } from "lucide-react";
@@ -139,7 +142,7 @@ export default function CounsellingCategoryPage({ slug: slugProp }: { slug?: str
       "@context": "https://schema.org",
       "@type": "Service",
       serviceType: category.name,
-      provider: { "@type": "Organization", name: "ProCounsel", url: absoluteUrl("/") },
+      provider: ORGANIZATION_REF,
       areaServed: { "@type": "Country", name: "India" },
       description: category.description,
       url,
@@ -262,6 +265,9 @@ export default function CounsellingCategoryPage({ slug: slugProp }: { slug?: str
           </section>
         )}
 
+        {/* CAT season: the post-exam next steps, on the MBA page only. */}
+        {category.slug === "mba-counselling" && <AfterCatLinks />}
+
         {/* Counsellors who list this specialisation. Real people, real links —
             this is what supports the category page's claim to expertise. */}
         <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 xl:px-12 pb-10">
@@ -283,7 +289,8 @@ export default function CounsellingCategoryPage({ slug: slugProp }: { slug?: str
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {matched.map((c) => {
                 const name = `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim() || "Counsellor";
-                const exp = c.experience ? `${c.experience} yrs experience` : null;
+                const years = wholeYearsExperience(c.experience);
+                const exp = years && years !== "0" ? (years.includes("year") ? years : `${years} yrs experience`) : null;
                 const encodedId = encodeCounselorId(c.counsellorId);
                 const href = `/counsellor-details/${encodedId}`;
                 const photo =

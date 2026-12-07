@@ -121,7 +121,8 @@ describe("what must not change — the site header's own menu", () => {
     const hrefs = new Set(
       screen.getAllByRole("link").map((el) => el.getAttribute("href")),
     );
-    expect(hrefs.has("/admissions")).toBe(true);
+    expect(hrefs.has("/")).toBe(true);
+    expect(hrefs.has("/admissions")).toBe(false);
     expect(hrefs.has("/colleges")).toBe(true);
     expect(hrefs.has("/pro-buddies")).toBe(true);
     expect(hrefs.has("/study-abroad")).toBe(true);

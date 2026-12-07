@@ -45,7 +45,7 @@ export default function BlogAuthorsPage() {
           <p className="text-[0.875rem] text-(--text-muted) font-medium">
             <button
               type="button"
-              onClick={() => navigate("/admissions")}
+              onClick={() => navigate("/")}
               className="hover:underline cursor-pointer"
             >
               Admission
