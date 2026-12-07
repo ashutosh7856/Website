@@ -19,3 +19,8 @@
 # its filename and is safe to cache forever.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Self-hosted web fonts. Each file name carries its Google Fonts version
+# (poppins-v24-..., montserrat-v31-...), so an update is a new URL.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -7,6 +7,7 @@ import { Navigate, Outlet, useNavigate, useLocation } from "react-router-dom";
 import { isMbaStudentOpenPath } from "@/lib/mbaCourse";
 import { m as motion } from "framer-motion";
 import { Bot } from "lucide-react";
+import type { LottieRefCurrentProps } from "lottie-react";
 import { IS_PRERENDER } from "@/lib/clientReady";
 import { useAuthStore } from "@/store/AuthStore";
 import { useChatStore } from "@/store/ChatStore";
@@ -54,6 +55,7 @@ export default function RevampLayout() {
     const navigate = useNavigate();
     const location = useLocation();
     const [chatbotAnimation, setChatbotAnimation] = useState<object | null>(null);
+    const robotRef = useRef<LottieRefCurrentProps | null>(null);
     const prevAuthenticatedRef = useRef(false);
     const isFocusedPredictorPage = location.pathname === '/study-abroad/university-predictor';
 
@@ -342,13 +344,16 @@ export default function RevampLayout() {
                 // sit above it instead of covering its button.
                 className={`fixed right-2 md:right-10 ${location.pathname.startsWith('/college-details/') ? 'bottom-20' : 'bottom-3'} md:bottom-10 z-50 flex h-16 w-16 cursor-pointer items-center justify-center rounded-full transition-transform duration-300 hover:scale-110`}
                 aria-label="Toggle Chatbot"
+                onMouseEnter={() => robotRef.current?.goToAndPlay(0, true)}
             >
                 {chatbotAnimation ? (
                     <Suspense fallback={<ChatbotIcon />}>
-                        {/* A few loops to draw the eye, then it rests: an endless
-                            animation keeps the phone repainting for as long as the
-                            page is open. */}
-                        <Lottie animationData={chatbotAnimation} loop={3} autoplay className="pointer-events-none h-full w-full scale-[2]" />
+                        {/* Plays once to draw the eye, then rests on its last
+                            frame; hovering plays it again. Every loop is ~2.9 s
+                            of SVG redraws on the main thread (three loops cost
+                            a phone 2-3 s of scripting), and an endless one keeps
+                            it repainting for as long as the page is open. */}
+                        <Lottie lottieRef={robotRef} animationData={chatbotAnimation} loop={false} autoplay className="pointer-events-none h-full w-full scale-[2]" />
                     </Suspense>
                 ) : (
                     <ChatbotIcon />

@@ -137,7 +137,7 @@ const LoginCard: React.FC = () => {
 
           <div className="w-full md:w-1/2 p-6 md:p-12 bg-[#F5F7FA] overflow-y-auto">
             <div className="flex items-center mb-6 md:mb-8">
-              <img loading="lazy" decoding="async" src="/logo.webp" alt="ProCounsel Logo Icon" className="h-10 md:h-12 rounded-lg" />
+              <img loading="lazy" decoding="async" src="/logo-96.webp" alt="ProCounsel Logo Icon" className="h-10 md:h-12 rounded-lg" />
               <div className="ml-2">
                 <p className="font-bold text-base md:text-lg text-black">ProCounsel</p>
               </div>

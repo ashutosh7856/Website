@@ -76,7 +76,9 @@ const GyanDhanBanner = () => {
       />
 
       <img loading="lazy" decoding="async" 
-        src="/gyandhan2.svg" 
+        src="/gyandhan2.webp"
+        width={458}
+        height={270}
         alt="Education Illustration"
         className="absolute bottom-[5px] right-[5px] md:bottom-auto md:right-auto md:top-[118px] md:left-[408px] w-[150px] md:w-[229px] h-auto md:h-[135px] z-10 object-contain opacity-30 md:opacity-100"
       />

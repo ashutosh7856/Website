@@ -29,9 +29,10 @@
           document.head.appendChild(s);
           return s;
         }
-        // Razorpay (checkout.js, ~135 KB) is only needed to pay. Pages call
-        // new window.Razorpay(options).open(); until the real script is here this
-        // stand-in loads it on open() and hands over. checkout.js replaces
+        // Razorpay (checkout.js plus the ~800 KB it pulls in) is only needed to
+        // pay. Pages call new window.Razorpay(options).open(); this stand-in
+        // loads the real script on that first open() and hands over, so no page
+        // downloads it unless the visitor actually pays. checkout.js replaces
         // window.Razorpay unconditionally when it runs.
         var rzp = null;
         function loadRazorpay() {
@@ -65,7 +66,6 @@
           add('https://www.googletagmanager.com/gtag/js?id=AW-18258760142');
           add('https://connect.facebook.net/en_US/fbevents.js');
           add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9093773137987991', true);
-          setTimeout(function () { loadRazorpay().catch(function () {}); }, 4000);
         }
         events.forEach(function (e) { addEventListener(e, start, { capture: true, passive: true }); });
         addEventListener('load', function () { setTimeout(start, 3500); });
@@ -74,13 +74,15 @@
     <!-- AdSense account ownership (the ad script itself loads after first interaction). -->
     <meta name="google-adsense-account" content="ca-pub-9093773137987991" />
     <link rel="icon" type="image/x-icon" href="/favicon.png" />
-    <!-- Preconnect to speed up Google Fonts and other external resources -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Poppins and Montserrat are self-hosted (/fonts/, @font-face in
+      src/styles/fonts.css). Preload the two Poppins files the first screen
+      uses (body text and the bold headings) so they arrive with the CSS.
+    -->
+    <link rel="preload" href="/fonts/poppins-v24-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-v24-latin-700.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Warm the connection for counsellor avatar fallbacks (first-fold LCP on mobile) -->
     <link rel="preconnect" href="https://ui-avatars.com" crossorigin />
-    <!-- Combine both font families into ONE request; load non-render-blocking (media=print swap applies it after load) -->
-    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700&family=Poppins:wght@400;500;600;700&display=swap" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--
       All SEO and social meta (page title, description, robots, canonical, Open

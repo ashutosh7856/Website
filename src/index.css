@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* Self-hosted Poppins/Montserrat plus metric-matched fallbacks (see the file). */
+@import "./styles/fonts.css";
 
 /* "Free" on the study-abroad pages: the brand orange, solid (no gradient text). */
 .study-free-highlight {
@@ -49,7 +51,7 @@ body[data-scroll-locked] {
 }
 
 .font-poppins{
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Poppins', 'Poppins Fallback', 'Poppins Fallback Roboto', sans-serif;
 }
 
 /* ---- Global UX polish: crisper text, no tap-flash, gentle motion ---- */
@@ -99,7 +101,7 @@ a, button {
 
 
 @theme {
-  --font-montserrat: 'Montserrat', sans-serif;
+  --font-montserrat: 'Montserrat', 'Montserrat Fallback', 'Montserrat Fallback Roboto', sans-serif;
 }
 
 @theme inline {
@@ -148,7 +150,7 @@ a, button {
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', 'Poppins Fallback', 'Poppins Fallback Roboto', sans-serif;
   }
 
   h1,
@@ -165,7 +167,7 @@ a, button {
   input,
   textarea,
   label {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', 'Poppins Fallback', 'Poppins Fallback Roboto', sans-serif;
   }
 }
 
@@ -203,10 +205,23 @@ a, button {
     -moz-appearance: textfield;
   }
 
+  /* The arbitrary-value classes (font-[Poppins], used ~1,400 times) compile to
+     a bare "font-family: Poppins", so until the web font arrives that text was
+     drawn in the browser's default serif and jumped when it swapped. Same
+     family, plus the metric-matched fallbacks from styles/fonts.css. */
+  .font-\[Poppins\],
+  .font-\[\'Poppins\'\] {
+    font-family: 'Poppins', 'Poppins Fallback', 'Poppins Fallback Roboto', sans-serif;
+  }
+  .font-\[Montserrat\],
+  .font-\[\'Montserrat\'\] {
+    font-family: 'Montserrat', 'Montserrat Fallback', 'Montserrat Fallback Roboto', sans-serif;
+  }
+
   /* Poppins font utility class */
   .font-poppins,
   .font-poppins * {
-    font-family: 'Poppins', sans-serif !important;
+    font-family: 'Poppins', 'Poppins Fallback', 'Poppins Fallback Roboto', sans-serif !important;
   }
 
   /* Icon hover effect - makes SVG white on hover */
@@ -298,7 +313,7 @@ a, button {
 
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Poppins', 'Poppins Fallback', 'Poppins Fallback Roboto', sans-serif;
 }
 
 /* Hide scrollbars but keep scrolling functionality */

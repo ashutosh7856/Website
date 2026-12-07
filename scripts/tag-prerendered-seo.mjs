@@ -20,6 +20,7 @@
 
 import fs from "node:fs/promises";
 import path from "node:path";
+import { moveQueryStateToBodyEnd, shieldEmailLinks } from "./prerender-html-perf.mjs";
 
 const DIST = path.resolve(process.cwd(), "dist");
 
@@ -72,6 +73,8 @@ async function main() {
   let files = 0;
   let stamped = 0;
   let slashed = 0;
+  let statesMoved = 0;
+  let emailsShielded = 0;
   const served = await prerenderedPaths();
 
   for await (const file of htmlFiles(DIST)) {
@@ -90,13 +93,20 @@ async function main() {
     html = linked.html;
     slashed += linked.count;
 
+    const state = moveQueryStateToBodyEnd(html);
+    html = state.html;
+    if (state.moved) statesMoved += 1;
+    const emails = shieldEmailLinks(html);
+    html = emails.html;
+    emailsShielded += emails.count;
+
     if (html !== original) {
       await fs.writeFile(file, html, "utf8");
       files += 1;
     }
   }
 
-  console.log(`[prerender-seo] Tagged ${stamped} prerendered SEO tags across ${files} prerendered pages; pointed ${slashed} internal links at their served (trailing-slash) URL.`);
+  console.log(`[prerender-seo] Tagged ${stamped} prerendered SEO tags across ${files} prerendered pages; pointed ${slashed} internal links at their served (trailing-slash) URL; moved ${statesMoved} query-state scripts to the end of <body>; kept ${emailsShielded} mailto links out of Cloudflare email obfuscation.`);
 }
 
 main().catch((error) => {
