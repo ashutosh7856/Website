@@ -29,9 +29,10 @@
           document.head.appendChild(s);
           return s;
         }
-        // Razorpay (checkout.js, ~135 KB) is only needed to pay. Pages call
-        // new window.Razorpay(options).open(); until the real script is here this
-        // stand-in loads it on open() and hands over. checkout.js replaces
+        // Razorpay (checkout.js plus the ~800 KB it pulls in) is only needed to
+        // pay. Pages call new window.Razorpay(options).open(); this stand-in
+        // loads the real script on that first open() and hands over, so no page
+        // downloads it unless the visitor actually pays. checkout.js replaces
         // window.Razorpay unconditionally when it runs.
         var rzp = null;
         function loadRazorpay() {
@@ -65,7 +66,6 @@
           add('https://www.googletagmanager.com/gtag/js?id=AW-18258760142');
           add('https://connect.facebook.net/en_US/fbevents.js');
           add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9093773137987991', true);
-          setTimeout(function () { loadRazorpay().catch(function () {}); }, 4000);
         }
         events.forEach(function (e) { addEventListener(e, start, { capture: true, passive: true }); });
         addEventListener('load', function () { setTimeout(start, 3500); });
