@@ -1,6 +1,7 @@
 import type { MbaCategory, OfficialSource, Source } from "@/api/mba";
 import { CAT_PREP_GUIDES } from "@/content/mbaPrepGuides";
 import { CAT_RESULT_GUIDES } from "@/content/mbaCatResultGuides";
+import { WAT_PI_GUIDES } from "@/content/mbaWatPiGuides";
 import {
   GDPI_PLAN_PATH,
   IIMA_FINAL,
@@ -1848,6 +1849,7 @@ export const MBA_GUIDES: MbaGuide[] = [
   },
   ...CAT_PREP_GUIDES,
   ...INTERVIEW_GUIDES,
+  ...WAT_PI_GUIDES,
   ...CAT_RESULT_GUIDES,
 ];
 
