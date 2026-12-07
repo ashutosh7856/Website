@@ -74,7 +74,7 @@ function BandTable({ rows, caption }: { rows: PercentileRow[]; caption: string }
             </Td>
             <Td className="text-[13px]">
               <strong className="font-semibold text-slate-700">{KIND_LABEL[r.kind]}</strong>
-              {r.notes && <span className="mt-0.5 block text-[12px] leading-5 text-slate-500">{r.notes}</span>}
+              {/* r.notes holds the data team's research notes: not rendered. */}
               <span className="block">
                 <Cite source={r.source} />
               </span>

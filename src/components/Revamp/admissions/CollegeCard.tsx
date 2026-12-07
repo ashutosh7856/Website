@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
 
 interface CollegeCardProps {
   id: string;
@@ -11,13 +12,15 @@ interface CollegeCardProps {
 export default function CollegeCard({ id, name, description, logoUrl }: CollegeCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate();
+  // Colleges with a verified MBA profile go straight there (their /college-details/ page 301s to it).
+  const href = mbaProfilePathFor(id) ?? `/college-details/${id}`;
 
   return (
     <div 
       className="relative group cursor-pointer w-[350px] h-[82px] md:w-auto md:h-auto shrink-0 md:shrink"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onClick={() => navigate(`/college-details/${id}`)}
+      onClick={() => navigate(href)}
     >
       <div className="relative md:static w-full h-full md:w-auto md:h-auto flex md:items-center md:gap-6 lg:gap-[6.19rem] md:max-w-[1320px]">
 
@@ -36,7 +39,7 @@ export default function CollegeCard({ id, name, description, logoUrl }: CollegeC
               no inbound internal link at all. stopPropagation keeps the card's
               own navigate() from firing a second time on top of the link. */}
           <Link
-            to={`/college-details/${id}`}
+            to={href}
             onClick={(e) => e.stopPropagation()}
             className="hover:underline"
           >
