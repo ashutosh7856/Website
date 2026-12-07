@@ -1,11 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { Suspense, lazy, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, ChevronRight, ExternalLink, ShieldCheck, UserCheck } from "lucide-react";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import type { Cutoff, OfficialSource, Source } from "@/api/mba";
 import { useAuthStore, isMbaStudentRole } from "@/store/AuthStore";
 import { rememberIntendedCourse } from "@/lib/mbaCourse";
-import SwitchToMbaDialog from "@/components/Revamp/home/SwitchToMbaDialog";
 import { trackEvent } from "@/lib/analytics";
 import {
   CAT_PATTERN_PATH,
@@ -27,6 +26,10 @@ import {
   type HowToStep,
 } from "@/lib/mbaPublic";
 import { MBA_PATHS, percentilePath } from "@/lib/mbaRoutes.mjs";
+
+// Opened only after a click by a signed-in non-MBA account: loaded then, so
+// its code is not preloaded with every MBA page.
+const SwitchToMbaDialog = lazy(() => import("@/components/Revamp/home/SwitchToMbaDialog"));
 
 /**
  * Building blocks shared by the public MBA / CAT pages. Same visual language as
@@ -327,13 +330,15 @@ export function StartCatPrepButton({
   return (
     <>
     {offerSwitch && (
-      <SwitchToMbaDialog
-        to={studentTo ?? "/mba/dashboard"}
-        tool={label}
-        heading={switchHeading}
-        location={pathname}
-        onClose={() => setOfferSwitch(false)}
-      />
+      <Suspense fallback={null}>
+        <SwitchToMbaDialog
+          to={studentTo ?? "/mba/dashboard"}
+          tool={label}
+          heading={switchHeading}
+          location={pathname}
+          onClose={() => setOfferSwitch(false)}
+        />
+      </Suspense>
     )}
     <button
       type="button"
