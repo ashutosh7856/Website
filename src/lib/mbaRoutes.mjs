@@ -209,6 +209,10 @@ export const MBA_GUIDE_PATHS = [
   "/mba-resources/tell-me-about-yourself-mba-interview",
   "/mba-resources/why-mba-interview-answer",
   "/mba-resources/iim-calls-with-low-academics",
+  // Question bank, WAT topics and CAP explainer (src/content/mbaWatPiGuides.ts).
+  "/mba-resources/mba-interview-questions",
+  "/mba-resources/wat-topics-2027",
+  "/mba-resources/iim-cap-2027",
   // After the exam (src/content/mbaCatResultGuides.ts).
   "/mba-resources/cat-response-sheet",
 ];
