@@ -242,15 +242,32 @@ export function installPrerenderSnapshotHook(): void {
       const separators = separateAdjacentText(root);
       root.setAttribute("data-prerender-markers", `${boundaries}/${separators}`);
     }
-    // Data actually fetched during the render (queries seeded from the bundled
-    // snapshots, initialDataUpdatedAt: 0, are already in the JS), plus requests
-    // that failed: the API is blocked while prerendering, so the page shows its
-    // error/empty state and the browser must start from the same state. Both
-    // keep their build-time timestamps, so they are refetched after hydration.
-    const state = dehydrate(queryClient, {
-      shouldDehydrateQuery: (q) =>
-        (q.state.status === "success" && q.state.dataUpdatedAt > 0) || q.state.status === "error",
-    });
+    const state = dehydrate(queryClient, { shouldDehydrateQuery: (q) => shouldSaveQuery(q.state) });
     return state.queries.length ? { [QUERY_STATE_KEY]: state } : {};
   };
+}
+
+/**
+ * Which queries the prerender saves with the page.
+ *
+ * - Data actually fetched during the render (dataUpdatedAt > 0).
+ * - Requests that failed with nothing to show: the API is blocked while
+ *   prerendering, so the page shows its error/empty state and the browser
+ *   must start from the same state.
+ *
+ * Not saved: queries seeded from a bundled snapshot (initialData with
+ * initialDataUpdatedAt: 0) — whether their blocked refetch failed or not. The
+ * browser's useQuery rebuilds exactly that data from the same bundle, and
+ * hydrate() would turn the failed one back into status "success" with the
+ * same data anyway (a query hydrated with data is always "success"), so
+ * saving it only copied the snapshot into the HTML a second time (~190 KB of
+ * the home page: every blog post body, every counsellor, every deadline).
+ *
+ * Saved queries keep their build-time timestamps, so they are refetched
+ * after hydration.
+ */
+export function shouldSaveQuery(state: { status: string; dataUpdatedAt: number; data: unknown }): boolean {
+  if (state.status === "success") return state.dataUpdatedAt > 0;
+  if (state.status === "error") return state.dataUpdatedAt > 0 || state.data === undefined;
+  return false;
 }
