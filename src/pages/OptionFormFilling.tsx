@@ -231,11 +231,13 @@ export default function OptionFormFilling() {
     return () => query.removeEventListener("change", sync);
   }, []);
 
+  // Not in the prerender: whether the snapshot caught the list before or after
+  // the reorder depended on timing, and the browser always starts unsorted.
   useEffect(() => {
-    if (reduceMotion || !isWide) return;
+    if (isReactSnap || reduceMotion || !isWide) return;
     const timer = setTimeout(() => setSorted(true), 1400);
     return () => clearTimeout(timer);
-  }, [reduceMotion, isWide]);
+  }, [isReactSnap, reduceMotion, isWide]);
 
   // Phone users are most of this page's traffic and the pay button sits far
   // below the fold, so once they scroll past the hero the price and CTA follow
