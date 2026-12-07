@@ -27,6 +27,8 @@ export const MBA_PATHS = Object.freeze({
   scoreCalculator: "/cat-score-calculator",
   freeMocks: "/free-cat-mock-test",
   answerKey: "/cat-2026-answer-key",
+  catResult: "/cat-2026-result",
+  shortlists2027: "/iim-shortlists-2027",
   percentilePredictor: "/cat-percentile-predictor",
   callPredictor: "/iim-call-predictor",
   shortlistingCriteria: "/mba-resources/iim-shortlisting-criteria",
@@ -529,6 +531,10 @@ export function mbaPublishedRoutes(snapshot) {
     ...(snapshot.catExam ? [MBA_PATHS.scoreCalculator, MBA_PATHS.freeMocks] : []),
     // Memory-based questions and our solutions (src/content/cat2026AnswerKey.ts); no data dependency.
     MBA_PATHS.answerKey,
+    // Result status and the IIM shortlist tracker (src/content/cat2026Result.ts, iimShortlists2027.ts):
+    // official dates and the IIMs' own policies; no data dependency beyond the IIMs above.
+    MBA_PATHS.catResult,
+    MBA_PATHS.shortlists2027,
     MBA_PATHS.percentilePredictor,
     // Describes the app's AI mock interview (src/pages/mba/MbaLiveInterview.tsx); no data dependency.
     MBA_PATHS.mockInterview,

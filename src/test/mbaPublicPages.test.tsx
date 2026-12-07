@@ -11,6 +11,8 @@ import CatEligibilityTool from "@/pages/mba-public/CatEligibilityTool";
 import CatScoreCalculator from "@/pages/mba-public/CatScoreCalculator";
 import FreeCatMockTest from "@/pages/mba-public/FreeCatMockTest";
 import Cat2026AnswerKey from "@/pages/mba-public/Cat2026AnswerKey";
+import Cat2026Result from "@/pages/mba-public/Cat2026Result";
+import IimShortlists2027 from "@/pages/mba-public/IimShortlists2027";
 import CatPercentilePredictor from "@/pages/mba-public/CatPercentilePredictor";
 import MbaMockInterview from "@/pages/mba-public/MbaMockInterview";
 import CatPreviousYearPapers from "@/pages/mba-public/CatPreviousYearPapers";
@@ -71,6 +73,8 @@ function MbaRoutes() {
       <Route path="/cat-score-calculator" element={<CatScoreCalculator />} />
       <Route path="/free-cat-mock-test" element={<FreeCatMockTest />} />
       <Route path="/cat-2026-answer-key" element={<Cat2026AnswerKey />} />
+      <Route path="/cat-2026-result" element={<Cat2026Result />} />
+      <Route path="/iim-shortlists-2027" element={<IimShortlists2027 />} />
       <Route path="/cat-percentile-predictor" element={<CatPercentilePredictor />} />
       <Route path="/mba-mock-interview" element={<MbaMockInterview />} />
       <Route path="/cat-previous-year-papers" element={<CatPreviousYearPapers />} />

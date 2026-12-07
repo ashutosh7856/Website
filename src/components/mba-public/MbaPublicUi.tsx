@@ -582,6 +582,8 @@ const TOOLS: LinkItem[] = [
  * route is live, so a link never 404s.
  */
 const AFTER_CAT: LinkItem[] = [
+  { to: MBA_PATHS.catResult, label: "CAT 2026 result", detail: "Status, scorecard download and next steps" },
+  { to: MBA_PATHS.shortlists2027, label: "IIM shortlists 2027", detail: "Interview call status, IIM by IIM" },
   { to: MBA_PATHS.callPredictor, label: "IIM call predictor", detail: "Your composite score and official minimums, IIM by IIM" },
   { to: "/mba-resources/how-to-prepare-for-gdpi-after-cat", label: "GD-PI preparation plan", detail: "Week by week, from now to your interviews" },
   { to: MBA_PATHS.mockInterview, label: "Free AI mock interview", detail: "Practise with a three-member AI panel" },
