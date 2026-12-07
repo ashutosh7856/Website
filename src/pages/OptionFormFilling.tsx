@@ -184,9 +184,12 @@ export default function OptionFormFilling() {
 
   const price = OPTION_FORM_PRICE[plan];
   const balance = user?.walletAmount ?? 0;
+  const isReactSnap = typeof navigator !== "undefined" && navigator.userAgent === "ReactSnap";
   // The reorder is a desktop flourish. On a phone the same motion reads as rows
   // jumping around a cramped card, so small screens get the finished list.
-  const animateReorder = isWide && !reduceMotion;
+  // The prerender saves the finished list too: the browser's first render has
+  // isWide false and shows it, so the saved HTML must match that.
+  const animateReorder = !isReactSnap && isWide && !reduceMotion;
   const choices = sorted || !animateReorder ? CHOICES_AFTER : CHOICES_BEFORE;
 
   // Prefill from the logged-in profile so a returning student only picks a plan.
@@ -206,7 +209,6 @@ export default function OptionFormFilling() {
    * Google, the sitemap prerender and link previews all see the full content.
    * The prerender crawler itself is skipped so the built HTML stays clean.
    */
-  const isReactSnap = typeof navigator !== "undefined" && navigator.userAgent === "ReactSnap";
   const authLoading = useAuthStore((s) => s.loading);
   useEffect(() => {
     // Wait for the store to rehydrate, or it prompts a logged-in student too.
@@ -231,8 +233,8 @@ export default function OptionFormFilling() {
     return () => query.removeEventListener("change", sync);
   }, []);
 
-  // Not in the prerender: whether the snapshot caught the list before or after
-  // the reorder depended on timing, and the browser always starts unsorted.
+  // Not in the prerender (see animateReorder): the saved page shows the
+  // finished list, which is what the browser's first render shows.
   useEffect(() => {
     if (isReactSnap || reduceMotion || !isWide) return;
     const timer = setTimeout(() => setSorted(true), 1400);
