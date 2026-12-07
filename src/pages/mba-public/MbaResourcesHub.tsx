@@ -1,7 +1,9 @@
 import PageSEO from "@/components/SEO/PageSEO";
 import { Container, Hero, LinkCards, MbaConversion, PageShell, Section } from "@/components/mba-public/MbaPublicUi";
 import { MBA_GUIDES } from "@/content/mbaGuides";
-import { LAST_VERIFIED_ISO, articleJsonLd, breadcrumbJsonLd, isPublished, itemListJsonLd, mbaCrumbs } from "@/lib/mbaPublic";
+import { LAST_VERIFIED_ISO, breadcrumbJsonLd, isPublished, itemListJsonLd, mbaCrumbs } from "@/lib/mbaPublic";
+import { ORGANIZATION_REF, WEBSITE_ID } from "@/lib/organizationSchema";
+import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import { MBA_PATHS, examPath, percentilePath } from "@/lib/mbaRoutes.mjs";
 
 const PATH = MBA_PATHS.resources;
@@ -11,6 +13,8 @@ const DESCRIPTION =
   "Free MBA and CAT guides: CAT, XAT, SNAP and NMAT preparation, GDPI and interview answers, MBA vs PGDM, choosing a college and admission.";
 
 const DATA_PAGES = [
+  { to: MBA_PATHS.catResult, label: "CAT 2026 result", detail: "Status, scorecard download and what to do next" },
+  { to: MBA_PATHS.shortlists2027, label: "IIM shortlists 2027 tracker", detail: "Interview call status for all 21 IIMs" },
   { to: MBA_PATHS.hub, label: "MBA Admission Guide 2027", detail: "Exams, dates, colleges and the process" },
   { to: MBA_PATHS.colleges, label: "Best MBA colleges in India", detail: "NIRF ranking and verified profiles" },
   { to: MBA_PATHS.iimCutoffs, label: "IIM CAT cut-offs", detail: "Official minimums by category" },
@@ -46,9 +50,22 @@ export default function MbaResourcesHub() {
         description={DESCRIPTION}
         canonical={PATH}
         jsonLd={[
-          articleJsonLd({ headline: TITLE, description: DESCRIPTION, path: PATH, dateModified: LAST_VERIFIED_ISO }),
+          // A hub of links, not an article: CollectionPage whose main entity is
+          // the list of guides it shows.
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "@id": `${absoluteUrl(PATH)}#webpage`,
+            url: absoluteUrl(PATH),
+            name: TITLE,
+            description: DESCRIPTION,
+            inLanguage: "en-IN",
+            isPartOf: { "@id": WEBSITE_ID },
+            publisher: ORGANIZATION_REF,
+            ...(LAST_VERIFIED_ISO ? { dateModified: LAST_VERIFIED_ISO } : {}),
+            mainEntity: itemListJsonLd("MBA guides", guides.map((g) => ({ name: g.h1, path: g.path }))),
+          },
           breadcrumbJsonLd(CRUMBS, PATH),
-          itemListJsonLd("MBA guides", guides.map((g) => ({ name: g.h1, path: g.path }))),
         ]}
       />
       <PageShell>

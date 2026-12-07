@@ -1,3 +1,4 @@
+import { wholeYearsExperience } from "@/lib/counsellorExperience";
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -81,7 +82,8 @@ export default function CounsellorSection({ priorityImage = true }: CounsellorSe
 
     const displayCounsellors = filteredCounsellors.slice(0, 5);
 
-    const getExperienceText = (experience?: string | null) => {
+    const getExperienceText = (raw?: string | null) => {
+        const experience = wholeYearsExperience(raw);
         if (!experience || experience === "0") return "Entry Level";
         if (experience.toLowerCase().includes("year")) return experience;
         return `${experience}+ years of experience`;

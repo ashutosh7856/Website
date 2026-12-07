@@ -1,3 +1,4 @@
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { useState, useEffect, useRef } from "react";
 import PageSEO from "@/components/SEO/PageSEO";
 import { useAuthStore } from "@/store/AuthStore";
@@ -42,106 +43,10 @@ const API = "https://college-search-api.vercel.app";
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-// SEO structured data so /mettle can rank for career-test queries.
-const METTLE_SEO_TITLE =
-  "Career Test for Students — AI Career Assessment & Report | Mettle by ProCounsel";
-const METTLE_SEO_DESC =
-  "Take ProCounsel's Mettle career assessment: 100 questions across 9 skill areas, scored by AI into your top career matches, strengths and a personalised roadmap. Get a downloadable career report.";
-const METTLE_JSONLD = [
-  {
-    // Modelled as a Service (a paid online career assessment), NOT a retail
-    // Product. Product markup makes Google's product-snippet parser expect
-    // aggregateRating/review — and we won't fabricate reviews. Service keeps the
-    // price via `offers` and is the accurate type. When real customer reviews
-    // exist (after payment goes live), add a genuine aggregateRating here.
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: "AI career assessment",
-    name: "Mettle AI Career Assessment",
-    provider: {
-      "@type": "Organization",
-      name: "ProCounsel",
-      url: absoluteUrl("/"),
-    },
-    areaServed: { "@type": "Country", name: "India" },
-    description: METTLE_SEO_DESC,
-    category: "Career Assessment",
-    url: absoluteUrl("/mettle"),
-    offers: {
-      "@type": "Offer",
-      price: String(METTLE_PRICE),
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl("/mettle"),
-    },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is the Mettle career assessment?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Mettle is ProCounsel's AI-powered career assessment. You answer 100 statements across 9 skill areas, and AI maps your natural strengths to the careers best suited to you, with fit-scores and a step-by-step roadmap.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How long does the Mettle test take?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "About 20 minutes. There are 100 short statements you rate on a 5-point scale, after which your personalised career report is generated instantly.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What do I get after completing the assessment?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "A full career report: your personality type and profile, your top 3 career matches with AI fit-scores, a scored breakdown of your strengths, development areas with tips, and a roadmap for each recommended career — all downloadable as a PDF.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How much does the Mettle assessment cost?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `The Mettle career assessment is a one-time ₹${METTLE_PRICE.toLocaleString("en-IN")} and includes your complete AI-generated career report.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which career test is best for students after 10th or 12th?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The most useful career test is one that measures several distinct abilities rather than sorting you into a single label. Mettle scores you across 9 areas — analytical thinking, creative expression, social and empathy, leadership, technical aptitude, nature and environment, organisation, communication and social impact — so a student choosing a stream after 10th or a degree after 12th can see which fields genuinely match their strengths.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is an online career test accurate?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "A career test is a mirror, not a verdict. Mettle's accuracy comes from breadth — 100 statements across 9 skill areas, rated on a 5-point scale — and from answering honestly rather than as the person you think you should be. Use the report to narrow your options and then talk it through with a counsellor before deciding.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do I need to create an account to take the career test?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. You sign in with your phone number and a one-time OTP so your report is saved against your name and you can return to it. Your name is taken from your ProCounsel profile; if you are new and have not added one yet, you enter it once before the test starts.",
-        },
-      },
-    ],
-  },
-];
-
 // Shown on the start screen, before anyone pays. Deliberately answers the
 // awkward questions (what exactly do I get, is it accurate, can I get a refund)
-// rather than only the flattering ones.
+// rather than only the flattering ones. The FAQPage schema below is built
+// from this list, so it only ever claims questions the page shows.
 const START_FAQS: { q: string; a: string }[] = [
   {
     q: "What exactly do I get at the end?",
@@ -166,6 +71,58 @@ const START_FAQS: { q: string; a: string }[] = [
   {
     q: "What if I want to discuss my report with someone?",
     a: "That's the point of it. Once you know which fields fit you, book a session with a ProCounsel counsellor who specialises in that domain — they can turn the report into an actual plan for exams, colleges and admissions.",
+  },
+  {
+    q: "What is the Mettle career assessment?",
+    a: "Mettle is ProCounsel's AI-powered career assessment. You rate 100 statements across 9 skill areas, and AI maps your strengths to the careers that suit you, with fit-scores and a step-by-step roadmap.",
+  },
+  {
+    q: "Which career test is useful for students after 10th or 12th?",
+    a: "One that measures several distinct abilities rather than sorting you into a single label. Mettle scores you across 9 areas (analytical thinking, creative expression, social and empathy, leadership, technical aptitude, nature and environment, organisation, communication and social impact), so a student choosing a stream after 10th or a degree after 12th can see which fields match their strengths.",
+  },
+  {
+    q: "Do I need an account to take the career test?",
+    a: "Yes. You sign in with your phone number and a one-time OTP so your report is saved against your name and you can return to it. Your name is taken from your ProCounsel profile; if you are new, you enter it once before the test starts.",
+  },
+];
+
+// SEO structured data so /mettle can rank for career-test queries.
+const METTLE_SEO_TITLE =
+  "Career Test for Students — AI Career Assessment & Report | Mettle by ProCounsel";
+const METTLE_SEO_DESC =
+  "Take ProCounsel's Mettle career assessment: 100 questions across 9 skill areas, scored by AI into your top career matches, strengths and a personalised roadmap. Get a downloadable career report.";
+const METTLE_JSONLD = [
+  {
+    // Modelled as a Service (a paid online career assessment), NOT a retail
+    // Product. Product markup makes Google's product-snippet parser expect
+    // aggregateRating/review — and we won't fabricate reviews. Service keeps the
+    // price via `offers` and is the accurate type. When real customer reviews
+    // exist (after payment goes live), add a genuine aggregateRating here.
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "AI career assessment",
+    name: "Mettle AI Career Assessment",
+    provider: ORGANIZATION_REF,
+    areaServed: { "@type": "Country", name: "India" },
+    description: METTLE_SEO_DESC,
+    category: "Career Assessment",
+    url: absoluteUrl("/mettle"),
+    offers: {
+      "@type": "Offer",
+      price: String(METTLE_PRICE),
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl("/mettle"),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: START_FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   },
 ];
 

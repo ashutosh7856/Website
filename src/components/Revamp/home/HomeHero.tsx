@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { IS_PRERENDER } from "@/lib/clientReady";
+import { BUILD_DATE, IS_PRERENDER } from "@/lib/clientReady";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -74,10 +74,12 @@ export default function HomeHero() {
   };
   const boxRef = useRef<HTMLDivElement>(null);
 
-  // Past exams drop off after mount, so the prerendered HTML is stable.
-  const [upcoming, setUpcoming] = useState(UPCOMING_MBA_EXAMS.slice(0, 4));
+  // Exams already held by the build date never reach the prerendered HTML (the
+  // first client render uses the same BUILD_DATE, so it hydrates); exams that
+  // pass after the build drop off after mount.
+  const [upcoming, setUpcoming] = useState(() => UPCOMING_MBA_EXAMS.filter((e) => !e.date || e.date >= BUILD_DATE).slice(0, 4));
   useEffect(() => {
-    // Prerender keeps the date-independent first render (see lib/clientReady).
+    // Prerender keeps the build-date first render (see lib/clientReady).
     if (IS_PRERENDER) return;
     setUpcoming(UPCOMING_MBA_EXAMS.filter((e) => !e.date || daysUntil(e.date) >= 0).slice(0, 4));
   }, []);

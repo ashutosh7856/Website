@@ -9,6 +9,7 @@ import type {
 import { MBA_SNAPSHOT } from "@/data/mbaSnapshot";
 import type { ExamInfo, MbaCollege, NirfRow } from "@/data/mbaSnapshotTypes";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
+import { ORGANIZATION_ID, ORGANIZATION_REF } from "@/lib/organizationSchema";
 import {
   MBA_PATHS,
   bandFigure,
@@ -322,7 +323,12 @@ export interface Faq {
 export const EDITORIAL_AUTHOR = "ProCounsel Editorial Team";
 export const REVIEWER = "ProCounsel counselling team";
 
-const ORG = { "@type": "Organization", name: "ProCounsel", url: absoluteUrl("/") };
+/**
+ * The author node: ProCounsel itself (one entity, src/lib/organizationSchema.ts),
+ * typed and named so the byline still reads on its own; PageSEO adds the full
+ * Organization node that this @id resolves to.
+ */
+const ORG_AUTHOR = { "@type": "Organization", "@id": ORGANIZATION_ID, name: "ProCounsel", url: absoluteUrl("/") };
 
 /** Article schema for an editorial page; author is the organisation unless a real person is named. */
 export function articleJsonLd({
@@ -345,8 +351,8 @@ export function articleJsonLd({
     description,
     mainEntityOfPage: absoluteUrl(path),
     url: absoluteUrl(path),
-    author: { ...ORG, name: EDITORIAL_AUTHOR },
-    publisher: ORG,
+    author: ORG_AUTHOR,
+    publisher: ORGANIZATION_REF,
     ...(datePublished ? { datePublished } : {}),
     ...(dateModified ? { dateModified } : {}),
   };

@@ -1,11 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { Suspense, lazy, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, ChevronRight, ExternalLink, ShieldCheck, UserCheck } from "lucide-react";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import type { Cutoff, OfficialSource, Source } from "@/api/mba";
 import { useAuthStore, isMbaStudentRole } from "@/store/AuthStore";
 import { rememberIntendedCourse } from "@/lib/mbaCourse";
-import SwitchToMbaDialog from "@/components/Revamp/home/SwitchToMbaDialog";
 import { trackEvent } from "@/lib/analytics";
 import {
   CAT_PATTERN_PATH,
@@ -27,6 +26,10 @@ import {
   type HowToStep,
 } from "@/lib/mbaPublic";
 import { MBA_PATHS, percentilePath } from "@/lib/mbaRoutes.mjs";
+
+// Opened only after a click by a signed-in non-MBA account: loaded then, so
+// its code is not preloaded with every MBA page.
+const SwitchToMbaDialog = lazy(() => import("@/components/Revamp/home/SwitchToMbaDialog"));
 
 /**
  * Building blocks shared by the public MBA / CAT pages. Same visual language as
@@ -327,13 +330,15 @@ export function StartCatPrepButton({
   return (
     <>
     {offerSwitch && (
-      <SwitchToMbaDialog
-        to={studentTo ?? "/mba/dashboard"}
-        tool={label}
-        heading={switchHeading}
-        location={pathname}
-        onClose={() => setOfferSwitch(false)}
-      />
+      <Suspense fallback={null}>
+        <SwitchToMbaDialog
+          to={studentTo ?? "/mba/dashboard"}
+          tool={label}
+          heading={switchHeading}
+          location={pathname}
+          onClose={() => setOfferSwitch(false)}
+        />
+      </Suspense>
     )}
     <button
       type="button"
@@ -577,6 +582,8 @@ const TOOLS: LinkItem[] = [
  * route is live, so a link never 404s.
  */
 const AFTER_CAT: LinkItem[] = [
+  { to: MBA_PATHS.catResult, label: "CAT 2026 result", detail: "Status, scorecard download and next steps" },
+  { to: MBA_PATHS.shortlists2027, label: "IIM shortlists 2027", detail: "Interview call status, IIM by IIM" },
   { to: MBA_PATHS.callPredictor, label: "IIM call predictor", detail: "Your composite score and official minimums, IIM by IIM" },
   { to: "/mba-resources/how-to-prepare-for-gdpi-after-cat", label: "GD-PI preparation plan", detail: "Week by week, from now to your interviews" },
   { to: MBA_PATHS.mockInterview, label: "Free AI mock interview", detail: "Practise with a three-member AI panel" },

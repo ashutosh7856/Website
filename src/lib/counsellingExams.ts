@@ -850,7 +850,7 @@ export const COUNSELLING_EXAMS: CounsellingCategory[] = [
     slug: "cat-counselling",
     name: "CAT Counselling",
     primaryIntent:
-      "Understand what to do after the CAT result and get help shortlisting IIMs and other MBA colleges for your profile",
+      "Decide what to do after CAT: check the score, shortlist IIMs and other B-schools, get through CAP, JAP and individual IIM processes, and prepare for WAT-PI",
     expertise: MBA_EXPERTISE,
     supportKeywords: [
       "cat counselling",
@@ -866,38 +866,72 @@ export const COUNSELLING_EXAMS: CounsellingCategory[] = [
     ],
     leadOffer: "Free MBA college shortlist based on your percentile and profile",
     tools: [
-      { label: "CAT College Predictor", to: "/cat-college-predictor" },
-      { label: "MBA Admission Guide 2027", to: "/mba-admission-2027" },
       { label: "IIM CAT Cut-offs", to: "/mba-colleges/iim-cutoffs" },
+      { label: "MBA Colleges at 90 Percentile", to: "/mba-colleges/mba-colleges-at-90-percentile" },
+      { label: "IIM Call Predictor", to: "/iim-call-predictor" },
+      { label: "GD-PI Preparation After CAT", to: "/mba-resources/how-to-prepare-for-gdpi-after-cat" },
+      { label: "Free AI Mock Interview", to: "/mba-mock-interview" },
+      { label: "MBA Counselling", to: "/mba-counselling" },
+      { label: "CAT College Predictor", to: "/cat-college-predictor" },
     ],
     cities: ["mumbai", "delhi", "bangalore", "pune"],
     priority: "core",
-    title: "CAT Counselling 2026 – MBA College & IIM Admission Guidance | ProCounsel",
+    title: "CAT Counselling 2026–27: After CAT, IIM Calls, CAP, JAP & GD-PI | ProCounsel",
     description:
-      "Get expert CAT counselling 2026 guidance for MBA and IIM college selection, percentile-based college shortlisting, admission process and career guidance.",
-    h1: "CAT Counselling 2026 – MBA College & IIM Admission Guidance",
+      "What to do after CAT 2026: answer key and result, IIM shortlists, CAP and JAP for some newer IIMs, WAT-PI preparation and choosing between offers. Free counselling call.",
+    h1: "CAT Counselling 2026–27: What to Do After CAT, from Answer Key to Admission Offer",
     intro:
-      "You finally checked your CAT result. Maybe you are happy with your percentile. Maybe you were expecting a little more. Or maybe you are sitting with your parents, looking at your score and thinking, “okay… what do I do now?” That confusion is completely normal. CAT is a major milestone, but getting your percentile is not the end of the MBA admission journey. In many ways this is where the decision-making starts — which IIMs and B-schools make sense for your profile, where you should apply, and how to compare the options you may eventually receive.",
+      "CAT counselling is help with the decisions between the CAT exam and an MBA offer. CAT 2026 was held on 29 Nov 2026; check your score from the response sheet, apply where deadlines are still open and start WAT-PI preparation before the result. Most IIMs shortlist on their own; some newer IIMs use the common CAP and JAP processes.",
     sections: [
+      {
+        heading: "What happens after CAT, from December to April",
+        paragraphs: [
+          "The months after CAT follow a fairly fixed order, even though each institute sets its own dates. Knowing the order helps you use the waiting time well instead of waiting for the result before doing anything.",
+        ],
+        bullets: [
+          "Early December: the CAT Centre releases each candidate's response sheet with the provisional answer key. For CAT 2026 this came out on 3 Dec 2026 on iimcat.ac.in, and objections to the key can be raised from 8 Dec 2026 (12 noon) to 10 Dec 2026 (11:55 PM), as announced there.",
+          "After the objections: the final answer key, then the result. No CAT 2026 result date has been announced; the CAT 2026 bulletin only says it is likely to be declared by the first week of January 2027.",
+          "January onwards: shortlists. Each IIM and B-school announces its own interview calls. IIM Ahmedabad's 2027-29 admission policy, for example, says shortlist emails go out tentatively by the second week of January 2027.",
+          "January to April: written ability tests, group discussions or group exercises, and personal interviews, institute by institute. MDI Gurgaon, for example, lists its WAT-GD-PI rounds between February and April 2027.",
+          "From April: final merit lists, offers, waitlist movement and fee deadlines, each on the institute's own schedule.",
+        ],
+      },
+      {
+        heading: "Is there a common counselling process for the IIMs? CAP and JAP explained",
+        paragraphs: [
+          "There is no single counselling process that covers every IIM and B-school, but there are two common ones that students often miss. Most IIMs, including the older ones, shortlist candidates from the CAT registration and run their own written tests and interviews. A few newer IIMs pool their admissions instead.",
+          "CAP, the Common Admission Process, was run in the 2026 cycle (CAT 2025 scores) by IIM Bodh Gaya, IIM Jammu and IIM Sirmaur, through a common portal (cap2026.iimj.ac.in), with each institute publishing its own shortlisting cut-offs. JAP, the Joint Admission Process, was run in the same cycle by IIM Kashipur, IIM Raipur, IIM Ranchi and IIM Tiruchirappalli under a common policy coordinated by IIM Raipur (published on iimraipur.ac.in).",
+          "Which institutes take part in the CAT 2026 cycle's editions, and their registration windows, are announced by the institutes themselves after the CAT result. Check each IIM's admissions page as soon as results are out: a missed CAP or JAP registration can cost you a call your percentile would otherwise have earned.",
+        ],
+      },
       {
         heading: "Percentile matters, but it is not the whole story",
         paragraphs: [
           "When students talk about MBA admission, the conversation usually starts with one number. It matters, of course. But your academic background, eligibility, work experience where applicable, category-related criteria, institute-specific requirements, interview performance and other selection factors can also matter depending on the B-school.",
-          "Then there is the question that is often ignored: what do you actually want from your MBA? Two students with similar percentiles may make completely different choices. One may want to stay close to home and keep costs manageable. Another may be willing to relocate because a particular programme fits their career plans better. Neither is automatically right or wrong.",
+          "Many IIMs publish a composite score for shortlisting that adds Class X, XII and graduation marks, work experience and diversity factors to the CAT percentile, with weights set out in their own admission policies. Two candidates with the same percentile can therefore be in very different positions for the same IIM.",
+          "Then there is the question that is often ignored: what do you actually want from your MBA? One student may want to stay close to home and keep costs manageable. Another may be willing to relocate because a particular programme fits their career plans better. Neither is automatically right or wrong.",
         ],
       },
       {
-        heading: "Too many options, not too few",
+        heading: "Which IIMs and B-schools can you target with your percentile?",
         paragraphs: [
-          "After CAT, students can suddenly have too many options rather than too few. IIMs, private B-schools, university programmes and other MBA routes can make the shortlist confusing.",
-          "Counselling can help you step back and ask the right questions: which colleges are realistic for my profile, which applications should I consider, what does each programme actually offer, which specialisations fit my interests, and what should I compare before applying? It also helps you avoid a common mistake — creating a college list based entirely on what someone else thinks is best.",
+          "Start from your score. Work out your raw score from the response sheet, turn it into an estimated percentile range, and compare that range with the minimum percentiles each IIM publishes for your category, overall and section-wise. The IIM cut-offs page lists those official minimums, and the page on MBA colleges at 90 percentile shows which institutes' published minimums sit at or below that level.",
+          "Remember what those numbers are: minimums to be considered, not the scores at which calls actually go out. Interview calls usually need more. The IIM call predictor applies each IIM's published shortlisting criteria to your profile so you can see where you are likely to be competitive and where you are not.",
+          "After CAT, students can suddenly have too many options rather than too few. IIMs, private B-schools, university programmes and other MBA routes can make the shortlist confusing. A realistic list mixes institutes where your profile is strong with a few ambitious ones.",
         ],
       },
       {
-        heading: "There is no single counselling process for every B-school",
+        heading: "Prepare for WAT, GD and the interview before the result",
         paragraphs: [
-          "Once the result is available, the focus usually shifts from preparation to applications and selection. This is where CAT exam counselling helps: shortlisting colleges, checking institute-specific requirements, completing applications, tracking selection stages and preparing for interviews or other components where applicable.",
-          "One important point is worth remembering: there is not one central counselling process that works the same way for every IIM and MBA college. Different institutes can have their own application forms, eligibility requirements and selection procedures. Do not assume that one rule or a previous year’s process automatically applies everywhere in 2026.",
+          "Calls can come within days of the result, so the weeks between CAT and the result are the best time to prepare. Waiting for a call before starting leaves very little time.",
+        ],
+        bullets: [
+          "Your story: why an MBA, why now, and what you did in college or at work that shows it.",
+          "Your academic subjects and your work: interviewers often ask about both in depth.",
+          "Current affairs and business news, read daily and discussed out loud.",
+          "Timed essays for written ability tests, reviewed for structure and clarity.",
+          "Mock interviews, with feedback on one thing at a time: a rambling introduction, a weak subject, filler words.",
+          "Documents: mark sheets, work-experience letters and category certificates ready before calls arrive.",
         ],
       },
       {
@@ -911,49 +945,47 @@ export const COUNSELLING_EXAMS: CounsellingCategory[] = [
         heading: "Choosing a college is more than a ranking",
         paragraphs: [
           "You might hear “just choose the highest-ranked college you get”. It sounds simple, but real decisions rarely are.",
-          "When comparing IIMs and other B-schools, look at the programme structure, admission criteria, fees, location, faculty, alumni network, internship opportunities, industry exposure, campus environment and career outcomes. Placement trends are useful but should be only one part of the picture.",
+          "When comparing IIMs and other B-schools, look at the programme structure, admission criteria, fees, location, faculty, alumni network, internship opportunities, industry exposure, campus environment and career outcomes. Placement reports are useful but should be only one part of the picture.",
           "Suppose you have two offers. One has a stronger overall reputation, but the other has a programme and specialisation that fit your career plans much better. There is no universal answer — your finances, career direction and priorities all matter.",
         ],
       },
       {
-        heading: "A practical way to plan your applications",
+        heading: "A practical way to plan your applications after CAT",
         bullets: [
-          "Understand your CAT percentile, academics and eligibility.",
-          "Discuss your career interests and preferred MBA areas.",
-          "Consider work experience and other relevant profile factors.",
-          "Identify realistic IIMs and B-schools rather than only aspirational ones.",
-          "Compare programmes, fees, location and career opportunities.",
-          "Build an application strategy based on your priorities.",
-          "Understand the selection and admission requirements of individual institutes.",
-          "Compare the final options before making your decision.",
+          "Score your response sheet and estimate your percentile range.",
+          "Check every IIM's published minimums for your category and section-wise scores.",
+          "Note which IIMs use CAP or JAP, and which run their own process.",
+          "Apply to non-IIM B-schools that accept CAT while their deadlines are still open.",
+          "Consider work experience and other relevant profile factors in each institute's composite score.",
+          "Start WAT, GD and interview preparation now rather than after the result.",
+          "Compare programmes, fees, location and career opportunities before calls arrive.",
+          "Compare the final offers against your priorities before paying any acceptance fee.",
         ],
       },
       {
-        heading: "The CAT entrance exam and the wider journey",
+        heading: "What about CMAT, XAT and other exams?",
         paragraphs: [
-          "The CAT entrance exam is an important part of the MBA admission journey, but only one stage. Think of it broadly as preparation, the exam, result and percentile, college shortlisting, applications, institute-specific selection, then final admission.",
-          "The CAT entrance exam for MBA can open the door to several management programmes, but every institute may have its own rules and selection approach. After receiving your score, do not stop at searching for an expected cut-off — look at the complete admission picture.",
-          "If you are planning to appear for CAT, the CAT exam apply stage deserves attention too. Check your personal and academic information, the applicable eligibility requirements and category-related information where relevant, and keep your application details safe. For dates, fees and eligibility, always check the latest official CAT notification rather than an old screenshot or social media post.",
+          "CAT is not the only route students consider for MBA admission. XAT, SNAP, NMAT, CMAT and state exams such as MAH-CET each lead to their own set of institutes, and some of those exams are still ahead after CAT. If you are exploring alternatives, you may also come across CMAT counselling and other entrance-based admission processes; they are separate from CAT-based admissions, and the participating colleges and rules can differ.",
+          "Check each exam's official rules and the colleges that accept its score before making assumptions, and keep the exam dates in your plan so applications and interview preparation do not clash.",
         ],
       },
       {
-        heading: "What about CMAT?",
+        heading: "Retaking CAT in 2027?",
         paragraphs: [
-          "CAT is not the only route students consider for MBA admission. If you are exploring alternatives, you may also come across CMAT counselling and other entrance-based admission processes. These are separate from CAT-based admissions, and the participating colleges and rules can differ.",
-          "If you are considering another entrance exam, check its official rules and the specific colleges accepting that score before making assumptions.",
+          "If CAT 2026 did not go the way you hoped, decide calmly whether to retake. Your CAT 2026 response sheet shows exactly where marks went: a weak section, too many wrong multiple-choice answers, or time running out. That tells you whether a retake is likely to help.",
+          "CAT 2027's dates are not announced yet; the notification appears on iimcat.ac.in. A seat this year and a retake next year are separate decisions, so prepare for any calls you get from CAT 2026 seriously either way.",
         ],
       },
       {
         heading: "Mistakes students make after CAT",
         bullets: [
+          "Waiting for the result before starting interview preparation.",
+          "Missing the CAP or JAP registration window, or an institute's own application form.",
           "Looking only at IIMs and ignoring other suitable programmes.",
           "Choosing a college purely because of its ranking.",
           "Assuming a percentile guarantees admission.",
-          "Ignoring institute-specific selection criteria.",
-          "Applying at the last minute, or missing application deadlines.",
+          "Ignoring institute-specific selection criteria and composite scores.",
           "Ignoring fees and the overall financial commitment.",
-          "Choosing a specialisation without understanding it.",
-          "Copying another student’s college list.",
           "Treating previous-year cut-offs as guaranteed.",
           "Letting family or peer pressure make the decision.",
         ],
@@ -963,32 +995,37 @@ export const COUNSELLING_EXAMS: CounsellingCategory[] = [
       {
         question: "What is CAT counselling?",
         answer:
-          "It generally refers to the post-CAT process of understanding college options, shortlisting B-schools, applying and working through their individual admission procedures. There is no single process covering every IIM and B-school.",
+          "It is help with the decisions after CAT: reading your score, shortlisting IIMs and other B-schools, registering for CAP, JAP and individual institute processes, preparing for written tests and interviews, and choosing between offers. Admission decisions are always the institute's.",
       },
       {
         question: "Is there one common counselling process for all IIMs?",
         answer:
-          "No. Individual IIMs and other B-schools can have their own eligibility, application and selection procedures. Always check the institute’s current admission information.",
+          "No. Most IIMs shortlist and interview candidates through their own process. A few newer IIMs pool admissions: in the 2026 cycle, CAP covered IIM Bodh Gaya, IIM Jammu and IIM Sirmaur, and JAP covered IIM Kashipur, IIM Raipur, IIM Ranchi and IIM Tiruchirappalli. Check each IIM's current admission page for this cycle.",
       },
       {
-        question: "What happens after the CAT result?",
+        question: "What happens after the CAT 2026 exam?",
         answer:
-          "Students generally move from percentile evaluation to college shortlisting, applications and institute-specific selection stages such as interviews, followed by final admission decisions.",
+          "Response sheets and the provisional answer key were released on 3 Dec 2026 on iimcat.ac.in, objections run from 8 to 10 Dec 2026 as announced there, and the final key and result follow. Shortlists come from January 2027, then written tests and interviews, mostly between January and April.",
+      },
+      {
+        question: "When is the CAT 2026 result?",
+        answer:
+          "No date has been announced. The CAT 2026 information bulletin says the result is likely to be declared by the first week of January 2027. Watch iimcat.ac.in and your candidate login.",
       },
       {
         question: "What CAT percentile do I need for an IIM?",
         answer:
-          "There is no single percentile that guarantees admission to every IIM. Requirements and selection criteria differ between institutes and candidate profiles.",
+          "There is no single percentile that guarantees admission to any IIM. Each IIM publishes minimum percentiles by category, overall and section-wise, but interview calls usually need more, and composite scores that include academics and work experience decide the shortlist.",
+      },
+      {
+        question: "Should I start interview preparation before the CAT result?",
+        answer:
+          "Yes. Some institutes call candidates within days of the result, so the weeks before it are the best time to prepare your story, your subjects, current affairs, essays and mock interviews.",
       },
       {
         question: "How should I choose MBA colleges after CAT?",
         answer:
-          "Look beyond percentile and reputation. Consider programme fit, eligibility, fees, location, specialisation, career goals, placement trends, faculty, alumni network and your overall profile.",
-      },
-      {
-        question: "Is CAT the only MBA entrance exam?",
-        answer:
-          "No. You may consider other entrance exams depending on your eligibility and the colleges you want to apply to. Each route has its own rules.",
+          "Look beyond percentile and reputation. Consider programme fit, eligibility, fees, location, specialisation, career goals, placement reports, faculty, alumni network and your overall profile.",
       },
       {
         question: "What is CMAT counselling?",

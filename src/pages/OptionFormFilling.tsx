@@ -1,3 +1,4 @@
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import toast from "react-hot-toast";
@@ -184,9 +185,12 @@ export default function OptionFormFilling() {
 
   const price = OPTION_FORM_PRICE[plan];
   const balance = user?.walletAmount ?? 0;
+  const isReactSnap = typeof navigator !== "undefined" && navigator.userAgent === "ReactSnap";
   // The reorder is a desktop flourish. On a phone the same motion reads as rows
   // jumping around a cramped card, so small screens get the finished list.
-  const animateReorder = isWide && !reduceMotion;
+  // The prerender saves the finished list too: the browser's first render has
+  // isWide false and shows it, so the saved HTML must match that.
+  const animateReorder = !isReactSnap && isWide && !reduceMotion;
   const choices = sorted || !animateReorder ? CHOICES_AFTER : CHOICES_BEFORE;
 
   // Prefill from the logged-in profile so a returning student only picks a plan.
@@ -206,7 +210,6 @@ export default function OptionFormFilling() {
    * Google, the sitemap prerender and link previews all see the full content.
    * The prerender crawler itself is skipped so the built HTML stays clean.
    */
-  const isReactSnap = typeof navigator !== "undefined" && navigator.userAgent === "ReactSnap";
   const authLoading = useAuthStore((s) => s.loading);
   useEffect(() => {
     // Wait for the store to rehydrate, or it prompts a logged-in student too.
@@ -231,11 +234,13 @@ export default function OptionFormFilling() {
     return () => query.removeEventListener("change", sync);
   }, []);
 
+  // Not in the prerender (see animateReorder): the saved page shows the
+  // finished list, which is what the browser's first render shows.
   useEffect(() => {
-    if (reduceMotion || !isWide) return;
+    if (isReactSnap || reduceMotion || !isWide) return;
     const timer = setTimeout(() => setSorted(true), 1400);
     return () => clearTimeout(timer);
-  }, [reduceMotion, isWide]);
+  }, [isReactSnap, reduceMotion, isWide]);
 
   // Phone users are most of this page's traffic and the pay button sits far
   // below the fold, so once they scroll past the hero the price and CTA follow
@@ -624,12 +629,7 @@ export default function OptionFormFilling() {
     name: "MHT-CET Option Form Filling by ProCounsel",
     description:
       "Expert MHT-CET CAP round option form filling and revision. A counsellor builds and orders your college preference list and fills the form with you before the deadline.",
-    provider: {
-      "@type": "Organization",
-      name: "ProCounsel",
-      url: absoluteUrl("/"),
-      telephone: "+91-7004789484",
-    },
+    provider: ORGANIZATION_REF,
     areaServed: { "@type": "State", name: "Maharashtra" },
     url: absoluteUrl("/mhtcet-option-form-filling"),
     offers: PLANS.map((p) => ({
@@ -666,12 +666,6 @@ export default function OptionFormFilling() {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Admissions",
-        item: absoluteUrl("/admissions"),
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
         name: "MHT-CET Option Form Filling",
         item: absoluteUrl("/mhtcet-option-form-filling"),
       },
@@ -681,7 +675,7 @@ export default function OptionFormFilling() {
   return (
     <>
       <PageSEO
-        title="MHT-CET Option Form Filling 2026 — Expert CAP Round Choice Filling Help"
+        title="MHT-CET Option Form Filling 2027 — Expert CAP Round Choice Filling Help"
         description={`Get your MHT-CET option form filled by an admission counsellor. Full preference list built from scratch at ${rupees(OPTION_FORM_PRICE.NEW)}, or an expert revision of your existing form at ${rupees(OPTION_FORM_PRICE.REVISED)}. A counsellor contacts you on call or WhatsApp within 4 hours.`}
         canonical="/mhtcet-option-form-filling"
         keywords="mht cet option form filling, option form filling, mhtcet choice filling, cap round option form, mht cet option form help, option form filling service, mht cet cap round counselling, maharashtra engineering admission counselling, mhtcet form filling near me, how to fill mht cet option form, home university quota mht cet"

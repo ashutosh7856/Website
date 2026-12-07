@@ -3,7 +3,8 @@ import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { Container, Crumbs, LinkCards, LinkChips, PageShell, Section, TableWrap, Td, Th } from "@/components/mba-public/MbaPublicUi";
 import { EXAM_GUIDES, OTHER_EXAM_GUIDES } from "@/content/examGuides";
-import { EXAM_DATES } from "@/data/homeExams";
+import { EXAM_DATES, examStatus } from "@/data/homeExams";
+import { useToday } from "@/lib/clientReady";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import { EXAMS_HUB_PATH, examGuidePath } from "@/lib/examGuideRoutes.mjs";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
@@ -35,6 +36,8 @@ const PREDICTOR_LINKS = [
 ];
 
 export default function ExamsHub() {
+  // Build date on the first render (so the prerender hydrates), visitor's date after mount.
+  const today = useToday();
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -93,13 +96,14 @@ export default function ExamsHub() {
           <Section
             id="dates"
             title="Exam dates"
-            lead="Check the official website for the latest dates."
+            lead="Held, upcoming or awaited as of today. Check the official website for the latest dates."
           >
             <TableWrap caption="Entrance exam dates">
               <thead>
                 <tr>
                   <Th>Exam</Th>
                   <Th>Date</Th>
+                  <Th>Status</Th>
                   <Th>Conducted by</Th>
                   <Th>Official site</Th>
                 </tr>
@@ -109,6 +113,7 @@ export default function ExamsHub() {
                   <tr key={e.name}>
                     <Td className="font-medium">{e.name}</Td>
                     <Td>{e.long}</Td>
+                    <Td>{examStatus(e, today)}</Td>
                     <Td>{e.body}</Td>
                     <Td>
                       <a

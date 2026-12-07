@@ -3,6 +3,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { academicApi } from "@/api/academic";
 import type { AllCounselor } from "@/types/academic";
 import { matchesSearch } from "@/lib/searchMatch";
+import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
 
 export interface SearchResult {
   id: string;
@@ -81,7 +82,7 @@ export const useSearchStore = create<SearchState>()(
               type: "college",
               subtitle: [college.collegesLocationCity, college.collegesLocationState].filter(Boolean).join(" • "),
               imageUrl: college.logoUrl || undefined,
-              url: `/college-details/${college.collegeId}`,
+              url: mbaProfilePathFor(String(college.collegeId)) ?? `/college-details/${college.collegeId}`,
             });
             });
           }

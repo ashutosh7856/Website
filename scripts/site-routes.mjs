@@ -4,9 +4,35 @@ import path from "node:path";
 import { SITE_ORIGIN, absoluteUrl } from "../src/lib/siteUrl.mjs";
 import { MBA_PROFILE_FOR_COLLEGE } from "../src/lib/collegeProfileAlias.mjs";
 import { EXAM_GUIDE_ROUTES } from "../src/lib/examGuideRoutes.mjs";
+import { isDeadlinePast } from "../src/lib/deadlineStatus.mjs";
 import { abroadUniversityRoutes, indexableAbroadUniversityRoutes } from "./abroad-universities.mjs";
 
 export const SITE_URL = process.env.SITE_URL || SITE_ORIGIN;
+
+/**
+ * The build day (YYYY-MM-DD), the same value vite.config.ts bakes into the
+ * bundle as __BUILD_DATE__. BUILD_DATE overrides it (tests, reproducible builds).
+ */
+export const BUILD_DAY = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+
+/**
+ * Deadline ids still open on `today`. A deadline whose last day is before the
+ * build day is an exam already held: its page stays prerendered (noindex,follow,
+ * no Event schema, see DeadlineDetailPage) but leaves the sitemap. `readDeadline`
+ * returns the stored deadline (or null when unknown, which keeps the id).
+ */
+export function liveDeadlineIds(ids, readDeadline, today = BUILD_DAY) {
+  return ids.filter((id) => !isDeadlinePast(readDeadline(id), today));
+}
+
+/** The deadline JSON the content snapshot wrote to public/data/deadlines/<id>.json, or null. */
+function readDeadlineFile(id) {
+  try {
+    return JSON.parse(readFileSync(path.resolve(process.cwd(), "public/data/deadlines", `${id}.json`), "utf8"));
+  } catch {
+    return null;
+  }
+}
 
 // Shared with the app (src/hooks/useCounselors.ts reads the same file) so the
 // sitemap and each page's robots tag can never disagree about whether
@@ -87,7 +113,7 @@ export const STATIC_ROUTES = [
   "/",
   ...COUNSELLING_CATEGORY_SLUGS.map((s) => `/${s}`),
   ...COUNSELLING_EXAM_SLUGS.map((s) => `/${s}`),
-  "/admissions",
+  // "/admissions" is not listed: it 301s to "/" (public/_redirects).
   "/colleges",
   "/pro-buddies",
   "/study-abroad",
@@ -324,7 +350,7 @@ export async function fetchDeadlineIds() {
     // Most rows come back soft-deleted. Publishing those produced sitemap URLs
     // that rendered "Could not load this deadline" — soft 404s to a crawler.
     const ids = rows
-      .filter((item) => !item?.isDeleted)
+      .filter((item) => !item?.isDeleted && !isDeadlinePast(item, BUILD_DAY))
       .map((item) => item?.id || item?.eventId || "")
       .filter(Boolean);
     console.log(`[sitemap] Fetched ${ids.length} live deadline IDs (of ${rows.length} rows).`);
@@ -396,7 +422,9 @@ export async function getDynamicRoutes() {
   // URLs came to serve the home page shell. The API is only a fallback for when
   // the snapshot is missing entirely.
   const colleges = snapshot.colleges?.length ? snapshot.colleges : collegeIds;
-  const deadlines = snapshot.deadlines?.length ? snapshot.deadlines : deadlineIds;
+  // Past deadlines (exams already held by the build day) are left out; the
+  // API fallback is already filtered in fetchDeadlineIds.
+  const deadlines = snapshot.deadlines?.length ? liveDeadlineIds(snapshot.deadlines, readDeadlineFile) : deadlineIds;
   // Profiles are still PRERENDERED (see getPrerenderRoutes) so the URLs serve
   // real HTML and stay useful to anyone who follows a link — they are simply not
   // submitted to Google while counsellorProfilesIndexable is off.
@@ -410,7 +438,7 @@ export async function getDynamicRoutes() {
   return [
     ...blogSlugs.map((slug) => `/admissions/blogs/slug/${slug}`),
     ...counsellors.map((id) => `/counsellor-details/${id}`),
-    // Colleges with a verified MBA profile canonicalise there — list that URL only.
+    // Colleges with a verified MBA profile 301 to it (public/_redirects) — list that URL only.
     ...colleges
       .filter((id) => !MBA_PROFILE_FOR_COLLEGE[id])
       .map((id) => `/college-details/${id}`),
@@ -431,7 +459,9 @@ export function getPrerenderRoutes() {
   return Array.from(
     new Set([
       ...STATIC_ROUTES,
-      ...(snapshot.colleges || []).map((id) => `/college-details/${id}`),
+      // Colleges with a verified MBA profile are 301-redirected there (public/_redirects),
+      // so their /college-details/ copy is not prerendered.
+      ...(snapshot.colleges || []).filter((id) => !MBA_PROFILE_FOR_COLLEGE[id]).map((id) => `/college-details/${id}`),
       ...(snapshot.deadlines || []).map((id) => `/admissions/deadlines/${id}`),
       // Counsellor profiles. These sat in the sitemap for months while serving
       // the home page shell — same title, same description, canonical pointing
@@ -468,8 +498,6 @@ export function getPrerenderRoutes() {
  * Keep this in sync with the `noIndex`/`canonical` props in the page components.
  */
 export const SITEMAP_EXCLUDED_ROUTES = new Set([
-  // Renders the home page component; PageSEO sets canonical to "/".
-  "/admissions",
   "/pro-buddies/listing",
   "/pro-buddies/college-listing",
   "/admissions/blog-authors",
@@ -505,7 +533,6 @@ export async function getPublicRoutes() {
 export function routeToPriority(route) {
   if (route === "/") return "1.0";
   // The 5 sitelink target pages — all get high priority
-  if (route === "/admissions") return "1.0";
   if (route === "/colleges" || route === "/pro-buddies" || route === "/study-abroad") return "0.95";
   if (route === "/about") return "0.9";
   if (route === "/counsellor-listing") return "0.85";
@@ -525,6 +552,8 @@ export function routeToPriority(route) {
     route === "/cat-college-predictor" ||
     route === "/cat-score-calculator" ||
     route === "/cat-2026-answer-key" ||
+    route === "/cat-2026-result" ||
+    route === "/iim-shortlists-2027" ||
     route === "/cat-percentile-predictor" ||
     route === "/mba-mock-interview" ||
     route === "/iim-call-predictor" ||
@@ -575,7 +604,9 @@ export function routeToPriority(route) {
 
 export function routeToChangeFreq(route) {
   if (route === "/" || route === "/admissions/blogs" || route === "/admissions/deadlines") return "daily";
-  if (route === "/admissions" || route === "/colleges" || route === "/study-abroad") return "weekly";
+  // Status trackers updated daily through the CAT result and IIM shortlist season.
+  if (route === "/cat-2026-result" || route === "/iim-shortlists-2027") return "daily";
+  if (route === "/colleges" || route === "/study-abroad") return "weekly";
   if (route.startsWith("/admissions/blogs/slug/")) return "weekly";
   if (route.startsWith("/admissions/blog-authors")) return "weekly";
   if (route.startsWith("/admissions/deadlines/")) return "monthly";
@@ -586,9 +617,10 @@ export function routeToChangeFreq(route) {
   return "monthly";
 }
 
-// No <lastmod>: it used to be the build date on every URL, which Google learns
-// to ignore (and then distrusts for the whole sitemap). A lastmod belongs here
-// only once it is each page's real content date.
+// No <lastmod> here: it used to be the build date on every URL, which Google
+// learns to ignore (and then distrusts for the whole sitemap). The real
+// per-page dates are added after the prerender by scripts/sitemap-lastmod.mjs,
+// from each page's JSON-LD dateModified; pages without one get none.
 export function buildSitemapXml(routes) {
   const urls = routes
     .map((route) => {

@@ -6,6 +6,7 @@ import SeoArticle from "@/components/SEO/SeoArticle";
 import { homeContent } from "@/components/SEO/homeSeoContent";
 import ExamSeasonStrip from "@/components/Revamp/home/ExamSeasonStrip";
 import ExamTools from "@/components/Revamp/home/ExamTools";
+import AfterCatLinks from "@/components/mba-public/AfterCatLinks";
 import HomeHero from "@/components/Revamp/home/HomeHero";
 import HomeColleges from "@/components/Revamp/home/HomeColleges";
 import ExamDates from "@/components/Revamp/home/ExamDates";
@@ -13,6 +14,8 @@ import HomeTrustStrip from "@/components/Revamp/home/HomeTrustStrip";
 import MobileCallBar from "@/components/Revamp/home/MobileCallBar";
 import { examEventSchemas, freeToolsSchema, homeFaqSchema } from "@/components/Revamp/home/homeJsonLd";
 import { loadSavedExam, saveExam, type ExamKey } from "@/data/homeExams";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/organizationSchema";
+import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
 // Below-the-fold sections: lazy-loaded so they don't bloat the initial JS that
 // must hydrate before the above-the-fold counsellor section (the LCP) renders.
@@ -83,69 +86,36 @@ export default function Admissions() {
         "position": 1,
         "name": "Admission deadlines",
         "description": "Application deadlines and important dates for colleges and entrance exams",
-        "url": "https://procounsel.co.in/admissions/deadlines"
+        "url": absoluteUrl("/admissions/deadlines")
       },
       {
         "@type": "SiteNavigationElement",
         "position": 2,
         "name": "Colleges",
         "description": "Browse verified college profiles and compare institutes for your admission goals",
-        "url": "https://procounsel.co.in/colleges"
+        "url": absoluteUrl("/colleges")
       },
       {
         "@type": "SiteNavigationElement",
         "position": 3,
         "name": "ProBuddies",
         "description": "Connect with college seniors for peer mentorship and campus insights",
-        "url": "https://procounsel.co.in/pro-buddies"
+        "url": absoluteUrl("/pro-buddies")
       },
       {
         "@type": "SiteNavigationElement",
         "position": 4,
         "name": "Study Abroad",
         "description": "Get support with international university selection, applications, and visas",
-        "url": "https://procounsel.co.in/study-abroad"
+        "url": absoluteUrl("/study-abroad")
       }
     ]
   };
 
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://procounsel.co.in/#website",
-    "name": "ProCounsel",
-    "url": "https://procounsel.co.in",
-    "description": "India's leading platform for career counselling services, university admission support, study abroad consultant, and career guidance for students.",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://procounsel.co.in/admissions/blogs?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
-  };
-
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ProCounsel",
-    "url": "https://procounsel.co.in",
-    "logo": "https://procounsel.co.in/favicon.png",
-    "sameAs": [
-      "https://www.linkedin.com/company/procounsel-by-catalystai/",
-      "https://www.facebook.com/share/17GiZ34K46/",
-      "https://www.instagram.com/procounsel.co.in",
-      "https://x.com/procounsel2025"
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "telephone": "+91-7004789484",
-      "email": "support@procounsel.co.in",
-      "url": "https://procounsel.co.in/contact"
-    }
-  };
+  // One WebSite and one Organization node for the whole site, defined in
+  // src/lib/organizationSchema.ts and referenced everywhere else by @id.
+  const websiteSchema = websiteJsonLd();
+  const organizationSchema = organizationJsonLd();
 
   // FAQ, exam Event and free-tools ItemList schemas are built from the same
   // data the page renders (homeJsonLd.ts), so they always match what is visible.
@@ -173,6 +143,10 @@ export default function Admissions() {
       <HomeTrustStrip />
 
       <ExamTools exam={exam} onExamChange={changeExam} />
+      {/* Post-CAT next steps (CAT season): crawlable links from the home page
+          to the answer key, predictors, cut-offs and GD-PI preparation. Not
+          tied to the exam switch, so the prerendered HTML always has it. */}
+      <div className="cv-auto"><AfterCatLinks /></div>
       {/* Below the first screen: .cv-auto (content-visibility: auto) lets the
           browser skip layout and paint for these until they come near the
           viewport. Everything stays in the HTML for search engines, anchors and

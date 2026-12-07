@@ -24,6 +24,7 @@ import RevampCounselorCoursesCard from '@/components/Revamp/counsellor-details/C
 import RevampCounselorTestsCard from '@/components/Revamp/counsellor-details/CounselorTestsCard';
 import { RevampCounselorReviews } from '@/components/Revamp/counsellor-details/CounselorReviews';
 import PageSEO from '@/components/SEO/PageSEO';
+import { ORGANIZATION_REF } from '@/lib/organizationSchema';
 import { COUNSELLORS_SNAPSHOT } from '@/data/counsellorsSnapshot';
 // The bios live in their own module and are imported ONLY here. This is the one
 // page that renders one, and it is a lazy route — keeping them out of
@@ -387,7 +388,13 @@ export default function RevampCounselorDetailsPage() {
             jobTitle: 'Admission Counsellor',
             image: counselor.photoUrl || undefined,
             description: counselor.description || undefined,
-            worksFor: { '@type': 'Organization', name: counselor.organisationName || 'ProCounsel' },
+            // ProCounsel (or no organisation given) points at the one site-wide
+            // Organization node; another firm is named only, since we hold no
+            // website for it and will not guess one.
+            worksFor:
+              !counselor.organisationName?.trim() || /^pro\s*counsel/i.test(counselor.organisationName.trim())
+                ? ORGANIZATION_REF
+                : { '@type': 'Organization', name: counselor.organisationName.trim() },
             knowsAbout: counselor.expertise ?? [],
             knowsLanguage: counselor.languagesKnow ?? [],
             ...(counsellorCity ? { address: { '@type': 'PostalAddress', addressLocality: counsellorCity } } : {}),

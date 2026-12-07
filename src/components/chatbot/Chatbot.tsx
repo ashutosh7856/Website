@@ -343,7 +343,7 @@ export default function Chatbot() {
               }}
             >
               <SmartImage
-                src="/logo.webp"
+                src="/logo-96.webp"
                 alt="procounsel_logo"
                 className="h-7 w-7 md:w-11 md:h-12 rounded-md"
                 width={44}

@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { COLLEGES_SNAPSHOT, DEADLINES_SNAPSHOT } from "@/data/contentSnapshot";
+import { liveDeadlineIds } from "../../scripts/site-routes.mjs";
 
 /**
  * Site-wide checklist items, enforced at build time rather than by hand:
@@ -114,8 +115,15 @@ describe("every listed deadline URL has content behind it", () => {
     .filter((p) => p.startsWith("/admissions/deadlines/") && p !== "/admissions/deadlines")
     .map((p) => decodeURIComponent(p.replace("/admissions/deadlines/", "")));
 
-  it("lists at least one deadline", () => {
-    expect(deadlineIds.length).toBeGreaterThan(0);
+  // Deadlines whose last day has passed leave the sitemap (liveDeadlineIds), so
+  // between exam seasons the list can be empty. What must hold: nothing that
+  // has already ended is listed.
+  it("lists only deadlines that have not ended", () => {
+    const readDeadline = (id: string) => {
+      const file = resolve(ROOT, "public", "data", "deadlines", `${id}.json`);
+      return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+    };
+    expect(liveDeadlineIds(deadlineIds, readDeadline)).toEqual(deadlineIds);
   });
 
   it("has a static snapshot file for each one", () => {

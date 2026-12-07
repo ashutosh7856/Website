@@ -1,3 +1,4 @@
+import { webPageJsonLd } from "@/lib/webPageSchema";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -9,6 +10,7 @@ import ErrorState from "@/components/common/ErrorState";
 import { academicApi } from "@/api/academic";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import type { CollegeApiResponse } from "@/types/academic";
+import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
 
 // Same build-time seed the home page section uses. The API is blocked during
 // prerender, so without it this page would ship as filter chrome with no
@@ -108,8 +110,10 @@ function CollegeGridCard({ college }: { college: CollegeApiResponse }) {
           <h2 className="font-[Poppins] text-[14px] leading-snug font-medium text-[#0E1629] md:text-[16px]">
             {/* A real href — the crawl path to every college detail page runs
                 through this listing now, not through the home page reveal. */}
+            {/* Colleges with a verified MBA profile link straight to it: their
+                /college-details/ page 301s there (public/_redirects). */}
             <Link
-              to={`/college-details/${college.collegeId}`}
+              to={mbaProfilePathFor(college.collegeId) ?? `/college-details/${college.collegeId}`}
               className="line-clamp-2 after:absolute after:inset-0 after:content-[''] hover:underline"
             >
               {college.collegeName}
@@ -345,6 +349,13 @@ export default function CollegesPage() {
         title="Colleges in India — Verified Profiles & Admissions | ProCounsel"
         description="Browse verified college profiles on ProCounsel. Compare location, college type, courses offered and admission details to shortlist the right institute."
         canonical="/colleges"
+        jsonLd={webPageJsonLd({
+          type: "CollectionPage",
+          name: "Colleges in India: verified profiles and admissions",
+          description: "Browse verified college profiles on ProCounsel. Compare location, college type, courses offered and admission details to shortlist the right institute.",
+          path: "/colleges",
+          crumbs: [{ name: "Colleges" }],
+        })}
       />
       <section className="relative overflow-hidden bg-[#0E1629] text-white">
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#2F43F2]/25 blur-3xl" aria-hidden />

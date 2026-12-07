@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -37,7 +37,9 @@ import { trackEvent } from "@/lib/analytics";
 import { isMbaStudentRole, useAuthStore } from "@/store/AuthStore";
 import { rememberIntendedCourse } from "@/lib/mbaCourse";
 import SectionLabel from "./SectionLabel";
-import SwitchToMbaDialog from "./SwitchToMbaDialog";
+// Opened only after a click by a signed-in non-MBA account: loaded then, so
+// its code is not preloaded with every page that shows the button.
+const SwitchToMbaDialog = lazy(() => import("./SwitchToMbaDialog"));
 
 interface ExamToolsProps {
   exam: ExamKey;
@@ -373,12 +375,14 @@ export default function ExamTools({ exam, onExamChange }: ExamToolsProps) {
         </AnimatePresence>
       </div>
       {switchTool && (
-        <SwitchToMbaDialog
-          to={switchTool.to}
-          tool={switchTool.label}
-          location="home_exam_tools"
-          onClose={() => setSwitchTool(null)}
-        />
+        <Suspense fallback={null}>
+          <SwitchToMbaDialog
+            to={switchTool.to}
+            tool={switchTool.label}
+            location="home_exam_tools"
+            onClose={() => setSwitchTool(null)}
+          />
+        </Suspense>
       )}
     </section>
   );

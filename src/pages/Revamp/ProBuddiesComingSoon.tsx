@@ -23,7 +23,7 @@ export default function ProBuddiesComingSoon() {
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <button
-                onClick={() => navigate("/admissions")}
+                onClick={() => navigate("/")}
                 className="rounded-lg bg-[#0E1629] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               >
                 Back to Home

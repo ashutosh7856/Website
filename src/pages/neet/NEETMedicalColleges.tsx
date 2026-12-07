@@ -110,6 +110,9 @@ export default function NEETMedicalColleges() {
         description:
           "Directory of 820+ MBBS medical colleges in India with 1.29 lakh+ seats across 34 states — university, management type, year established and seat count.",
         url: absoluteUrl("/mbbs-colleges"),
+        // Last edit to this page's copy and data (git history, 26 Nov 2026).
+        // Bump it when the page content changes.
+        dateModified: "2026-11-26",
       },
       {
         "@context": "https://schema.org",

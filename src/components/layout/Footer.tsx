@@ -58,9 +58,11 @@ export default function Footer() {
           <div className="md:col-span-4 space-y-4 sm:space-y-5">
             <div className="flex items-center gap-3">
               <img loading="lazy" decoding="async"
-                src="/logo.webp"
+                src="/logo-96.webp"
                 alt="Logo"
-                className="h-8 sm:h-10 lg:h-12 object-contain rounded-md shrink-0"
+                width={48}
+                height={48}
+                className="h-8 sm:h-10 lg:h-12 w-auto object-contain rounded-md shrink-0"
               />
               <div className="flex flex-col leading-tight">
                 <span className="text-xl sm:text-2xl font-bold text-white">
@@ -123,7 +125,7 @@ export default function Footer() {
                 {/* Main sections — crawlable internal links that reinforce site
                     structure for search engines (and help brand sitelinks). */}
                 <li>
-                  <Link to="/admissions" className="block font-montserrat font-normal text-sm sm:text-base leading-none text-white hover:text-[#FA660F] transition-colors">Admissions</Link>
+                  <Link to="/" className="block font-montserrat font-normal text-sm sm:text-base leading-none text-white hover:text-[#FA660F] transition-colors">Admissions</Link>
                 </li>
                 <li>
                   <Link to="/colleges" className="block font-montserrat font-normal text-sm sm:text-base leading-none text-white hover:text-[#FA660F] transition-colors">Colleges</Link>

@@ -95,6 +95,8 @@ export declare const MBA_PATHS: Readonly<{
   scoreCalculator: string;
   freeMocks: string;
   answerKey: string;
+  catResult: string;
+  shortlists2027: string;
   percentilePredictor: string;
   callPredictor: string;
   shortlistingCriteria: string;
