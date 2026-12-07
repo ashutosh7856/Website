@@ -3,6 +3,7 @@ import { BellRing, Calculator, CheckCircle2, ExternalLink, Lock, MessageCircle, 
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { useOpenLogin, useSignedIn } from "@/lib/loginGate";
+import { useAnswerKey } from "@/api/answerKeys";
 import { trackEvent } from "@/lib/analytics";
 import {
   Card,
@@ -109,15 +110,21 @@ const FAQS: Faq[] = [
   },
 ];
 
+/** The answers' document in procounsel-neet-api (mbaAnswerKeys/cat-2026). */
+const ANSWER_KEY_ID = "cat-2026";
+
 /**
  * Every answer and solution needs a free login (questions stay open to read),
- * so every reader who wants the key becomes a lead. Locked answers are not in
- * the prerendered page at all.
+ * so every reader who wants the key becomes a lead. The answers are not in this
+ * page's code or prerendered HTML at all: they are fetched from the API after
+ * login (src/api/answerKeys.ts).
  */
 function QuestionCard({ q, n }: { q: KeyQuestion; n: number }) {
   const signedIn = useSignedIn();
   const openLogin = useOpenLogin("cat_answer_key");
+  const key = useAnswerKey(ANSWER_KEY_ID, signedIn);
   const locked = !signedIn;
+  const found = key.data?.answers[q.id];
   return (
     <li id={q.id} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-2 text-[12px]">
@@ -147,17 +154,34 @@ function QuestionCard({ q, n }: { q: KeyQuestion; n: number }) {
           <Lock className="h-4 w-4 shrink-0" aria-hidden />
           Log in free to see the answer and solution
         </button>
-      ) : (
+      ) : key.isPending ? (
+        <p role="status" className="mt-3 text-[13.5px] text-slate-500">
+          Loading the answer…
+        </p>
+      ) : key.isError ? (
+        <p className="mt-3 text-[13.5px] text-slate-600">
+          The answer could not be loaded.{" "}
+          <button
+            type="button"
+            onClick={() => key.refetch()}
+            className="font-semibold text-[#2F43F2] underline hover:no-underline"
+          >
+            Try again
+          </button>
+        </p>
+      ) : found ? (
         <>
           <p className="mt-3 inline-flex items-start gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-[14px] font-semibold text-emerald-800">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            <span>Answer: {q.answer}</span>
+            <span>Answer: {found.answer}</span>
           </p>
           <details className="group mt-2">
             <summary className="cursor-pointer text-[13px] font-medium text-[#2F43F2] hover:underline">Show solution</summary>
-            <p className="mt-2 text-[13.5px] leading-6 text-slate-700">{q.solution}</p>
+            <p className="mt-2 text-[13.5px] leading-6 text-slate-700">{found.solution}</p>
           </details>
         </>
+      ) : (
+        <p className="mt-3 text-[13.5px] text-slate-500">Our answer to this question is being checked; it will appear here soon.</p>
       )}
     </li>
   );

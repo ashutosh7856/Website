@@ -16,6 +16,21 @@ import CatPercentilePredictor from "@/pages/mba-public/CatPercentilePredictor";
  */
 
 vi.mock("@/components/leads/QuickLeadForm", () => ({ default: () => <div data-testid="quick-lead-form" /> }));
+// Made-up answers: the real ones are only in the API (never in this public repository).
+const answerKeyGet = vi.hoisted(() =>
+  vi.fn(async () => ({
+    data: {
+      id: "cat-2026",
+      exam: "CAT",
+      updated: "2026-12-07",
+      answers: {
+        "s1-va-01": { answer: "TEST ANSWER ONE", solution: "Test solution one." },
+        "s1-qa-01": { answer: "TEST ANSWER TWO", solution: "Test solution two." },
+      },
+    },
+  })),
+);
+vi.mock("@/api/procounselApi", () => ({ procounselApi: { get: answerKeyGet } }));
 
 function renderPage(node: React.ReactNode) {
   return render(
@@ -109,17 +124,31 @@ describe("LoginGate", () => {
 });
 
 describe("CAT 2026 answer key", () => {
-  it("locks every answer until login; questions stay readable", () => {
+  it("locks every answer until login, then fetches them from the API; questions stay readable", async () => {
+    answerKeyGet.mockClear();
     renderPage(<Cat2026AnswerKey />);
-    // Signed out: no answer is in the page at all, but the questions are.
+    // Signed out: no answer is in the page at all and none is requested, but the questions are there.
     expect(screen.queryByText(/^Answer:/)).not.toBeInTheDocument();
     expect(screen.getByText(/four-digit natural number in which the digits 4 and 7/)).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: "Log in free to see the answer and solution" })).toHaveLength(25);
+    expect(answerKeyGet).not.toHaveBeenCalled();
 
     act(() => useAuthStore.setState({ isAuthenticated: true }));
-    expect(screen.getByText("Answer: B. 22")).toBeInTheDocument();
-    expect(screen.getByText("Answer: B. 702")).toBeInTheDocument();
+    expect(await screen.findByText("Answer: TEST ANSWER ONE")).toBeInTheDocument();
+    expect(screen.getByText("Answer: TEST ANSWER TWO")).toBeInTheDocument();
+    expect(answerKeyGet).toHaveBeenCalledTimes(1);
+    expect(answerKeyGet).toHaveBeenCalledWith("/mba/answer-keys/cat-2026");
+    // A question the API has no answer for yet says so instead of showing nothing.
+    expect(screen.getAllByText(/Our answer to this question is being checked/)).toHaveLength(23);
     expect(screen.queryByRole("button", { name: "Log in free to see the answer and solution" })).not.toBeInTheDocument();
+  });
+
+  it("the answers are not in the page's code", async () => {
+    const content = await import("@/content/cat2026AnswerKey");
+    for (const q of [...content.SLOT_1_QUESTIONS, ...content.SLOT_2_EXTRA_QUESTIONS]) {
+      expect(Object.keys(q)).not.toContain("answer");
+      expect(Object.keys(q)).not.toContain("solution");
+    }
   });
 });
 
