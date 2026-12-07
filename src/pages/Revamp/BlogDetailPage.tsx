@@ -1,3 +1,4 @@
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -164,12 +165,7 @@ export default function BlogDetailPage() {
       description: metaDescription,
       url: canonicalUrl,
       mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
-      publisher: {
-        "@type": "Organization",
-        name: "ProCounsel",
-        url: absoluteUrl("/"),
-        logo: { "@type": "ImageObject", url: absoluteUrl("/favicon.png") },
-      },
+      publisher: ORGANIZATION_REF,
     };
     const breadcrumbList = {
       "@context": "https://schema.org",

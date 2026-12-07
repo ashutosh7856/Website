@@ -1,3 +1,4 @@
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "@/components/SEO/PageSEO";
@@ -105,7 +106,7 @@ export default function IimCutoffs() {
       name: "Minimum CAT percentiles published by IIMs, by category",
       description: `Overall and sectional (VARC, DILR, QA) minimum CAT percentiles that ${COUNT} Indian Institutes of Management publish for their first shortlisting stage, by reservation category, PwD status and, where applicable, gender. Policy batches ${POLICY_BATCHES.join(" and ")}. Taken only from each institute's official admission policy.`,
       url: absoluteUrl(IIM_CUTOFFS_PATH),
-      creator: { "@type": "Organization", name: "ProCounsel", url: absoluteUrl("/") },
+      creator: ORGANIZATION_REF,
       isBasedOn: SOURCES.map((s) => s.url),
       ...(LAST_VERIFIED_ISO ? { dateModified: LAST_VERIFIED_ISO } : {}),
       inLanguage: "en-IN",

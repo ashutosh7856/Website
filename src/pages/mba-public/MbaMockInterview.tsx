@@ -1,3 +1,4 @@
+import { ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { Link } from "react-router-dom";
 import PageSEO from "@/components/SEO/PageSEO";
 import {
@@ -133,7 +134,7 @@ function learningResourceJsonLd() {
     isAccessibleForFree: true,
     teaches: ["MBA personal interview", "Answer structure", "Communication and body language"],
     audience: { "@type": "EducationalAudience", educationalRole: "student" },
-    provider: { "@type": "Organization", name: "ProCounsel", url: absoluteUrl("/") },
+    provider: ORGANIZATION_REF,
     dateModified: UPDATED_ISO,
   };
 }

@@ -1,3 +1,4 @@
+import { webPageJsonLd } from "@/lib/webPageSchema";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -345,6 +346,13 @@ export default function CollegesPage() {
         title="Colleges in India — Verified Profiles & Admissions | ProCounsel"
         description="Browse verified college profiles on ProCounsel. Compare location, college type, courses offered and admission details to shortlist the right institute."
         canonical="/colleges"
+        jsonLd={webPageJsonLd({
+          type: "CollectionPage",
+          name: "Colleges in India: verified profiles and admissions",
+          description: "Browse verified college profiles on ProCounsel. Compare location, college type, courses offered and admission details to shortlist the right institute.",
+          path: "/colleges",
+          crumbs: [{ name: "Colleges" }],
+        })}
       />
       <section className="relative overflow-hidden bg-[#0E1629] text-white">
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#2F43F2]/25 blur-3xl" aria-hidden />

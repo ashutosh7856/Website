@@ -21,6 +21,7 @@ import { STATE_INSTITUTE_SUMMARY } from "@/data/neetDirectory";
 import { DIRECTORY_EXAM_IDS, engineeringCollegesAccepting } from "@/lib/examGuideColleges";
 import { EXAMS_HUB_PATH, examGuidePath } from "@/lib/examGuideRoutes.mjs";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
+import { ORGANIZATION_ID, ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 
 /**
@@ -42,6 +43,14 @@ const TABS = [
   { label: "FAQs", anchor: "faq" },
 ];
 
+/**
+ * When the exam-guide copy (src/content/examGuides.ts) was last edited; the
+ * announced dates it shows come from EXAM_DATES, checked earlier than this.
+ * Bump it whenever the guide copy or its dates change: it is the Article's
+ * dateModified and the visible "Updated" date.
+ */
+const EXAM_GUIDES_UPDATED = { iso: "2026-12-06", label: "6 Dec 2026" };
+
 function examGuideJsonLd(guide: ExamGuide) {
   const path = examGuidePath(guide.slug);
   return [
@@ -61,8 +70,9 @@ function examGuideJsonLd(guide: ExamGuide) {
       description: guide.description,
       mainEntityOfPage: absoluteUrl(path),
       about: { "@type": "Thing", name: `${guide.name} (${guide.fullName})`, sameAs: guide.officialSite.url },
-      author: { "@type": "Organization", name: "ProCounsel", url: absoluteUrl("/") },
-      publisher: { "@type": "Organization", name: "ProCounsel", url: absoluteUrl("/") },
+      author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "ProCounsel", url: absoluteUrl("/") },
+      publisher: ORGANIZATION_REF,
+      dateModified: EXAM_GUIDES_UPDATED.iso,
     },
     {
       "@context": "https://schema.org",
@@ -219,7 +229,9 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
                 <p className="mt-4 text-[13px] text-slate-600">
                   Conducted by {guide.conductedBy}. Official site: <OfficialSiteLink guide={guide} />
                 </p>
-                <p className="mt-1 text-[13px] text-slate-500">By the ProCounsel counselling team</p>
+                <p className="mt-1 text-[13px] text-slate-500">
+                  By the ProCounsel counselling team · Updated <time dateTime={EXAM_GUIDES_UPDATED.iso}>{EXAM_GUIDES_UPDATED.label}</time>
+                </p>
               </div>
               <aside aria-label={`Get ${guide.name} counselling help`} className="mt-6">
                 <QuickLeadForm

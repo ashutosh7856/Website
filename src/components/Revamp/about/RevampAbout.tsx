@@ -3,35 +3,32 @@ import SeoArticle from "@/components/SEO/SeoArticle";
 import { aboutContent } from "@/components/SEO/seoContent";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
+import { ORGANIZATION_REF, WEBSITE_ID, organizationJsonLd } from "@/lib/organizationSchema";
+
+const ABOUT_DESCRIPTION =
+  "What ProCounsel does, how counselling works and how we check admission data against official sources. Run by CATALYSTAI TECHNOLOGY PRIVATE LIMITED, Pune.";
 
 export default function RevampAbout() {
-
-  const organizationSchema = {
+  // The page describes ProCounsel itself: AboutPage whose main entity is the one
+  // Organization node (src/lib/organizationSchema.ts), never a second copy.
+  const aboutPageSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ProCounsel",
-    "url": absoluteUrl("/"),
-    "logo": absoluteUrl("/favicon.png"),
-    "description": "ProCounsel is India's leading career counselling and college admissions platform connecting students with verified counsellors, peer mentors, and educational resources.",
-    "foundingDate": "2022",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "email": "support@procounsel.co.in",
-      "availableLanguage": ["English", "Hindi"]
-    },
-    "areaServed": "IN",
-    "sameAs": []
+    "@type": "AboutPage",
+    name: "About ProCounsel",
+    url: absoluteUrl("/about"),
+    description: ABOUT_DESCRIPTION,
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: ORGANIZATION_REF,
+    about: ORGANIZATION_REF,
   };
 
   return (
     <>
       <PageSEO
-        title="About ProCounsel | Career Counselling & Study Abroad Consultants in India"
-        description="ProCounsel is a trusted career counselling and study abroad consultancy in India, helping students choose the right career and global education paths."
+        title="About ProCounsel | Admission Counselling in India"
+        description={ABOUT_DESCRIPTION}
         canonical="/about"
-        keywords="career guidance and counselling, best abroad education consultants in india, top study abroad consultants in india, best counselling for abroad studies in india, career counselling website, top 10 educational consultants in india, best site for career guidance"
-        jsonLd={organizationSchema}
+        jsonLd={[aboutPageSchema, organizationJsonLd()]}
       />
       <div className="flex flex-col bg-[#C6DDF040]">
       {/* Hero Section */}
@@ -45,7 +42,7 @@ export default function RevampAbout() {
               About Us
             </h1>
             <p className="max-w-[753px] font-poppins font-medium text-[18px] md:text-[24px] leading-tight text-center text-white/70">
-              Bridging the gap between ambitious students and expert education counsellors
+              Admission counselling, college information and free tools for students in India
             </p>
 
           </div>
@@ -57,22 +54,20 @@ export default function RevampAbout() {
         <div className="w-full max-w-[1260px] flex flex-col items-center gap-8">
           <div className="self-start box-border flex items-center w-[113px] h-[29px] gap-2 bg-white border border-gray-100 rounded-[6px] px-3 py-1 shadow-sm">
             <div className="w-4 h-4 bg-[#0E1629] shrink-0" />
-              <span className="font-poppins font-semibold text-[14px] leading-none tracking-[0.07em] text-[#0E1629] uppercase whitespace-nowrap">
+              <h2 className="font-poppins font-semibold text-[14px] leading-none tracking-[0.07em] text-[#0E1629] uppercase whitespace-nowrap">
                 MISSION
-              </span>
+              </h2>
           </div>
 
           <div className="w-full max-w-[1200px] flex flex-col gap-6">
             <p className="font-poppins font-medium text-[16px] md:text-[24px] leading-relaxed text-center text-[#0E1629]">
-              ProCounsel acts as a comprehensive bridge between students and education counsellors, 
-              empowering students to make informed decisions about their academic and career journey. 
-              We believe every student deserves access to expert guidance when navigating the 
-              complex landscape of higher education in India.
+              ProCounsel helps students in India decide where to apply and get through admissions. Students can
+              talk to admission counsellors and to seniors from the colleges they are considering, and use free
+              predictors, cut-offs and guides for MBA (CAT), NEET, JEE, MHT-CET and study abroad.
             </p>
             <p className="font-poppins font-medium text-[16px] md:text-[24px] leading-relaxed text-center text-[#0E1629]">
-              Our platform democratizes access to quality education counselling, making it easier 
-              for students to connect with verified professionals who can guide them through 
-              college admissions, course selections, and career planning.
+              We guide and explain; admission decisions are always made by the institutes and counselling
+              authorities, and we never promise a seat.
             </p>
           </div>
           
@@ -84,9 +79,9 @@ export default function RevampAbout() {
         <div className="w-full max-w-[1260px] flex flex-col items-center gap-8">
           <div className="self-start box-border flex items-center w-[149px] h-[29px] gap-2 bg-white border border-gray-100 rounded-[6px] px-3 py-1 shadow-sm">
             <div className="w-4 h-4 bg-[#0E1629] shrink-0" />
-              <span className="font-poppins font-semibold text-[14px] leading-none tracking-[0.07em] text-[#0E1629] uppercase whitespace-nowrap">
+              <h2 className="font-poppins font-semibold text-[14px] leading-none tracking-[0.07em] text-[#0E1629] uppercase whitespace-nowrap">
                 What We Do
-              </span>
+              </h2>
           </div>
 
           <div className="flex flex-col md:flex-row justify-center w-full gap-4 md:gap-10">
@@ -99,7 +94,7 @@ export default function RevampAbout() {
                 {[
                   "Explore comprehensive information about colleges, courses, and exams available across India",
                   "Browse detailed counsellor profiles with experience, specializations, and availability",
-                  "Book personalized appointment sessions with expert counsellors",
+                  "Book appointment sessions with counsellors",
                   "Subscribe to counsellors for ongoing support throughout your admission process",
                   "Communicate directly with subscribed counsellors through our secure chat platform"
                 ].map((item, index) => (
@@ -133,6 +128,10 @@ export default function RevampAbout() {
         </div>
       </section>
 
+      {/* TODO(about-team): named team members and content reviewers go here once
+          the company supplies real names, roles and credentials (with Person
+          schema). Do not publish placeholder or invented people. The old,
+          never-shown team grid below is kept only as a layout reference. */}
       {/**
       <section className="w-full mx-auto bg-[#C6DDF040] px-[60px] py-16">
         <div className="w-full max-w-[1260px] mx-auto flex flex-col">
@@ -205,7 +204,7 @@ export default function RevampAbout() {
             </div>
 
             <h2 className="max-w-[682px] font-poppins font-medium text-[18px] md:text-[24px] leading-[150%] text-[#0E1629]">
-              Discover curated programs across mental wellness, assessments, admissions, and upskilling led by experienced professionals, built around your needs.
+              How the platform works: payments, privacy and the college and exam information behind our pages.
             </h2>
           </div>
         </div>
@@ -238,7 +237,7 @@ export default function RevampAbout() {
                 Secure Platform
               </h3>
               <p className="max-w-[410px] font-poppins font-medium text-[15px] md:text-[18px] leading-[150%] text-[#6B7280]">
-                Your privacy and data security are our top priorities. We maintain strict confidentiality and secure communication channels.
+                Your conversations with counsellors stay private, and chats run over secure channels.
               </p>
             </div>
           </div>
@@ -253,7 +252,7 @@ export default function RevampAbout() {
                 Comprehensive Database
               </h3>
               <p className="max-w-[410px] font-poppins font-medium text-[15px] md:text-[18px] leading-[150%] text-[#6B7280]">
-                Access detailed information about colleges, courses, exams, and admission processes across India in one centralized platform.
+                Information about colleges, courses, exams and admission processes across India, with official sources linked on our MBA pages.
               </p>
             </div>
           </div>
@@ -268,7 +267,7 @@ export default function RevampAbout() {
             Reach our <span className="text-[#FA660F]">Help Desk</span> for support
           </h2>
           <p className="w-full max-w-[652px] font-poppins font-semibold text-[16px] leading-[24px] text-center text-[#6B7280]">
-            Questions? Need assistance? Our dedicated support team is here to help you every step of the way:
+            Questions or need help? Our support team can help at each step:
           </p>
         </div>
 
@@ -303,10 +302,10 @@ export default function RevampAbout() {
                 </div>
                 <div className="flex flex-col gap-[6px] pt-[12px]">
                   <h4 className="font-poppins font-semibold text-[16px] leading-[100%] text-[#0E1629]">
-                    Expert Review
+                    Counsellor review
                   </h4>
                   <p className="font-poppins font-normal text-[14px] leading-[150%] text-[#6B7280]">
-                    Our team reviews your inquiry and provides tailored solutions for your specific needs.
+                    A counsellor looks at your exam, scores and preferences and suggests options that fit them.
                   </p>
                 </div>
               </div>
@@ -317,10 +316,10 @@ export default function RevampAbout() {
                 </div>
                 <div className="flex flex-col gap-[6px] pt-[12px]">
                   <h4 className="font-poppins font-semibold text-[16px] leading-[100%] text-[#0E1629]">
-                    Start Collaborating
+                    Plan together
                   </h4>
                   <p className="font-poppins font-normal text-[14px] leading-[150%] text-[#6B7280]">
-                    We'll schedule a call and begin our partnership to help you achieve your goals.
+                    We schedule a call and work through your shortlist, forms and deadlines with you.
                   </p>
                 </div>
               </div>

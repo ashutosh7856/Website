@@ -241,6 +241,7 @@ function UniversitiesPage({ country }: { country?: AbroadCountry }) {
                 "@type": "CollegeOrUniversity",
                 name: u.name,
                 url: absoluteUrl(universityPath(u)),
+                ...(u.logoUrl ? { logo: u.logoUrl } : {}),
                 address: {
                   "@type": "PostalAddress",
                   addressCountry: country.name,

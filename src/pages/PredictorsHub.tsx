@@ -1,3 +1,4 @@
+import { webPageJsonLd } from "@/lib/webPageSchema";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
@@ -19,6 +20,13 @@ export default function PredictorsHub() {
         title="Free Rank & College Predictors – NEET, JEE, MHT-CET, CAT | ProCounsel"
         description="Free rank and college predictors for NEET, JEE Main, MHT-CET and CAT, plus a study abroad university predictor. No login needed to see your results."
         canonical="/predictors"
+        jsonLd={webPageJsonLd({
+          type: "CollectionPage",
+          name: "Free rank and college predictors",
+          description: "Free rank and college predictors for NEET, JEE Main, MHT-CET and CAT, plus a study abroad university predictor.",
+          path: "/predictors",
+          crumbs: [{ name: "Predictors" }],
+        })}
         keywords="college predictor, rank predictor, NEET rank predictor, NEET college predictor, JEE rank predictor, JEE college predictor, MHT CET college predictor, CAT college predictor, study abroad university predictor"
       />
 

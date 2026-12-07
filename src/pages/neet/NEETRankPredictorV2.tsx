@@ -1,3 +1,4 @@
+import { webPageJsonLd } from "@/lib/webPageSchema";
 import { useState, useEffect, useRef } from "react";
 import LoginGate from "@/components/leads/LoginGate";
 import { Button } from "@/components/ui/button";
@@ -91,6 +92,12 @@ export default function NEETRankPredictorV2() {
         title="NEET Rank Predictor 2027 – Predict Your NEET UG Rank from Marks"
         description="Free NEET Rank Predictor: estimate your NEET UG All India Rank from your expected marks, built on real 2025 marks-vs-rank cutoff data. Then check the MBBS colleges you can get."
         canonical="/neet-rank-predictor"
+        jsonLd={webPageJsonLd({
+          name: "NEET rank predictor",
+          description: "Estimate your NEET UG All India Rank from your expected marks, using 2025 marks-vs-rank data, then check the MBBS colleges you can get.",
+          path: "/neet-rank-predictor",
+          crumbs: [{ name: "Predictors", path: "/predictors" }, { name: "NEET rank predictor" }],
+        })}
         keywords="NEET rank predictor, NEET 2027 rank, NEET marks vs rank, NEET UG rank calculator, NEET AIR predictor"
       />
 
