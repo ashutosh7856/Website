@@ -27,6 +27,8 @@ export interface AnalyticsEvents {
   /** A WhatsApp, phone or email link was clicked (B11). */
   contact_click: { method: "whatsapp" | "phone" | "email"; page_path: string; location: string };
   partner_widget_click: { college: string; page: string; target: "apply_link" | "college_page" };
+  /** /colleges search: a popular-search chip, a submitted search, or a suggestion opened (college = "mba:<slug>" / "dir:<id>"). */
+  college_search: { action: "quick_search" | "submit" | "suggestion"; query: string; college?: string };
   /** The "We help you get admission" strip at the top of a predictor page was shown. */
   predictor_partner_strip_view: { exam: string; page: string; colleges: number; placement?: "strip" | "hero" };
   /** A click in that strip: a college's Apply, its page, "See all", or the free counselling call. */
