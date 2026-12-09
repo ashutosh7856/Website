@@ -52,14 +52,14 @@ async function applyThrough(button: HTMLElement) {
 
 describe("home page colleges", () => {
   it("opens on Partner colleges: badge, verified facts, Apply now (form, then the official site until a link is added)", async () => {
-    serve([]); // nothing imported yet: the bundled partners
+    serve([]); // nothing imported yet: the bundled partners (18 MBA colleges, 6 international campuses)
     renderSection();
     expect(screen.getByRole("tab", { name: /Partner colleges/ })).toHaveAttribute("aria-selected", "true");
     const list = screen.getByRole("list");
     expect(within(list).getAllByRole("listitem")).toHaveLength(8);
-    await userEvent.click(screen.getByRole("button", { name: /Show all 18 partner colleges/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Show all 24 partner colleges/ }));
     const all = within(screen.getByRole("list")).getAllByRole("listitem");
-    expect(all).toHaveLength(18);
+    expect(all).toHaveLength(24);
     const iims = all.find((li) => within(li).queryByRole("link", { name: "IIMS Pune" }))!;
     expect(iims).toHaveTextContent("Partner");
     expect(iims).toHaveTextContent("Admissions 2027");

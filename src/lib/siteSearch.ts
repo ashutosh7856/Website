@@ -2,6 +2,8 @@ import MBA_ROUTES from "../../scripts/mba-routes.json";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import { MBA_COLLEGE_CARDS } from "@/data/mbaCollegeCards";
 import { COUNSELLING_CITIES } from "@/lib/counsellingCities";
+import { INDIA_CAMPUSES } from "@/data/indiaCampuses";
+import { indiaCampusPath } from "@/lib/indiaCampusRoutes.mjs";
 import { MBA_CITIES, MBA_EXAMS, MBA_PERCENTILES, MBA_SPECIALISATIONS } from "@/lib/mbaRoutes.mjs";
 import { buildDirectory, normalize, queryTokens, tokenMatches, type DirectorySource } from "@/lib/collegeDirectory";
 
@@ -111,6 +113,7 @@ const PAGES: Page[] = [
   ["All colleges", "Search and filter every college", "/colleges", "college", "colleges college directory list", 8],
   ["MBA colleges", "Every MBA college with fees and cut-offs", "/mba-colleges", "college", "mba colleges pgdm b school management list", 9],
   ["Study abroad universities", "UK, USA, Australia and Ireland", "/study-abroad/universities", "college", "abroad universities uk usa australia ireland foreign", 5],
+  ["International campuses in India", "UK, US and Australian universities in India", "/international-campuses", "college", "international foreign global university universities campus campuses india uk usa australia branch", 7],
 ];
 
 // ---------------------------------------------------------------- generated pages
@@ -184,6 +187,19 @@ function generated(): SiteEntry[] {
     if (tab && card && TAB_LABEL[tab[2]]) {
       out.push(entry(`${card.shortName} ${TAB_LABEL[tab[2]]}`, [card.city, card.state].filter(Boolean).join(", "), url, "admission", `${card.name} ${TAB_WORDS[tab[2]]} mba`, 3));
     }
+  }
+  for (const c of INDIA_CAMPUSES) {
+    out.push(
+      entry(
+        c.shortName,
+        `${c.city} · India campus of ${c.parentUniversity}`,
+        indiaCampusPath(c.slug),
+        "college",
+        `${c.name} ${c.parentUniversity} ${c.city} ${c.state} international foreign university campus india ${c.programmes.map((p) => p.name).join(" ")}`,
+        7,
+        c.logo,
+      ),
+    );
   }
   for (const c of COUNSELLING_CITIES) {
     out.push(entry(`Admission counselling in ${c.city}`, `${c.state} · engineering, medical, MBA`, `/counselling/${c.slug}`, "admission", `counselling counsellor admission ${(c.aliases ?? []).join(" ")}`, 4));
