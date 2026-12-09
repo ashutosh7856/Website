@@ -1,17 +1,20 @@
 import { MBA_COLLEGE_CARDS, type MbaCollegeCard } from "@/data/mbaCollegeCards";
 import { MBA_PROFILE_FOR_COLLEGE } from "@/lib/collegeProfileAlias.mjs";
 import { NICKNAMES } from "@/lib/searchMatch";
+import { LAW_COLLEGES, flagship, lawDegrees, type LawCollege } from "@/data/lawColleges";
+import { lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
 
 /**
  * One searchable list for /colleges: every verified MBA college page
- * (src/data/mbaCollegeCards.ts) plus the directory colleges from the Java
+ * (src/data/mbaCollegeCards.ts), every law college page
+ * (src/data/lawColleges.ts), plus the directory colleges from the Java
  * backend (/college-details/:id). A directory college with an MBA profile
  * (collegeProfileAlias.mjs) appears once, as its MBA profile, with the
  * directory's logo. Every fact shown is a field of one of those two sources;
  * nothing is ranked or scored.
  */
 
-export type Stream = "mba" | "engineering";
+export type Stream = "mba" | "engineering" | "law";
 
 /** The directory fields this page reads (the API response and the build snapshot share them). */
 export interface DirectorySource {
@@ -40,7 +43,7 @@ export interface DirectoryCollege {
   /** Government, Private or Deemed university (directory colleges only). */
   type: string | null;
   established: number | null;
-  /** Flagship programme's total fee in INR (MBA pages only). */
+  /** Flagship programme's total fee in INR (MBA and law pages, when published). */
   fee: number | null;
   exams: string[];
   logo: string | null;
@@ -68,6 +71,7 @@ const CITY_ALIASES: Record<string, string[]> = {
 const STREAM_WORDS: Record<Stream, string> = {
   mba: "mba pgdm management business school",
   engineering: "engineering btech b tech be technology",
+  law: "law llb ballb bballb legal lawyer advocate",
 };
 
 export function normalize(text: string): string {
@@ -117,6 +121,27 @@ function fromMbaCard(slug: string, c: MbaCollegeCard, logo: string | null, extra
   };
 }
 
+function fromLawCollege(c: LawCollege): DirectoryCollege {
+  const degree = lawDegrees(c);
+  return {
+    key: `law:${c.slug}`,
+    name: c.name,
+    shortName: c.shortName,
+    city: c.city,
+    state: c.state,
+    href: lawCollegePath(c.slug),
+    stream: "law",
+    degree,
+    type: c.typeLabel,
+    established: c.established,
+    fee: flagship(c).feeTotal,
+    exams: c.exams,
+    logo: c.logo,
+    mbaSlug: null,
+    words: wordsOf([c.name, c.shortName, c.city, c.state, degree, c.typeLabel, ...c.exams, STREAM_WORDS.law, acronym(c.name), acronym(c.shortName), c.slug.replace(/-/g, " "), ...cityAliases(c.city), ...c.aliases]),
+  };
+}
+
 function fromDirectory(d: DirectorySource): DirectoryCollege {
   const courses = (d.coursesOffered ?? []).map((x) => x.courseName ?? "").join(" ");
   const stream: Stream = /engineering|b\.?\s?tech|m\.?\s?tech|\bm\.?e\b/i.test(courses) ? "engineering" : "mba";
@@ -144,7 +169,7 @@ function fromDirectory(d: DirectorySource): DirectoryCollege {
   };
 }
 
-/** Every college once: MBA pages (with a directory logo where one exists), then directory-only colleges. */
+/** Every college once: MBA pages (with a directory logo where one exists), law pages, then directory-only colleges. */
 export function buildDirectory(directory: DirectorySource[]): DirectoryCollege[] {
   const logoForSlug = new Map<string, string>();
   // The directory record's id and nicknames ("SJIMR", "spjain") still find its MBA profile.
@@ -161,7 +186,7 @@ export function buildDirectory(directory: DirectorySource[]): DirectoryCollege[]
     directoryOnly.push(fromDirectory(d));
   }
   const mba = Object.entries(MBA_COLLEGE_CARDS).map(([slug, c]) => fromMbaCard(slug, c, logoForSlug.get(slug) ?? null, wordsForSlug.get(slug)));
-  return [...mba, ...directoryOnly];
+  return [...mba, ...LAW_COLLEGES.map(fromLawCollege), ...directoryOnly];
 }
 
 // ---------------------------------------------------------------- search and filters

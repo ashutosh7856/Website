@@ -113,6 +113,7 @@ const PAGES: Page[] = [
   ["All colleges", "Search and filter every college", "/colleges", "college", "colleges college directory list", 8],
   ["MBA colleges", "Every MBA college with fees and cut-offs", "/mba-colleges", "college", "mba colleges pgdm b school management list", 9],
   ["Study abroad universities", "UK, USA, Australia and Ireland", "/study-abroad/universities", "college", "abroad universities uk usa australia ireland foreign", 5],
+  ["Law colleges in India", "BA LLB, LLB and LLM: fees, seats, CLAT and MH-CET Law", "/law-colleges", "college", "law llb ballb bballb llm legal colleges college clat mh cet mhcet nlu nlus national university universities", 8],
   ["International campuses in India", "UK, US and Australian universities in India", "/international-campuses", "college", "international foreign global university universities campus campuses india uk usa australia branch", 7],
 ];
 

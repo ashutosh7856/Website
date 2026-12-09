@@ -6,7 +6,7 @@ import PageSEO from "@/components/SEO/PageSEO";
 import SeoArticle from "@/components/SEO/SeoArticle";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { PartnerApplyButton, PartnerCollegeCard } from "@/components/colleges/PartnerCollegeCard";
-import { initialsOf, lakh, sortPartners } from "@/lib/partnerFacts";
+import { initialsOf, rupees, sortPartners } from "@/lib/partnerFacts";
 import { academicApi } from "@/api/academic";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import { usePartnerList, type LivePartner } from "@/lib/partnerLinks";
@@ -47,6 +47,7 @@ const STREAMS: { value: StreamFilter; label: string }[] = [
   { value: "partners", label: "Partner colleges" },
   { value: "mba", label: "MBA / PGDM" },
   { value: "engineering", label: "Engineering" },
+  { value: "law", label: "Law" },
 ];
 const SORTS: { value: SortKey; label: string }[] = [
   { value: "featured", label: "Partners first" },
@@ -60,9 +61,10 @@ const QUICK_SEARCHES: { label: string; set: Partial<DirectoryFilters> }[] = [
   { label: "Accepts CAT", set: { exam: "CAT" } },
   { label: "Fee under ₹5 lakh", set: { fee: "lt5" } },
   { label: "Engineering colleges", set: { stream: "engineering" } },
+  { label: "Law colleges", set: { stream: "law" } },
 ];
 
-const TITLE = "Search Colleges in India: MBA & Engineering, Fees, Exams";
+const TITLE = "Search Colleges in India: MBA, Engineering & Law, Fees, Exams";
 
 const collegesGuide = {
   title: "How to Find the Right College in India",
@@ -207,7 +209,7 @@ export default function CollegesPage() {
     ...(filters.fee ? [{ label: FEE_BANDS.find((b) => b.value === filters.fee)!.label, clear: { fee: "" as const } }] : []),
   ];
 
-  const description = `Search ${stats.total} MBA and engineering colleges by name, city, exam and fee. See verified fees and exams accepted, and apply to partner colleges with free counselling.`;
+  const description = `Search ${stats.total} MBA, engineering and law colleges by name, city, exam and fee. See verified fees and exams accepted, and apply to partner colleges with free counselling.`;
   const jsonLd = [
     ...webPageJsonLd({ type: "CollectionPage", name: TITLE, description, path: "/colleges", crumbs: [{ name: "Colleges" }] }),
     {
@@ -242,7 +244,7 @@ export default function CollegesPage() {
             Find the right college, <span className="text-[#8B96FF]">faster</span>
           </h1>
           <p className="mt-3 max-w-2xl font-[Poppins] text-[14.5px] leading-7 text-white/75 md:text-[17px]">
-            Search {stats.total} MBA and engineering colleges by name, city, exam or fee. Fees and exams come from each
+            Search {stats.total} MBA, engineering and law colleges by name, city, exam or fee. Fees and exams come from each
             institute&rsquo;s own documents.
           </p>
 
@@ -692,7 +694,7 @@ function CollegeCard({ college: c, partner }: { college: DirectoryCollege; partn
         {c.fee !== null && (
           <>
             <dt className="text-[#6B7280]">Total fee</dt>
-            <dd className="font-semibold text-[#0E1629]">{lakh(c.fee)}</dd>
+            <dd className="font-semibold text-[#0E1629]">{rupees(c.fee)}</dd>
           </>
         )}
         {exams.length > 0 && (
