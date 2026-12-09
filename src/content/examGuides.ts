@@ -8,10 +8,11 @@ import type { ExamGuideSlug } from "@/lib/examGuideRoutes.mjs";
  * FAQs are published as FAQPage schema from the same list.
  *
  * Editorial rules, the same as the counselling pages:
- * - Never a date that is not in our data. The only announced date we hold is
- *   in src/data/homeExams.ts (EXAM_DATES, checked against the official sites);
- *   everything else is the usual timeline in words, labelled as such, with a
- *   link to the official site.
+ * - Never a date that is not in our data. Announced dates come from
+ *   src/data/homeExams.ts (EXAM_DATES, checked against the official sites) or
+ *   are quoted from an official notice that the date row links to (CLAT,
+ *   CUET PG); everything else is the usual timeline in words, labelled as
+ *   such, with a link to the official site.
  * - Pattern and eligibility describe recent years ("In recent years"); the
  *   page links the official site once, in a single short line, rather than
  *   repeating disclaimers in the copy.
@@ -35,8 +36,10 @@ export interface ExamGuide {
   name: string;
   /** "National Eligibility cum Entrance Test (Undergraduate)" */
   fullName: string;
-  /** Which "We help you get admission" strip to show (PredictorPartnerStrip). */
-  strip: "neet" | "jee" | "mhtcet";
+  /** Which "We help you get admission" strip to show (PredictorPartnerStrip); none for exams without one. */
+  strip?: "neet" | "jee" | "mhtcet";
+  /** Law colleges with a ProCounsel profile that accept this test (src/data/lawColleges.ts exam name). */
+  lawExam?: string;
   /** Lead fields: the course and exam the callback is about. */
   leadCourse: string;
   leadExam: string;
@@ -58,8 +61,11 @@ export interface ExamGuide {
     notes: string[];
   };
   dates: {
-    /** Announced dates from our data (EXAM_DATES); empty when nothing is announced. */
-    announced: { event: string; when: string }[];
+    /**
+     * Announced dates: from EXAM_DATES, or quoted from an official notice
+     * linked in `source`. Empty when nothing is announced.
+     */
+    announced: { event: string; when: string; source?: string }[];
     /** The usual timeline, in words, when dates are not announced. */
     usual: string[];
   };
@@ -82,6 +88,12 @@ function announced(name: string): { event: string; when: string }[] {
 }
 
 const JEE_MAIN_DATES = announced(`JEE Main ${Y}`);
+
+// CLAT and CUET PG name their cycle, so these stay fixed rather than following ADMISSION_YEAR.
+const CLAT = "CLAT 2027";
+const CLAT_EXAM_DAY = "Sunday, 6 December 2026";
+const CLAT_OBJECTIONS = "10 am, 9 December 2026 to 10 am, 11 December 2026";
+const CUET_PG_DAYS = "2–5, 8–9, 12, 15–19, 24–25 and 29–31 March 2027";
 
 export const EXAM_GUIDES: ExamGuide[] = [
   {
@@ -509,6 +521,327 @@ export const EXAM_GUIDES: ExamGuide[] = [
       { label: "Engineering counselling", to: "/engineering-counselling" },
       { label: "JEE Main guide", to: "/exams/jee-main" },
       { label: "All free predictors", to: "/predictors" },
+    ],
+  },
+  {
+    slug: "clat",
+    name: "CLAT",
+    fullName: "Common Law Admission Test",
+    lawExam: "CLAT",
+    leadCourse: "Law",
+    leadExam: "CLAT",
+    conductedBy: "Consortium of National Law Universities",
+    officialSite: { label: "consortiumofnlus.ac.in", url: "https://consortiumofnlus.ac.in/clat-2027/" },
+    title: `${CLAT}: Answer Key, Exam Pattern, Eligibility, NLUs`,
+    description: `${CLAT} explained: the provisional answer key and objections, exam pattern and marking, eligibility, the 26 National Law Universities that admit through CLAT, counselling, and other law colleges that accept CLAT.`,
+    h1: `${CLAT}: Answer Key, Exam Pattern, Eligibility and NLUs`,
+    answer: `CLAT is the entrance test for the 5-year integrated LLB and the LLM at 26 National Law Universities, run by the Consortium of NLUs. ${CLAT} was held on ${CLAT_EXAM_DAY} as a 2-hour pen-and-paper test of 120 questions, with 0.25 marks deducted for each wrong answer. The provisional answer keys are out, and objections can be raised from ${CLAT_OBJECTIONS} through the CLAT login.`,
+    overview: [
+      "The Consortium of National Law Universities runs one test, CLAT, for admission to the 5-year integrated LLB (UG) and the 1-year LLM (PG) at its 26 member NLUs, from NLSIU Bengaluru and NALSAR Hyderabad to the newer NLUs. Several private law schools also accept CLAT scores in their own admission process.",
+      "Your CLAT score is only the first step. NLU seats are allotted through the Consortium's centralised counselling, round by round, using your rank, category, domicile and the order in which you list the NLUs. NRI, NRI-sponsored and foreign-national seats are not allotted by the Consortium; those go to each NLU directly.",
+    ],
+    facts: [
+      { label: "Conducted by", value: "Consortium of National Law Universities" },
+      { label: "Courses", value: "5-year integrated LLB (UG) and LLM (PG) at 26 NLUs" },
+      { label: "Mode", value: "Offline: pen and paper, with an OMR answer sheet" },
+      { label: "Duration", value: "2 hours (2 hours 40 minutes for eligible PwD candidates)" },
+      { label: "Questions and marks", value: "120 multiple-choice questions, 1 mark each (120 marks)" },
+      { label: "Marking", value: "+1 for a correct answer, −0.25 for a wrong one, 0 for unanswered" },
+      { label: `Application fee (${CLAT})`, value: "₹4,000 (General, OBC); ₹3,500 (SC, ST, BPL, PwD)" },
+      { label: "How often", value: "Once a year" },
+      { label: "Official site", value: "consortiumofnlus.ac.in" },
+    ],
+    eligibility: {
+      intro: `The Consortium's rules for ${CLAT}:`,
+      points: [
+        "UG (5-year LLB): Class 12 or equivalent passed with at least 45% marks, or 40% for SC, ST and PwD candidates. Students taking Class 12 in the year of admission may apply but must show they passed at admission.",
+        "PG (LLM): an LL.B. degree or equivalent with at least 50% marks, or 45% for SC, ST and PwD candidates. Final-year students may apply.",
+        "There is no upper age limit for UG or PG.",
+        "Indian nationals, NRIs, PIOs and OCI card holders may take CLAT. Foreign nationals cannot; they apply to the NLUs directly.",
+      ],
+    },
+    pattern: {
+      intro: `${CLAT} UG paper (question booklet, Set A). The Consortium's format gives each section a range, for example 28 to 32 questions for Legal Reasoning.`,
+      rows: [
+        { part: "English Language", questions: "24", marks: "24" },
+        { part: "Current Affairs, including General Knowledge", questions: "28", marks: "28" },
+        { part: "Legal Reasoning", questions: "32", marks: "32" },
+        { part: "Logical Reasoning", questions: "24", marks: "24" },
+        { part: "Quantitative Techniques", questions: "12", marks: "12" },
+        { part: "Total", questions: "120", marks: "120" },
+      ],
+      notes: [
+        "Every question is multiple choice and carries 1 mark. A wrong answer costs 0.25 marks; an unanswered question scores 0.",
+        "Ties are broken by the higher Legal Reasoning (legal aptitude) score, then by age (older first), then by a computerised draw of lots.",
+        "The LLM paper also has 120 multiple-choice questions in 2 hours, on Constitutional Law and other areas of law such as Jurisprudence, Contract, Torts, Criminal Law and Company Law. There is no essay section.",
+      ],
+    },
+    dates: {
+      announced: [
+        { event: `${CLAT} exam (held)`, when: CLAT_EXAM_DAY, source: "https://consortiumofnlus.ac.in/clat-2027/notifications/Press_Release_CLAT_2027.pdf" },
+        { event: "Provisional answer keys and question booklets published", when: "9 December 2026, 10 am", source: "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_e45ec3b79ed04b9889e77c41536e429c_84196.pdf" },
+        { event: "Objections to the answer key (₹500 each, refunded if upheld)", when: CLAT_OBJECTIONS, source: "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_e45ec3b79ed04b9889e77c41536e429c_84196.pdf" },
+      ],
+      usual: [
+        "The Consortium has not announced the dates of the final answer key or the result yet; both are published on consortiumofnlus.ac.in.",
+        "Its FAQ says counselling will be held in December or January. Registration dates, the counselling fee and the number of rounds are not announced yet.",
+        "NLU seats are offered in provisional allotment lists over several rounds. In recent cycles, candidates paid a counselling fee (adjusted against the university fee) and chose to freeze, float or exit after each allotment.",
+      ],
+    },
+    acceptedBy: [
+      "All 26 National Law Universities in the Consortium admit through CLAT: NLSIU Bengaluru, NALSAR Hyderabad, NLIU Bhopal, WBNUJS Kolkata, NLU Jodhpur, HNLU Raipur, GNLU Gandhinagar, RMLNLU Lucknow, RGNUL Punjab, CNLU Patna, NUALS Kochi, NLU Odisha, NUSRL Ranchi, NLUJA Assam, DSNLU Visakhapatnam, TNNLU Tiruchirappalli, MNLU Mumbai, MNLU Nagpur, MNLU Chhatrapati Sambhajinagar, HPNLU Shimla, DNLU Jabalpur, DBRANLU Sonepat, NLU Tripura, RPNLU Prayagraj, IIULER Goa and NLU Meghalaya.",
+      "Private law schools set their own process, and several of them accept a CLAT score. These law colleges on ProCounsel accept CLAT, with verified fees and seats on each profile:",
+    ],
+    cutoffs: [
+      "CLAT cut-offs are the closing ranks in each NLU's allotment lists, which the Consortium publishes round by round during counselling. They depend on your category, domicile, the NLU and the round, and they change every year.",
+      "ProCounsel does not publish a CLAT rank or college predictor. A counsellor can help you read last year's allotment lists and order your NLU preferences.",
+    ],
+    tools: [
+      { label: "Law colleges in India", to: "/law-colleges", detail: "Fees, seats and the tests each one accepts" },
+      { label: "MNLU Mumbai", to: "/law-colleges/mnlu-mumbai", detail: "Fees, seats and CLAT admission" },
+      { label: "MNLU Nagpur", to: "/law-colleges/mnlu-nagpur", detail: "Fees, seats and CLAT admission" },
+      { label: "RMLNLU Lucknow", to: "/law-colleges/rmlnlu-lucknow", detail: "Fees, seats and CLAT admission" },
+      { label: "NUSRL Ranchi", to: "/law-colleges/nusrl-ranchi", detail: "Fees, seats and CLAT admission" },
+    ],
+    faqs: [
+      {
+        q: `When was ${CLAT} held, and is the answer key out?`,
+        a: `${CLAT} was held on ${CLAT_EXAM_DAY}. The Consortium published the provisional answer keys and question booklets on 9 December 2026, 10 am, and objections can be raised from ${CLAT_OBJECTIONS}.`,
+      },
+      {
+        q: "How do I raise an objection to the CLAT answer key?",
+        a: "Log in to the CLAT portal on consortiumofnlus.ac.in and submit the objection there, with your reasons. Each objection costs ₹500, refunded if the objection is upheld. Objections sent any other way are not considered.",
+      },
+      {
+        q: "How many questions are in CLAT, and is there negative marking?",
+        a: "The UG paper has 120 multiple-choice questions in 2 hours, 1 mark each, across English, Current Affairs, Legal Reasoning, Logical Reasoning and Quantitative Techniques. A wrong answer costs 0.25 marks.",
+      },
+      {
+        q: "Is there an age limit for CLAT?",
+        a: "No. There is no upper age limit for UG or PG. For UG you need Class 12 with at least 45% (40% for SC, ST and PwD); for the LLM, an LL.B. with at least 50% (45% for SC, ST and PwD).",
+      },
+      {
+        q: "Which colleges accept CLAT scores?",
+        a: "All 26 National Law Universities in the Consortium admit through CLAT counselling. Several private law schools also accept CLAT in their own process, such as Manipal Law School Bengaluru, MUJ, BITS Law School and NMIMS Kirit P. Mehta School of Law.",
+      },
+      {
+        q: "When is CLAT counselling?",
+        a: "The Consortium's FAQ says counselling will be held in December or January. The registration dates, counselling fee and number of rounds are not announced yet; check consortiumofnlus.ac.in.",
+      },
+      {
+        q: "Does ProCounsel help with CLAT counselling?",
+        a: "Yes. A ProCounsel counsellor can help you understand the counselling rules, order your NLU preferences and compare private law schools that accept CLAT. The call is free; seats are allotted only by the Consortium and the colleges.",
+      },
+    ],
+    related: [
+      { label: "Law colleges in India", to: "/law-colleges" },
+      { label: "Search law colleges", to: "/colleges?stream=law" },
+      { label: "CUET UG guide", to: "/exams/cuet-ug" },
+      { label: "Admission deadlines", to: "/admissions/deadlines" },
+    ],
+  },
+  {
+    slug: "cuet-ug",
+    name: "CUET UG",
+    fullName: "Common University Entrance Test (Undergraduate)",
+    leadCourse: "Undergraduate admissions",
+    leadExam: "CUET UG",
+    conductedBy: "National Testing Agency (NTA)",
+    officialSite: { label: "cuet.nta.nic.in", url: "https://cuet.nta.nic.in/" },
+    title: `CUET UG ${Y}: Exam Pattern, Eligibility, Dates & Fees`,
+    description: `CUET UG ${Y} explained: who can take it, subjects and the exam pattern, marking, application fees, the usual timeline and how central and other universities admit on CUET scores.`,
+    h1: `CUET UG ${Y}: Exam Pattern, Eligibility, Dates and Fees`,
+    answer: `CUET UG is the entrance test for undergraduate admission to India's central universities and many state, deemed and private universities, conducted by the National Testing Agency (NTA). In the 2026 cycle it was a computer-based test in which you chose up to 5 subjects, each a 60-minute paper of 50 questions marked +5 and −1. CUET UG ${Y} dates are not announced yet: check cuet.nta.nic.in.`,
+    overview: [
+      "One CUET UG score is used by every central university (48 are listed in the 2026 information bulletin) and by many state, deemed and private universities and autonomous colleges for their undergraduate programmes.",
+      "NTA only runs the test: registration, the exam, answer keys and scores. Admission is done by each university on its own portal, with its own merit lists, programme eligibility and subject rules, so check the rules of every university you want before choosing your CUET subjects.",
+    ],
+    facts: [
+      { label: "Conducted by", value: "National Testing Agency (NTA)" },
+      { label: "For", value: "Undergraduate programmes at central universities and other participating universities" },
+      { label: "Mode", value: "Computer-based test (CBT)" },
+      { label: "Subjects offered", value: "37: 13 languages, 23 domain subjects and a General Aptitude Test (2026)" },
+      { label: "Subjects you can take", value: "Up to 5, whatever subjects you studied in Class 12" },
+      { label: "Each paper", value: "50 compulsory questions in 60 minutes (2026)" },
+      { label: "Marking", value: "+5 for a correct answer, −1 for a wrong one" },
+      { label: "Application fee (2026)", value: "Up to 3 subjects: ₹1,000 General, ₹900 OBC-NCL/EWS, ₹800 SC/ST/PwBD/third gender; each extra subject ₹400 / ₹375 / ₹350" },
+      { label: "Official site", value: "cuet.nta.nic.in" },
+    ],
+    eligibility: {
+      intro: "For the test itself, in the 2026 cycle:",
+      points: [
+        "Class 12 or an equivalent exam passed, or appearing in the year of the test. Equivalents include CBSE, CISCE and state boards, NIOS (5 subjects), 3-year diplomas, GCE A-level and the IB Diploma.",
+        "There is no age limit for the test.",
+        "Each university's own rules apply at admission: programme eligibility, age, reservation and the subject combination it needs.",
+      ],
+    },
+    pattern: {
+      intro: "The pattern in the 2026 cycle:",
+      rows: [
+        { part: "Each language paper (13 languages)", questions: "50", marks: "250" },
+        { part: "Each domain subject (23 subjects)", questions: "50", marks: "250" },
+        { part: "General Aptitude Test", questions: "50", marks: "250" },
+        { part: "Total (up to 5 papers)", questions: "Up to 250", marks: "Up to 1,250" },
+      ],
+      notes: [
+        "Every question is compulsory and multiple choice: +5 for a correct answer, −1 for a wrong one.",
+        "Domain subjects follow the NCERT Class 12 syllabus.",
+        "Papers run in many shifts, so raw marks are converted to NTA scores. A score is valid only for admissions in that academic year.",
+        "Question papers are offered in 13 languages, with the English version prevailing; PwBD candidates get 20 extra minutes per hour.",
+      ],
+    },
+    dates: {
+      announced: [],
+      usual: [
+        "In the 2026 cycle, registration opened in early January and closed in early February after an extension, followed by a short correction window.",
+        "The exam ran through May in many shifts, with a few rescheduled papers in early June.",
+        "The provisional answer key challenge came in June, and results (NTA scores) were declared in late June.",
+        "Universities then open their own admission portals and publish merit lists; NTA does not handle admissions.",
+      ],
+    },
+    acceptedBy: [
+      "Every central university uses CUET UG for its undergraduate programmes, Delhi University among them, and many state, deemed and private universities and autonomous colleges also accept it. NTA publishes the list of participating universities on cuet.nta.nic.in.",
+      "Each university sets its own programme eligibility, subject requirements and merit lists, and you apply on each university's own portal after the result.",
+    ],
+    cutoffs: [
+      "There is no single CUET cut-off. Each university publishes merit lists from CUET scores, its programme rules and its reservation policy, and these change every year.",
+      "A ProCounsel counsellor can help you match your CUET subjects to the programmes you want and plan your university applications.",
+    ],
+    tools: [
+      { label: "College directory", to: "/colleges", detail: "Search colleges by city, exam and fee" },
+      { label: "Law colleges in India", to: "/law-colleges", detail: "BA LLB fees, seats and entrance tests" },
+      { label: "Admission deadlines", to: "/admissions/deadlines", detail: "Upcoming exam and admission dates" },
+    ],
+    faqs: [
+      {
+        q: `When is CUET UG ${Y}?`,
+        a: `NTA has not announced CUET UG ${Y} yet. In the 2026 cycle, registration opened in early January and the exam ran through May, with results in late June. Check cuet.nta.nic.in for the official notice.`,
+      },
+      {
+        q: "How many subjects can I take in CUET UG?",
+        a: "Up to 5, including languages and the General Aptitude Test, whatever subjects you studied in Class 12. Choose them to match the subject rules of the programmes you want.",
+      },
+      {
+        q: "Is there negative marking in CUET UG?",
+        a: "Yes. In the 2026 cycle a correct answer earned 5 marks and a wrong answer cost 1 mark. Each paper had 50 compulsory questions in 60 minutes.",
+      },
+      {
+        q: "Is there an age limit for CUET UG?",
+        a: "There is no age limit for the test. Universities may have their own age rules for some programmes, so check each one's admission rules.",
+      },
+      {
+        q: "Is CUET UG needed for Delhi University?",
+        a: "Yes. Delhi University is a central university, and central universities admit to their undergraduate programmes on CUET UG scores. DU then runs its own admission process on its portal.",
+      },
+      {
+        q: "Does ProCounsel help with CUET admissions?",
+        a: "Yes. A ProCounsel counsellor can help you pick CUET subjects, shortlist universities and plan your applications. The call is free; admissions are decided by each university.",
+      },
+    ],
+    related: [
+      { label: "CUET PG guide", to: "/exams/cuet-pg" },
+      { label: "CLAT guide", to: "/exams/clat" },
+      { label: "College directory", to: "/colleges" },
+      { label: "Admission deadlines", to: "/admissions/deadlines" },
+    ],
+  },
+  {
+    slug: "cuet-pg",
+    name: "CUET PG",
+    fullName: "Common University Entrance Test (Postgraduate)",
+    leadCourse: "Postgraduate admissions",
+    leadExam: "CUET PG",
+    conductedBy: "National Testing Agency (NTA)",
+    officialSite: { label: "exams.nta.nic.in/cuet-pg", url: "https://exams.nta.nic.in/cuet-pg/" },
+    title: `CUET PG 2027: Exam Dates, Pattern, Eligibility & Fees`,
+    description: "CUET PG 2027 explained: the tentative exam dates in NTA's calendar, who can take it, the exam pattern and marking, application fees, and how universities admit on CUET PG scores.",
+    h1: "CUET PG 2027: Exam Dates, Pattern, Eligibility and Fees",
+    answer: `CUET PG is the National Testing Agency's entrance test for postgraduate admission at central universities and other participating universities. NTA's exam calendar lists CUET PG 2027 tentatively on ${CUET_PG_DAYS}; application dates are not announced yet. In the 2026 cycle each paper had 75 questions in 90 minutes, marked +4 and −1.`,
+    overview: [
+      "Central universities and many other participating universities use CUET PG scores for their master's programmes. You can take up to 4 test papers, each mapped to the programmes of the universities you are applying to.",
+      "As with CUET UG, NTA only runs the test. Each university publishes its own admission schedule, eligibility rules and merit lists, and you apply on its portal after the result.",
+    ],
+    facts: [
+      { label: "Conducted by", value: "National Testing Agency (NTA)" },
+      { label: "For", value: "Postgraduate programmes at central universities and other participating universities" },
+      { label: "Mode", value: "Computer-based test (CBT)" },
+      { label: "Papers you can take", value: "Up to 4 (2026)" },
+      { label: "Each paper", value: "75 questions in 90 minutes, 300 marks (2026)" },
+      { label: "Marking", value: "+4 for a correct answer, −1 for a wrong one, 0 for unanswered" },
+      { label: "Application fee (2026)", value: "Up to 2 papers: ₹1,400 General, ₹1,200 EWS/OBC-NCL, ₹1,100 SC/ST/third gender, ₹1,000 PwBD; each extra paper ₹700 (General) or ₹600 (others)" },
+      { label: "Official site", value: "exams.nta.nic.in/cuet-pg" },
+    ],
+    eligibility: {
+      intro: "For the test itself, in the 2026 cycle:",
+      points: [
+        "A bachelor's degree or equivalent, or final-year students appearing in the year of the test.",
+        "There is no age limit for the test.",
+        "Each university's own eligibility rules apply at admission.",
+      ],
+    },
+    pattern: {
+      intro: "The pattern in the 2026 cycle:",
+      rows: [
+        { part: "Each test paper", questions: "75", marks: "300" },
+        { part: "Total (up to 4 papers)", questions: "Up to 300", marks: "Up to 1,200" },
+      ],
+      notes: [
+        "A correct answer earns 4 marks, a wrong answer costs 1 mark, and an unanswered question scores 0.",
+        "Papers are in English and Hindi, except language papers, M.Tech and higher science papers (English only) and Acharya papers.",
+        "Pick your papers to match the programmes at the universities you are applying to.",
+      ],
+    },
+    dates: {
+      announced: [{ event: "CUET PG 2027 exam (tentative, NTA exam calendar)", when: CUET_PG_DAYS, source: "https://nta.ac.in/Download/Notice/ExamcalendarRevised.pdf" }],
+      usual: [
+        "In the 2026 cycle, applications opened in mid-December and ran for about a month, followed by a correction window in January.",
+        "The exam ran across March in 50 shifts; the answer key challenge was in April, and results came in late April, with scorecards also on DigiLocker.",
+        "Universities then run their own admission rounds on their portals.",
+      ],
+    },
+    acceptedBy: [
+      "Central universities and other participating state, deemed and private universities use CUET PG scores for their master's programmes. NTA lists the participating universities on its CUET PG site.",
+      "Each university sets its own eligibility, paper requirements and merit lists.",
+    ],
+    cutoffs: [
+      "There is no single CUET PG cut-off: each university publishes merit lists from CUET PG scores and its own rules, and these change every year.",
+      "A ProCounsel counsellor can help you choose papers and shortlist universities.",
+    ],
+    tools: [
+      { label: "College directory", to: "/colleges", detail: "Search colleges by city, exam and fee" },
+      { label: "MBA entrance exams", to: "/mba-entrance-exams", detail: "CAT, XAT, SNAP, NMAT and more" },
+      { label: "Admission deadlines", to: "/admissions/deadlines", detail: "Upcoming exam and admission dates" },
+    ],
+    faqs: [
+      {
+        q: "When is CUET PG 2027?",
+        a: `NTA's exam calendar lists CUET PG 2027 tentatively on ${CUET_PG_DAYS}. The application dates are not announced yet; in the 2026 cycle applications opened in mid-December. Check exams.nta.nic.in/cuet-pg for the notice.`,
+      },
+      {
+        q: "How many papers can I take in CUET PG?",
+        a: "Up to 4 test papers in the 2026 cycle. Choose the papers mapped to the programmes you want at each university.",
+      },
+      {
+        q: "What is the CUET PG exam pattern?",
+        a: "In the 2026 cycle each paper had 75 multiple-choice questions in 90 minutes for 300 marks: +4 for a correct answer, −1 for a wrong one.",
+      },
+      {
+        q: "Who can take CUET PG?",
+        a: "Graduates, and final-year students in the year of the test. There is no age limit for the test; each university applies its own eligibility rules at admission.",
+      },
+      {
+        q: "What is the CUET PG application fee?",
+        a: "In the 2026 cycle, up to 2 papers cost ₹1,400 (General), ₹1,200 (EWS/OBC-NCL), ₹1,100 (SC/ST/third gender) or ₹1,000 (PwBD), with ₹700 or ₹600 for each extra paper.",
+      },
+      {
+        q: "Does ProCounsel help with CUET PG admissions?",
+        a: "Yes. A ProCounsel counsellor can help you choose papers, shortlist universities and plan applications. The call is free; admissions are decided by each university.",
+      },
+    ],
+    related: [
+      { label: "CUET UG guide", to: "/exams/cuet-ug" },
+      { label: "MBA entrance exams", to: "/mba-entrance-exams" },
+      { label: "College directory", to: "/colleges" },
     ],
   },
 ];
