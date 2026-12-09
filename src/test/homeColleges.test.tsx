@@ -94,4 +94,14 @@ describe("home page colleges", () => {
     expect(within(screen.getByRole("list")).getAllByRole("listitem").length).toBeGreaterThan(0);
     expect(screen.queryByText("Admissions 2027")).not.toBeInTheDocument();
   });
+
+  it("has a Law tab linking the verified law college profiles and the law hub", async () => {
+    serve([]);
+    renderSection();
+    await userEvent.click(screen.getByRole("tab", { name: "Law" }));
+    const links = within(screen.getByRole("list")).getAllByRole("link");
+    expect(links).toHaveLength(8);
+    for (const a of links) expect(a.getAttribute("href")).toMatch(/^\/law-colleges\/[a-z0-9-]+$/);
+    expect(screen.getByRole("link", { name: /View all 15 law colleges/ })).toHaveAttribute("href", "/law-colleges");
+  });
 });

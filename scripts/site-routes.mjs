@@ -5,6 +5,7 @@ import { SITE_ORIGIN, absoluteUrl } from "../src/lib/siteUrl.mjs";
 import { MBA_PROFILE_FOR_COLLEGE } from "../src/lib/collegeProfileAlias.mjs";
 import { EXAM_GUIDE_ROUTES } from "../src/lib/examGuideRoutes.mjs";
 import { INDIA_CAMPUS_ROUTES } from "../src/lib/indiaCampusRoutes.mjs";
+import { LAW_COLLEGE_ROUTES } from "../src/lib/lawCollegeRoutes.mjs";
 import { isDeadlinePast } from "../src/lib/deadlineStatus.mjs";
 import { abroadUniversityRoutes, indexableAbroadUniversityRoutes } from "./abroad-universities.mjs";
 
@@ -153,6 +154,7 @@ export const STATIC_ROUTES = [
 
   // International university campuses in India (src/lib/indiaCampusRoutes.mjs).
   ...INDIA_CAMPUS_ROUTES,
+  ...LAW_COLLEGE_ROUTES,
 
   // Tools
   "/predictors",

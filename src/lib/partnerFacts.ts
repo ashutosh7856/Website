@@ -92,6 +92,9 @@ export function campusFeeFrom(campus: (typeof INDIA_CAMPUSES)[number]): number |
 
 export const lakh = (inr: number) => `₹${Number((inr / 100000).toFixed(2))} lakh`;
 
+/** Lakh from ₹1 lakh up, otherwise the rupee amount ("₹6,350"), so small fees don't read as "₹0.06 lakh". */
+export const rupees = (inr: number) => (inr >= 100000 ? lakh(inr) : `₹${inr.toLocaleString("en-IN")}`);
+
 export function initialsOf(name: string): string {
   const caps = name.split(/\s+/).find((w) => /^[A-Z]{2,5}$/.test(w));
   if (caps) return caps;

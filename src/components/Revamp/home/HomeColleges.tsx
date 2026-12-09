@@ -8,9 +8,11 @@ import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import { trackEvent } from "@/lib/analytics";
 import { usePartnerList } from "@/lib/partnerLinks";
 import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
+import { LAW_COLLEGES } from "@/data/lawColleges";
+import { LAW_COLLEGES_PATH, lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
 import SectionLabel from "./SectionLabel";
 
-type Stream = "partners" | "all" | "mba" | "engineering";
+type Stream = "partners" | "all" | "mba" | "engineering" | "law";
 
 // IIMN_MUMBAI is stored with the wrong city and founding year (IIM Nagpur opened
 // in 2015, in Nagpur). Kept off the home page until the record is fixed; its
@@ -26,6 +28,7 @@ const COLLEGES = COLLEGES_SNAPSHOT.filter((c) => c.logoUrl && !HIDDEN.has(c.coll
     const stream: Exclude<Stream, "all" | "partners"> = /engineering|b\.?tech|m\.?tech/i.test(courses) ? "engineering" : "mba";
     return {
       id: c.collegeId,
+      href: mbaProfilePathFor(c.collegeId) ?? `/college-details/${c.collegeId}`,
       name: c.collegeName,
       city: c.collegesLocationCity,
       state: c.collegesLocationState,
@@ -39,11 +42,28 @@ const COLLEGES = COLLEGES_SNAPSHOT.filter((c) => c.logoUrl && !HIDDEN.has(c.coll
   })
   .sort((a, b) => b.popularity - a.popularity);
 
+// Law colleges come from their verified profiles (src/data/lawColleges.ts), not the directory snapshot.
+const LAW = LAW_COLLEGES.map((c) => ({
+  id: c.slug,
+  href: lawCollegePath(c.slug),
+  name: c.shortName,
+  city: c.city,
+  state: c.state,
+  logo: c.logo,
+  type: c.typeLabel,
+  exams: c.exams.slice(0, 3),
+  moreExams: Math.max(0, c.exams.length - 3),
+  stream: "law" as const,
+}));
+
+const STREAM_LABEL = { mba: "MBA / PGDM", engineering: "Engineering", law: "Law" } as const;
+
 const TABS: { key: Stream; label: string }[] = [
   { key: "partners", label: "Partner colleges" },
   { key: "all", label: "All" },
   { key: "mba", label: "MBA" },
   { key: "engineering", label: "Engineering" },
+  { key: "law", label: "Law" },
 ];
 
 const PARTNERS_SHOWN = 8;
@@ -65,7 +85,7 @@ export default function HomeColleges() {
   const [showAllPartners, setShowAllPartners] = useState(false);
   const partnerList = usePartnerList();
   const partners = useMemo(() => sortPartners(partnerList), [partnerList]);
-  const shown = useMemo(() => (tab === "all" ? COLLEGES : COLLEGES.filter((c) => c.stream === tab)).slice(0, 8), [tab]);
+  const shown = useMemo(() => (tab === "law" ? LAW : tab === "all" ? COLLEGES : COLLEGES.filter((c) => c.stream === tab)).slice(0, 8), [tab]);
   const tabs = partners.length ? TABS : TABS.filter((t) => t.key !== "partners");
   const active: Stream = tab === "partners" && !partners.length ? "all" : tab;
   if (COLLEGES.length === 0 && partners.length === 0) return null;
@@ -142,7 +162,7 @@ export default function HomeColleges() {
             {shown.map((c) => (
               <li key={c.id} className="w-[78%] shrink-0 md:w-auto">
                 <Link
-                  to={mbaProfilePathFor(c.id) ?? `/college-details/${c.id}`}
+                  to={c.href}
                   onClick={() => trackEvent("home_tool_click", { exam: c.stream, tool: c.id, location: "home_colleges" })}
                   className={cardClass}
                 >
@@ -159,7 +179,7 @@ export default function HomeColleges() {
                     </div>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    <span className={chipClass}>{c.stream === "mba" ? "MBA / PGDM" : "Engineering"}</span>
+                    <span className={chipClass}>{STREAM_LABEL[c.stream]}</span>
                     {c.type && <span className={chipClass}>{c.type}</span>}
                   </div>
                   {c.exams.length > 0 && (
@@ -178,8 +198,11 @@ export default function HomeColleges() {
         )}
 
         <div className="mt-5 flex justify-center md:justify-end">
-          <Link to="/colleges" className="inline-flex min-h-[40px] items-center gap-2 font-[Poppins] text-[14px] font-semibold text-[#0E1629] hover:underline">
-            View all colleges <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <Link
+            to={active === "law" ? LAW_COLLEGES_PATH : "/colleges"}
+            className="inline-flex min-h-[40px] items-center gap-2 font-[Poppins] text-[14px] font-semibold text-[#0E1629] hover:underline"
+          >
+            {active === "law" ? `View all ${LAW.length} law colleges` : "View all colleges"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -188,9 +211,9 @@ export default function HomeColleges() {
 }
 
 /** College logo, or the college's initials if the image can't be loaded (e.g. a 403 from storage). */
-function CollegeLogo({ src, name }: { src: string; name: string }) {
+function CollegeLogo({ src, name }: { src: string | null; name: string }) {
   const [failed, setFailed] = useState(false);
-  if (failed) {
+  if (failed || !src) {
     return (
       <span aria-hidden="true" className="font-[Poppins] text-[13px] font-bold tracking-wide text-[#13097D]">
         {initialsOf(name)}

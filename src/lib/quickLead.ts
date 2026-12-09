@@ -91,4 +91,4 @@ export function buildQuickLeadPayload(
 }
 
 /** Courses offered by the home page's course choice. Study abroad has its own desk and form. */
-export const COURSE_CHOICES = ["MBA", "Engineering", "Medical", "Other"] as const;
+export const COURSE_CHOICES = ["MBA", "Engineering", "Medical", "Law", "Other"] as const;
