@@ -95,6 +95,16 @@ const CLAT_EXAM_DAY = "Sunday, 6 December 2026";
 const CLAT_OBJECTIONS = "10 am, 9 December 2026 to 10 am, 11 December 2026";
 const CUET_PG_DAYS = "2–5, 8–9, 12, 15–19, 24–25 and 29–31 March 2027";
 
+/**
+ * MH-CET Law: the State CET Cell's tentative schedule for CET 2027 (press note,
+ * 16 November 2026) and its 2026-27 information brochures for the 5-year and
+ * 3-year LLB CET (pattern, eligibility, fees).
+ */
+const MHCET_LAW_NOTICE = "https://cetcell.mahacet.org/wp-content/uploads/2026/11/DATES-OF-COMMENCEMENT-OF-MAHA-CET-2027-16-NOV-2026.pdf";
+const MHCET_LAW_5_FIRST = "28–29 March 2027";
+const MHCET_LAW_5_SECOND = "24 May 2027";
+const MHCET_LAW_3 = "4–5 May 2027";
+
 export const EXAM_GUIDES: ExamGuide[] = [
   {
     slug: "neet-ug",
@@ -636,8 +646,136 @@ export const EXAM_GUIDES: ExamGuide[] = [
     related: [
       { label: "Law colleges in India", to: "/law-colleges" },
       { label: "Search law colleges", to: "/colleges?stream=law" },
+      { label: "MH-CET Law guide", to: "/exams/mh-cet-law" },
       { label: "CUET UG guide", to: "/exams/cuet-ug" },
-      { label: "Admission deadlines", to: "/admissions/deadlines" },
+      { label: "Law counselling", to: "/law-counselling" },
+    ],
+  },
+  {
+    slug: "mh-cet-law",
+    name: "MH-CET Law",
+    fullName: "Maharashtra Common Entrance Test for Law (MAH-LL.B. 5 Yrs and 3 Yrs CET)",
+    lawExam: "MH-CET Law",
+    leadCourse: "Law",
+    leadExam: "MH-CET Law",
+    conductedBy: "State Common Entrance Test Cell, Maharashtra",
+    officialSite: { label: "cetcell.mahacet.org", url: "https://cetcell.mahacet.org/" },
+    title: "MH-CET Law 2027: Exam Dates, Pattern, Eligibility & Fees",
+    description:
+      "MH-CET Law 2027 for the 5-year and 3-year LLB: the CET Cell's tentative exam dates (two attempts for the 5-year LLB), exam pattern, eligibility, fees, CAP admission and the Maharashtra law colleges that use it.",
+    h1: "MH-CET Law 2027: Exam Dates, Pattern, Eligibility and Fees",
+    answer: `MH-CET Law is the Maharashtra State CET Cell's online entrance test for the 5-year integrated LLB and the 3-year LLB, and seats at Maharashtra law colleges are then filled through the CET Cell's centralised admission process (CAP). The CET Cell's tentative schedule puts the 5-year LLB CET on ${MHCET_LAW_5_FIRST}, with an optional second attempt on ${MHCET_LAW_5_SECOND}, and the 3-year LLB CET on ${MHCET_LAW_3}. Each paper has 120 questions in 2 hours, with no negative marking.`,
+    overview: [
+      "There are two separate tests: the MAH-LL.B. 5 Yrs CET, after Class 12, for integrated courses such as BA LLB, BBA LLB and BLS LLB, and the MAH-LL.B. 3 Yrs CET, after graduation, for the 3-year LLB. Government, aided, university and unaided private law colleges in Maharashtra admit through them, including well-known colleges in Mumbai and Pune.",
+      "For the 5-year LLB, the 2027 cycle has two attempts for the first time. The CET Cell says the first attempt is compulsory, the second is optional, and if you take both, the better percentile is used for admission.",
+      "Your CET percentile is only the first step. You then register for CAP with the CET Cell, fill an option form of colleges in order of preference, and seats are allotted round by round on merit, category and candidature type.",
+    ],
+    facts: [
+      { label: "Conducted by", value: "State Common Entrance Test Cell, Maharashtra" },
+      { label: "Courses", value: "5-year integrated LLB (BA LLB, BBA LLB, BLS LLB and others) and 3-year LLB" },
+      { label: "Mode", value: "Online (computer-based), at centres in Maharashtra only" },
+      { label: "Duration", value: "2 hours (120 minutes) for each test" },
+      { label: "Questions and marks", value: "120 multiple-choice questions, 1 mark each (120 marks)" },
+      { label: "Marking", value: "+1 for a correct answer; no negative marking" },
+      { label: "Language", value: "English and Marathi" },
+      { label: "Attempts (2027)", value: "5-year LLB: two (first compulsory, second optional); 3-year LLB: one" },
+      { label: "Application fee (2026)", value: "₹1,300 (Open category, outside-Maharashtra and J&K migrant candidates); ₹1,000 (Maharashtra reserved categories with valid certificates, orphan, transgender and PwD candidates)" },
+      { label: "Official site", value: "cetcell.mahacet.org" },
+    ],
+    eligibility: {
+      intro: "From the CET Cell's 2026-27 information brochures:",
+      points: [
+        "5-year LLB: Class 12 (HSC) or equivalent with at least 45% aggregate for Open, EWS, SEBC and outside-Maharashtra candidates; 42% for Maharashtra VJ/NT, SBC and OBC candidates; 40% for Maharashtra SC and ST candidates. A 3-year engineering diploma also qualifies.",
+        "3-year LLB: a graduate degree in any faculty with the same minimums: 45% (Open, EWS, SEBC, outside Maharashtra), 42% (Maharashtra VJ/NT, SBC, OBC), 40% (Maharashtra SC, ST).",
+        "Students in the final year of their qualifying exam may take the CET, but must show they passed at admission. Percentages are not rounded up: 44.99% does not count as 45%.",
+        "There is no upper age limit at present. The brochures note that admissions remain subject to court cases on an age limit.",
+        "Reserved-category benefits are only for Maharashtra candidates with a valid caste certificate, caste validity and non-creamy layer certificate; reserved candidates from other states apply as Open. An APAAR ID is required to register.",
+      ],
+    },
+    pattern: {
+      intro: "Both tests have one paper of 120 questions. The sections, from the CET Cell's 2026-27 brochures:",
+      rows: [
+        { part: "5-year LLB: Legal Aptitude and Legal Reasoning", questions: "32", marks: "32" },
+        { part: "5-year LLB: General Knowledge with Current Affairs", questions: "24", marks: "24" },
+        { part: "5-year LLB: Logical and Analytical Reasoning", questions: "32", marks: "32" },
+        { part: "5-year LLB: English", questions: "24", marks: "24" },
+        { part: "5-year LLB: Mathematical Aptitude", questions: "8", marks: "8" },
+        { part: "5-year LLB total", questions: "120", marks: "120" },
+        { part: "3-year LLB: Legal Aptitude and Legal Reasoning", questions: "24", marks: "24" },
+        { part: "3-year LLB: General Knowledge with Current Affairs", questions: "32", marks: "32" },
+        { part: "3-year LLB: Logical and Analytical Reasoning", questions: "24", marks: "24" },
+        { part: "3-year LLB: English", questions: "40", marks: "40" },
+        { part: "3-year LLB total", questions: "120", marks: "120" },
+      ],
+      notes: [
+        "Every question is multiple choice with four options and carries 1 mark. There is no negative marking, so attempt every question.",
+        "Mathematical Aptitude (5-year LLB only) is at Class 10 level: profit and loss, speed and distance, time and work, algebra, averages and Venn diagrams.",
+        "The test runs in several sessions, so scores are normalised into percentiles. Your percentile, not your raw marks, is used for the merit list.",
+      ],
+    },
+    dates: {
+      announced: [
+        { event: "MAH-LL.B. 5-year CET 2027, first attempt (compulsory, tentative)", when: MHCET_LAW_5_FIRST, source: MHCET_LAW_NOTICE },
+        { event: "MAH-LL.B. 5-year CET 2027, second attempt (optional, tentative)", when: MHCET_LAW_5_SECOND, source: MHCET_LAW_NOTICE },
+        { event: "MAH-LL.B. 3-year CET 2027 (tentative)", when: MHCET_LAW_3, source: MHCET_LAW_NOTICE },
+      ],
+      usual: [
+        "The CET Cell calls these dates tentative. Registration dates and the 2027 information brochures are not out yet; check cetcell.mahacet.org.",
+        "In the 2026 cycle, the brochures and registration came out in early January, and the 3-year LLB CET was held before the 5-year LLB CET.",
+        "After the results, the CET Cell runs CAP for law: registration and document upload, a merit list, an option form, and allotment rounds. In the 2026 cycle, LLB CAP ran from August.",
+      ],
+    },
+    acceptedBy: [
+      "Government, government-aided, university-run and unaided private law colleges in Maharashtra, including minority institutions, fill their CAP seats through MH-CET Law. Some private universities in Maharashtra run their own test or accept CLAT instead.",
+      "These law colleges on ProCounsel accept MH-CET Law, with verified fees and seats on each profile:",
+    ],
+    cutoffs: [
+      "MH-CET Law cut-offs are the closing percentiles in each CAP round's allotment lists, which the CET Cell publishes college by college. They depend on the college, your category, candidature type and the round, and they change every year.",
+      "ProCounsel does not publish an MH-CET Law college predictor. A counsellor can help you read last year's CAP allotments and order your option form.",
+    ],
+    tools: [
+      { label: "Law colleges in India", to: "/law-colleges", detail: "Fees, seats and the tests each one accepts" },
+      { label: "GLC Mumbai", to: "/law-colleges/glc-mumbai", detail: "Fees, seats and MH-CET Law admission" },
+      { label: "ILS Law College, Pune", to: "/law-colleges/ils-law-college-pune", detail: "Fees, seats and MH-CET Law admission" },
+      { label: "DES Navalmal Firodia Law College", to: "/law-colleges/des-navalmal-firodia-law-college-pune", detail: "Fees, seats and MH-CET Law admission" },
+      { label: "Rizvi Law College", to: "/law-colleges/rizvi-law-college-mumbai", detail: "Fees, seats and MH-CET Law admission" },
+      { label: "Pravin Gandhi College of Law", to: "/law-colleges/pravin-gandhi-college-of-law-mumbai", detail: "Fees, seats and MH-CET Law admission" },
+    ],
+    faqs: [
+      {
+        q: "When is MH-CET Law 2027?",
+        a: `The CET Cell's tentative schedule puts the 5-year LLB CET on ${MHCET_LAW_5_FIRST} (first attempt) and ${MHCET_LAW_5_SECOND} (second attempt), and the 3-year LLB CET on ${MHCET_LAW_3}. Registration dates are not announced yet.`,
+      },
+      {
+        q: "Can I take the 5-year LLB CET twice?",
+        a: "Yes, from the 2027 cycle. The first attempt is compulsory and the second is optional. If you take both, the attempt with the higher percentile is used for admission.",
+      },
+      {
+        q: "Is there negative marking in MH-CET Law?",
+        a: "No. Each test has 120 multiple-choice questions in 2 hours, 1 mark each, and a wrong answer costs nothing.",
+      },
+      {
+        q: "What percentage do I need for MH-CET Law?",
+        a: "45% in Class 12 (5-year LLB) or graduation (3-year LLB) for Open, EWS, SEBC and outside-Maharashtra candidates, 42% for Maharashtra VJ/NT, SBC and OBC candidates, and 40% for Maharashtra SC and ST candidates.",
+      },
+      {
+        q: "Can students from outside Maharashtra take MH-CET Law?",
+        a: "Yes. Outside-Maharashtra candidates apply under All India candidature, need 45%, pay the Open fee and compete for the seats open to them in CAP. The test itself is held only at centres in Maharashtra.",
+      },
+      {
+        q: "Which colleges accept MH-CET Law?",
+        a: "Law colleges across Maharashtra fill their CAP seats through it, including GLC Mumbai, ILS Law College Pune, DES Navalmal Firodia Law College, Rizvi Law College and Pravin Gandhi College of Law.",
+      },
+      {
+        q: "Does ProCounsel help with MH-CET Law CAP?",
+        a: "Yes. A ProCounsel counsellor can help you understand CAP, shortlist colleges and order your option form. The call is free; seats are allotted only by the CET Cell's CAP.",
+      },
+    ],
+    related: [
+      { label: "Law colleges in India", to: "/law-colleges" },
+      { label: "CLAT guide", to: "/exams/clat" },
+      { label: "Law counselling", to: "/law-counselling" },
+      { label: "MHT-CET guide", to: "/exams/mht-cet" },
     ],
   },
   {

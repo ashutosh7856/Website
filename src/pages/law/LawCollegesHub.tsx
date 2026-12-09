@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, Scale } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
-import { LAW_COLLEGES, flagship, type LawCollege } from "@/data/lawColleges";
+import { LAW_COLLEGES, LAW_TEST_GUIDES, flagship, type LawCollege } from "@/data/lawColleges";
 import { LAW_COLLEGES_PATH, lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
 import { feeLine } from "@/lib/lawFees";
 import { webPageJsonLd } from "@/lib/webPageSchema";
@@ -28,15 +28,17 @@ const EXAM_FILTERS = (() => {
   return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([exam, count]) => ({ exam, count }));
 })();
 
-const ROUTES: { title: string; body: string; pick: (c: LawCollege) => boolean }[] = [
+const ROUTES: { title: string; body: string; guide?: { label: string; to: string }; pick: (c: LawCollege) => boolean }[] = [
   {
     title: "National Law Universities: CLAT",
     body: "Seats are allotted through the Consortium of NLUs' centralised CLAT counselling, with each university's state reservation rules.",
+    guide: { label: "CLAT guide: answer key, pattern, NLUs", to: LAW_TEST_GUIDES.CLAT },
     pick: (c) => c.typeLabel === "National Law University",
   },
   {
     title: "Maharashtra law colleges: MH-CET Law",
     body: "Take MH-CET Law (5-year or 3-year), then get a seat through the State CET Cell's centralised admission process (CAP) and confirm it at the college.",
+    guide: { label: "MH-CET Law guide: 2027 dates, pattern, CAP", to: LAW_TEST_GUIDES["MH-CET Law"] },
     pick: (c) => c.typeLabel === "Government college" || c.typeLabel === "Private college",
   },
   {
@@ -151,6 +153,15 @@ export default function LawCollegesHub() {
                 <div key={r.title} className="rounded-2xl bg-[#F6F8FE] p-4">
                   <h3 className="font-[Poppins] text-[15px] font-semibold text-[#0E1629]">{r.title}</h3>
                   <p className="mt-1.5 font-[Poppins] text-[13.5px] leading-relaxed text-gray-700">{r.body}</p>
+                  {r.guide && (
+                    <Link
+                      to={r.guide.to}
+                      className="mt-2 inline-flex items-center gap-1 font-[Poppins] text-[13px] font-semibold text-[#2F43F2] hover:underline"
+                    >
+                      {r.guide.label}
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    </Link>
+                  )}
                   <ul className="mt-3 space-y-1 font-[Poppins] text-[13px]">
                     {LAW_COLLEGES.filter(r.pick).map((c) => (
                       <li key={c.slug}>
