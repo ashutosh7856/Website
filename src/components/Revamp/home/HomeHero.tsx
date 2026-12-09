@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useSearchStore } from "@/store/SearchStore";
 import { SearchResults } from "@/components/layout/SearchResults";
+import { useSearchKeyboard } from "@/components/layout/searchKeyboard";
 import { UPCOMING_MBA_EXAMS, daysUntil } from "@/data/homeExams";
 import { trackEvent } from "@/lib/analytics";
 import LeadDialog from "./LeadDialog";
@@ -73,6 +74,10 @@ export default function HomeHero() {
     trackEvent("home_tool_click", { exam: "all", tool: "counselling_call", location });
   };
   const boxRef = useRef<HTMLDivElement>(null);
+  const onSearchKeyDown = useSearchKeyboard(() => {
+    setOpen(false);
+    setSearchOpen(false);
+  });
 
   // Exams already held by the build date never reach the prerendered HTML (the
   // first client render uses the same BUILD_DATE, so it hydrates); exams that
@@ -143,14 +148,24 @@ export default function HomeHero() {
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
+                  setOpen(true);
                   if (!e.target.value) clearResults();
                 }}
+                onClick={() => setOpen(true)}
                 onFocus={() => {
                   setOpen(true);
                   setSearchOpen(true);
                 }}
-                aria-label="Search colleges and counsellors"
-                placeholder="Search colleges, e.g. VJTI, SPJIMR, COEP"
+                onKeyDown={(e) => {
+                  setOpen(true);
+                  onSearchKeyDown(e);
+                }}
+                enterKeyHint="search"
+                aria-label="Search colleges, exams, courses and counsellors"
+                aria-autocomplete="list"
+                aria-expanded={searchOpen && !!query.trim()}
+                role="combobox"
+                placeholder="Search colleges, exams or courses, e.g. CAT, NEET, COEP"
                 className="min-w-0 flex-1 bg-transparent py-3 font-[Poppins] text-[15px] md:text-[16px] text-[#0E1629] outline-none placeholder:text-[#9CA3AF]"
               />
               <button type="submit" className="shrink-0 rounded-[12px] bg-[#2F43F2] hover:bg-[#2437d1] px-4 md:px-6 py-3 font-[Poppins] font-semibold text-[14px] md:text-[15px] text-white cursor-pointer transition-colors">
@@ -158,7 +173,7 @@ export default function HomeHero() {
               </button>
             </form>
             {searchOpen && query.trim() && (
-              <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-96 overflow-hidden rounded-[14px] border border-gray-200 bg-white text-[#0E1629] shadow-2xl">
+              <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-[14px] border border-gray-200 bg-white text-[#0E1629] shadow-2xl">
                 <SearchResults
                   onResultClick={() => {
                     setOpen(false);

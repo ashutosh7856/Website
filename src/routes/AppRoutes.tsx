@@ -172,6 +172,8 @@ const StudyAbroadUniversityPage = lazy(() => import('@/pages/StudyAbroadUniversi
 const CounsellingHubPage = lazy(() => import('@/pages/counselling/CounsellingHub'));
 const ExamsHubPage = lazy(() => import('@/pages/exams/ExamsHub'));
 const ExamGuidePage = lazy(() => import('@/pages/exams/ExamGuidePage'));
+const IndiaCampusesHubPage = lazy(() => import('@/pages/campuses/IndiaCampusesHub'));
+const IndiaCampusPage = lazy(() => import('@/pages/campuses/IndiaCampusPage'));
 const CounsellingCityPage = lazy(() => import('@/pages/counselling/CounsellingCityPage'));
 const CounsellingCategoryPage = lazy(() => import('@/pages/counselling/CounsellingCategoryPage'));
 // Slugs only — importing them from the page-data modules dragged 166 KB of
@@ -336,6 +338,9 @@ export default function AppRoutes() {
                         <Route path='/predictors' element={<PredictorsHubPage />} />
                         <Route path='/exams' element={<ExamsHubPage />} />
                         <Route path='/exams/:exam' element={<ExamGuidePage />} />
+                        {/* International university campuses in India (src/data/indiaCampuses.ts) */}
+                        <Route path='/international-campuses' element={<IndiaCampusesHubPage />} />
+                        <Route path='/international-campuses/:slug' element={<IndiaCampusPage />} />
 
                         {/* Study abroad — lead-generation landing page (SEO + paid traffic) */}
                         <Route path='/study-abroad' element={<StudyAbroadPage />} />

@@ -5,7 +5,8 @@ import { ArrowRight, Building2, ChevronDown, GraduationCap, Handshake, MapPin, S
 import PageSEO from "@/components/SEO/PageSEO";
 import SeoArticle from "@/components/SEO/SeoArticle";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
-import { PartnerApplyButton, PartnerCollegeCard, initialsOf, lakh, sortPartners } from "@/components/colleges/PartnerCollegeCard";
+import { PartnerApplyButton, PartnerCollegeCard } from "@/components/colleges/PartnerCollegeCard";
+import { initialsOf, lakh, sortPartners } from "@/lib/partnerFacts";
 import { academicApi } from "@/api/academic";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import { usePartnerList, type LivePartner } from "@/lib/partnerLinks";

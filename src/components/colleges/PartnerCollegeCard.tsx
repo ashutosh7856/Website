@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Handshake, MapPin } from "lucide-react";
-import { MBA_COLLEGE_CARDS } from "@/data/mbaCollegeCards";
+import { initialsOf, lakh, partnerFacts } from "@/lib/partnerFacts";
 import { trackEvent } from "@/lib/analytics";
 import type { LivePartner } from "@/lib/partnerLinks";
 import { PartnerApplyTrigger } from "@/components/mba-public/PartnerApplyDialog";
 
 /**
  * Partner college cards and Apply buttons, shared by the home page and
- * /colleges. Facts come from src/data/mbaCollegeCards.ts (a summary of each
- * verified MBA college page); the partner list is the admin panel's.
+ * /colleges. Facts come from the partner's verified page (an MBA college or an
+ * international campus in India, src/lib/partnerFacts.ts); the partner list is
+ * the admin panel's.
  */
 
 /** Card cover gradients, used in turn so neighbouring cards differ. */
@@ -21,37 +22,6 @@ const COVERS = [
   "from-[#0369A1] via-[#0EA5E9] to-[#7DD3FC]",
 ];
 
-export const lakh = (inr: number) => `₹${Number((inr / 100000).toFixed(2))} lakh`;
-
-export function initialsOf(name: string): string {
-  const caps = name.split(/\s+/).find((w) => /^[A-Z]{2,5}$/.test(w));
-  if (caps) return caps;
-  return name
-    .split(/[\s.]+/)
-    .filter((w) => w && !/^(of|and|the|for|&)$/i.test(w))
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 4)
-    .toUpperCase();
-}
-
-/** Partners whose college page exists, those with their own application link first, then A–Z. */
-export function sortPartners(list: LivePartner[]): LivePartner[] {
-  return list
-    .filter((p) => MBA_COLLEGE_CARDS[p.slug])
-    .sort(
-      (a, b) =>
-        Number(a.applyLinks.length === 0) - Number(b.applyLinks.length === 0) ||
-        MBA_COLLEGE_CARDS[a.slug].shortName.localeCompare(MBA_COLLEGE_CARDS[b.slug].shortName),
-    );
-}
-
-/**
- * Apply now: opens the short application form (name and mobile), then the
- * institute's own link when exactly one is set in the admin panel, or the
- * official website; with several links, the college page's programme list.
- * After the deadline: "Applications closed" (the same rules as the college page).
- */
 export function PartnerApplyButton({
   partner,
   page,
@@ -68,8 +38,9 @@ export function PartnerApplyButton({
   closedClassName: string;
   children: React.ReactNode;
 }) {
-  const card = MBA_COLLEGE_CARDS[partner.slug];
-  const collegePage = `/mba-colleges/${partner.slug}`;
+  const card = partnerFacts(partner.slug);
+  if (!card) return null;
+  const collegePage = card.href;
   const direct = partner.applyLinks.length === 1 ? partner.applyLinks[0] : null;
   const track = (target: "apply_link" | "college_page") => trackEvent("partner_widget_click", { college: partner.slug, page, target });
   if (partner.applyLinks.length > 1 || (!direct && !card.website)) {
@@ -102,10 +73,15 @@ export function PartnerApplyButton({
  * verified facts as stat boxes and exam pills, Apply now and View details.
  */
 export function PartnerCollegeCard({ partner, index, page, formId }: { partner: LivePartner; index: number; page: string; formId: string }) {
-  const card = MBA_COLLEGE_CARDS[partner.slug];
-  const collegePage = `/mba-colleges/${partner.slug}`;
+  const card = partnerFacts(partner.slug);
+  if (!card) return null;
+  const collegePage = card.href;
+  const logo = partner.logoUrl ?? card.logo;
+  // The college's own logo file (not an admin upload) may be a wide wordmark or white.
+  const ownLogo = !partner.logoUrl && !!card.logo;
+  const logoTile = `${ownLogo && card.logoWide ? "w-auto min-w-16 max-w-[160px] px-2" : "w-16"} ${ownLogo && card.logoOnDark ? "bg-[#0E1629]" : "bg-white"}`;
   const place = [card.city, card.state].filter(Boolean).join(", ");
-  const exams = card.exams.slice(0, 3);
+  const exams = card.tags.slice(0, 3);
   const mark = initialsOf(card.shortName);
   const track = () => trackEvent("partner_widget_click", { college: partner.slug, page, target: "college_page" });
 
@@ -133,9 +109,9 @@ export function PartnerCollegeCard({ partner, index, page, formId }: { partner: 
       </div>
 
       <div className="relative flex flex-1 flex-col px-4 pb-4 md:px-5 md:pb-5">
-        <span className="-mt-8 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_6px_16px_-6px_rgba(14,22,41,0.35)]">
-          {partner.logoUrl ? (
-            <img src={partner.logoUrl} alt="" loading="lazy" decoding="async" className="max-h-full max-w-full object-contain p-1" />
+        <span className={`-mt-8 flex h-16 items-center justify-center self-start overflow-hidden rounded-2xl border-4 border-white shadow-[0_6px_16px_-6px_rgba(14,22,41,0.35)] ${logoTile}`}>
+          {logo ? (
+            <img src={logo} alt="" loading="lazy" decoding="async" className="max-h-full max-w-full object-contain p-1" />
           ) : (
             <span aria-hidden="true" className="font-[Poppins] text-[14px] font-extrabold tracking-wide text-[#2F43F2]">
               {mark}
@@ -163,25 +139,27 @@ export function PartnerCollegeCard({ partner, index, page, formId }: { partner: 
 
         <dl className="mt-3 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-[#F5F7FF] px-3 py-2">
-            <dt className="font-[Poppins] text-[10.5px] font-medium uppercase tracking-wide text-[#6B7280]">Total fee</dt>
-            <dd className="mt-0.5 font-[Poppins] text-[15px] font-bold text-[#0E1629]">{card.fee !== null ? lakh(card.fee) : "See details"}</dd>
+            <dt className="font-[Poppins] text-[10.5px] font-medium uppercase tracking-wide text-[#6B7280]">{card.feeLabel}</dt>
+            <dd className="mt-0.5 font-[Poppins] text-[15px] font-bold text-[#0E1629]">
+              {card.feeValue !== null ? `${lakh(card.feeValue)}${card.kind === "campus" ? "/yr" : ""}` : "See details"}
+            </dd>
           </div>
           <div className="rounded-xl bg-[#F5F7FF] px-3 py-2">
-            <dt className="font-[Poppins] text-[10.5px] font-medium uppercase tracking-wide text-[#6B7280]">Course</dt>
-            <dd className="mt-0.5 font-[Poppins] text-[15px] font-bold text-[#0E1629]">{card.degree}</dd>
+            <dt className="font-[Poppins] text-[10.5px] font-medium uppercase tracking-wide text-[#6B7280]">{card.courseLabel}</dt>
+            <dd className="mt-0.5 font-[Poppins] text-[15px] font-bold text-[#0E1629]">{card.courseValue}</dd>
           </div>
         </dl>
 
         {exams.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Exams accepted">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5" aria-label={card.kind === "mba" ? "Exams accepted" : "Study levels"}>
             {exams.map((e) => (
               <span key={e} className="rounded-md border border-[#E3E7F0] bg-white px-2 py-0.5 font-[Poppins] text-[11.5px] font-medium text-[#374151]">
                 {e}
               </span>
             ))}
-            {card.exams.length > exams.length && (
+            {card.tags.length > exams.length && (
               <span className="rounded-md bg-[#F5F7FB] px-2 py-0.5 font-[Poppins] text-[11.5px] font-medium text-[#6B7280]">
-                +{card.exams.length - exams.length}
+                +{card.tags.length - exams.length}
               </span>
             )}
           </div>
