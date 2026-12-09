@@ -55,6 +55,7 @@ const PAGES: Page[] = [
   ["JEE Advanced", "Exam guide: pattern, eligibility, dates", "/exams/jee-advanced", "exam", "jee advanced engineering iit btech exam", 12],
   ["MHT-CET", "Exam guide: pattern, eligibility, dates", "/exams/mht-cet", "exam", "mht cet mhtcet maharashtra engineering pharmacy exam", 11],
   ["CLAT", "Answer key, pattern, eligibility, NLUs", "/exams/clat", "exam", "clat common law admission test law llb nlu nlus consortium answer key exam", 12],
+  ["MH-CET Law", "2027 dates, pattern, eligibility, CAP", "/exams/mh-cet-law", "exam", "mh cet law mhcet mahcet maharashtra cet llb 5 year 3 year law entrance cap cet cell", 11],
   ["CUET UG", "Exam guide: pattern, eligibility, dates", "/exams/cuet-ug", "exam", "cuet ug common university entrance test nta central university du delhi exam", 12],
   ["CUET PG", "Exam guide: dates, pattern, eligibility", "/exams/cuet-pg", "exam", "cuet pg common university entrance test nta postgraduate masters central university exam", 11],
   ["All entrance exams", "NEET, JEE, MHT-CET and more", "/exams", "exam", "entrance exams list neet jee mht cet", 6],

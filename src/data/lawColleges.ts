@@ -1120,6 +1120,12 @@ export const LAW_COLLEGES: LawCollege[] = [
   },
 ];
 
+/** Entrance tests that have an exam guide on this site (/exams/<slug>). */
+export const LAW_TEST_GUIDES: Record<string, string> = {
+  CLAT: "/exams/clat",
+  "MH-CET Law": "/exams/mh-cet-law",
+};
+
 /** The college's flagship (first) programme. */
 export function flagship(c: LawCollege): LawProgramme {
   return c.programmes[0];

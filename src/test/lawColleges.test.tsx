@@ -5,7 +5,8 @@ import userEvent from "@testing-library/user-event";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { LAW_COLLEGES, flagship, lawDegrees } from "@/data/lawColleges";
+import { LAW_COLLEGES, LAW_TEST_GUIDES, flagship, lawDegrees } from "@/data/lawColleges";
+import { EXAM_GUIDE_SLUGS, examGuidePath } from "@/lib/examGuideRoutes.mjs";
 import { LAW_COLLEGE_ROUTES, LAW_COLLEGE_SLUGS, lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
 import { DEFAULT_FILTERS, buildDirectory, filterColleges } from "@/lib/collegeDirectory";
 import { feeLine, feeTotalLine } from "@/lib/lawFees";
@@ -146,5 +147,22 @@ describe("law college pages", () => {
     await userEvent.click(screen.getByRole("button", { name: /^SLAT/ }));
     const slat = LAW_COLLEGES.filter((c) => c.exams.includes("SLAT"));
     expect(within(screen.getAllByRole("list")[0]).getAllByRole("listitem")).toHaveLength(slat.length);
+  });
+
+  it("links each entrance test that has a guide: on the hub and on the profiles' test chips", () => {
+    const guides = new Set(EXAM_GUIDE_SLUGS.map((s) => examGuidePath(s)));
+    for (const to of Object.values(LAW_TEST_GUIDES)) expect(guides.has(to), to).toBe(true);
+
+    renderAt("/law-colleges");
+    const hrefs = [...document.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    expect(hrefs).toContain("/exams/clat");
+    expect(hrefs).toContain("/exams/mh-cet-law");
+    cleanup();
+
+    renderAt(lawCollegePath("glc-mumbai"));
+    expect(screen.getAllByRole("link", { name: "MH-CET Law" })[0]).toHaveAttribute("href", "/exams/mh-cet-law");
+    cleanup();
+    renderAt(lawCollegePath("mnlu-mumbai"));
+    expect(screen.getAllByRole("link", { name: "CLAT" })[0]).toHaveAttribute("href", "/exams/clat");
   });
 });

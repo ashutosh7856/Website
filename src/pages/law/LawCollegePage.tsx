@@ -2,7 +2,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, Award, BadgeCheck, Building2, CalendarDays, ExternalLink, FileText, Info, MapPin, ShieldCheck } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
-import { LAW_COLLEGES, lawDegrees, type LawCollege, type LawLevel } from "@/data/lawColleges";
+import { LAW_COLLEGES, LAW_TEST_GUIDES, lawDegrees, type LawCollege, type LawLevel } from "@/data/lawColleges";
 import { LAW_COLLEGES_PATH, lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
 import { initialsOf } from "@/lib/partnerFacts";
 import { feeLine, feeTotalLine } from "@/lib/lawFees";
@@ -18,8 +18,6 @@ import { absoluteUrl } from "@/lib/siteUrl.mjs";
 const LEVEL: Record<LawLevel, string> = { UG: "Undergraduate", PG: "Postgraduate", Diploma: "Diploma" };
 const OTHERS_SHOWN = 6;
 /** Entrance tests with an exam guide on this site. */
-const EXAM_GUIDE_FOR_LAW_TEST: Record<string, string> = { CLAT: "/exams/clat" };
-
 function lawTitle(c: LawCollege): string {
   return `${c.shortName}: Courses, Fees, Admission 2027`;
 }
@@ -130,8 +128,8 @@ export default function LawCollegePage() {
                 )}
                 {college.exams.slice(0, 3).map((e) => {
                   const chip = "rounded-full bg-[#2F43F2]/30 px-3 py-1 font-[Poppins] text-[12px] font-semibold text-[#C9CFFF] ring-1 ring-[#8B96FF]/30";
-                  return EXAM_GUIDE_FOR_LAW_TEST[e] ? (
-                    <Link key={e} to={EXAM_GUIDE_FOR_LAW_TEST[e]} className={`${chip} hover:bg-[#2F43F2]/50`}>
+                  return LAW_TEST_GUIDES[e] ? (
+                    <Link key={e} to={LAW_TEST_GUIDES[e]} className={`${chip} hover:bg-[#2F43F2]/50`}>
                       {e}
                     </Link>
                   ) : (
