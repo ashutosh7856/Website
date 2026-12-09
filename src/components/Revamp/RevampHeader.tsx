@@ -11,6 +11,7 @@ import { buttonHoverScale, buttonTapScale, buttonTransition } from "@/components
 import { useAuthStore } from "@/store/AuthStore";
 import { useSearchStore } from "@/store/SearchStore";
 import { SearchResults } from "@/components/layout/SearchResults";
+import { useSearchKeyboard } from "@/components/layout/searchKeyboard";
 import toast from "react-hot-toast";
 import { ChevronDown } from "lucide-react";
 import { StudyAbroadPanel, StudyAbroadSheet } from "@/components/Revamp/StudyAbroadNav";
@@ -233,12 +234,8 @@ export default function RevampHeader() {
     useEffect(() => {
         const handleOutsideSearchClick = (event: MouseEvent) => {
             const target = event.target as Node;
-            if (
-                desktopSearchRef.current &&
-                !desktopSearchRef.current.contains(target) &&
-                mobileSearchRef.current &&
-                !mobileSearchRef.current.contains(target)
-            ) {
+            // Either box may be absent (the mobile row is hidden on some pages).
+            if (!desktopSearchRef.current?.contains(target) && !mobileSearchRef.current?.contains(target)) {
                 setIsDesktopSearchOpen(false);
                 setIsMobileSearchOpen(false);
                 setSearchOpen(false);
@@ -271,6 +268,8 @@ export default function RevampHeader() {
         setIsMobileSearchOpen(false);
         setSearchOpen(false);
     };
+
+    const handleSearchKeyDown = useSearchKeyboard(handleSearchResultClick);
 
     const showGlobalSearch = !isProBuddy && !isCounselor;
 
@@ -621,9 +620,19 @@ export default function RevampHeader() {
                 <input 
                     type="text" 
                     value={query}
-                    onChange={(e) => setQuery(e.target.value)}
+                    onChange={(e) => {
+                        setQuery(e.target.value);
+                        if (!isDesktopSearchOpen) handleDesktopSearchFocus();
+                    }}
                     onFocus={handleDesktopSearchFocus}
-                    placeholder="Search colleges and counsellors"
+                    onClick={handleDesktopSearchFocus}
+                    onKeyDown={handleSearchKeyDown}
+                    enterKeyHint="search"
+                    aria-label="Search colleges, exams, courses and counsellors"
+                    aria-autocomplete="list"
+                    aria-expanded={isDesktopSearchOpen}
+                    role="combobox"
+                    placeholder="Search colleges, exams, courses…"
                     className="w-full h-full bg-transparent outline-none font-poppins font-medium text-[16px] leading-[100%] text-[#232323] placeholder:text-[#6B7280]"
                 />
                 <svg 
@@ -638,7 +647,7 @@ export default function RevampHeader() {
                 </svg>
 
                 {isDesktopSearchOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-2xl border border-gray-200 z-50 max-h-96 overflow-hidden">
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-2xl border border-gray-200 z-50 overflow-hidden">
                         <SearchResults onResultClick={handleSearchResultClick} />
                     </div>
                 )}
@@ -702,9 +711,11 @@ export default function RevampHeader() {
                 </AnimatePresence>
 
                 {showMobileUtilityRow && (
-                <div className="flex w-full items-center gap-3">
+                // The results panel is positioned against this whole row, so it is
+                // as wide as the screen allows rather than only the input.
+                <div className="relative flex w-full items-center gap-3">
                     {showGlobalSearch && (
-                    <div className="flex-1 relative" ref={mobileSearchRef}>
+                    <div className="flex-1" ref={mobileSearchRef}>
                         <div className="h-[40px] bg-[#FFFFFF] rounded-[12px] border border-gray-50 flex items-center px-[12px] shadow-sm">
                             <img 
                                 src="/logo.svg" 
@@ -715,9 +726,19 @@ export default function RevampHeader() {
                             <input 
                                 type="text"
                                 value={query}
-                                onChange={(e) => setQuery(e.target.value)}
+                                onChange={(e) => {
+                                    setQuery(e.target.value);
+                                    if (!isMobileSearchOpen) handleMobileSearchFocus();
+                                }}
                                 onFocus={handleMobileSearchFocus}
-                                placeholder="Search colleges and counsellors"
+                                onClick={handleMobileSearchFocus}
+                                onKeyDown={handleSearchKeyDown}
+                                enterKeyHint="search"
+                                aria-label="Search colleges, exams, courses and counsellors"
+                                aria-autocomplete="list"
+                                aria-expanded={isMobileSearchOpen}
+                                role="combobox"
+                                placeholder="Search colleges, exams, courses…"
                                 className="w-full h-full bg-transparent outline-none font-poppins font-medium text-[12px] leading-[100%] text-[#232323] placeholder:text-[#232323]"
                             />
                             <svg 
@@ -733,7 +754,7 @@ export default function RevampHeader() {
                         </div>
 
                         {isMobileSearchOpen && (
-                            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-2xl border border-gray-200 z-50 max-h-96 overflow-hidden">
+                            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-2xl border border-gray-200 z-50 overflow-hidden">
                                 <SearchResults onResultClick={handleSearchResultClick} />
                             </div>
                         )}

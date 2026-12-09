@@ -1,5 +1,6 @@
 import { MBA_COLLEGE_CARDS, type MbaCollegeCard } from "@/data/mbaCollegeCards";
 import { MBA_PROFILE_FOR_COLLEGE } from "@/lib/collegeProfileAlias.mjs";
+import { NICKNAMES } from "@/lib/searchMatch";
 
 /**
  * One searchable list for /colleges: every verified MBA college page
@@ -96,7 +97,7 @@ function cityAliases(city: string | null): string[] {
   return city ? CITY_ALIASES[normalize(city)] ?? [] : [];
 }
 
-function fromMbaCard(slug: string, c: MbaCollegeCard, logo: string | null): DirectoryCollege {
+function fromMbaCard(slug: string, c: MbaCollegeCard, logo: string | null, extraWords: string[] = []): DirectoryCollege {
   return {
     key: `mba:${slug}`,
     name: c.name,
@@ -112,7 +113,7 @@ function fromMbaCard(slug: string, c: MbaCollegeCard, logo: string | null): Dire
     exams: c.exams,
     logo,
     mbaSlug: slug,
-    words: wordsOf([c.name, c.shortName, c.city, c.state, c.degree, ...c.exams, STREAM_WORDS.mba, acronym(c.name), acronym(c.shortName), slug.replace(/-/g, " "), ...cityAliases(c.city)]),
+    words: wordsOf([c.name, c.shortName, c.city, c.state, c.degree, ...c.exams, STREAM_WORDS.mba, acronym(c.name), acronym(c.shortName), slug.replace(/-/g, " "), ...cityAliases(c.city), ...extraWords]),
   };
 }
 
@@ -139,24 +140,27 @@ function fromDirectory(d: DirectorySource): DirectoryCollege {
     exams,
     logo: d.logoUrl || null,
     mbaSlug: null,
-    words: wordsOf([d.collegeName, city, d.collegesLocationState, degree, type, ...exams, STREAM_WORDS[stream], acronym(d.collegeName), d.collegeId.split("_")[0], ...cityAliases(city)]),
+    words: wordsOf([d.collegeName, city, d.collegesLocationState, degree, type, ...exams, STREAM_WORDS[stream], acronym(d.collegeName), d.collegeId.split("_")[0], ...(NICKNAMES[d.collegeId] ?? []), ...cityAliases(city)]),
   };
 }
 
 /** Every college once: MBA pages (with a directory logo where one exists), then directory-only colleges. */
 export function buildDirectory(directory: DirectorySource[]): DirectoryCollege[] {
   const logoForSlug = new Map<string, string>();
+  // The directory record's id and nicknames ("SJIMR", "spjain") still find its MBA profile.
+  const wordsForSlug = new Map<string, string[]>();
   const directoryOnly: DirectoryCollege[] = [];
   for (const d of directory) {
     if (!d?.collegeId || !d.collegeName || HIDDEN.has(d.collegeId)) continue;
     const slug = (MBA_PROFILE_FOR_COLLEGE as Record<string, string>)[d.collegeId];
     if (slug && MBA_COLLEGE_CARDS[slug]) {
       if (d.logoUrl) logoForSlug.set(slug, d.logoUrl);
+      wordsForSlug.set(slug, [d.collegeId.split("_")[0], ...(NICKNAMES[d.collegeId] ?? [])]);
       continue;
     }
     directoryOnly.push(fromDirectory(d));
   }
-  const mba = Object.entries(MBA_COLLEGE_CARDS).map(([slug, c]) => fromMbaCard(slug, c, logoForSlug.get(slug) ?? null));
+  const mba = Object.entries(MBA_COLLEGE_CARDS).map(([slug, c]) => fromMbaCard(slug, c, logoForSlug.get(slug) ?? null, wordsForSlug.get(slug)));
   return [...mba, ...directoryOnly];
 }
 
@@ -184,10 +188,23 @@ export const FEE_BANDS: { value: Exclude<FeeBand, "">; label: string; min: numbe
   { value: "gt20", label: "Over ₹20 lakh", min: 2000000, max: Infinity },
 ];
 
+/** Words that only describe the search ("best MBA colleges in Pune"); dropped unless nothing else is left. */
+const FILLER = new Set(["in", "at", "for", "the", "of", "near", "me", "best", "top", "list", "college", "colleges", "india", "and", "a", "an"]);
+
+export function queryTokens(query: string): string[] {
+  const all = normalize(query).split(" ").filter(Boolean);
+  const meaningful = all.filter((t) => !FILLER.has(t));
+  return meaningful.length ? meaningful : all;
+}
+
+/** A search word matches a word it starts, or a word it extends by a plural/short suffix ("cutoffs" finds "cutoff"). */
+export function tokenMatches(token: string, word: string): boolean {
+  return word.startsWith(token) || (word.length >= 3 && token.startsWith(word) && token.length - word.length <= 2);
+}
+
 /** Every search word must start some word of the college (so "cat" finds CAT, not "education"). */
 export function matchesQuery(c: DirectoryCollege, q: string): boolean {
-  const tokens = normalize(q).split(" ").filter(Boolean);
-  return tokens.every((t) => c.words.some((w) => w.startsWith(t)));
+  return queryTokens(q).every((t) => c.words.some((w) => tokenMatches(t, w)));
 }
 
 /** 0: the name starts with the search, 1: a word of the name does, 2: anything else. */

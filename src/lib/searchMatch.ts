@@ -11,7 +11,7 @@
 const STOP_WORDS = new Set(["of", "and", "the", "for", "in", "at", "&"]);
 
 /** Nicknames that are neither the initials nor in the id. Keys are compact (letters/digits only). */
-const NICKNAMES: Record<string, string[]> = {
+export const NICKNAMES: Record<string, string[]> = {
   CEP_PUNE: ["coep"],
   SJIMR_MUMBAI: ["spjimr", "spjain"],
   WIMDR_MUMBAI: ["welingkar", "weschool"],
