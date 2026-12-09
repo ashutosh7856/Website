@@ -23,11 +23,14 @@ import { EXAMS_HUB_PATH, examGuidePath } from "@/lib/examGuideRoutes.mjs";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import { ORGANIZATION_ID, ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
+import { LAW_COLLEGES } from "@/data/lawColleges";
+import { lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
 
 /**
- * /exams/<slug>: one entrance exam (NEET UG, JEE Main, JEE Advanced, MHT-CET).
- * Overview, eligibility, pattern, dates (announced ones from EXAM_DATES only,
- * otherwise the usual timeline in words, plus one line to the official site),
+ * /exams/<slug>: one entrance exam (NEET UG, JEE Main, JEE Advanced, MHT-CET,
+ * CLAT, CUET UG, CUET PG). Overview, eligibility, pattern, dates (announced
+ * ones from EXAM_DATES or an official notice linked on the row, otherwise the
+ * usual timeline in words, plus one line to the official site),
  * colleges that accept it, cut-offs and the matching predictors, FAQs
  * (published as FAQPage), and the partner colleges strip. Copy lives in
  * src/content/examGuides.ts.
@@ -49,7 +52,7 @@ const TABS = [
  * Bump it whenever the guide copy or its dates change: it is the Article's
  * dateModified and the visible "Updated" date.
  */
-const EXAM_GUIDES_UPDATED = { iso: "2026-12-06", label: "6 Dec 2026" };
+const EXAM_GUIDES_UPDATED = { iso: "2026-12-09", label: "9 Dec 2026" };
 
 function examGuideJsonLd(guide: ExamGuide) {
   const path = examGuidePath(guide.slug);
@@ -122,7 +125,19 @@ function DatesSection({ guide }: { guide: ExamGuide }) {
               {announced.map((d) => (
                 <tr key={d.event}>
                   <Td className="font-medium">{d.event}</Td>
-                  <Td>{d.when}</Td>
+                  <Td>
+                    {d.when}
+                    {d.source && (
+                      <a
+                        href={d.source}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-2 inline-flex items-center gap-1 text-[12.5px] font-medium text-[#2F43F2] hover:underline"
+                      >
+                        Official notice <ExternalLink className="h-3 w-3" aria-hidden />
+                      </a>
+                    )}
+                  </Td>
                 </tr>
               ))}
             </tbody>
@@ -149,6 +164,7 @@ function CollegesSection({ guide }: { guide: ExamGuide }) {
   const examId = DIRECTORY_EXAM_IDS[guide.slug];
   const colleges = examId ? engineeringCollegesAccepting(examId) : [];
   const topStates = guide.slug === "neet-ug" ? [...STATE_INSTITUTE_SUMMARY].sort((a, b) => b.count - a.count).slice(0, 10) : [];
+  const lawColleges = guide.lawExam ? LAW_COLLEGES.filter((c) => c.exams.includes(guide.lawExam!)) : [];
   return (
     <Section id="colleges" title={`Colleges that accept ${guide.name}`}>
       <div className="max-w-3xl space-y-3 text-[14.5px] leading-7 text-slate-700">
@@ -165,6 +181,15 @@ function CollegesSection({ guide }: { guide: ExamGuide }) {
           <LinkCards
             label={`Colleges that accept ${guide.name}`}
             items={colleges.map((c) => ({ to: c.href, label: c.name, detail: c.place || undefined }))}
+          />
+        </div>
+      )}
+
+      {lawColleges.length > 0 && (
+        <div className="mt-5">
+          <LinkCards
+            label={`Law colleges that accept ${guide.name}`}
+            items={lawColleges.map((c) => ({ to: lawCollegePath(c.slug), label: c.shortName, detail: `${c.city} · ${c.typeLabel}` }))}
           />
         </div>
       )}
@@ -262,7 +287,7 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
         </nav>
 
         <Container className="pt-6">
-          <PredictorPartnerStrip exam={guide.strip} page={`exam_guide_${guide.slug.replace(/-/g, "_")}`} />
+          {guide.strip && <PredictorPartnerStrip exam={guide.strip} page={`exam_guide_${guide.slug.replace(/-/g, "_")}`} />}
         </Container>
 
         <Container className="space-y-12 pt-8">

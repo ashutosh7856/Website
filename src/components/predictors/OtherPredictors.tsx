@@ -8,6 +8,9 @@ const EXAM_GUIDE_LINKS = [
   { label: "JEE Main exam guide", to: "/exams/jee-main" },
   { label: "JEE Advanced exam guide", to: "/exams/jee-advanced" },
   { label: "MHT-CET exam guide", to: "/exams/mht-cet" },
+  { label: "CLAT exam guide", to: "/exams/clat" },
+  { label: "CUET UG exam guide", to: "/exams/cuet-ug" },
+  { label: "CUET PG exam guide", to: "/exams/cuet-pg" },
   { label: "CAT exam guide", to: "/mba-entrance-exams/cat" },
   { label: "All entrance exams", to: "/exams" },
 ];

@@ -87,10 +87,11 @@ describe("exam guide copy", () => {
     expect(copyOf(g)).not.toMatch(SPECIFIC_DATE);
   });
 
-  it("only shows announced dates that are in EXAM_DATES", () => {
+  it("only shows announced dates that are in EXAM_DATES or quoted from a linked official notice", () => {
     for (const g of EXAM_GUIDES) {
       for (const d of g.dates.announced) {
-        expect(EXAM_DATES.some((e) => e.long === d.when)).toBe(true);
+        if (d.source) expect(d.source, d.event).toMatch(/^https:\/\//);
+        else expect(EXAM_DATES.some((e) => e.long === d.when), d.event).toBe(true);
       }
     }
   });

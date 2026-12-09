@@ -17,6 +17,8 @@ import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
 const LEVEL: Record<LawLevel, string> = { UG: "Undergraduate", PG: "Postgraduate", Diploma: "Diploma" };
 const OTHERS_SHOWN = 6;
+/** Entrance tests with an exam guide on this site. */
+const EXAM_GUIDE_FOR_LAW_TEST: Record<string, string> = { CLAT: "/exams/clat" };
 
 function lawTitle(c: LawCollege): string {
   return `${c.shortName}: Courses, Fees, Admission 2027`;
@@ -126,11 +128,18 @@ export default function LawCollegePage() {
                 {college.established && (
                   <span className="rounded-full bg-white/10 px-3 py-1 font-[Poppins] text-[12px] font-medium text-white/90">Est. {college.established}</span>
                 )}
-                {college.exams.slice(0, 3).map((e) => (
-                  <span key={e} className="rounded-full bg-[#2F43F2]/30 px-3 py-1 font-[Poppins] text-[12px] font-semibold text-[#C9CFFF] ring-1 ring-[#8B96FF]/30">
-                    {e}
-                  </span>
-                ))}
+                {college.exams.slice(0, 3).map((e) => {
+                  const chip = "rounded-full bg-[#2F43F2]/30 px-3 py-1 font-[Poppins] text-[12px] font-semibold text-[#C9CFFF] ring-1 ring-[#8B96FF]/30";
+                  return EXAM_GUIDE_FOR_LAW_TEST[e] ? (
+                    <Link key={e} to={EXAM_GUIDE_FOR_LAW_TEST[e]} className={`${chip} hover:bg-[#2F43F2]/50`}>
+                      {e}
+                    </Link>
+                  ) : (
+                    <span key={e} className={chip}>
+                      {e}
+                    </span>
+                  );
+                })}
               </div>
               <h1 className="mt-3 font-[Poppins] text-[26px] font-bold leading-tight md:text-[38px]">{college.name}</h1>
               <p className="mt-2 font-[Poppins] text-[15px] text-[#C3CBDD]">
