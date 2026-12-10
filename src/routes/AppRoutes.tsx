@@ -177,6 +177,9 @@ const IndiaCampusPage = lazy(() => import('@/pages/campuses/IndiaCampusPage'));
 const LawCollegesHubPage = lazy(() => import('@/pages/law/LawCollegesHub'));
 const LawCollegePage = lazy(() => import('@/pages/law/LawCollegePage'));
 const ClatCutoffPage = lazy(() => import('@/pages/law/ClatCutoffPage'));
+const FreeMockTestPage = lazy(() => import('@/pages/free-mocks/FreeMockTestPage'));
+const FreeMockTestsHub = lazy(() => import('@/pages/free-mocks/FreeMockTestsHub'));
+const FreeMockLayout = lazy(() => import('@/layouts/FreeMockLayout'));
 const CounsellingCityPage = lazy(() => import('@/pages/counselling/CounsellingCityPage'));
 const CounsellingCategoryPage = lazy(() => import('@/pages/counselling/CounsellingCategoryPage'));
 // Slugs only — importing them from the page-data modules dragged 166 KB of
@@ -289,6 +292,12 @@ export default function AppRoutes() {
                         <Route path="/mba/*" element={<Navigate to="/mba/dashboard" replace />} />
                     </Route>
 
+                    {/* Free JEE Main / NEET mocks: the MBA player and result for any signed-in student (never indexed). */}
+                    <Route element={<FreeMockLayout />}>
+                        <Route path="/mock-test/result/:attemptId" element={<MbaResult />} />
+                        <Route path="/mock-test/:testId" element={<MbaExam />} />
+                    </Route>
+
                     {/* All pages under RevampLayout */}
                     <Route element={<RevampLayout />}>
                         {/* Core Revamp Pages */}
@@ -363,6 +372,9 @@ export default function AppRoutes() {
                         <Route path='/cat-college-predictor' element={<CatEligibilityToolPage />} />
                         <Route path='/cat-score-calculator' element={<CatScoreCalculatorPage />} />
                         <Route path='/free-cat-mock-test' element={<FreeCatMockTestPage />} />
+                        <Route path='/free-mock-tests' element={<FreeMockTestsHub />} />
+                        <Route path='/free-jee-main-mock-test' element={<FreeMockTestPage slug="jee-main" />} />
+                        <Route path='/free-neet-mock-test' element={<FreeMockTestPage slug="neet-ug" />} />
                         <Route path='/cat-2026-answer-key' element={<Cat2026AnswerKeyPage />} />
                         <Route path='/cat-2026-result' element={<Cat2026ResultPage />} />
                         <Route path='/iim-shortlists-2027' element={<IimShortlists2027Page />} />

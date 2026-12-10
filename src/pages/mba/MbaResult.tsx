@@ -11,6 +11,8 @@ import { ConfidencePanel } from '@/components/mba/Confidence';
 import { CONFIDENCE_LABEL } from '@/components/mba/confidenceLabels';
 import ReportIssue from '@/components/mba/ReportIssue';
 import { AskDoubtLink } from '@/components/mba/Doubts';
+import { useFreeMockMode } from '@/lib/freeMockMode';
+import { FREE_MOCK_TESTS_PATH, freeMockPagePath } from '@/lib/freeMockRoutes.mjs';
 
 type Outcome = 'correct' | 'incorrect' | 'unanswered';
 const outcomeOf = (q: AttemptResultQuestion): Outcome =>
@@ -28,6 +30,7 @@ const OUTCOME_STYLE: Record<Outcome, { label: string; color: string; bg: string 
 
 function ReviewItem({ q, number }: { q: AttemptResultQuestion; number: number }) {
   const [open, setOpen] = useState(false);
+  const freeMock = useFreeMockMode();
   const outcome = outcomeOf(q);
   const style = OUTCOME_STYLE[outcome];
   return (
@@ -62,9 +65,13 @@ function ReviewItem({ q, number }: { q: AttemptResultQuestion; number: number })
           <SafeHtml html={q.stemHtml} />
           <AnswerInput question={q} value={q.yourAnswer} onChange={() => undefined} reveal={{ correctAnswer: q.correctAnswer, yourAnswer: q.yourAnswer }} />
           <SolutionBlock reveal={q} />
-          <HintPanel questionId={q.id} studentAnswer={q.yourAnswer} />
-          <AskDoubtLink questionId={q.id} />
-          <ReportIssue questionId={q.id} />
+          {!freeMock && (
+            <>
+              <HintPanel questionId={q.id} studentAnswer={q.yourAnswer} />
+              <AskDoubtLink questionId={q.id} />
+              <ReportIssue questionId={q.id} />
+            </>
+          )}
           <SourceLine source={q.source} year={q.year} slot={q.slot} />
         </div>
       )}
@@ -77,6 +84,7 @@ export default function MbaResult() {
   const { data, isPending, isError, error, refetch } = useMbaResult(attemptId);
   const [section, setSection] = useState<ExamSectionId>('all');
   const [outcome, setOutcome] = useState<Outcome | 'all' | 'sure_wrong'>('all');
+  const freeMock = useFreeMockMode();
 
   const numbered = useMemo(() => {
     const perSection = new Map<ExamSectionId, number>();
@@ -95,7 +103,7 @@ export default function MbaResult() {
         tone={notYet ? 'info' : 'error'}
         title={notYet ? 'This test has not been submitted yet' : "Couldn't load this result"}
         detail={notYet ? 'Results open once the whole test is submitted.' : mbaErrorMessage(error)}
-        action={notYet ? { label: 'Back to mock tests', href: '/mba/mocks' } : { label: 'Try again', onClick: () => void refetch() }}
+        action={notYet ? { label: 'Back to mock tests', href: freeMock ? FREE_MOCK_TESTS_PATH : '/mba/mocks' } : { label: 'Try again', onClick: () => void refetch() }}
       />
     );
   }
@@ -191,7 +199,7 @@ export default function MbaResult() {
 
       {data.confidence && <ConfidencePanel breakdown={data.confidence} />}
 
-      <MockAnalyst attemptId={data.id} />
+      {!freeMock && <MockAnalyst attemptId={data.id} />}
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -225,6 +233,16 @@ export default function MbaResult() {
         )}
       </section>
 
+      {freeMock ? (
+        <div className="flex flex-wrap gap-2">
+          <Link to={freeMockPagePath(data.examId)} className="btn-primary px-4 py-2.5 font-[Poppins] text-[13px] font-semibold">
+            Take another test
+          </Link>
+          <Link to={FREE_MOCK_TESTS_PATH} className="btn-secondary px-4 py-2.5 font-[Poppins] text-[13px] font-semibold">
+            All free mock tests
+          </Link>
+        </div>
+      ) : (
       <div className="flex flex-wrap gap-2">
         <Link to="/mba/mistakes" className="btn-secondary px-4 py-2.5 font-[Poppins] text-[13px] font-semibold">
           Open mistakes notebook
@@ -233,6 +251,7 @@ export default function MbaResult() {
           {data.isPyq ? 'Back to past papers' : 'Back to mock tests'}
         </Link>
       </div>
+      )}
     </div>
   );
 }

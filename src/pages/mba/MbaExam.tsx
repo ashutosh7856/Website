@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight, Grid3x3, X } from 'lucide-react';
 import ShellPortal from '@/components/mba/ShellPortal';
+import { useFreeMockMode } from '@/lib/freeMockMode';
+import { FREE_MOCK_TESTS_PATH, freeMockPagePath, mockResultPath } from '@/lib/freeMockRoutes.mjs';
 import { bucket, trackEvent, trackOnce } from '@/lib/analytics';
 import { AnswerInput, SafeHtml, SetPanel, StateBlock } from '@/components/mba/ui';
 import { ConfidenceChips } from '@/components/mba/Confidence';
@@ -87,6 +89,7 @@ export default function MbaExam() {
   const qc = useQueryClient();
 
   const [attempt, setAttempt] = useState<Attempt | null>(null);
+  const freeMock = useFreeMockMode();
   const [loadError, setLoadError] = useState<string | null>(null);
   const [responses, setResponses] = useState<Record<string, AttemptResponse>>({});
   const [visited, setVisited] = useState<Set<string>>(new Set());
@@ -150,8 +153,8 @@ export default function MbaExam() {
   }, []);
 
   const goToResult = useCallback(
-    (id: string) => navigate(`/mba/results/${id}`, { replace: true }),
-    [navigate],
+    (id: string) => navigate(freeMock ? mockResultPath(id) : `/mba/results/${id}`, { replace: true }),
+    [navigate, freeMock],
   );
 
   // ── Start / resume ───────────────────────────────────────────────────────
@@ -378,10 +381,11 @@ export default function MbaExam() {
   }, [sectionQuestions, responses, visited]);
 
   // ── Render ───────────────────────────────────────────────────────────────
+  const backTo = freeMock ? (attempt ? freeMockPagePath(attempt.examId) : FREE_MOCK_TESTS_PATH) : '/mba/mocks';
   if (loadError)
     return (
       <div className="p-4 pt-16">
-        <StateBlock tone="error" title="Couldn't open this test" detail={loadError} action={{ label: 'Back to mock tests', href: '/mba/mocks' }} />
+        <StateBlock tone="error" title="Couldn't open this test" detail={loadError} action={{ label: 'Back to mock tests', href: backTo }} />
       </div>
     );
   if (!attempt)
@@ -397,7 +401,7 @@ export default function MbaExam() {
           tone="empty"
           title="This test has no questions yet"
           detail="Questions for this paper are still being added."
-          action={{ label: 'Back to mock tests', href: '/mba/mocks' }}
+          action={{ label: 'Back to mock tests', href: backTo }}
         />
       </div>
     );
@@ -717,7 +721,7 @@ export default function MbaExam() {
         </ShellPortal>
       )}
 
-      <Link to="/mba/mocks" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-70 focus:bg-white focus:p-2">
+      <Link to={backTo} className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-70 focus:bg-white focus:p-2">
         Leave test (answers are saved)
       </Link>
     </div>
