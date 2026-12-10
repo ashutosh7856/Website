@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { realRating } from "@/lib/counsellorRating";
 import FancyCard from "../admissions/counsellor/counsellorCard";
 import { SeeAllButton } from "../components/LeftRightButton";
 import type { AllCounselor } from "@/types/academic";
@@ -62,7 +63,7 @@ export default function CounsellorSection() {
                                 counsellorId={c.counsellorId}
                                 name={`${c.firstName} ${c.lastName}`}
                                 imageUrl={getImageUrl(c)}
-                                rating={c.rating || 4.0}
+                                rating={realRating(c)}
                                 experience={getExperienceText(c.experience)}
                                 city={c.city || "Not specified"}
                                 proCoins={c.plusAmount}

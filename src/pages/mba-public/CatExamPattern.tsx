@@ -45,7 +45,7 @@ import { ExamTabNav, type ExamTab } from "@/components/mba-public/ExamSections";
 import { LeadHooks } from "@/components/mba-public/LeadHooks";
 import { officialBrochure } from "@/lib/mbaCollegeText";
 import { BUILD_DATE } from "@/lib/clientReady";
-import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld, catPageUpdated } from "@/lib/catSeason";
+import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld, catPageUpdated, catPhase, CAT_2026_DATES } from "@/lib/catSeason";
 
 /** The CAT pages, as one row: this page's sections, then the CAT tools and data pages that are live. */
 const CAT_TABS: ExamTab[] = [
@@ -92,6 +92,7 @@ const perSection = CAT_LATEST.sections[0]?.durationMinutes;
 const sameDuration = CAT_LATEST.sections.every((s) => s.durationMinutes === perSection);
 /** Follows the build date, so the page turns to the past tense once the exam is over. */
 const HELD = catHeld(BUILD_DATE);
+const PHASE = catPhase(BUILD_DATE);
 /** The CAT-phase wording on this page changes with the date, so its updated date does too. */
 const UPDATED_ISO = catPageUpdated(BUILD_DATE, LAST_VERIFIED_ISO);
 const examDay = examDate ? examDate.value.split(",").slice(0, 2).join(",") : "";
@@ -175,20 +176,31 @@ export default function CatExamPattern() {
           eyebrow={`MBA entrance exam · CAT ${YEAR}`}
           title={title}
           answer={
-            <p>
-              CAT {YEAR} {HELD ? "was" : "is"} a {CAT_LATEST.totalDurationMinutes}-minute computer-based test
-              {examDay ? `${HELD ? " held" : ""} on ${examDay}` : ""}, with {CAT_LATEST.sections.length}{" "}
-              sections in a fixed order ({sectionOrder}){sameDuration ? ` and exactly ${perSection} minutes for each` : ""}.
-              {mcq && tita
-                ? ` A correct answer earns ${signed(mcq.correct)}; a wrong multiple-choice answer costs ${Math.abs(mcq.incorrect)} mark and a wrong type-in answer costs nothing, per the latest official statement of the marking scheme.`
-                : ""}
-              {!countsAnnounced && COUNTED
-                ? ` Official question counts for ${YEAR} are not published yet; CAT ${COUNTED.year} had ${countedTotal}.`
-                : ""}
-              {HELD
-                ? ` The provisional answer key and response sheets came out on 3 Dec 2026, objections run ${CAT_2026_OBJECTION_WINDOW}, and the final key and result are awaited. CAT ${YEAR + 1} dates are not announced yet.`
-                : ""}
-            </p>
+            HELD ? (
+              // After the exam the question is "where is it now?", so the status comes first and the
+              // pattern (answered in full under the headings below) gets one sentence.
+              <p>
+                CAT {YEAR} was held{examDay ? ` on ${examDay}` : ""}. The CAT Centre released the provisional answer key and
+                response sheets on {formatDay(CAT_2026_DATES.keyReleased)}; objections {PHASE === "objections" ? `are open, ${CAT_2026_OBJECTION_WINDOW}` : `closed on ${formatDay(CAT_2026_DATES.objectionsClose)}`}.{" "}
+                {PHASE === "selection"
+                  ? "The bulletin said the result would come by the first week of January 2027; scorecards are on iimcat.ac.in."
+                  : "The result is not declared yet; the bulletin says it is likely by the first week of January 2027."}{" "}
+                It was a {CAT_LATEST.totalDurationMinutes}-minute computer-based test with {CAT_LATEST.sections.length} sections
+                ({sectionOrder}){sameDuration ? `, ${perSection} minutes each` : ""}. CAT {YEAR + 1} dates are not announced yet.
+              </p>
+            ) : (
+              <p>
+                CAT {YEAR} is a {CAT_LATEST.totalDurationMinutes}-minute computer-based test
+                {examDay ? ` on ${examDay}` : ""}, with {CAT_LATEST.sections.length}{" "}
+                sections in a fixed order ({sectionOrder}){sameDuration ? ` and exactly ${perSection} minutes for each` : ""}.
+                {mcq && tita
+                  ? ` A correct answer earns ${signed(mcq.correct)}; a wrong multiple-choice answer costs ${Math.abs(mcq.incorrect)} mark and a wrong type-in answer costs nothing, per the latest official statement of the marking scheme.`
+                  : ""}
+                {!countsAnnounced && COUNTED
+                  ? ` Official question counts for ${YEAR} are not published yet; CAT ${COUNTED.year} had ${countedTotal}.`
+                  : ""}
+              </p>
+            )
           }
         >
           <div className="mt-6">

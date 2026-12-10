@@ -12,16 +12,25 @@ import path from "node:path";
  */
 
 export const ABROAD_DATA_DIR = "public/data/abroad";
-/** Paths of the university pages whose snapshot has a description (indexable). */
+/** Paths of the university pages that are indexable (see isIndexableDetail). */
 export const ABROAD_INDEXABLE_PATH = "scripts/abroad-indexable.json";
 
 export function abroadUniversityPath(country, slug) {
   return `/study-abroad/universities/${country}/${slug}`;
 }
 
-/** Same rule as the page: noindex while a university has no description. */
+/**
+ * Same rule as the page (isIndexableUniversity in src/lib/abroadUniversityView.ts):
+ * a university page is indexed only once it has a description AND data of our
+ * own on top of it, a ranking or a tuition figure. A Wikipedia excerpt with a
+ * city and a founding year is the same text Google already has from Wikipedia;
+ * hundreds of those pages read as thin copies and drag down the whole site.
+ * The pages stay live for visitors either way.
+ */
 export function isIndexableDetail(detail) {
-  return typeof detail?.description === "string" && detail.description.trim().length > 0;
+  const described = typeof detail?.description === "string" && detail.description.trim().length > 0;
+  const ownData = detail?.ranking != null || detail?.tuitionUsdApprox != null;
+  return described && ownData;
 }
 
 /** [{ slug, name, country, ... }] from the bundled list; [] when the file cannot be read. */

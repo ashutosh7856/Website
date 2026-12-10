@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { MbaCollege } from "@/data/mbaSnapshotTypes";
 import { TableWrap, Td, Th } from "@/components/mba-public/MbaPublicUi";
-import { NIRF, flagship, formatInr, institutePath, nirfFor } from "@/lib/mbaPublic";
+import { NIRF, displayCode, flagship, formatInr, institutePath, nirfFor } from "@/lib/mbaPublic";
 
 /** "source" link after a figure. */
 export function SrcLink({ url, label }: { url: string | null | undefined; label: string }) {
@@ -57,7 +57,7 @@ export default function CollegeTable({
                 <Link to={institutePath(c.slug)} className="font-semibold text-[#2F43F2] hover:underline">
                   {c.shortName}
                 </Link>
-                {p && <span className="block text-[12px] text-slate-500">{p.code}</span>}
+                {displayCode(p) && <span className="block text-[12px] text-slate-500">{displayCode(p)}</span>}
               </Td>
               {has("city") && <Td>{c.city ?? "—"}</Td>}
               {has("nirf") && <Td className="text-right tabular-nums">{nirf ? `#${nirf.rank}` : <span className="text-slate-400">Not in top 100</span>}</Td>}

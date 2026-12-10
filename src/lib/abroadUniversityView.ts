@@ -26,6 +26,15 @@ export interface AbroadUniversityDetailView extends AbroadUniversityView {
 }
 
 /** /study-abroad/universities/<country>/<website slug> */
+/**
+ * Index a university page only when it has a description and data of our own
+ * (a ranking or a tuition figure). Keep in step with isIndexableDetail in
+ * scripts/abroad-universities.mjs, which decides the sitemap.
+ */
+export function isIndexableUniversity(u: { description?: string | null; ranking?: unknown; tuitionUsdApprox?: number | null }): boolean {
+  return !!u.description?.trim() && (u.ranking != null || u.tuitionUsdApprox != null);
+}
+
 export function universityPath(u: Pick<AbroadUniversity, "country" | "slug">): string {
   return `${UNIVERSITIES_PATH}/${u.country}/${u.slug}`;
 }

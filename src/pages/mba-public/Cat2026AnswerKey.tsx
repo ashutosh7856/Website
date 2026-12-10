@@ -66,6 +66,16 @@ const RESULT_STATUS =
     ? "Check iimcat.ac.in: the bulletin said likely by the first week of January 2027"
     : "Awaited; no date announced (the bulletin says likely by the first week of January 2027)";
 
+/** The lead's second sentence: where objections and the result stand. */
+const LEAD_OBJECTIONS =
+  PHASE === "objections"
+    ? `Objections are open, ${CAT_2026_OBJECTION_WINDOW}; the final key and the result follow.`
+    : PHASE === "selection"
+      ? "Objections closed on 10 Dec 2026. The bulletin said the result would come by the first week of January 2027; scorecards are on iimcat.ac.in."
+      : PHASE === "resultAwaited"
+        ? "Objections closed on 10 Dec 2026 (11:55 PM). The final key and the result are awaited, likely by the first week of January 2027 per the bulletin."
+        : `Objections: ${CAT_2026_OBJECTION_WINDOW}.`;
+
 /** The official key's status, one row per step. Dates are the CAT Centre's announcements on iimcat.ac.in. */
 const OFFICIAL_STATUS: { step: string; status: string }[] = [
   { step: "Response sheets and provisional answer key", status: "Released on 3 Dec 2026 in the candidate login" },
@@ -235,23 +245,23 @@ export default function Cat2026AnswerKey() {
           leadHeading="Get your expected percentile and IIM call chances"
           leadSubheading="Tell us how your attempts went. An MBA counsellor will call you with your likely percentile range and the colleges to target. Free, no login needed."
           answer={
+            // Status first: "is the CAT answer key out?" is the question this page is found for.
             <p>
-              Check your CAT 2026 answers with {SLOT_1_QUESTIONS.length} questions recalled from the exam ({qaCount} Quant
-              and 2 VARC), each with the answer and a step-by-step solution, plus section-wise difficulty and topics for
-              Slot 1, Slot 2 and Slot 3.
+              Yes. The CAT Centre released the official provisional CAT 2026 answer key with each candidate&rsquo;s response
+              sheet on 3 Dec 2026 at{" "}
+              <a href={CAT_EXAM.officialUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[#2F43F2] underline">
+                iimcat.ac.in
+              </a>
+              . {LEAD_OBJECTIONS} Below: {SLOT_1_QUESTIONS.length} questions recalled from the exam ({qaCount} Quant and 2
+              VARC) with answers and step-by-step solutions, and section-wise analysis of all 3 slots.
             </p>
           }
         >
           <p className="mt-3 max-w-3xl text-[11.5px] leading-5 text-slate-500">
-            Unofficial, memory-based key: questions recalled by candidates and solved by the ProCounsel team. The official
-            provisional key was released by the CAT Centre with your response sheet on 3 Dec 2026 on{" "}
-            <a href={CAT_EXAM.officialUrl} target="_blank" rel="noopener noreferrer" className="underline">
-              iimcat.ac.in
-            </a>
-            ; objections: {OBJECTIONS_STATUS.replace(/^Open now: /, "open now, ")}; the final key and the result are
-            awaited.{" "}
+            The recalled questions are an unofficial, memory-based key solved by the ProCounsel team. To check your own
+            answers, see{" "}
             <Link to="/mba-resources/cat-response-sheet" className="underline">
-              How to download your response sheet and calculate your score
+              how to download your response sheet and calculate your score
             </Link>
             .
           </p>

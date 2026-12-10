@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { catPageUpdated } from "@/lib/catSeason";
+import { BUILD_DATE } from "@/lib/clientReady";
 import { Link } from "react-router-dom";
 import { AlertTriangle } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
@@ -42,8 +44,9 @@ import {
   ELIGIBILITY_TOOL_PATH,
   IIM_CUTOFFS_PATH,
   INSTITUTES_ON_LATEST_BATCH,
-  LAST_VERIFIED,
+  INSTITUTES_WITH_LATEST_POLICY,
   LAST_VERIFIED_ISO,
+  formatDay,
   MBA_INSTITUTES,
   breadcrumbJsonLd,
   faqJsonLd,
@@ -63,6 +66,9 @@ import { readNumberParam } from "@/lib/predictorPrefill";
 const COUNT = MBA_INSTITUTES.length;
 const GENERAL = overallRange("General");
 const LATEST = joinNames(INSTITUTES_ON_LATEST_BATCH.map((i) => i.shortName));
+const PUBLISHED = joinNames(INSTITUTES_WITH_LATEST_POLICY.map((i) => i.shortName));
+/** CAT-season page: its updated date follows the CAT phase and the last check of the CAT dates. */
+const UPDATED_ISO = catPageUpdated(BUILD_DATE, LAST_VERIFIED_ISO);
 const NOTED = MBA_INSTITUTES.filter((i) => i.cutoffNotes);
 
 const YEAR = CAT_LATEST.year;
@@ -129,7 +135,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Why are most thresholds from the 2026-28 policy and not 2027-29?",
-    a: `By ${LAST_VERIFIED} only ${LATEST} had published the policy for the 2027-29 batch (CAT 2026). For every other IIM the latest official policy is the 2026-28 one (CAT 2025), and each row shows which batch it comes from. Thresholds can change when a new policy is released.`,
+    a: `${PUBLISHED} have published policies for the 2027-29 batch (CAT 2026); the predictor uses 2027-29 minimums for ${LATEST}. For the other IIMs it uses the latest minimums we hold, from the 2026-28 policy (CAT 2025), and each row shows which batch it comes from. Thresholds can change when a new policy is released.`,
   },
   {
     q: "If I score exactly the minimum, do I pass?",
@@ -209,7 +215,7 @@ export default function CatEligibilityTool() {
       url: absoluteUrl(ELIGIBILITY_TOOL_PATH),
       description: `Compares a CAT percentile with the minimum percentiles published by ${COUNT} IIMs for their first shortlisting stage.`,
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-      ...(LAST_VERIFIED_ISO ? { dateModified: LAST_VERIFIED_ISO } : {}),
+      ...(UPDATED_ISO ? { dateModified: UPDATED_ISO } : {}),
     },
     faqJsonLd(FAQS),
     howToJsonLd("How to use the CAT college predictor", ELIGIBILITY_TOOL_PATH, STEPS),
@@ -227,6 +233,7 @@ export default function CatEligibilityTool() {
       <PageShell>
         <Hero
           lead={false}
+          updated={UPDATED_ISO ? formatDay(UPDATED_ISO) : undefined}
           aside={<PredictorApplyCard exam="mba" page="cat_college_predictor" />}
           crumbs={CRUMBS}
           eyebrow="Free tool"

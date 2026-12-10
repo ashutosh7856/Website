@@ -1,4 +1,5 @@
 import { wholeYearsExperience } from "@/lib/counsellorExperience";
+import { realRating } from "@/lib/counsellorRating";
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -203,7 +204,7 @@ export default function CounsellorSection({ priorityImage = true }: CounsellorSe
                                         priority={priorityImage && idx === 0}
                                         name={`${c.firstName} ${c.lastName}`}
                                         imageUrl={getImageUrl(c)}
-                                        rating={c.rating || 4.0}
+                                        rating={realRating(c)}
                                         experience={getExperienceText(c.experience)}
                                         city={c.city || "Not specified"}
                                         proCoins={c.plusAmount}

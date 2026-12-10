@@ -9,6 +9,8 @@ import SeoArticle from "@/components/SEO/SeoArticle";
 import { useAllCounselors } from "@/hooks/useCounselors";
 import { encodeCounselorId } from "@/lib/utils";
 import { getCityBySlug, buildCityContent, COUNSELLING_CITIES } from "@/lib/counsellingCities";
+import { collegesForCity } from "@/lib/cityColleges";
+import CityLocalColleges from "@/components/counselling/CityLocalColleges";
 import type { AllCounselor } from "@/types/academic";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
@@ -21,6 +23,7 @@ export default function CounsellingCityPage() {
   const { data: counsellors = [] } = useAllCounselors();
 
   const content = useMemo(() => (cityData ? buildCityContent(cityData) : null), [cityData]);
+  const local = useMemo(() => (cityData ? collegesForCity(cityData) : null), [cityData]);
 
   // Local counsellors: match on city first, then fall back to state, then to a
   // general top list so the page never looks empty.
@@ -178,6 +181,9 @@ export default function CounsellingCityPage() {
             </button>
           </div>
         </div>
+
+        {/* Real local data: colleges, NEET state counselling, NLUs. */}
+        {local && <CityLocalColleges city={cityData} data={local} />}
 
         {/* Long-form, locally-relevant SEO content */}
         <SeoArticle

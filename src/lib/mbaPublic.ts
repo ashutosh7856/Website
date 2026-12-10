@@ -287,8 +287,31 @@ export const INSTITUTES_ON_LATEST_BATCH = (() => {
   return MBA_INSTITUTES.filter((i) => i.cutoffs.some((c) => c.policyBatch === latest));
 })();
 
+/**
+ * IIMs that have published an admission policy for the latest batch: those
+ * whose minimum percentiles we hold for it, plus those whose shortlisting
+ * (composite) policy for it we hold. Every page that says how many IIMs have
+ * published uses this one list, so they cannot disagree.
+ */
+export const INSTITUTES_WITH_LATEST_POLICY = (() => {
+  const latest = [...POLICY_BATCHES].sort().pop();
+  const composite = new Set((MBA_SNAPSHOT.composite ?? []).filter((c) => c.policyBatch === latest).map((c) => c.slug));
+  return MBA_INSTITUTES.filter((i) => i.cutoffs.some((c) => c.policyBatch === latest) || composite.has(i.slug));
+})();
+
+/** Of those, the ones whose latest-batch minimums are not in the cut-off table yet. */
+export const LATEST_POLICY_WITHOUT_MINIMUMS = INSTITUTES_WITH_LATEST_POLICY.filter((i) => !INSTITUTES_ON_LATEST_BATCH.includes(i));
+
 /** The flagship (first) programme. */
 export const flagship = (inst: InstituteDetail): ProgramDetail | undefined => inst.programs[0];
+
+/**
+ * A programme code worth showing to readers ("PGP", "MBA-PGP", "PGDM"), or
+ * null for the placeholder codes ("P1", "P2") the data uses when a college
+ * names no code of its own.
+ */
+export const displayCode = (p: Pick<ProgramDetail, "code"> | undefined): string | null =>
+  p?.code && !/^P\d+$/i.test(p.code.trim()) ? p.code : null;
 
 /**
  * Some colleges publish no seat count per programme, and the intake we hold is
@@ -296,7 +319,7 @@ export const flagship = (inst: InstituteDetail): ProgramDetail | undefined => in
  * combined (the intakeNote says so). That figure must not be presented as the
  * seats of one programme, nor added to the others.
  */
-export const isCombinedIntake = (p: Pick<ProgramDetail, "intakeNote">): boolean => !!p.intakeNote && /combined/i.test(p.intakeNote);
+export const isCombinedIntake = (p: Pick<ProgramDetail, "intakeNote">): boolean => !!p.intakeNote && /\bcombined\b/i.test(p.intakeNote);
 
 export interface SeatSummary {
   seats: number;

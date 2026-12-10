@@ -51,6 +51,12 @@ import {
   type PredictorSection,
 } from "@/lib/catPercentile";
 import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
+import { BUILD_DATE } from "@/lib/clientReady";
+import { catPageUpdated } from "@/lib/catSeason";
+import { LAST_VERIFIED_ISO, formatDay } from "@/lib/mbaPublic";
+
+/** The page's CAT-season wording follows the date; so does its updated date. */
+const UPDATED_ISO = catPageUpdated(BUILD_DATE, LAST_VERIFIED_ISO);
 
 const PATH = MBA_PATHS.percentilePredictor;
 const CRUMBS = mbaCrumbs({ name: "Entrance exams", to: "/mba-entrance-exams" }, { name: "CAT percentile predictor" });
@@ -74,6 +80,9 @@ const STEPS: HowToStep[] = [
   },
 ];
 
+/** The 99th-percentile row of the score-vs-percentile table, quoted in the FAQ. */
+const P99 = PERCENTILE_ANCHORS.find((a) => a.percentile === 99)!;
+
 const FAQS: Faq[] = [
   {
     q: "How accurate is the CAT percentile predictor?",
@@ -85,7 +94,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "What score do I need for 99 percentile in CAT?",
-    a: "Look at the table on this page: it shows the overall and sectional scores that reached each percentile in past results. Remember the IIMs also set sectional percentile cut-offs, so a high total with one weak section may still miss a call.",
+    a: `About ${P99.overall} marks out of ${TOTAL_MAX}. In CAT 2024 and 2025 results (averaged), roughly ${P99.overall} reached the 99th percentile overall, with about ${P99.VARC} in VARC, ${P99.DILR} in DILR and ${P99.QA} in QA for the 99th sectional percentile. It is an estimate from past scorecards: the IIMs publish percentiles only with the result, and their sectional cut-offs mean a high total with one weak section can still miss a call.`,
   },
   {
     q: "When will the CAT 2026 result come out?",
@@ -162,6 +171,18 @@ export default function CatPercentilePredictor() {
       url: absoluteUrl(PATH),
       description: "Estimates a CAT percentile range, overall and by section, from expected raw scores using past CAT score-percentile data.",
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+      ...(UPDATED_ISO ? { dateModified: UPDATED_ISO } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      name: "CAT score vs percentile (CAT 2024 and 2025, averaged)",
+      description: "Approximate overall and sectional CAT raw scores that reached each percentile in CAT 2024 and 2025 results, combined from published analyses of real scorecards.",
+      url: `${absoluteUrl(PATH)}#score-vs-percentile`,
+      temporalCoverage: "2024/2025",
+      creator: { "@type": "Organization", name: "ProCounsel" },
+      variableMeasured: ["CAT percentile", "Overall raw score", "VARC raw score", "DILR raw score", "QA raw score"],
+      ...(UPDATED_ISO ? { dateModified: UPDATED_ISO } : {}),
     },
     faqJsonLd(FAQS),
     howToJsonLd("How to predict your CAT 2026 percentile", PATH, STEPS),
@@ -179,6 +200,7 @@ export default function CatPercentilePredictor() {
       <PageShell>
         <Hero
           lead={false}
+          updated={UPDATED_ISO ? formatDay(UPDATED_ISO) : undefined}
           aside={<PredictorApplyCard exam="mba" page="percentile_predictor" />}
           officialData={false}
           crumbs={CRUMBS}

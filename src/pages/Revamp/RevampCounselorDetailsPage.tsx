@@ -31,6 +31,9 @@ import { COUNSELLORS_SNAPSHOT } from '@/data/counsellorsSnapshot';
 // counsellorsSnapshot.ts is what stops 68 KB of prose riding along with the
 // home page's counsellor carousel. See generate-content-snapshot.mjs.
 import { COUNSELLOR_BIOS } from '@/data/counsellorBios';
+import { sharedBioIds } from '@/lib/counsellorBio';
+
+const SHARED_BIO_IDS = sharedBioIds(COUNSELLOR_BIOS);
 import type { CounselorDetails } from '@/types/academic';
 
 type ApiSubscribedCounselor = {
@@ -363,7 +366,8 @@ export default function RevampCounselorDetailsPage() {
   // It stays fully visible and shareable; it just isn't submitted to Google.
   const isThinProfile =
     !COUNSELLOR_PROFILES_INDEXABLE ||
-    (counselor.description || '').trim().length < THIN_PROFILE_BIO_CHARS;
+    (counselor.description || '').trim().length < THIN_PROFILE_BIO_CHARS ||
+    (!!computedId && SHARED_BIO_IDS.has(computedId));
   const seoDescription = (counselor.description || '').trim()
     ? `${counselor.description!.trim().slice(0, 155)}`
     : `${counsellorName} is a verified admission counsellor on ProCounsel${

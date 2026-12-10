@@ -76,12 +76,14 @@ const MobileCounselorCard = ({
                         <img loading="lazy" decoding="async" src={counsellor.imageUrl} alt={counsellor.name} className="h-full w-full object-cover" />
                     )}
 
-                    <div className="pointer-events-none absolute left-1.5 top-1.5 flex h-5 min-w-9 items-center justify-center gap-1 rounded-full bg-[#FFFFFF4D] px-1 backdrop-blur-[15px] shadow-sm">
-                        <Star className="h-4 w-4 shrink-0 fill-[#0E1629] text-[#0E1629]" />
-                        <span className="font-['Poppins'] text-[10px] font-medium leading-none text-[#0E1629]">
-                            {counsellor.rating}
-                        </span>
-                    </div>
+                    {counsellor.rating > 0 && (
+                        <div className="pointer-events-none absolute left-1.5 top-1.5 flex h-5 min-w-9 items-center justify-center gap-1 rounded-full bg-[#FFFFFF4D] px-1 backdrop-blur-[15px] shadow-sm">
+                            <Star className="h-4 w-4 shrink-0 fill-[#0E1629] text-[#0E1629]" />
+                            <span className="font-['Poppins'] text-[10px] font-medium leading-none text-[#0E1629]">
+                                {counsellor.rating}
+                            </span>
+                        </div>
+                    )}
 
                     <button
                         type="button"

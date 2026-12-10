@@ -1,4 +1,5 @@
 import { wholeYearsExperience } from "@/lib/counsellorExperience";
+import { realRating } from "@/lib/counsellorRating";
 import type { CounselorDetails } from '@/types/academic';
 import type { SubscribedCounsellor, User } from '@/types/user';
 import { Bookmark, Lock, Star, Share2, Check, MessageCircle, Phone } from 'lucide-react';
@@ -33,7 +34,7 @@ export function RevampCounselorProfileCard({
 
   const fullName = `${counselor.firstName} ${counselor.lastName}`;
   const imageUrl = counselor.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=E0E7FF&color=4F46E5&size=128`;
-  const rating = counselor.rating || 0;
+  const rating = realRating(counselor);
 
   const formatAmount = (amount: number | null | undefined) => {
     if (amount == null || amount === 0) return 'N/A';
@@ -73,10 +74,12 @@ export function RevampCounselorProfileCard({
             alt={fullName}
             className="w-[96px] h-[96px] sm:w-[119px] sm:h-[119px] rounded-[8px] border border-[#EFEFEF] object-cover"
           />
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-white border border-[#EFEFEF] rounded-full px-2 py-0.5 flex items-center gap-1 shadow-sm">
-            <Star className="w-3 h-3 fill-current text-[#F59E0B]" />
-            <span className="text-[10px] font-semibold text-[#0E1629] leading-none">{rating.toFixed(1)}</span>
-          </div>
+          {rating > 0 && (
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-white border border-[#EFEFEF] rounded-full px-2 py-0.5 flex items-center gap-1 shadow-sm">
+              <Star className="w-3 h-3 fill-current text-[#F59E0B]" />
+              <span className="text-[10px] font-semibold text-[#0E1629] leading-none">{rating.toFixed(1)}</span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-2 mt-1 sm:mt-2 flex-1 min-w-0">

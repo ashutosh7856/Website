@@ -95,6 +95,9 @@ export function catPhaseSince(today: string): string | null {
 
 /** The later of a page's data date and the day its CAT-phase copy last changed. */
 export function catPageUpdated(today: string, dataIso: string | undefined): string | undefined {
+  // The CAT dates a page shows were last verified on CAT_2026_WEBSITE.retrievedAt.
+  const verified = CAT_2026_WEBSITE.retrievedAt;
+  if (verified && (!dataIso || verified > dataIso)) dataIso = verified;
   const since = catPhaseSince(today);
   if (!since) return dataIso;
   if (!dataIso) return since;
