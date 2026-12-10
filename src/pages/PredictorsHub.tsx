@@ -29,7 +29,7 @@ export default function PredictorsHub() {
     <>
       <PageSEO
         title="Free Rank & College Predictors – NEET, JEE, MHT-CET, CAT | ProCounsel"
-        description="Free rank and college predictors for NEET, JEE Main, MHT-CET and CAT, plus a study abroad university predictor. No login needed to see your results."
+        description="Free rank and college predictors for NEET, JEE Main, MHT-CET and CAT, plus a study abroad university predictor. Free to use: sign in with your mobile number to see your full result."
         canonical="/predictors"
         jsonLd={webPageJsonLd({
           type: "CollectionPage",
@@ -60,7 +60,7 @@ export default function PredictorsHub() {
               All Rank & College Predictors
             </h1>
             <p className="mt-3 text-gray-300 text-sm md:text-base max-w-2xl mx-auto">
-              Everything in one place, free and with no login. Pick your exam to estimate
+              Everything in one place, and free. Pick your exam to estimate
               your rank or find the colleges you can get into, based on past cut-off data.
             </p>
           </div>

@@ -3,7 +3,19 @@ name: Deploy React App to Cloudflare Pages
 on:
   push:
     branches:
-      - main 
+      - main
+  # Daily rebuild at 05:30 IST so date-driven pages (exam countdowns, CAT and
+  # JEE season phases, "result awaited" copy) switch on the right day even when
+  # nothing is merged. workflow_dispatch allows a manual rebuild on result days.
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer run replaces a queued one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -94,8 +106,9 @@ jobs:
       # deploy above has succeeded. The key file is public/<key>.txt (see
       # scripts/indexnow.mjs). This step can never fail the deploy: the script
       # exits 0 on any error, and continue-on-error / `|| true` cover the rest.
+      # Only on a real change: a daily rebuild of unchanged pages is not news to search engines.
       - name: Ping IndexNow
-        if: success()
+        if: success() && github.event_name == 'push'
         continue-on-error: true
         timeout-minutes: 5
         run: node scripts/indexnow.mjs dist/sitemap.xml || true
