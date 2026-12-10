@@ -76,7 +76,18 @@ describe("home page colleges", () => {
       { slug: "masters-union-gurugram", applyLinks: [{ label: "A", url: "https://a.test/" }, { label: "B", url: "https://b.test/" }] },
     ]);
     renderSection();
-    await waitFor(() => expect(within(screen.getByRole("list")).getAllByRole("listitem")).toHaveLength(3));
+    // The three live partners, plus the international campuses (always partners), up to the section's 8.
+    const LIVE = ["/mba-colleges/riim-pune", "/mba-colleges/iims-pune", "/mba-colleges/masters-union-gurugram"];
+    const hrefs = () =>
+      within(screen.getByRole("list"))
+        .getAllByRole("listitem")
+        .map((li) => li.querySelector("a")?.getAttribute("href") ?? "");
+    await waitFor(() => {
+      const h = hrefs();
+      expect(h.every((x) => LIVE.includes(x) || x.startsWith("/international-campuses/")), h.join(" ")).toBe(true);
+      for (const x of LIVE) expect(h).toContain(x);
+    });
+    expect(hrefs()).toHaveLength(8);
     const items = within(screen.getByRole("list")).getAllByRole("listitem");
     expect(items[0]).toHaveTextContent("IIMS Pune");
     const iims = await applyThrough(screen.getByRole("button", { name: "Apply now to IIMS Pune" }));

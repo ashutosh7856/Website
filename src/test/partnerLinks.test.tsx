@@ -3,7 +3,9 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { parseLivePartners, resolvePartner } from "@/lib/partnerLinks";
+import { parseLivePartners, resolvePartner, resolvePartnerList } from "@/lib/partnerLinks";
+import { partnerFor } from "@/data/partnerColleges";
+import { INDIA_CAMPUS_SLUGS } from "@/lib/indiaCampusRoutes.mjs";
 
 /**
  * Partner links managed in the admin panel: the live list from the backend is
@@ -68,6 +70,16 @@ describe("resolvePartner", () => {
       logoUrl: null,
       gallery: [],
     });
+  });
+
+  it("keeps the international campuses as partners when the admin list has no entry for them", () => {
+    const other = { slug: "riim-pune", applyLinks: [], coverUrl: null, logoUrl: null, gallery: [] };
+    for (const slug of INDIA_CAMPUS_SLUGS) expect(resolvePartner(slug, [other]), slug).toEqual(partnerFor(slug));
+    const list = resolvePartnerList([other]).map((p) => p.slug);
+    expect(list).toEqual(["riim-pune", ...INDIA_CAMPUS_SLUGS]);
+    const york = { slug: "university-of-york-mumbai", applyLinks: [{ label: "Apply", url: "https://a.test/york" }], coverUrl: null, logoUrl: null, gallery: [] };
+    expect(resolvePartner(york.slug, [other, york])?.applyLinks).toEqual(york.applyLinks);
+    expect(resolvePartnerList([other, york]).filter((p) => p.slug === york.slug)).toEqual([york]);
   });
 
   it("falls back to the bundled list when there is no live answer or nothing imported yet", () => {
