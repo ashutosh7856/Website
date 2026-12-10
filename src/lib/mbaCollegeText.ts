@@ -32,8 +32,39 @@ export function bandFor(overall: number | null): number | null {
   return bands.find((p) => p >= overall) ?? null;
 }
 
-/** The longest title that fits a SERP (≤ 47 characters + " | ProCounsel"). */
-export function profileTitle(short: string, acceptsCat: boolean): string {
+/** "₹2.04 L", "₹23.5 L": a fee short enough for a search-result title. */
+export function shortLakh(value: number): string {
+  if (value < 100000) return `₹${value.toLocaleString("en-IN")}`;
+  const lakh = value / 100000;
+  return `₹${Number(lakh.toFixed(lakh < 10 ? 2 : 1)).toString()} L`;
+}
+
+export interface TitleFacts {
+  /** Flagship programme's total fee in rupees. */
+  fee?: number | null;
+  /** General, non-PwD minimum overall CAT percentile. */
+  catMin?: number | null;
+  /** IIMs publish a minimum, not the percentile their calls close at, so they get "Min CAT". */
+  isIim?: boolean;
+}
+
+/**
+ * The longest title that fits a SERP (≤ 47 characters + " | ProCounsel").
+ * Students search "<college> fees" and "<college> cut off": when the official
+ * figures exist, the title answers with the numbers themselves.
+ */
+export function profileTitle(short: string, acceptsCat: boolean, facts: TitleFacts = {}): string {
+  const fee = facts.fee ? shortLakh(facts.fee) : null;
+  // Only a real overall percentile minimum (some records hold other scales).
+  const min = acceptsCat && typeof facts.catMin === "number" && facts.catMin >= 30 && facts.catMin <= 100 ? facts.catMin : null;
+  const cut = min === null ? null : facts.isIim ? `Min CAT ${min}%ile` : `CAT Cut-off ${min}`;
+  const withNumbers = [
+    ...(fee && cut ? [`${short}: Fees ${fee}, ${cut} (2027)`, `${short}: Fees ${fee}, ${cut}`, `${short} Fees ${fee}, ${cut}`] : []),
+    ...(fee ? [`${short}: Fees ${fee}, Admission 2027`, `${short} Fees ${fee} & Placements`, `${short} Fees ${fee}`] : []),
+    ...(cut ? [`${short}: ${cut}, Fees 2027`, `${short} ${cut}`] : []),
+  ];
+  const fitting = withNumbers.find((t) => t.length <= 47);
+  if (fitting) return fitting;
   // The year and the words students search ("admission 2027", "cut-off", "fees") first.
   const options = acceptsCat
     ? [
