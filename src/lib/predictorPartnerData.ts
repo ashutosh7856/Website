@@ -26,11 +26,13 @@ import type { CollegeApiResponse } from "@/types/academic";
  *   seeded by COLLEGES_SNAPSHOT), those accepting the page's exam first. Apply
  *   opens the call-back form with the college, course and exam.
  * - neet: MEDICAL_PARTNERS (empty today: the free counselling call only).
+ * - cuetug / cuetpg: no colleges (CUET admits to central and other
+ *   universities, none of them partners): the free counselling call only.
  * - abroad: a few universities from the study-abroad lists; Apply opens the
  *   study-abroad application form.
  */
 
-export type PredictorStripExam = "neet" | "jee" | "mhtcet" | "mba" | "abroad";
+export type PredictorStripExam = "neet" | "jee" | "mhtcet" | "mba" | "abroad" | "cuetug" | "cuetpg";
 
 /** Where a partner block sits on the page (sent with its analytics events). */
 export type PartnerPlacement = "strip" | "hero";
@@ -85,6 +87,24 @@ export const PARTNER_COPY: Record<PredictorStripExam, ExamCopy> = {
     seeAll: null,
     course: "Medical (MBBS/BDS)",
     leadExam: "NEET",
+  },
+  cuetug: {
+    title: "We help you get admission",
+    subtitle: "Plan your CUET UG universities and rounds, free.",
+    panelTitle: "Free CUET UG counselling call",
+    panelSubtitle: "Talk to a ProCounsel counsellor about your CUET UG subjects, universities and admission rounds.",
+    seeAll: null,
+    course: "Undergraduate admissions",
+    leadExam: "CUET UG",
+  },
+  cuetpg: {
+    title: "We help you get admission",
+    subtitle: "Plan your CUET PG papers and universities, free.",
+    panelTitle: "Free CUET PG counselling call",
+    panelSubtitle: "Talk to a ProCounsel counsellor about your CUET PG papers, universities and admissions.",
+    seeAll: null,
+    course: "Postgraduate admissions",
+    leadExam: "CUET PG",
   },
   abroad: {
     title: "We help you apply to universities abroad",
@@ -175,6 +195,7 @@ export function usePredictorPartners(exam: PredictorStripExam): PartnerEntry[] {
       return (live.length ? live : engineeringCollegesFor(exam, ENGINEERING_SEED)).map(fromStrip);
     }
     if (exam === "neet") return MEDICAL_PARTNERS.slice(0, STRIP_MAX_SHOWN).map(fromStrip);
+    if (exam === "cuetug" || exam === "cuetpg") return [];
     return ABROAD_STRIP_UNIVERSITIES.slice(0, STRIP_MAX_SHOWN).map((u) => {
       const country = abroadCountry(u.country);
       return {

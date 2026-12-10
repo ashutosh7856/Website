@@ -169,6 +169,21 @@ describe("the strip, by exam", () => {
     expect(lead.remarks).toContain("/neet-test");
   });
 
+  it.each([
+    ["cuetug", "Undergraduate admissions", "CUET UG"],
+    ["cuetpg", "Postgraduate admissions", "CUET PG"],
+  ] as const)("%s: no colleges, a free counselling call that files a CUET lead", async (exam, course, leadExam) => {
+    renderNode(<PredictorPartnerStrip exam={exam} page="cuet_test" />, "/cuet-test");
+    expect(within(strip()).getByRole("heading", { name: "We help you get admission" })).toBeInTheDocument();
+    expect(within(strip()).getByText(new RegExp(`Plan your ${leadExam} `))).toBeInTheDocument();
+    expect(within(strip()).queryAllByRole("listitem")).toHaveLength(0);
+    fireEvent.click(within(strip()).getByRole("button", { name: "Get a free counselling call" }));
+    expect(await screen.findByRole("dialog", { name: `Free ${leadExam} admission counselling` })).toBeInTheDocument();
+    const lead = await submitLead();
+    expect(lead).toMatchObject({ interestedCourseName: course, interestedExamName: leadExam });
+    expect(lead.remarks).toContain("/cuet-test");
+  });
+
   it("study abroad: universities from the lists, See all, and Apply opens the study-abroad form", async () => {
     for (const u of ABROAD_STRIP_UNIVERSITIES) {
       expect(ABROAD_UNIVERSITIES.find((x) => x.slug === u.slug && x.country === u.country)?.name).toBe(u.name);

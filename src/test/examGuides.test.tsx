@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -166,6 +166,20 @@ describe("exam guide page", () => {
       for (const c of colleges) expect(hrefs).toContain(c.href);
       unmount();
     }
+  });
+
+  it("the CUET guides show the free counselling strip; guides without a strip show none", async () => {
+    renderAt("/exams/cuet-ug");
+    await screen.findByRole("heading", { level: 1 });
+    expect(screen.getByTestId("predictor-partner-strip")).toHaveAttribute("data-exam", "cuetug");
+    cleanup();
+    renderAt("/exams/cuet-pg");
+    await screen.findByRole("heading", { level: 1 });
+    expect(screen.getByTestId("predictor-partner-strip")).toHaveAttribute("data-exam", "cuetpg");
+    cleanup();
+    renderAt("/exams/clat");
+    await screen.findByRole("heading", { level: 1 });
+    expect(screen.queryByTestId("predictor-partner-strip")).not.toBeInTheDocument();
   });
 
   it("sends an unknown exam to the hub", async () => {

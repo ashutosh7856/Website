@@ -1,6 +1,7 @@
 import { EXAM_DATES } from "@/data/homeExams";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import type { ExamGuideSlug } from "@/lib/examGuideRoutes.mjs";
+import type { PredictorStripExam } from "@/lib/predictorPartnerData";
 
 /**
  * Copy for the exam guide pages (/exams/<slug>). One record per exam; the page
@@ -37,7 +38,7 @@ export interface ExamGuide {
   /** "National Eligibility cum Entrance Test (Undergraduate)" */
   fullName: string;
   /** Which "We help you get admission" strip to show (PredictorPartnerStrip); none for exams without one. */
-  strip?: "neet" | "jee" | "mhtcet";
+  strip?: PredictorStripExam;
   /** Law colleges with a ProCounsel profile that accept this test (src/data/lawColleges.ts exam name). */
   lawExam?: string;
   /** Lead fields: the course and exam the callback is about. */
@@ -782,6 +783,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
     slug: "cuet-ug",
     name: "CUET UG",
     fullName: "Common University Entrance Test (Undergraduate)",
+    strip: "cuetug",
     leadCourse: "Undergraduate admissions",
     leadExam: "CUET UG",
     conductedBy: "National Testing Agency (NTA)",
@@ -887,6 +889,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
     slug: "cuet-pg",
     name: "CUET PG",
     fullName: "Common University Entrance Test (Postgraduate)",
+    strip: "cuetpg",
     leadCourse: "Postgraduate admissions",
     leadExam: "CUET PG",
     conductedBy: "National Testing Agency (NTA)",
