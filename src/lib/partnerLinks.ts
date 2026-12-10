@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { API_CONFIG } from "@/api/config";
 import { PARTNER_COLLEGES, partnerFor, type PartnerApplyLink, type PartnerCollege, type PartnerPhoto } from "@/data/partnerColleges";
+import { INDIA_CAMPUS_SLUGS } from "@/lib/indiaCampusRoutes.mjs";
 
 /**
  * Partner (tie-up) colleges as the team manages them in the admin panel
@@ -10,7 +11,21 @@ import { PARTNER_COLLEGES, partnerFor, type PartnerApplyLink, type PartnerColleg
  * cannot be reached, returns an empty list, or during tests, the bundled list
  * in src/data/partnerColleges.ts is used instead, so the label and Apply
  * buttons never vanish on an outage or before the admin import.
+ *
+ * Exception: the international campuses in India (INDIA_CAMPUS_SLUGS,
+ * confirmed partners since Dec 2026) are always partners, from the bundled
+ * list when the admin panel has no entry for them. An admin entry for a campus
+ * replaces its bundled links and photos. The public API only lists shown
+ * partners, so hiding a campus means removing it from ALWAYS_PARTNERS here.
  */
+
+/** Partners whatever the admin list says (see above). */
+const ALWAYS_PARTNERS: readonly string[] = INDIA_CAMPUS_SLUGS;
+
+function bundledEntry(slug: string): LivePartner | null {
+  const p = partnerFor(slug);
+  return p ? { slug, applyLinks: p.applyLinks, coverUrl: p.coverUrl ?? null, logoUrl: p.logoUrl ?? null, gallery: p.gallery ?? [] } : null;
+}
 
 export const PARTNER_LINKS_PATH = "/api/partnerColleges";
 export const PARTNER_LINKS_QUERY_KEY = ["partner-colleges"] as const;
@@ -80,7 +95,8 @@ export async function fetchLivePartners(signal?: AbortSignal): Promise<LivePartn
 export function resolvePartner(slug: string, live: LivePartner[] | undefined): PartnerCollege | null {
   if (live && live.length > 0) {
     const hit = live.find((p) => p.slug === slug);
-    return hit ? { applyLinks: hit.applyLinks, coverUrl: hit.coverUrl, logoUrl: hit.logoUrl, gallery: hit.gallery } : null;
+    if (hit) return { applyLinks: hit.applyLinks, coverUrl: hit.coverUrl, logoUrl: hit.logoUrl, gallery: hit.gallery };
+    return ALWAYS_PARTNERS.includes(slug) ? partnerFor(slug) : null;
   }
   return partnerFor(slug);
 }
@@ -100,7 +116,13 @@ export function usePartner(slug: string): PartnerCollege | null {
  * list when it has partners, else the bundled list.
  */
 export function resolvePartnerList(live: LivePartner[] | undefined): LivePartner[] {
-  if (live && live.length > 0) return live;
+  if (live && live.length > 0) {
+    const listed = new Set(live.map((p) => p.slug));
+    const extra = ALWAYS_PARTNERS.filter((s) => !listed.has(s))
+      .map(bundledEntry)
+      .filter((p): p is LivePartner => p !== null);
+    return [...live, ...extra];
+  }
   return Object.entries(PARTNER_COLLEGES).map(([slug, p]) => ({
     slug,
     applyLinks: p.applyLinks,
