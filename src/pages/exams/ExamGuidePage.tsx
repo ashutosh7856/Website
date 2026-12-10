@@ -75,7 +75,7 @@ function examGuideJsonLd(guide: ExamGuide) {
       about: { "@type": "Thing", name: `${guide.name} (${guide.fullName})`, sameAs: guide.officialSite.url },
       author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "ProCounsel", url: absoluteUrl("/") },
       publisher: ORGANIZATION_REF,
-      dateModified: EXAM_GUIDES_UPDATED.iso,
+      dateModified: (guide.updated ?? EXAM_GUIDES_UPDATED).iso,
     },
     {
       "@context": "https://schema.org",
@@ -255,7 +255,7 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
                   Conducted by {guide.conductedBy}. Official site: <OfficialSiteLink guide={guide} />
                 </p>
                 <p className="mt-1 text-[13px] text-slate-500">
-                  By the ProCounsel counselling team · Updated <time dateTime={EXAM_GUIDES_UPDATED.iso}>{EXAM_GUIDES_UPDATED.label}</time>
+                  By the ProCounsel counselling team · Updated <time dateTime={(guide.updated ?? EXAM_GUIDES_UPDATED).iso}>{(guide.updated ?? EXAM_GUIDES_UPDATED).label}</time>
                 </p>
               </div>
               <aside aria-label={`Get ${guide.name} counselling help`} className="mt-6">

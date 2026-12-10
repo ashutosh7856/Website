@@ -674,6 +674,7 @@ export const COUNSELLING_CATEGORIES: CounsellingCategory[] = [
     tools: [
       { label: "Law Colleges in India", to: "/law-colleges" },
       { label: "CLAT Exam Guide", to: "/exams/clat" },
+      { label: "CLAT Cut-off 2026", to: "/clat-cutoff" },
       { label: "MH-CET Law Exam Guide", to: "/exams/mh-cet-law" },
       { label: "CUET UG Exam Guide", to: "/exams/cuet-ug" },
       { label: "Search Law Colleges", to: "/colleges?stream=law" },
