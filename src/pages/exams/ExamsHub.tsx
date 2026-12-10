@@ -135,6 +135,18 @@ export default function ExamsHub() {
           <Section id="predictors" title="Free predictors and cut-offs">
             <LinkChips label="Predictors and cut-offs" items={PREDICTOR_LINKS} />
           </Section>
+
+          <Section id="mock-tests" title="Free mock tests">
+            <LinkChips
+              label="Free mock tests"
+              items={[
+                { to: "/free-jee-main-mock-test", label: "JEE Main mock test" },
+                { to: "/free-neet-mock-test", label: "NEET mock test" },
+                { to: "/free-cat-mock-test", label: "CAT mock tests" },
+                { to: "/free-mock-tests", label: "All free mock tests" },
+              ]}
+            />
+          </Section>
         </Container>
       </PageShell>
     </>

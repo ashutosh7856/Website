@@ -38,6 +38,8 @@ const TOOL_LINKS: { name: string; to: string }[] = [
   { name: "CAT 2026 Answer Key", to: "/cat-2026-answer-key" },
   { name: "CAT Percentile Predictor", to: "/cat-percentile-predictor" },
   { name: "CAT Score Calculator", to: "/cat-score-calculator" },
+  { name: "Free JEE Main Mock Test", to: "/free-jee-main-mock-test" },
+  { name: "Free NEET Mock Test", to: "/free-neet-mock-test" },
   { name: "Free CAT Mock Tests", to: "/free-cat-mock-test" },
   { name: "Free AI MBA Mock Interview", to: "/mba-mock-interview" },
   { name: "Compare MBA Colleges", to: "/mba-colleges/compare" },

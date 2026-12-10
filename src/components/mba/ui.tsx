@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Bookmark, BookmarkCheck, CheckCircle2, ExternalLink, Lightbulb, PlayCircle, XCircle } from 'lucide-react';
 import {
@@ -23,6 +23,7 @@ import { AskDoubtLink } from './Doubts';
 import { ConfidenceChips } from './Confidence';
 import { trackEvent, trackOnce } from '@/lib/analytics';
 import { useAuthStore } from '@/store/AuthStore';
+import { hasMath, renderMath } from '@/lib/renderMath';
 
 // ── Basics ────────────────────────────────────────────────────────────────────
 
@@ -38,8 +39,14 @@ export function SafeHtml({
   as?: 'div' | 'span';
 }) {
   const clean = useMemo(() => sanitizeHtml(html), [html]);
+  const ref = useRef<HTMLDivElement & HTMLSpanElement>(null);
+  // JEE / NEET questions carry LaTeX; typeset it after React has set the HTML.
+  useEffect(() => {
+    if (ref.current && hasMath(clean)) void renderMath(ref.current);
+  }, [clean]);
   return (
     <Tag
+      ref={ref}
       className={`mba-html font-[Poppins] text-[14px] leading-relaxed break-words [&_pre]:overflow-x-auto text-[var(--neutral-800)] [&_img]:max-w-full [&_img]:h-auto [&_p]:mb-2 [&_table]:my-2 [&_table]:block [&_table]:overflow-x-auto [&_td]:border [&_td]:border-[var(--borders-default)] [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:border-[var(--borders-default)] [&_th]:px-2 [&_th]:py-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 ${className}`}
       dangerouslySetInnerHTML={{ __html: clean }}
     />

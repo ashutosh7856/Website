@@ -6,6 +6,7 @@ import { MBA_PROFILE_FOR_COLLEGE } from "../src/lib/collegeProfileAlias.mjs";
 import { EXAM_GUIDE_ROUTES } from "../src/lib/examGuideRoutes.mjs";
 import { INDIA_CAMPUS_ROUTES } from "../src/lib/indiaCampusRoutes.mjs";
 import { LAW_COLLEGE_ROUTES } from "../src/lib/lawCollegeRoutes.mjs";
+import { FREE_MOCK_ROUTES } from "../src/lib/freeMockRoutes.mjs";
 import { isDeadlinePast } from "../src/lib/deadlineStatus.mjs";
 import { abroadUniversityRoutes, indexableAbroadUniversityRoutes } from "./abroad-universities.mjs";
 
@@ -155,6 +156,9 @@ export const STATIC_ROUTES = [
   // International university campuses in India (src/lib/indiaCampusRoutes.mjs).
   ...INDIA_CAMPUS_ROUTES,
   ...LAW_COLLEGE_ROUTES,
+
+  // Free JEE Main / NEET mock tests and their hub (src/lib/freeMockRoutes.mjs).
+  ...FREE_MOCK_ROUTES,
 
   // Tools
   "/predictors",
@@ -572,6 +576,7 @@ export function routeToPriority(route) {
     route === "/mba-fees-roi-calculator" ||
     route === "/mba-admission-deadlines"
   ) return "0.85";
+  if (FREE_MOCK_ROUTES.includes(route)) return "0.9";
   if (route === "/exams") return "0.85";
   if (route.startsWith("/exams/")) return "0.9";
   if (route.startsWith("/study-abroad/universities/") && route.split("/").length === 5) return "0.7";
