@@ -1,6 +1,6 @@
 import { useToday } from "@/lib/clientReady";
 import { Link } from "react-router-dom";
-import { NEXT_EXAM, formatExamDay, type ExamKey } from "@/data/homeExams";
+import { JEE_SESSION1, NEXT_EXAM, formatExamDay, type ExamKey } from "@/data/homeExams";
 import { CAT_2026_DATES, catPhase, isoDaysBetween } from "@/lib/catSeason";
 
 interface StripContent {
@@ -60,23 +60,48 @@ function catStrip(today: string): StripContent | null {
   }
 }
 
-/** NEET/JEE: dates not announced yet, so the strip points at their tools instead of a countdown. */
-const OTHER: Record<"neet" | "jee", StripContent> = {
-  neet: {
-    text: `${NEXT_EXAM.neet.name} · dates not announced yet`,
-    links: [
-      { label: "NEET college predictor", to: "/neet-college-predictor" },
-      { label: "Round-wise cut-offs", to: "/neet-cutoffs" },
-    ],
-  },
-  jee: {
-    text: `${NEXT_EXAM.jee.name} · dates not announced yet`,
-    links: [
-      { label: "JEE college predictor", to: "/jee-college-predictor" },
-      { label: "MHT-CET predictor", to: "/mhtcet-college-predictor" },
-    ],
-  },
+/** NEET: dates not announced yet, so the strip points at its tools instead of a countdown. */
+const NEET_STRIP: StripContent = {
+  text: `${NEXT_EXAM.neet.name} · dates not announced yet`,
+  links: [
+    { label: "Free NEET mock", to: "/free-neet-mock-test" },
+    { label: "NEET college predictor", to: "/neet-college-predictor" },
+  ],
 };
+
+/** JEE Main 2027: a countdown to Session 1, good luck while it runs, then the next steps. */
+function jeeStrip(today: string): StripContent {
+  const { start, end, label } = JEE_SESSION1;
+  if (today < start) {
+    const d = isoDaysBetween(today, start);
+    return {
+      text: `JEE Main 2027 Session 1 · ${label}`,
+      badge: d === 1 ? "Tomorrow" : `${d} days to go`,
+      links: [
+        { label: "Free JEE Main mock", to: "/free-jee-main-mock-test" },
+        { label: "Exam guide", to: "/exams/jee-main" },
+      ],
+    };
+  }
+  if (today <= end) {
+    return {
+      text: `JEE Main 2027 Session 1 is on (${label}). All the best!`,
+      badge: "Exams on",
+      links: [
+        { label: "Exam guide", to: "/exams/jee-main" },
+        { label: "JEE college predictor", to: "/jee-college-predictor" },
+      ],
+    };
+  }
+  return {
+    text: "JEE Main 2027 Session 1 is over. Answer key and result next; Session 2 is in April",
+    links: [
+      { label: "JEE rank predictor", to: "/jee-rank-predictor" },
+      { label: "JEE college predictor", to: "/jee-college-predictor" },
+      { label: "Free mock for Session 2", to: "/free-jee-main-mock-test" },
+    ],
+  };
+}
 
 /**
  * Thin strip at the top of the home page. The first render (prerender and
@@ -88,7 +113,7 @@ const OTHER: Record<"neet" | "jee", StripContent> = {
 export default function ExamSeasonStrip({ exam = "mba" }: { exam?: ExamKey }) {
   const today = useToday();
   // Follows the exam the student picked (MBA by default, which is also what the prerender shows).
-  const content = exam === "mba" ? catStrip(today) : OTHER[exam];
+  const content = exam === "mba" ? catStrip(today) : exam === "jee" ? jeeStrip(today) : NEET_STRIP;
 
   if (!content) return null;
 
@@ -102,7 +127,7 @@ export default function ExamSeasonStrip({ exam = "mba" }: { exam?: ExamKey }) {
           </span>
           {content.text}
           {content.badge && (
-            <span className="ml-1 rounded-full bg-gradient-to-r from-[#FA660F] to-[#FF8A3D] px-2.5 py-0.5 text-[12px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(250,102,15,0.8)]">
+            <span className="ml-1 whitespace-nowrap rounded-full bg-gradient-to-r from-[#FA660F] to-[#FF8A3D] px-2.5 py-0.5 text-[12px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(250,102,15,0.8)]">
               {content.badge}
             </span>
           )}
