@@ -1,5 +1,5 @@
 import { homeFaqs } from "@/components/SEO/homeSeoContent";
-import { EXAM_DATES, EXAM_DATES_CHECKED, EXAM_KEYS, EXAM_TOOLS, daysUntil } from "@/data/homeExams";
+import { EXAM_KEYS, EXAM_TOOLS } from "@/data/homeExams";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
 /**
@@ -18,31 +18,6 @@ export function homeFaqSchema() {
       acceptedAnswer: { "@type": "Answer", text: f.answer },
     })),
   };
-}
-
-/**
- * One Event per entrance exam with a confirmed date that has not passed yet.
- * Windows and "dates awaited" exams are left out: an Event needs a real start.
- */
-export function examEventSchemas(now: Date = new Date()) {
-  return EXAM_DATES.filter((e) => e.start && daysUntil(e.end ?? e.start, now) >= 0).map((e) => ({
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: e.name,
-    description: `${e.name} entrance exam: ${e.long}. Conducted by ${e.body}. Date last checked on ${EXAM_DATES_CHECKED.label} against the official website.`,
-    startDate: e.start,
-    endDate: e.end ?? e.start,
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: {
-      "@type": "Place",
-      name: "Test centres across India",
-      address: { "@type": "PostalAddress", addressCountry: "IN" },
-    },
-    organizer: { "@type": "Organization", name: e.body, url: e.site },
-    url: e.site,
-    isAccessibleForFree: false,
-  }));
 }
 
 /** The free tools on the home page, as an ItemList (same-site, public pages only). */

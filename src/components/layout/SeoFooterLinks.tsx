@@ -37,6 +37,7 @@ const TOOL_LINKS: { name: string; to: string }[] = [
   { name: "CAT College Predictor", to: "/cat-college-predictor" },
   { name: "CAT 2026 Answer Key", to: "/cat-2026-answer-key" },
   { name: "CAT Percentile Predictor", to: "/cat-percentile-predictor" },
+  { name: "CAT 2026 Result", to: "/cat-2026-result" },
   { name: "CAT Score Calculator", to: "/cat-score-calculator" },
   { name: "Free CAT Mock Tests", to: "/free-cat-mock-test" },
   { name: "Free AI MBA Mock Interview", to: "/mba-mock-interview" },
@@ -73,6 +74,10 @@ const EXPLORE_LINKS: { name: string; to: string }[] = [
   { name: "Engineering Counselling", to: "/engineering-counselling" },
   { name: "Medical Counselling", to: "/medical-counselling" },
   { name: "MBA Admission Counselling", to: "/mba-counselling" },
+  // The CAT-season lead pages: before these were here they had two incoming
+  // links in the whole site.
+  { name: "CAT Counselling 2026–27", to: "/cat-counselling" },
+  { name: "XAT Counselling", to: "/xat-counselling" },
   { name: "MBA Admission 2027 Guide", to: "/mba-admission-2027" },
   { name: "Best MBA Colleges in India", to: "/mba-colleges" },
   { name: "MBA Entrance Exams", to: "/mba-entrance-exams" },
@@ -80,6 +85,7 @@ const EXPLORE_LINKS: { name: string; to: string }[] = [
   { name: "Law Colleges in India", to: "/law-colleges" },
   { name: "Career Counselling", to: "/career-counselling" },
   { name: "Study Abroad Consultants", to: "/study-abroad" },
+  { name: "International Campuses in India", to: "/international-campuses" },
   { name: "Admission Counselling", to: "/counselling" },
   { name: "Browse Colleges", to: "/colleges" },
   { name: "ProBuddies (College Seniors)", to: "/pro-buddies" },

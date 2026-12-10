@@ -45,6 +45,7 @@ import {
   type Faq,
   type HowToStep,
   type PercentileRow,
+  isCombinedIntake,
 } from "@/lib/mbaPublic";
 import {
   COMPARE_PARAM,
@@ -193,7 +194,7 @@ function CompareTable({ colleges }: { colleges: MbaCollege[] }) {
         const p = flagship(c);
         return p?.intake != null && p.intakeSource ? (
           <Cell source={p.intakeSource} note={p.intakeNote} label={`${c.shortName} intake`}>
-            {p.intake} seats
+            {p.intake} seats{isCombinedIntake(p) ? " (all PG programmes)" : ""}
           </Cell>
         ) : (
           <Missing />

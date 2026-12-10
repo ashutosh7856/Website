@@ -31,6 +31,7 @@ import {
   ELIGIBILITY_TOOL_PATH,
   LAST_VERIFIED,
   LAST_VERIFIED_ISO,
+  formatDay,
   articleJsonLd,
   breadcrumbJsonLd,
   examInfo,
@@ -44,7 +45,7 @@ import { ExamTabNav, type ExamTab } from "@/components/mba-public/ExamSections";
 import { LeadHooks } from "@/components/mba-public/LeadHooks";
 import { officialBrochure } from "@/lib/mbaCollegeText";
 import { BUILD_DATE } from "@/lib/clientReady";
-import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld } from "@/lib/catSeason";
+import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld, catPageUpdated } from "@/lib/catSeason";
 
 /** The CAT pages, as one row: this page's sections, then the CAT tools and data pages that are live. */
 const CAT_TABS: ExamTab[] = [
@@ -91,6 +92,8 @@ const perSection = CAT_LATEST.sections[0]?.durationMinutes;
 const sameDuration = CAT_LATEST.sections.every((s) => s.durationMinutes === perSection);
 /** Follows the build date, so the page turns to the past tense once the exam is over. */
 const HELD = catHeld(BUILD_DATE);
+/** The CAT-phase wording on this page changes with the date, so its updated date does too. */
+const UPDATED_ISO = catPageUpdated(BUILD_DATE, LAST_VERIFIED_ISO);
 const examDay = examDate ? examDate.value.split(",").slice(0, 2).join(",") : "";
 /** Official dates in order: before the exam, the exam, after it (CAT Centre announcements), the result, score validity. */
 const DATE_ROWS = [
@@ -151,7 +154,7 @@ export default function CatExamPattern() {
     ? `CAT ${YEAR} was held on ${examDay}: official pattern, marking scheme, answer key and objection dates, result status, and CAT ${YEAR + 1} plans.`
     : `CAT ${YEAR} from official CAT Centre documents: ${CAT_LATEST.totalDurationMinutes} minutes, ${CAT_LATEST.sections.length} fixed-order sections, marking scheme, dates and colleges that accept CAT.`;
   const jsonLd = [
-    articleJsonLd({ headline: title, description, path: CAT_PATTERN_PATH, dateModified: LAST_VERIFIED_ISO }),
+    articleJsonLd({ headline: title, description, path: CAT_PATTERN_PATH, dateModified: UPDATED_ISO }),
     breadcrumbJsonLd(CRUMBS, CAT_PATTERN_PATH),
     faqJsonLd(FAQS),
   ];
@@ -168,6 +171,7 @@ export default function CatExamPattern() {
         <ExamTabNav label="CAT pages" tabs={CAT_TABS} />
         <Hero
           crumbs={CRUMBS}
+          updated={UPDATED_ISO ? formatDay(UPDATED_ISO) : undefined}
           eyebrow={`MBA entrance exam · CAT ${YEAR}`}
           title={title}
           answer={

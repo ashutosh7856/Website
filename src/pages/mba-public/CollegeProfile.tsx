@@ -52,6 +52,8 @@ import {
   programmesJsonLd,
   programsWithCutoffs,
   thresholdRows,
+  isCombinedIntake,
+  seatSummary,
 } from "@/lib/mbaPublic";
 import {
   APPROVAL_LABEL,
@@ -83,10 +85,14 @@ function keyStats(inst: MbaCollege, main: ProgramDetail | undefined): KeyStat[] 
   if (main?.feeTotal) {
     stats.push({ icon: "fee", label: "Total fee", value: formatLakh(main.feeTotal), hint: inst.programs.length > 1 ? main.name : "Whole programme" });
   }
-  const seated = inst.programs.filter((p) => p.intake !== null && p.intakeSource);
-  if (seated.length) {
-    const total = seated.reduce((sum, p) => sum + (p.intake ?? 0), 0);
-    stats.push({ icon: "seats", label: "Seats", value: String(total), hint: seated.length > 1 ? `Across ${seated.length} programmes` : seated[0].name });
+  const seats = seatSummary(inst);
+  if (seats) {
+    const hint = !seats.perProgramme
+      ? "All 2-year PG programmes (NIRF)"
+      : seats.programmes.length > 1
+        ? `Across ${seats.programmes.length} programmes`
+        : seats.programmes[0].name;
+    stats.push({ icon: "seats", label: "Seats", value: String(seats.seats), hint });
   }
   if (main?.medianSalary) {
     stats.push({
@@ -121,7 +127,7 @@ function programmeCards(inst: MbaCollege): ProgrammeCardData[] {
       duration: formatDuration(p.durationYears),
       fee: p.feeTotal !== null ? formatInr(p.feeTotal) : null,
       feeNote: p.feeNote,
-      seats: p.intake !== null && p.intakeSource ? p.intake : null,
+      seats: p.intake !== null && p.intakeSource && !isCombinedIntake(p) ? p.intake : null,
       salary: p.medianSalary !== null ? `${formatInr(p.medianSalary)} a year${p.medianSalaryYear ? ` (${p.medianSalaryYear})` : ""}` : null,
       salaryNote: p.salaryNote,
       sources: sources.filter((x, i) => sources.findIndex((o) => o.url === x.url && o.title === x.title) === i),

@@ -221,7 +221,7 @@ const CollegeDetailsPageNew = () => {
   return (
     <div className="min-h-screen bg-[#FFFFFF] pb-20">
       <PageSEO
-        title={`${collegeData.collegeName} — Admissions, Courses, Cutoffs & Reviews`}
+        title={`${collegeData.collegeName}: Admissions, Courses & Cutoffs`}
         description={
           summary ||
           `Explore ${collegeData.collegeName}${location ? ` in ${location}` : ''}: courses, fees, admissions, cutoffs, scholarships, placements and reviews. Get expert admission counselling from ProCounsel.`

@@ -290,6 +290,30 @@ export const INSTITUTES_ON_LATEST_BATCH = (() => {
 /** The flagship (first) programme. */
 export const flagship = (inst: InstituteDetail): ProgramDetail | undefined => inst.programs[0];
 
+/**
+ * Some colleges publish no seat count per programme, and the intake we hold is
+ * NIRF's sanctioned intake for all of the institute's 2-year PG programmes
+ * combined (the intakeNote says so). That figure must not be presented as the
+ * seats of one programme, nor added to the others.
+ */
+export const isCombinedIntake = (p: Pick<ProgramDetail, "intakeNote">): boolean => !!p.intakeNote && /combined/i.test(p.intakeNote);
+
+export interface SeatSummary {
+  seats: number;
+  /** Seats are per programme (summed), not the institute-wide NIRF figure. */
+  perProgramme: boolean;
+  programmes: ProgramDetail[];
+}
+
+export function seatSummary(inst: InstituteDetail): SeatSummary | null {
+  const sourced = inst.programs.filter((p) => p.intake !== null && p.intakeSource);
+  const own = sourced.filter((p) => !isCombinedIntake(p));
+  if (own.length) return { seats: own.reduce((sum, p) => sum + (p.intake ?? 0), 0), perProgramme: true, programmes: own };
+  const combined = sourced.filter(isCombinedIntake);
+  if (combined.length) return { seats: Math.max(...combined.map((p) => p.intake ?? 0)), perProgramme: false, programmes: combined };
+  return null;
+}
+
 // ── Structured data ───────────────────────────────────────────────────────────
 
 export interface Crumb {
@@ -399,7 +423,7 @@ export function programmesJsonLd(c: MbaCollege) {
       provider: { "@type": "EducationalOrganization", name: c.name, ...(organizationId(c) ? { "@id": organizationId(c) } : {}) },
       url: `${absoluteUrl(institutePath(c.slug))}#programmes`,
       ...(isoDuration(p.durationYears) ? { timeToComplete: isoDuration(p.durationYears) } : {}),
-      ...(p.intake !== null && p.intakeSource ? { maximumEnrollment: p.intake } : {}),
+      ...(p.intake !== null && p.intakeSource && !isCombinedIntake(p) ? { maximumEnrollment: p.intake } : {}),
       ...(p.feeTotal !== null && p.feeSource
         ? { offers: { "@type": "Offer", category: "Total programme fee", price: p.feeTotal, priceCurrency: "INR" } }
         : {}),

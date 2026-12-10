@@ -11,6 +11,7 @@ import {
   isPublished,
   nirfFor,
   programsWithCutoffs,
+  seatSummary,
   thresholdRows,
   type Faq,
 } from "@/lib/mbaPublic";
@@ -139,15 +140,16 @@ export function buildFaqs(inst: MbaCollege, isPartner = false): Faq[] {
       a: `${inst.shortName}'s official documents list ${inst.programs.length} programmes: ${list.join("; ")}. Fees, seats and outcomes for each are in the table on this page.`,
     });
   }
-  const seated = inst.programs.filter((p) => p.intake !== null && p.intakeSource);
-  if (seated.length) {
-    const total = seated.reduce((sum, p) => sum + (p.intake ?? 0), 0);
+  const seats = seatSummary(inst);
+  if (seats) {
+    const seated = seats.programmes;
     faqs.push({
       q: `How many seats does ${inst.shortName} have?`,
-      a:
-        seated.length === 1
-          ? `${inst.shortName} publishes an intake of ${total} seats for its ${seated[0].name}.`
-          : `${inst.shortName} publishes ${total} seats across ${seated.length} programmes: ${seated.map((p) => `${p.name}, ${p.intake}`).join("; ")}.`,
+      a: !seats.perProgramme
+        ? `${inst.shortName} does not publish a seat count for each programme. In the data it submitted to NIRF, its sanctioned intake was ${seats.seats} seats for all its 2-year postgraduate programmes combined, not only the ${seated[0].name}.`
+        : seated.length === 1
+          ? `${inst.shortName} publishes an intake of ${seats.seats} seats for its ${seated[0].name}.`
+          : `${inst.shortName} publishes ${seats.seats} seats across ${seated.length} programmes: ${seated.map((p) => `${p.name}, ${p.intake}`).join("; ")}.`,
     });
   }
   if (inst.selectionProcess.length) {
