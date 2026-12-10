@@ -2,6 +2,8 @@ import { EXAM_DATES } from "@/data/homeExams";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import type { ExamGuideSlug } from "@/lib/examGuideRoutes.mjs";
 import type { PredictorStripExam } from "@/lib/predictorPartnerData";
+import { BUILD_DATE } from "@/lib/clientReady";
+import { CLAT_CUTOFFS_2026, CLAT_CUTOFF_YEAR } from "@/data/clatCutoffs2026";
 
 /**
  * Copy for the exam guide pages (/exams/<slug>). One record per exam; the page
@@ -77,6 +79,8 @@ export interface ExamGuide {
   faqs: GuideFaq[];
   /** Counselling and guide pages on this site for after the exam. */
   related: GuideLink[];
+  /** When this guide was last checked, if later than the shared date on the page. */
+  updated?: { iso: string; label: string };
 }
 
 const Y = ADMISSION_YEAR;
@@ -93,6 +97,15 @@ const JEE_MAIN_DATES = announced(`JEE Main ${Y}`);
 // CLAT and CUET PG name their cycle, so these stay fixed rather than following ADMISSION_YEAR.
 const CLAT = "CLAT 2027";
 const CLAT_EXAM_DAY = "Sunday, 6 December 2026";
+/**
+ * The objection window closes at 10 am IST on 11 December 2026. BUILD_DATE is
+ * the build's UTC day, so deploy after 10 am IST on the 11th for the "closed"
+ * wording (the prerendered HTML is fixed at build time).
+ */
+const CLAT_OBJECTIONS_OPEN = BUILD_DATE < "2026-12-11";
+const CLAT_TOP = CLAT_CUTOFFS_2026.slice(0, 3)
+  .map((e) => `${e.generalFinal} at ${e.nlu}`)
+  .join(", ");
 const CLAT_OBJECTIONS = "10 am, 9 December 2026 to 10 am, 11 December 2026";
 const CUET_PG_DAYS = "2–5, 8–9, 12, 15–19, 24–25 and 29–31 March 2027";
 
@@ -546,7 +559,12 @@ export const EXAM_GUIDES: ExamGuide[] = [
     title: `${CLAT}: Answer Key, Exam Pattern, Eligibility, NLUs`,
     description: `${CLAT} explained: the provisional answer key and objections, exam pattern and marking, eligibility, the 26 National Law Universities that admit through CLAT, counselling, and other law colleges that accept CLAT.`,
     h1: `${CLAT}: Answer Key, Exam Pattern, Eligibility and NLUs`,
-    answer: `CLAT is the entrance test for the 5-year integrated LLB and the LLM at 26 National Law Universities, run by the Consortium of NLUs. ${CLAT} was held on ${CLAT_EXAM_DAY} as a 2-hour pen-and-paper test of 120 questions, with 0.25 marks deducted for each wrong answer. The provisional answer keys are out, and objections can be raised from ${CLAT_OBJECTIONS} through the CLAT login.`,
+    answer: `CLAT is the entrance test for the 5-year integrated LLB and the LLM at 26 National Law Universities, run by the Consortium of NLUs. ${CLAT} was held on ${CLAT_EXAM_DAY} as a 2-hour pen-and-paper test of 120 questions, with 0.25 marks deducted for each wrong answer. ${
+      CLAT_OBJECTIONS_OPEN
+        ? `The provisional answer keys are out, and objections can be raised from ${CLAT_OBJECTIONS} through the CLAT login.`
+        : `The provisional answer keys are out and the objection window (${CLAT_OBJECTIONS}) has closed; the final answer key and the result are awaited, with no date announced yet.`
+    }`,
+    updated: { iso: "2026-12-10", label: "10 Dec 2026" },
     overview: [
       "The Consortium of National Law Universities runs one test, CLAT, for admission to the 5-year integrated LLB (UG) and the 1-year LLM (PG) at its 26 member NLUs, from NLSIU Bengaluru and NALSAR Hyderabad to the newer NLUs. Several private law schools also accept CLAT scores in their own admission process.",
       "Your CLAT score is only the first step. NLU seats are allotted through the Consortium's centralised counselling, round by round, using your rank, category, domicile and the order in which you list the NLUs. NRI, NRI-sponsored and foreign-national seats are not allotted by the Consortium; those go to each NLU directly.",
@@ -555,7 +573,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
       { label: "Conducted by", value: "Consortium of National Law Universities" },
       { label: "Courses", value: "5-year integrated LLB (UG) and LLM (PG) at 26 NLUs" },
       { label: "Mode", value: "Offline: pen and paper, with an OMR answer sheet" },
-      { label: "Duration", value: "2 hours (2 hours 40 minutes for eligible PwD candidates)" },
+      { label: "Duration", value: "2 hours, 2 pm to 4 pm (2 hours 40 minutes for eligible PwD candidates)" },
       { label: "Questions and marks", value: "120 multiple-choice questions, 1 mark each (120 marks)" },
       { label: "Marking", value: "+1 for a correct answer, −0.25 for a wrong one, 0 for unanswered" },
       { label: `Application fee (${CLAT})`, value: "₹4,000 (General, OBC); ₹3,500 (SC, ST, BPL, PwD)" },
@@ -605,9 +623,11 @@ export const EXAM_GUIDES: ExamGuide[] = [
     ],
     cutoffs: [
       "CLAT cut-offs are the closing ranks in each NLU's allotment lists, which the Consortium publishes round by round during counselling. They depend on your category, domicile, the NLU and the round, and they change every year.",
-      "ProCounsel does not publish a CLAT rank or college predictor. A counsellor can help you read last year's allotment lists and order your NLU preferences.",
+      `Our CLAT cut-off page lists the ${CLAT_CUTOFF_YEAR} closing ranks at ${new Set(CLAT_CUTOFFS_2026.map((e) => e.nlu)).size} NLUs, for General and every category, from the Consortium's own allotment lists. The General closing ranks in the final list were ${CLAT_TOP}.`,
+      "ProCounsel does not publish a CLAT rank or college predictor. A counsellor can help you read the allotment lists and order your NLU preferences.",
     ],
     tools: [
+      { label: "CLAT cut-offs 2026", to: "/clat-cutoff", detail: "NLU-wise closing ranks, every category" },
       { label: "Law colleges in India", to: "/law-colleges", detail: "Fees, seats and the tests each one accepts" },
       { label: "MNLU Mumbai", to: "/law-colleges/mnlu-mumbai", detail: "Fees, seats and CLAT admission" },
       { label: "MNLU Nagpur", to: "/law-colleges/mnlu-nagpur", detail: "Fees, seats and CLAT admission" },
@@ -617,7 +637,17 @@ export const EXAM_GUIDES: ExamGuide[] = [
     faqs: [
       {
         q: `When was ${CLAT} held, and is the answer key out?`,
-        a: `${CLAT} was held on ${CLAT_EXAM_DAY}. The Consortium published the provisional answer keys and question booklets on 9 December 2026, 10 am, and objections can be raised from ${CLAT_OBJECTIONS}.`,
+        a: `${CLAT} was held on ${CLAT_EXAM_DAY}. The Consortium published the provisional answer keys and question booklets on 9 December 2026, 10 am, ${
+          CLAT_OBJECTIONS_OPEN ? `and objections can be raised from ${CLAT_OBJECTIONS}.` : `and objections were accepted from ${CLAT_OBJECTIONS}.`
+        }`,
+      },
+      {
+        q: "When is the CLAT 2027 result?",
+        a: "The Consortium has not announced a result date yet. The final answer key and the result will be published on consortiumofnlus.ac.in, and counselling registration follows the result.",
+      },
+      {
+        q: "What was the CLAT cut-off last year?",
+        a: `In the ${CLAT_CUTOFF_YEAR} final allotment list, the General closing ranks were ${CLAT_TOP}. Our CLAT cut-off page has every NLU and category, with links to the Consortium's lists.`,
       },
       {
         q: "How do I raise an objection to the CLAT answer key?",

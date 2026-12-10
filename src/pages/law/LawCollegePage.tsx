@@ -3,7 +3,8 @@ import { ArrowRight, Award, BadgeCheck, Building2, CalendarDays, ExternalLink, F
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { LAW_COLLEGES, LAW_TEST_GUIDES, lawDegrees, type LawCollege, type LawLevel } from "@/data/lawColleges";
-import { LAW_COLLEGES_PATH, lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
+import { CLAT_CUTOFF_PATH, LAW_COLLEGES_PATH, lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
+import { CLAT_CUTOFFS_2026, CLAT_CUTOFF_YEAR } from "@/data/clatCutoffs2026";
 import { initialsOf } from "@/lib/partnerFacts";
 import { feeLine, feeTotalLine } from "@/lib/lawFees";
 import { webPageJsonLd } from "@/lib/webPageSchema";
@@ -74,6 +75,7 @@ export default function LawCollegePage() {
   const others = LAW_COLLEGES.filter((c) => c.slug !== college.slug)
     .sort((a, b) => Number(b.state === college.state) - Number(a.state === college.state))
     .slice(0, OTHERS_SHOWN);
+  const cutoffs = CLAT_CUTOFFS_2026.filter((e) => e.lawSlug === college.slug);
   const facts = [
     { icon: CalendarDays, label: "Established", value: college.established ? String(college.established) : null },
     { icon: Building2, label: "Type", value: college.type },
@@ -82,6 +84,11 @@ export default function LawCollegePage() {
     { icon: Award, label: "NAAC", value: college.naac },
     { icon: Award, label: "NIRF", value: college.nirf },
     { icon: FileText, label: "Entrance tests accepted", value: college.exams.join(", ") },
+    {
+      icon: Award,
+      label: `${CLAT_CUTOFF_YEAR} closing rank (General, final list)`,
+      value: cutoffs.length ? cutoffs.map((e) => `${e.course ? `${e.course}: ` : ""}${e.generalFinal?.toLocaleString("en-IN") ?? "–"}`).join(" · ") : null,
+    },
     { icon: MapPin, label: "Campus", value: college.address },
   ].filter((f): f is { icon: typeof CalendarDays; label: string; value: string } => !!f.value);
 
@@ -192,6 +199,13 @@ export default function LawCollegePage() {
                 </div>
               ))}
             </dl>
+            {cutoffs.length > 0 && (
+              <p className="mt-3 font-[Poppins] text-[13.5px]">
+                <Link to={`${CLAT_CUTOFF_PATH}#${cutoffs[0].id}`} className="inline-flex items-center gap-1 font-semibold text-[#2F43F2] hover:underline">
+                  {college.shortName}: {CLAT_CUTOFF_YEAR} cut-off for every category <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </p>
+            )}
           </Section>
 
           <Section id="programmes" title={`Courses and fees at ${college.shortName}`}>

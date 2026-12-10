@@ -54,6 +54,7 @@ const EXAM_LINKS: { name: string; to: string }[] = [
   { name: "JEE Advanced Exam Guide", to: "/exams/jee-advanced" },
   { name: "MHT-CET Exam Guide", to: "/exams/mht-cet" },
   { name: "CLAT Exam Guide", to: "/exams/clat" },
+  { name: "CLAT Cut-off 2026 (NLU-wise)", to: "/clat-cutoff" },
   { name: "MH-CET Law Exam Guide", to: "/exams/mh-cet-law" },
   { name: "CUET UG Exam Guide", to: "/exams/cuet-ug" },
   { name: "CUET PG Exam Guide", to: "/exams/cuet-pg" },

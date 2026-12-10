@@ -29,4 +29,7 @@ export function lawCollegePath(slug) {
   return `${LAW_COLLEGES_PATH}/${slug}`;
 }
 
-export const LAW_COLLEGE_ROUTES = Object.freeze([LAW_COLLEGES_PATH, ...LAW_COLLEGE_SLUGS.map(lawCollegePath)]);
+/** CLAT cut-offs: NLU-wise closing ranks from the Consortium's allotment lists (src/data/clatCutoffs2026.ts). */
+export const CLAT_CUTOFF_PATH = "/clat-cutoff";
+
+export const LAW_COLLEGE_ROUTES = Object.freeze([LAW_COLLEGES_PATH, ...LAW_COLLEGE_SLUGS.map(lawCollegePath), CLAT_CUTOFF_PATH]);

@@ -131,7 +131,7 @@ describe("IndexNow and llms.txt", () => {
     const text = readFileSync(resolve(__dirname, "../../public/llms.txt"), "utf8");
     const urls = [...text.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map((m) => m[1]);
     expect(urls.length).toBeGreaterThanOrEqual(25);
-    expect(urls.length).toBeLessThanOrEqual(40);
+    expect(urls.length).toBeLessThanOrEqual(60);
     for (const u of urls) expect(u, u).toMatch(/^https:\/\/procounsel\.co\.in\/([a-z0-9-]+\/)*$/);
   });
 });
