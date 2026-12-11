@@ -305,6 +305,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
     tools: [
       { label: "JEE Main rank predictor", to: "/jee-rank-predictor", detail: "Your expected rank from your marks" },
       { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs, IIITs and GFTIs by marks or percentile" },
+      { label: "JEE Main 2027 admit card", to: "/jee-main-2027-admit-card", detail: "City slip and admit card dates, what to carry" },
       { label: "JEE Main 2027 answer key", to: "/jee-main-2027-answer-key", detail: "Session 1 shift-wise key and objections" },
       { label: "JEE Main marks vs percentile", to: "/jee-main-marks-vs-percentile", detail: "Percentile and rank for your marks" },
       { label: "JEE counselling guide", to: "/jee-counselling", detail: "JoSAA, CSAB and state counselling" },
