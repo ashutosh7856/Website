@@ -49,6 +49,7 @@ import {
   programsWithCutoffs,
   thresholdRows,
   type Faq,
+  isCombinedIntake,
 } from "@/lib/mbaPublic";
 import { buildFaqs, dayOrMonth, examShort, listJoin, officialBrochure, programmeLabel, publishedCatCutoffs } from "@/lib/mbaCollegeText";
 import { usePartner } from "@/lib/partnerLinks";
@@ -280,12 +281,12 @@ function FeesPage({ inst, partner }: { inst: MbaCollege; partner: boolean }) {
                   {p.name}
                   {/* Phones: duration and seats under the name instead of their own columns. */}
                   <span className="mt-0.5 block text-[12px] font-normal text-slate-500 sm:hidden">
-                    {[formatDuration(p.durationYears), p.intake !== null && p.intakeSource ? `${p.intake} seats` : null].filter(Boolean).join(" · ")}
+                    {[formatDuration(p.durationYears), p.intake !== null && p.intakeSource ? (isCombinedIntake(p) ? `${p.intake} seats across all PG programmes` : `${p.intake} seats`) : null].filter(Boolean).join(" · ")}
                   </span>
                 </Td>
                 <Td className="hidden sm:table-cell">{formatDuration(p.durationYears) ?? "—"}</Td>
                 <Td className="text-right font-semibold tabular-nums">{p.feeTotal !== null ? formatInr(p.feeTotal) : "Not published"}</Td>
-                <Td className="hidden text-right tabular-nums sm:table-cell">{p.intake !== null && p.intakeSource ? p.intake : "—"}</Td>
+                <Td className="hidden text-right tabular-nums sm:table-cell">{p.intake !== null && p.intakeSource && !isCombinedIntake(p) ? p.intake : "—"}</Td>
               </tr>
             ))}
           </tbody>

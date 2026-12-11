@@ -79,13 +79,15 @@ export default function FancyCard({
           </button>
         )}
 
-        {/* Rating Badge */}
-        <div className="absolute top-5 left-5 flex items-center gap-1 z-10">
-          <Star size={16} fill="#0E1629" className="text-[#0E1629]" />
-          <p className="font-[Poppins] font-medium text-[12px] md:text-[14px] text-[#0E1629] tracking-[0.28px]">
-            {rating?.toFixed(1) || "N/A"}
-          </p>
-        </div>
+        {/* Rating badge: only for counsellors students have actually rated. */}
+        {rating > 0 && (
+          <div className="absolute top-5 left-5 flex items-center gap-1 z-10">
+            <Star size={16} fill="#0E1629" className="text-[#0E1629]" />
+            <p className="font-[Poppins] font-medium text-[12px] md:text-[14px] text-[#0E1629] tracking-[0.28px]">
+              {rating.toFixed(1)}
+            </p>
+          </div>
+        )}
 
         {/* Counsellor Image */}
         {imageUrl && !imgError ? (

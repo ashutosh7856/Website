@@ -34,6 +34,7 @@ import {
   FREE_MOCKS_PATH,
   LAST_VERIFIED_ISO,
   SCORE_CALCULATOR_PATH,
+  formatDay,
   breadcrumbJsonLd,
   faqJsonLd,
   howToJsonLd,
@@ -62,6 +63,13 @@ import {
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import PredictorApplyCard from "@/components/predictors/PredictorApplyCard";
 import ResponseSheetScorer from "@/components/mba-public/ResponseSheetScorer";
+import { BUILD_DATE } from "@/lib/clientReady";
+import { CAT_2026_DATES, catPageUpdated } from "@/lib/catSeason";
+
+/** Response sheets and the provisional key are out (the copy below says so once they are). */
+const KEY_OUT = BUILD_DATE >= CAT_2026_DATES.keyReleased;
+const OBJECTIONS_CLOSED = BUILD_DATE > CAT_2026_DATES.objectionsClose;
+const UPDATED_ISO = catPageUpdated(BUILD_DATE, LAST_VERIFIED_ISO);
 
 const YEAR = CAT_LATEST.year;
 const SECTIONS = CAT_LATEST.sections;
@@ -193,7 +201,7 @@ export default function CatScoreCalculator() {
       url: absoluteUrl(SCORE_CALCULATOR_PATH),
       description: `Works out section-wise and total CAT ${YEAR} raw scores from the candidate's response sheet link (or entered counts), using the official answer key and marking scheme.`,
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-      ...(LAST_VERIFIED_ISO ? { dateModified: LAST_VERIFIED_ISO } : {}),
+      ...(UPDATED_ISO ? { dateModified: UPDATED_ISO } : {}),
     },
     faqJsonLd(FAQS),
     howToJsonLd(`How to calculate your CAT ${YEAR} raw score`, SCORE_CALCULATOR_PATH, STEPS),
@@ -211,6 +219,7 @@ export default function CatScoreCalculator() {
       <PageShell>
         <Hero
           lead={false}
+          updated={UPDATED_ISO ? formatDay(UPDATED_ISO) : undefined}
           aside={<PredictorApplyCard exam="mba" page="score_calculator" />}
           crumbs={CRUMBS}
           eyebrow="Free tool"
@@ -466,9 +475,19 @@ export default function CatScoreCalculator() {
             title="How do I check my score with the response sheet and answer key?"
             lead={
               <p>
-                After the exam{examDate ? ` on ${examDate.value.split(",").slice(0, 2).join(",")}` : ""}, the CAT Centre
-                releases each candidate&rsquo;s response sheet and a provisional answer key on the official website,
-                then a final key after objections. Exact release dates are announced on iimcat.ac.in.
+                {KEY_OUT ? (
+                  <>
+                    The CAT Centre released each candidate&rsquo;s response sheet and the provisional answer key on{" "}
+                    {formatDay(CAT_2026_DATES.keyReleased)} at iimcat.ac.in. Objections {OBJECTIONS_CLOSED ? "closed" : "close"} on{" "}
+                    {formatDay(CAT_2026_DATES.objectionsClose)}; the final key follows, with the result.
+                  </>
+                ) : (
+                  <>
+                    After the exam{examDate ? ` on ${examDate.value.split(",").slice(0, 2).join(",")}` : ""}, the CAT Centre
+                    releases each candidate&rsquo;s response sheet and a provisional answer key on the official website,
+                    then a final key after objections. Exact release dates are announced on iimcat.ac.in.
+                  </>
+                )}
               </p>
             }
           >
@@ -484,7 +503,7 @@ export default function CatScoreCalculator() {
                   >
                     iimcat.ac.in
                   </a>{" "}
-                  when the response sheet is released and download it with the answer key for your slot.
+                  {KEY_OUT ? "and download your response sheet" : "when the response sheet is released and download it"} with the answer key for your slot.
                 </li>
                 <li>
                   For each section, compare the answer you marked with the key. Count MCQs right, MCQs wrong and type-in

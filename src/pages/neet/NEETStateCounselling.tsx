@@ -105,8 +105,8 @@ export default function NEETStateCounselling() {
   return (
     <>
       <PageSEO
-        title="NEET UG 2027 Counselling — State-wise Authorities & Official Registration Links"
-        description="State-wise NEET UG 2027 counselling authorities with official registration links for the All India Quota (MCC) and every state — Karnataka KEA, Maharashtra CETCELL, Bihar BCECEB, Telangana KNRUHS and more. Register on the right portal, on time."
+        title="NEET UG 2027 Counselling: State-wise Authorities & Links"
+        description="NEET UG 2027 counselling authorities with official registration links: MCC for the All India Quota and every state, from Karnataka KEA to Maharashtra CET Cell."
         canonical="/neet-counselling"
         keywords="NEET counselling 2027, NEET UG counselling, state wise NEET counselling, MCC counselling, NEET counselling registration link, AIQ counselling, state quota MBBS counselling, NEET counselling authority, MCC nic in, KEA Karnataka, CETCELL Maharashtra, BCECEB, KNRUHS, medical counselling committee"
         jsonLd={jsonLd}

@@ -18,7 +18,7 @@ import StudyAbroadUniversities from "@/pages/StudyAbroadUniversities";
 import StudyAbroadUniversity from "@/pages/StudyAbroadUniversity";
 import { ABROAD_UNIVERSITIES } from "@/data/abroadUniversities";
 import { ABROAD_UNIVERSITY_COUNTS, ABROAD_UNIVERSITY_TOTAL } from "@/data/abroadUniversityCounts";
-import { universityPath } from "@/lib/abroadUniversityView";
+import { isIndexableUniversity, universityPath } from "@/lib/abroadUniversityView";
 import { abroadUniversityStaticPath } from "@/lib/staticContent";
 import {
   abroadUniversityRoutes,
@@ -52,11 +52,17 @@ describe("university routes for the prerender and the sitemap", () => {
     expect(routeToPriority("/study-abroad/universities/uk")).toBe("0.8");
   });
 
-  it("treats only a non-blank description as indexable, like the page's robots tag", () => {
-    expect(isIndexableDetail({ description: "A university in Dublin." })).toBe(true);
-    expect(isIndexableDetail({ description: "   " })).toBe(false);
-    expect(isIndexableDetail({ description: null })).toBe(false);
+  it("indexes a university only with a description and data of our own, like the page's robots tag", () => {
+    const ranking = { source: "QS World University Rankings", rank: 81, year: 2026 };
+    expect(isIndexableDetail({ description: "A university in Dublin.", ranking })).toBe(true);
+    expect(isIndexableDetail({ description: "A university in Dublin.", tuitionUsdApprox: 30000 })).toBe(true);
+    // A description alone (the Wikipedia excerpt) is not enough.
+    expect(isIndexableDetail({ description: "A university in Dublin.", ranking: null, tuitionUsdApprox: null })).toBe(false);
+    expect(isIndexableDetail({ description: "   ", ranking })).toBe(false);
+    expect(isIndexableDetail({ description: null, ranking })).toBe(false);
     expect(isIndexableDetail(null)).toBe(false);
+    for (const d of [{ description: "x", ranking }, { description: "x", ranking: null }, { description: null, tuitionUsdApprox: 1 }])
+      expect(isIndexableUniversity(d)).toBe(isIndexableDetail(d));
   });
 
   it("submits only known, indexable university pages", () => {
@@ -131,9 +137,18 @@ describe("the build-time snapshot as the API fallback", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders the snapshot's description, indexable, when the API is unreachable", async () => {
+  it("renders the snapshot's description, noindex while it has no data of our own", async () => {
     api.fetchAbroadUniversity.mockRejectedValue(new Error("blocked"));
     fetchMock.mockResolvedValue(new Response(JSON.stringify(TRINITY_DETAIL), { status: 200 }));
+    renderAt("/study-abroad/universities/ireland/trinity-college-dublin");
+    expect(await screen.findByText(/Ireland's oldest university/)).toBeInTheDocument();
+    await waitFor(() => expect(robots()).toMatch(/^noindex/));
+  });
+
+  it("is indexable once the snapshot has a ranking, when the API is unreachable", async () => {
+    api.fetchAbroadUniversity.mockRejectedValue(new Error("blocked"));
+    const ranked = { ...TRINITY_DETAIL, ranking: { source: "QS World University Rankings", rank: 75, year: 2026 } };
+    fetchMock.mockResolvedValue(new Response(JSON.stringify(ranked), { status: 200 }));
     renderAt("/study-abroad/universities/ireland/trinity-college-dublin");
     expect(await screen.findByText(/Ireland's oldest university/)).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(

@@ -1,4 +1,5 @@
 import { wholeYearsExperience } from "@/lib/counsellorExperience";
+import { realRating } from "@/lib/counsellorRating";
 import type { AllCounselor, CounselorDetails } from "@/types/academic";
 import { Star } from "lucide-react";
 import { useState } from "react";
@@ -73,10 +74,14 @@ export function ChatbotCounselorCard({ counselor }: ChatbotCounselorCardProps) {
 
             {/* Right column: Rating and Button */}
             <div className="flex flex-col items-end justify-between shrink-0">
-              <p className="flex items-center gap-0.5 md:gap-1 text-sm md:text-base font-medium">
-                <Star className="w-3 h-3 md:w-4 md:h-4 text-yellow-400 fill-yellow-400 shrink-0" />
-                {counselor?.rating?.toFixed(1)}
-              </p>
+              {realRating(counselor) > 0 ? (
+                <p className="flex items-center gap-0.5 md:gap-1 text-sm md:text-base font-medium">
+                  <Star className="w-3 h-3 md:w-4 md:h-4 text-yellow-400 fill-yellow-400 shrink-0" />
+                  {realRating(counselor).toFixed(1)}
+                </p>
+              ) : (
+                <span />
+              )}
 
               <button
                 onClick={handleBookNow}

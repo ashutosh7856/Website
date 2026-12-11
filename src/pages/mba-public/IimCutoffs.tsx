@@ -25,6 +25,8 @@ import {
   ELIGIBILITY_TOOL_PATH,
   IIM_CUTOFFS_PATH,
   INSTITUTES_ON_LATEST_BATCH,
+  INSTITUTES_WITH_LATEST_POLICY,
+  LATEST_POLICY_WITHOUT_MINIMUMS,
   LAST_VERIFIED,
   LAST_VERIFIED_ISO,
   MBA_INSTITUTES,
@@ -48,6 +50,12 @@ const COUNT = MBA_INSTITUTES.length;
 const GENERAL = overallRange("General");
 const SC = overallRange("SC");
 const LATEST = joinNames(INSTITUTES_ON_LATEST_BATCH.map((i) => i.shortName));
+/** Every IIM with a 2027-29 policy, and those whose new minimums this table does not have yet. */
+const PUBLISHED = joinNames(INSTITUTES_WITH_LATEST_POLICY.map((i) => i.shortName));
+const PENDING = LATEST_POLICY_WITHOUT_MINIMUMS.map((i) => i.shortName);
+const PENDING_NOTE = PENDING.length
+  ? ` ${joinNames(PENDING)} ${PENDING.length === 1 ? "has" : "have"} also published a 2027-29 policy; until its minimums are added here, ${PENDING.length === 1 ? "its row shows" : "their rows show"} the 2026-28 figures.`
+  : "";
 const SOURCES = cutoffSources();
 const NOTED = MBA_INSTITUTES.filter((i) => i.cutoffNotes);
 const GENDERED = joinNames(MBA_INSTITUTES.filter((i) => i.cutoffs.some((c) => c.gender)).map((i) => i.shortName));
@@ -66,7 +74,7 @@ const ON_CURRENT = INSTITUTES_ON_LATEST_BATCH.length;
 const FAQS: Faq[] = [
   {
     q: `What is the IIM cut-off for CAT ${YEAR}?`,
-    a: `CAT ${YEAR} scores are used for the 2027-29 batch. By ${LAST_VERIFIED}, ${LATEST} had published minimum percentiles for that batch; every other IIM's latest official figures are from its 2026-28 policy (CAT 2025), shown here with the batch. These are minimum eligibility thresholds. No IIM publishes, in advance, the percentile at which its interview calls will close.`,
+    a: `CAT ${YEAR} scores are used for the 2027-29 batch. This table has 2027-29 minimum percentiles for ${LATEST}.${PENDING_NOTE} Every other IIM's latest official figures are from its 2026-28 policy (CAT 2025), shown here with the batch. These are minimum eligibility thresholds. No IIM publishes, in advance, the percentile at which its interview calls will close.`,
   },
   {
     q: "What is the difference between an IIM minimum percentile and the final cut-off?",
@@ -90,7 +98,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "How current is this table?",
-    a: `Every row was checked against the IIM's own policy on ${LAST_VERIFIED}. Only ${LATEST} had published 2027-29 policies by then; the others show their latest official 2026-28 policy, and the batch is printed in every row.`,
+    a: `Every row was checked against the IIM's own policy on ${LAST_VERIFIED}. ${PUBLISHED} have published 2027-29 policies; rows for ${LATEST} use them, the others show the latest official 2026-28 policy, and the batch is printed in every row.`,
   },
 ];
 
@@ -150,7 +158,7 @@ export default function IimCutoffs() {
               </strong>{" "}
               {ON_CURRENT > 0 ? (
                 <>
-                  Only {LATEST} {ON_CURRENT === 1 ? "has" : "have"} published minimums for the {CURRENT_BATCH} batch.{" "}
+                  This table has {CURRENT_BATCH} minimums for {LATEST}.{PENDING_NOTE}{" "}
                 </>
               ) : null}
               The other rows show each IIM&rsquo;s previous policy (CAT {YEAR - 1}), marked &ldquo;last year&rdquo;: use

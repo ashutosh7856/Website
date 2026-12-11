@@ -493,6 +493,11 @@ export interface DeadlineSnapshotItem {
   // description is measure it (THIN_PROFILE_BIO_CHARS decides which profiles are
   // worth linking), and shipping 68 KB of prose to compare against a number is
   // the sort of cost nothing in the code makes visible.
+  const bioKey = (t) => (t || "").trim().toLowerCase().replace(/\s+/g, " ").slice(0, 150);
+  const bioCounts = new Map();
+  for (const c of counsellors) if (bioKey(c.description)) bioCounts.set(bioKey(c.description), (bioCounts.get(bioKey(c.description)) ?? 0) + 1);
+  const sharedBio = new Set(counsellors.filter((c) => (bioCounts.get(bioKey(c.description)) ?? 0) > 1).map((c) => c.counsellorId));
+
   const counsellorRows = counsellors.map(({ description, ...rest }) => ({
     ...rest,
     bioLength: (description || "").trim().length,
@@ -594,8 +599,11 @@ export interface DeadlineSnapshotItem {
         // name-and-photo page is exactly the "thin content" an AdSense review
         // counts against the whole site. They rejoin automatically as soon as
         // the counsellor writes a bio and the next build picks it up.
+        // A bio copied from another counsellor's profile counts as no bio: the
+        // two pages are duplicates of each other (same text, same meta
+        // description). Same rule as sharedBioIds() in src/lib/counsellorBio.ts.
         counsellorsThin: counsellors
-          .filter((c) => c.description.trim().length < 120)
+          .filter((c) => c.description.trim().length < 120 || sharedBio.has(c.counsellorId))
           .map((c) => c.encodedId)
           .filter(Boolean),
       },

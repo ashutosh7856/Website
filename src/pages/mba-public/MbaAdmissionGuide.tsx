@@ -24,7 +24,7 @@ import { MBA_EXAM_OVERVIEW } from "@/content/mbaExamsOverview";
 import { MBA_GUIDES } from "@/content/mbaGuides";
 import { GDPI_PLAN_PATH, IIMA_POLICY } from "@/content/mbaInterviewGuides";
 import { BUILD_DATE } from "@/lib/clientReady";
-import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld, catPhase, type CatDateRow } from "@/lib/catSeason";
+import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld, catPhase, type CatDateRow, catPageUpdated } from "@/lib/catSeason";
 import {
   ALL_COLLEGES,
   CAT_2026_KEY_DATES,
@@ -33,6 +33,7 @@ import {
   ELIGIBILITY_TOOL_PATH,
   IIM_CUTOFFS_PATH,
   LAST_VERIFIED_ISO,
+  formatDay,
   MBA_COUNSELLING_PATH,
   MBA_HUB_PATH,
   MBA_INSTITUTES,
@@ -66,6 +67,8 @@ const TOP5 = NIRF?.rankings.slice(0, 5) ?? [];
 
 /** Pages are built daily, so "held" follows the build date (the prerender and the first render agree). */
 const HELD = catHeld(BUILD_DATE);
+/** The CAT-phase wording on this page changes with the date, so its updated date does too. */
+const UPDATED_ISO = catPageUpdated(BUILD_DATE, LAST_VERIFIED_ISO);
 const PHASE = catPhase(BUILD_DATE);
 const examDay = examDate ? examDate.value.split(",").slice(0, 2).join(",") : "late November";
 
@@ -176,7 +179,7 @@ export default function MbaAdmissionGuide() {
   const guides = MBA_GUIDES.map((g) => ({ to: g.path, label: g.h1, detail: g.cardDetail }));
 
   const jsonLd = [
-    articleJsonLd({ headline: TITLE, description: DESCRIPTION, path: MBA_HUB_PATH, dateModified: LAST_VERIFIED_ISO }),
+    articleJsonLd({ headline: TITLE, description: DESCRIPTION, path: MBA_HUB_PATH, dateModified: UPDATED_ISO }),
     breadcrumbJsonLd(CRUMBS, MBA_HUB_PATH),
     faqJsonLd(FAQS),
   ];
@@ -187,6 +190,7 @@ export default function MbaAdmissionGuide() {
       <PageShell>
         <Hero
           crumbs={CRUMBS}
+          updated={UPDATED_ISO ? formatDay(UPDATED_ISO) : undefined}
           eyebrow="MBA Admission Guide 2027"
           title={TITLE}
           answer={

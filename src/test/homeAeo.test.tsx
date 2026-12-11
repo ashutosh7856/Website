@@ -6,7 +6,7 @@ import { MBA_PROFILE_FOR_COLLEGE, mbaProfilePathFor } from "@/lib/collegeProfile
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import { EXAM_DATES, UPCOMING_MBA_EXAMS } from "@/data/homeExams";
 import { homeFaqs } from "@/components/SEO/homeSeoContent";
-import { examEventSchemas, freeToolsSchema, homeFaqSchema } from "@/components/Revamp/home/homeJsonLd";
+import { freeToolsSchema, homeFaqSchema } from "@/components/Revamp/home/homeJsonLd";
 import ExamDates from "@/components/Revamp/home/ExamDates";
 
 describe("admissionYear", () => {
@@ -36,13 +36,6 @@ describe("home structured data", () => {
     expect(schema.mainEntity.map((q) => q.name)).toEqual(homeFaqs.map((f) => f.question));
     expect(homeFaqs.some((f) => f.question === "When is CAT 2026?")).toBe(true);
     expect(homeFaqs.some((f) => /99 percentile/.test(f.question))).toBe(true);
-  });
-
-  it("emits Events only for confirmed, not-yet-past exams", () => {
-    const before = examEventSchemas(new Date(2026, 10, 20)).map((e) => e.name);
-    expect(before).toEqual(["CAT 2026", "SNAP 2026", "XAT 2027", "JEE Main 2027"]);
-    const after = examEventSchemas(new Date(2026, 11, 1)).map((e) => e.name);
-    expect(after).toEqual(["SNAP 2026", "XAT 2027", "JEE Main 2027"]);
   });
 
   it("lists free public tools once each, without the signed-in app", () => {

@@ -12,7 +12,7 @@ import HomeColleges from "@/components/Revamp/home/HomeColleges";
 import ExamDates from "@/components/Revamp/home/ExamDates";
 import HomeTrustStrip from "@/components/Revamp/home/HomeTrustStrip";
 import MobileCallBar from "@/components/Revamp/home/MobileCallBar";
-import { examEventSchemas, freeToolsSchema, homeFaqSchema } from "@/components/Revamp/home/homeJsonLd";
+import { freeToolsSchema, homeFaqSchema } from "@/components/Revamp/home/homeJsonLd";
 import { loadSavedExam, saveExam, type ExamKey } from "@/data/homeExams";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/organizationSchema";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
@@ -117,20 +117,22 @@ export default function Admissions() {
   const websiteSchema = websiteJsonLd();
   const organizationSchema = organizationJsonLd();
 
-  // FAQ, exam Event and free-tools ItemList schemas are built from the same
-  // data the page renders (homeJsonLd.ts), so they always match what is visible.
+  // FAQ and free-tools ItemList schemas are built from the same data the page
+  // renders (homeJsonLd.ts), so they always match what is visible. No exam
+  // Event markup: the exams are run by other bodies, Google only shows event
+  // results for the organiser's own pages, and a build-time "upcoming" list
+  // goes stale between deploys.
   const faqSchema = homeFaqSchema();
-  const examEvents = examEventSchemas();
   const toolsSchema = freeToolsSchema();
 
   return (
     <>
       <PageSEO
-        title="College Admission Counselling & Career Guidance for Students in India | ProCounsel"
-        description="ProCounsel connects students with verified admission counsellors and college seniors for end-to-end support — from discovering colleges and choice filling to personalised admission and study abroad guidance."
+        title="College Admission Counselling for MBA, NEET & JEE | ProCounsel"
+        description="Free admission counselling in India for MBA, NEET, JEE, law and study abroad: college predictors, official cut-offs and a free call with a verified counsellor."
         canonical="/"
         keywords="college admission counselling, admission counselling india, cat college predictor, mba admission counselling, career counselling services, neet counselling, jee counselling, admission form filling help, choice filling counselling, college admission guidance, education consultant in india, university admission support, career guidance for students, talk to college seniors, colleges in india, study abroad consultant india"
-        jsonLd={[siteNavigationSchema, websiteSchema, organizationSchema, faqSchema, toolsSchema, ...examEvents]}
+        jsonLd={[siteNavigationSchema, websiteSchema, organizationSchema, faqSchema, toolsSchema]}
       />
     <div className="min-h-screen">
       <ExamSeasonStrip exam={exam} />

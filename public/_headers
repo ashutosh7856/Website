@@ -138,3 +138,41 @@
   X-Robots-Tag: noindex, nofollow
 /mba/help/*
   X-Robots-Tag: noindex, nofollow
+
+# Public app routes with no prerendered content: they answer 200 with the
+# empty SPA shell (no title, no canonical). Not disallowed in robots.txt, so
+# crawlers can read this header and drop them. /privacy1 and /term1 stay
+# reachable (linked from outside the site) but are duplicates of /privacy and
+# /terms.
+/sitemap
+  X-Robots-Tag: noindex
+/sitemap/
+  X-Robots-Tag: noindex
+/live-sessions
+  X-Robots-Tag: noindex
+/live-sessions/*
+  X-Robots-Tag: noindex
+/promo
+  X-Robots-Tag: noindex
+/promo/*
+  X-Robots-Tag: noindex
+/privacy1
+  X-Robots-Tag: noindex
+/privacy1/
+  X-Robots-Tag: noindex
+/term1
+  X-Robots-Tag: noindex
+/term1/
+  X-Robots-Tag: noindex
+/school-student
+  X-Robots-Tag: noindex
+/school-student/*
+  X-Robots-Tag: noindex
+/pro-buddies/register
+  X-Robots-Tag: noindex
+/pro-buddies/register/*
+  X-Robots-Tag: noindex
+/create-test
+  X-Robots-Tag: noindex
+/create-test/*
+  X-Robots-Tag: noindex

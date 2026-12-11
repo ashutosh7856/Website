@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { realRating } from "@/lib/counsellorRating";
 import { academicApi } from '@/api/academic';
 import { useAuthStore } from '@/store/AuthStore';
 import type { AllCounselor, ExamApiResponse } from "@/types/academic";
@@ -9,7 +10,7 @@ const transformCounselor = (apiData: AllCounselor): AllCounselor => {
     firstName: apiData.firstName,
     lastName: apiData.lastName,
     photoUrlSmall: apiData.photoUrlSmall || null,
-    rating: apiData.rating || 0,
+    rating: realRating(apiData),
     ratePerYear: apiData.ratePerYear || 0,
     experience: apiData.experience || "0",
     languagesKnow: apiData.languagesKnow || [],

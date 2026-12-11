@@ -144,7 +144,9 @@ export default function BlogDetailPage() {
     const keywords = Array.from(keywordSet).map((k) => k.trim()).filter(Boolean).join(", ");
     const canonicalPath = `/admissions/blogs/slug/${encodeURIComponent(blog.slug)}`;
     const canonicalUrl = absoluteUrl(canonicalPath);
-    const pageTitle = `${blog.metaTitle || blog.title} | ProCounsel Blog`;
+    // Brand only while it fits in a search result; long blog titles keep their words.
+    const baseTitle = blog.metaTitle || blog.title;
+    const pageTitle = `${baseTitle} | ProCounsel Blog`.length <= 65 ? `${baseTitle} | ProCounsel Blog` : baseTitle;
     const published = blog.publishedOnMillis;
     // An edit time only counts if it is real and not before publication — a
     // missing Firestore timestamp can deserialize as epoch 0.

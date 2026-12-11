@@ -160,8 +160,8 @@ export function buildCityContent(c: CounsellingCity): CityContent {
   ];
 
   return {
-    metaTitle: `College Admission Counselling in ${city} – Career & Study Abroad Guidance`,
-    metaDescription: `Get expert college admission & career counselling in ${city}, ${state}. Connect with verified counsellors and college seniors for JEE, NEET${stateExam ? `, ${stateExam}` : ""}, CUET, study abroad and course selection — online, one-on-one.`,
+    metaTitle: `College Admission Counselling in ${city}`,
+    metaDescription: `Admission and career counselling in ${city}, ${state}: verified counsellors and college seniors for JEE, NEET${stateExam ? `, ${stateExam}` : ""}, CUET and study abroad, online.`,
     keywords: [
       `college admission counselling in ${city}`,
       `career counselling in ${city}`,

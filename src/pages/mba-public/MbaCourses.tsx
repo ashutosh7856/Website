@@ -20,6 +20,7 @@ import {
   ALL_COLLEGES,
   LAST_VERIFIED_ISO,
   articleJsonLd,
+  displayCode,
   breadcrumbJsonLd,
   faqJsonLd,
   formatDuration,
@@ -82,7 +83,8 @@ const feeRange = (list: Entry[]) => {
 };
 const ALL_FEES = feeRange(ENTRIES);
 const SPECS = MBA_SPECIALISATIONS.filter((s) => isPublished(specialisationPath(s.slug)));
-const label = (e: Entry) => (e.college.programs.length > 1 ? `${e.college.shortName} (${e.program.code})` : e.college.shortName);
+const label = (e: Entry) =>
+  e.college.programs.length > 1 ? `${e.college.shortName} (${displayCode(e.program) ?? e.program.name})` : e.college.shortName;
 
 const FAQS: Faq[] = [
   {

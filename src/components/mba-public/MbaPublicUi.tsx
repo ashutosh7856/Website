@@ -366,13 +366,25 @@ const RELATED = [
   { to: MBA_COUNSELLING_PATH, label: "MBA admission counselling", detail: "Talk to an MBA admissions counsellor" },
 ];
 
-/** Cross-links between the MBA pages, minus the current one. */
+/**
+ * The CAT counselling page is where CAT-season traffic turns into a call, so
+ * it is pinned into every related-pages block rather than left to the order of
+ * RELATED (it used to be 11th and never made the four that are shown).
+ */
+export const CAT_COUNSELLING_PATH = "/cat-counselling";
+const CAT_COUNSELLING_CARD = {
+  to: CAT_COUNSELLING_PATH,
+  label: "CAT counselling 2026–27",
+  detail: "Shortlist IIMs and B-schools for your percentile",
+};
+
+/** Cross-links between the MBA pages, minus the current one, with CAT counselling always shown. */
 export function RelatedMbaPages({ current }: { current: string }) {
+  const others = RELATED.filter((r) => r.to !== current && r.to !== CAT_COUNSELLING_PATH);
+  const cards = current === CAT_COUNSELLING_PATH ? others.slice(0, 4) : [...others.slice(0, 3), CAT_COUNSELLING_CARD];
   return (
     <nav aria-label="More MBA and CAT guides" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {RELATED.filter((r) => r.to !== current)
-        .slice(0, 4)
-        .map((r) => (
+      {cards.map((r) => (
           <Link
             key={r.to}
             to={r.to}
@@ -506,6 +518,11 @@ export function LinkChips({ items, label }: { items: LinkItem[]; label: string }
  * predictor. ProCounsel offers counselling and college selection — it never
  * promises admission, and the copy here says so.
  */
+const EXAM_COUNSELLING: Record<string, { to: string; label: string }> = {
+  CAT: { to: CAT_COUNSELLING_PATH, label: "CAT counselling: plan your IIM calls" },
+  XAT: { to: "/xat-counselling", label: "XAT counselling: plan your applications" },
+};
+
 export function MbaConversion({
   intent,
   formId,
@@ -519,15 +536,18 @@ export function MbaConversion({
   heading?: string;
   subheading?: string;
 }) {
+  // CAT and XAT have their own counselling pages; every other exam (and the
+  // generic "mba") goes to MBA counselling.
+  const examCounselling = EXAM_COUNSELLING[exam.toUpperCase()];
   return (
     <section aria-label="Get MBA admission help" className="space-y-4">
       <QuickLeadForm intent={intent} course="MBA" exam={exam} formId={formId} heading={heading} subheading={subheading} />
       <div className="flex flex-wrap gap-3">
         <Link
-          to={MBA_COUNSELLING_PATH}
+          to={examCounselling?.to ?? MBA_COUNSELLING_PATH}
           className="inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
         >
-          MBA admission counselling <ArrowRight className="h-4 w-4" aria-hidden />
+          {examCounselling?.label ?? "MBA admission counselling"} <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
         <Link
           to={ELIGIBILITY_TOOL_PATH}
@@ -535,6 +555,11 @@ export function MbaConversion({
         >
           Try the CAT college predictor
         </Link>
+        {examCounselling && (
+          <Link to={MBA_COUNSELLING_PATH} className="inline-flex items-center px-1 py-3 text-[14px] font-semibold text-[#2F43F2] hover:underline">
+            All MBA admission counselling
+          </Link>
+        )}
       </div>
     </section>
   );

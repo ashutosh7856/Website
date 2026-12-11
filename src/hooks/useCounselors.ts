@@ -1,4 +1,5 @@
 import { wholeYearsExperience } from "@/lib/counsellorExperience";
+import { realRating } from "@/lib/counsellorRating";
 import { useQuery } from "@tanstack/react-query";
 import { academicApi } from '@/api/academic';
 import type { Counselor, AllCounselor, CounsellorApiResponse } from '@/types/academic';
@@ -18,7 +19,7 @@ export const COUNSELLORS_SNAPSHOT_LIST: AllCounselor[] = COUNSELLORS_SNAPSHOT.ma
   firstName: c.firstName,
   lastName: c.lastName,
   photoUrlSmall: c.photoUrl || null,
-  rating: c.rating,
+  rating: realRating(c),
   ratePerYear: c.ratePerYear,
   experience: c.experience ? wholeYearsExperience(c.experience) : null,
   languagesKnow: c.languagesKnow,
@@ -104,7 +105,7 @@ function transformAllCounselorData(apiData: AllCounselor): AllCounselor {
     firstName: apiData.firstName,
     lastName: apiData.lastName,
     photoUrlSmall: apiData.photoUrlSmall || null,
-    rating: apiData.rating || 0,
+    rating: realRating(apiData),
     ratePerYear: apiData.ratePerYear || 0,
     experience: wholeYearsExperience(apiData.experience) || "0",
     languagesKnow: apiData.languagesKnow || [],

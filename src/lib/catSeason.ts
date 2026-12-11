@@ -63,6 +63,47 @@ export function catPhase(today: string): CatPhase {
   return "selection";
 }
 
+const nextDay = (iso: string): string => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+};
+
+/**
+ * The day the copy for the current phase first went live: the honest "last
+ * updated" date for a page whose wording follows catPhase(). Null before the
+ * exam, when nothing has changed yet.
+ */
+export function catPhaseSince(today: string): string | null {
+  const d = CAT_2026_DATES;
+  switch (catPhase(today)) {
+    case "before":
+      return null;
+    case "examDay":
+    case "held":
+      return d.exam;
+    case "keyOut":
+      return d.keyReleased;
+    case "objections":
+      return d.objectionsOpen;
+    case "resultAwaited":
+      return nextDay(d.objectionsClose);
+    case "selection":
+      return nextDay(d.resultAwaitedUntil);
+  }
+}
+
+/** The later of a page's data date and the day its CAT-phase copy last changed. */
+export function catPageUpdated(today: string, dataIso: string | undefined): string | undefined {
+  // The CAT dates a page shows were last verified on CAT_2026_WEBSITE.retrievedAt.
+  const verified = CAT_2026_WEBSITE.retrievedAt;
+  if (verified && (!dataIso || verified > dataIso)) dataIso = verified;
+  const since = catPhaseSince(today);
+  if (!since) return dataIso;
+  if (!dataIso) return since;
+  return since > dataIso ? since : dataIso;
+}
+
 /** True once the exam day is over. */
 export const catHeld = (today: string): boolean => today > CAT_2026_DATES.exam;
 

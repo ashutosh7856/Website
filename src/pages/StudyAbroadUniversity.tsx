@@ -10,6 +10,7 @@ import { PhotoCredit, UniversityPhoto } from "@/components/study-abroad/Universi
 import { useAbroadUniversity } from "@/hooks/useAbroadUniversities";
 import { UNIVERSITIES_PATH, abroadCountry, routeLabel, type AbroadCountry } from "@/lib/abroadUniversities";
 import {
+  isIndexableUniversity,
   breadcrumbLd,
   formatTuition,
   placeLine,
@@ -120,7 +121,7 @@ function UniversityDetail({ country, slug }: { country: AbroadCountry; slug: str
         description={metaDescription}
         canonical={path}
         image={u.coverImage?.url}
-        noIndex={!u.description}
+        noIndex={!isIndexableUniversity(u)}
         jsonLd={[breadcrumbLd(trail), universityLd(u, country)]}
       />
       <div className="min-h-screen bg-[#F6F8FE] pb-28 lg:pb-16">

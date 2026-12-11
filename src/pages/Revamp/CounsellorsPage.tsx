@@ -1,4 +1,5 @@
 import { wholeYearsExperience } from "@/lib/counsellorExperience";
+import { realRating } from "@/lib/counsellorRating";
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
@@ -34,7 +35,7 @@ function adaptApiDataToCardData(apiCounselor: AllCounselor) {
         id: apiCounselor.counsellorId || `temp-${Date.now()}`,
         name: fullName,
         imageUrl: imageUrl,
-        rating: apiCounselor.rating || 4.0,
+        rating: realRating(apiCounselor),
         reviews: parseInt(apiCounselor.numberOfRatings || "0"),
         verified: true,
         course: "Counselling",
