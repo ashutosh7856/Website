@@ -165,7 +165,7 @@ export const STATIC_ROUTES = [
   // Free JEE Main / NEET mock tests and their hub (src/lib/freeMockRoutes.mjs).
   ...FREE_MOCK_ROUTES,
 
-  // JEE Main admit card, answer key and marks vs percentile (src/lib/jeeResultRoutes.mjs).
+  // JEE Main admit card, answer key, marks vs percentile and score calculator (src/lib/jeeResultRoutes.mjs).
   ...JEE_RESULT_ROUTES,
 
   // SNAP 2026 test-wise answer key and score calculator (src/lib/snapAnswerKeyRoutes.mjs).

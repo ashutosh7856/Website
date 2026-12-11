@@ -2,12 +2,17 @@ import type { ReactNode } from "react";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { Container, Crumbs, LinkCards, Section, type LinkItem } from "@/components/mba-public/MbaPublicUi";
 import type { Crumb } from "@/lib/mbaPublic";
-import { JEE_ADMIT_CARD_PATH, JEE_ANSWER_KEY_PATH, JEE_MARKS_PERCENTILE_PATH } from "@/lib/jeeResultRoutes.mjs";
+import {
+  JEE_ADMIT_CARD_PATH,
+  JEE_ANSWER_KEY_PATH,
+  JEE_MARKS_PERCENTILE_PATH,
+  JEE_SCORE_CALCULATOR_PATH,
+} from "@/lib/jeeResultRoutes.mjs";
 import { FREE_MOCK_PAGES } from "@/lib/freeMockRoutes.mjs";
 
 /**
  * Shared pieces of the JEE Main exam-season pages (/jee-main-2027-admit-card,
- * /jee-main-2027-answer-key, /jee-main-marks-vs-percentile): the hero with the callback form beside it and
+ * /jee-main-2027-answer-key, /jee-main-marks-vs-percentile, /jee-main-score-calculator): the hero with the callback form beside it and
  * the "what to do next" links. Visual language of the public MBA / free mock
  * pages (MbaPublicUi), with 16px body text for phones.
  */
@@ -16,6 +21,7 @@ const JEE_MOCK_PATH = FREE_MOCK_PAGES.find((p) => p.slug === "jee-main")?.path ?
 
 const NEXT_STEPS: LinkItem[] = [
   { to: JEE_ADMIT_CARD_PATH, label: "JEE Main 2027 admit card", detail: "City slip and admit card dates, what to carry" },
+  { to: JEE_SCORE_CALCULATOR_PATH, label: "JEE Main score calculator", detail: "Marks from your correct and wrong answers" },
   { to: JEE_MARKS_PERCENTILE_PATH, label: "Marks vs percentile", detail: "What your score meant in 2025 and 2026" },
   { to: JEE_ANSWER_KEY_PATH, label: "JEE Main 2027 answer key", detail: "Shift-wise key, objections and scoring" },
   { to: "/jee-rank-predictor", label: "JEE Main rank predictor", detail: "Your expected rank from your marks" },

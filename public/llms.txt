@@ -12,6 +12,7 @@
 - [IIM cut-offs](https://procounsel.co.in/mba-colleges/iim-cutoffs/): official minimum CAT percentiles by category
 - [XAT 2027 answer key](https://procounsel.co.in/xat-2027-answer-key/): response sheet and answer key status, 2025 and 2026 release dates, and a score calculator with the 2027 marking (+1, −0.25, −0.10 per unanswered question after 12)
 - [Good CAT percentile](https://procounsel.co.in/mba-resources/good-cat-percentile/): what a given percentile means for IIM and non-IIM options
+- [CAT 50 to 85 percentile options](https://procounsel.co.in/mba-resources/cat-50-to-85-percentile-options/): colleges whose published CAT figure falls in each band from 50 to 85, other exams still ahead, Maharashtra CAP and PGDM routes, and when to retake CAT
 - [IIM calls with low academics](https://procounsel.co.in/mba-resources/iim-calls-with-low-academics/): options with low 10th/12th marks or no work experience
 - [GD-PI preparation plan after CAT](https://procounsel.co.in/mba-resources/how-to-prepare-for-gdpi-after-cat/): week-by-week plan to the interviews
 - [MBA interview preparation](https://procounsel.co.in/mba-resources/mba-interview-preparation/): WAT, GD and PI, and what panels look for
@@ -41,6 +42,7 @@
 - [JEE Main 2027 admit card](https://procounsel.co.in/jee-main-2027-admit-card/): Session 1 city intimation slip (30 Dec 2026) and admit card (13 Jan 2027) dates, how to download, reporting time and what to carry
 - [JEE Main 2027 answer key](https://procounsel.co.in/jee-main-2027-answer-key/): Session 1 shift-wise answer key status, ₹200 objection process and how to calculate your score (+4/−1)
 - [JEE Main marks vs percentile](https://procounsel.co.in/jee-main-marks-vs-percentile/): estimated percentile and rank for your marks, from the 2025 and 2026 results
+- [JEE Main score calculator](https://procounsel.co.in/jee-main-score-calculator/): marks out of 300 from correct and wrong answers per subject and section (+4/−1), with the estimated percentile and rank
 - [Free JEE Main mock test](https://procounsel.co.in/free-jee-main-mock-test/): full-length 75-question Paper 1 mock (+4/−1) and Physics, Chemistry and Maths tests, with solutions
 - [JEE Main syllabus](https://procounsel.co.in/jee-main-syllabus/): every Physics, Chemistry and Maths unit of Paper 1 with its topics, the units removed since 2024 and the exam pattern
 - [Free NEET mock test](https://procounsel.co.in/free-neet-mock-test/): full-length 180-question NEET UG mock (+4/−1) and Physics, Chemistry, Botany and Zoology tests, with explanations

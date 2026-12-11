@@ -49,6 +49,9 @@ jobs:
         run: pnpm run build
         env:
           CI: false
+          # Prerender ~1,000 pages in 4 parallel crawlers instead of one
+          # (scripts/prerender-public-pages.mjs); this step went from ~33 min.
+          PRERENDER_SHARDS: 4
           # API Base URLs
           VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
           VITE_CHATBOT_API_URL: ${{ secrets.VITE_CHATBOT_API_URL }}

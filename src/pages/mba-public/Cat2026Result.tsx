@@ -197,7 +197,16 @@ export default function Cat2026Result() {
         </Hero>
 
         <Container className="mt-8 space-y-12">
-          <PercentileQuickCheck />
+          <div>
+            <PercentileQuickCheck />
+            <p className="mt-3 px-1 text-[14px] leading-6 text-slate-600">
+              Between 50 and 85?{" "}
+              <Link to={MBA_PATHS.catPercentileOptions} className="font-semibold text-[#2F43F2] hover:underline">
+                See the colleges and exams that fit your band
+              </Link>
+              .
+            </p>
+          </div>
 
           <Section
             id="status"

@@ -379,6 +379,7 @@ export default function PercentileColleges({ p }: { p: number }) {
               label="Next steps after CAT"
               items={[
                 { to: CALL_PREDICTOR.to, label: `Check every IIM: ${CALL_PREDICTOR.label}` },
+                ...(p <= 85 ? [{ to: MBA_PATHS.catPercentileOptions, label: "Options for a 50 to 85 percentile" }] : []),
                 { to: LOW_ACADEMICS_PATH, label: "IIM calls with low 10th/12th marks or no work experience" },
                 { to: GDPI_PLAN_PATH, label: "How to prepare for GDPI after CAT" },
                 { to: MBA_PATHS.mockInterview, label: "Free AI mock interview" },

@@ -1,5 +1,8 @@
 import { createRequire } from "node:module";
-import { existsSync } from "node:fs";
+import { existsSync, copyFileSync, cpSync, readdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
 import { getPrerenderRoutes } from "./site-routes.mjs";
 
 const require = createRequire(import.meta.url);
@@ -96,15 +99,78 @@ function quietRelayedConsole() {
   };
 }
 
+/**
+ * Sharding. One crawler renders ~1,000 routes at roughly 2 s each, which made the
+ * build step take over 30 minutes. With PRERENDER_SHARDS=N (N > 1) the routes are
+ * split round-robin across N child processes. Each child is its own react-snap run
+ * with its own static server on its own port and concurrency 1, so no server ever
+ * sees more than one page at a time (the reason concurrency is 1, see below).
+ * Each child serves its own hard-linked copy of the untouched dist/ (no extra disk,
+ * and its own 200.html, which react-snap rewrites when it starts) and writes pages
+ * to .prerender-shards/out-<i>/; the parent copies them into dist/ once every child
+ * has succeeded. dist/200.html is the untouched index.html, exactly as a single
+ * react-snap run leaves it.
+ * Children do not crawl: every route is already in the include list, and crawling
+ * would make each child render the other children's pages too.
+ */
+const SHARD_ROOT = ".prerender-shards";
+const SELF = fileURLToPath(import.meta.url);
+
+function runShard(index, routes) {
+  const listFile = path.join(SHARD_ROOT, `routes-${index}.json`);
+  writeFileSync(listFile, JSON.stringify(routes));
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [SELF], {
+      stdio: "inherit",
+      env: { ...process.env, PRERENDER_SHARDS: "1", PRERENDER_SHARD_INDEX: String(index), PRERENDER_ROUTE_FILE: listFile },
+    });
+    child.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`shard ${index} exited with ${code}`))));
+    child.on("error", reject);
+  });
+}
+
+async function mainSharded(routes, shards) {
+  rmSync(SHARD_ROOT, { recursive: true, force: true });
+  copyFileSync("dist/index.html", "dist/200.html");
+  const parts = Array.from({ length: shards }, () => []);
+  routes.forEach((route, i) => parts[i % shards].push(route));
+  console.log(`[react-snap] Prerendering ${routes.length} routes in ${shards} parallel shards`);
+  await (await import("node:fs/promises")).mkdir(SHARD_ROOT, { recursive: true });
+  for (let i = 0; i < shards; i++) {
+    const src = path.join(SHARD_ROOT, `src-${i}`);
+    const linked = spawnSync("cp", ["-al", "dist", src], { stdio: "inherit" });
+    if (linked.status !== 0) throw new Error(`could not link dist/ for shard ${i}`);
+    rmSync(path.join(src, "200.html"), { force: true });
+  }
+  await Promise.all(parts.map((part, i) => runShard(i, part)));
+  for (let i = 0; i < shards; i++) {
+    const dir = path.join(SHARD_ROOT, `out-${i}`);
+    for (const entry of readdirSync(dir)) {
+      if (entry === "200.html") continue;
+      cpSync(path.join(dir, entry), path.join("dist", entry), { recursive: true, force: true });
+    }
+  }
+  rmSync(SHARD_ROOT, { recursive: true, force: true });
+  console.log(`[react-snap] Prerendered ${routes.length} public routes`);
+}
+
 async function main() {
-  const routes = getPrerenderRoutes();
+  const shards = Math.max(1, Number.parseInt(process.env.PRERENDER_SHARDS ?? "1", 10) || 1);
+  const shardIndex = process.env.PRERENDER_SHARD_INDEX;
+  const routes = process.env.PRERENDER_ROUTE_FILE
+    ? JSON.parse(readFileSync(process.env.PRERENDER_ROUTE_FILE, "utf8"))
+    : getPrerenderRoutes();
+  if (shards > 1) return mainSharded(routes, shards);
+
   const restoreConsole = quietRelayedConsole();
+  const shard = shardIndex === undefined ? null : Number(shardIndex);
 
   try {
     await run({
-      source: "dist",
+      source: shard === null ? "dist" : path.join(SHARD_ROOT, `src-${shard}`),
+      ...(shard === null ? {} : { destination: path.join(SHARD_ROOT, `out-${shard}`), port: 45678 + 1 + shard }),
       include: routes,
-      crawl: true,
+      crawl: shard === null,
       publicPath: "/",
       // Keep third-party (incl. the app's own Cloud Run API) blocked: relying on
       // that backend at build time is unreliable (it 503s/cold-starts), which

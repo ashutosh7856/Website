@@ -125,6 +125,7 @@ const MbaMockInterviewPage = lazy(() => import('@/pages/mba-public/MbaMockInterv
 const CatPreviousYearPapersPage = lazy(() => import('@/pages/mba-public/CatPreviousYearPapers'));
 const IimCallPredictorPage = lazy(() => import('@/pages/mba-public/IimCallPredictor'));
 const IimShortlistingCriteriaPage = lazy(() => import('@/pages/mba-public/IimShortlistingCriteria'));
+const CatPercentileOptionsPage = lazy(() => import('@/pages/mba-public/CatPercentileOptions'));
 const IimShortlistingCollegePage = lazy(() => import('@/pages/mba-public/IimShortlistingCollege'));
 const IimCutoffsPage = lazy(() => import('@/pages/mba-public/IimCutoffs'));
 const MbaCollegeSlugPage = lazy(() => import('@/pages/mba-public/MbaCollegeSlug'));
@@ -187,6 +188,7 @@ const FreeMockLayout = lazy(() => import('@/layouts/FreeMockLayout'));
 const JeeAdmitCard2027Page = lazy(() => import('@/pages/jee/JeeAdmitCard2027'));
 const JeeAnswerKey2027Page = lazy(() => import('@/pages/jee/JeeAnswerKey2027'));
 const JeeMarksVsPercentilePage = lazy(() => import('@/pages/jee/JeeMarksVsPercentile'));
+const JeeScoreCalculatorPage = lazy(() => import('@/pages/jee/JeeScoreCalculator2027'));
 const CounsellingCityPage = lazy(() => import('@/pages/counselling/CounsellingCityPage'));
 const CounsellingCategoryPage = lazy(() => import('@/pages/counselling/CounsellingCategoryPage'));
 // Slugs only — importing them from the page-data modules dragged 166 KB of
@@ -344,6 +346,7 @@ export default function AppRoutes() {
                         <Route path='/jee-main-2027-admit-card' element={<JeeAdmitCard2027Page />} />
                         <Route path='/jee-main-2027-answer-key' element={<JeeAnswerKey2027Page />} />
                         <Route path='/jee-main-marks-vs-percentile' element={<JeeMarksVsPercentilePage />} />
+                        <Route path='/jee-main-score-calculator' element={<JeeScoreCalculatorPage />} />
                         <Route path='/mhtcet-college-predictor' element={<MHTCETCollegePredictorPage />} />
                         <Route path='/neet-rank-predictor' element={<NEETRankPredictorPage />} />
                         {/* Rebuilt on the v1 counselling API. Same URL as before:
@@ -418,6 +421,7 @@ export default function AppRoutes() {
                         <Route path='/mba-placements' element={<MbaFeesPlacementsPage mode="placements" />} />
                         <Route path='/mba-resources' element={<MbaResourcesHubPage />} />
                         <Route path='/mba-resources/iim-shortlisting-criteria' element={<IimShortlistingCriteriaPage />} />
+                        <Route path='/mba-resources/cat-50-to-85-percentile-options' element={<CatPercentileOptionsPage />} />
                         <Route path='/mba-resources/:guide' element={<MbaGuidePage />} />
                         <Route path='/mba-without-cat' element={<MbaGuidePage />} />
                         <Route path='/mba-fees-roi-calculator' element={<MbaRoiCalculatorPage />} />

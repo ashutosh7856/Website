@@ -55,6 +55,8 @@ export interface AnalyticsEvents {
   cat_answer_key_click: { cta: string };
   /** The JEE Main marks vs percentile calculator gave an estimate (marks in 20-mark buckets). */
   jee_percentile_calculated: { marks_bucket: string };
+  /** The JEE Main score calculator gave a total out of 300 (in 20-mark buckets, or "below 0"). */
+  jee_score_calculated: { total_bucket: string };
   login_gate: { tool: string; action: "shown" | "login_click" };
   mba_college_predictor_used: { tool: string; percentile_bucket?: string; results?: number };
   free_mock_cta_click: { location: string; cta: string; logged_in: boolean; test?: string };

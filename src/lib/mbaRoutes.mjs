@@ -29,6 +29,8 @@ export const MBA_PATHS = Object.freeze({
   answerKey: "/cat-2026-answer-key",
   catResult: "/cat-2026-result",
   shortlists2027: "/iim-shortlists-2027",
+  /** Guide for CAT percentiles 50 to 85 (src/pages/mba-public/CatPercentileOptions.tsx). */
+  catPercentileOptions: "/mba-resources/cat-50-to-85-percentile-options",
   percentilePredictor: "/cat-percentile-predictor",
   callPredictor: "/iim-call-predictor",
   shortlistingCriteria: "/mba-resources/iim-shortlisting-criteria",
@@ -502,6 +504,11 @@ export function bandCount(snapshot, p) {
   return bandInstitutes(snapshot).filter((x) => x.overall <= p).length;
 }
 
+/** Institutes whose band figure is between 50 and 85 (the CAT 50 to 85 percentile guide). */
+export function midBandInstituteCount(snapshot) {
+  return bandInstitutes(snapshot).filter((x) => x.overall >= 50 && x.overall <= 85).length;
+}
+
 export function publishedPercentiles(snapshot) {
   return MBA_PERCENTILES.filter((p) => bandCount(snapshot, p) >= MIN_INSTITUTES_PER_BAND);
 }
@@ -558,6 +565,8 @@ export function mbaPublishedRoutes(snapshot) {
     // official dates and the IIMs' own policies; no data dependency beyond the IIMs above.
     MBA_PATHS.catResult,
     MBA_PATHS.shortlists2027,
+    // Lists the institutes whose published CAT figure is between 50 and 85: needs a band's worth of them.
+    ...(midBandInstituteCount(snapshot) >= MIN_INSTITUTES_PER_BAND ? [MBA_PATHS.catPercentileOptions] : []),
     MBA_PATHS.percentilePredictor,
     // Describes the app's AI mock interview (src/pages/mba/MbaLiveInterview.tsx); no data dependency.
     MBA_PATHS.mockInterview,
