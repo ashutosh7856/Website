@@ -16,6 +16,7 @@ const DATA_PAGES = [
   { to: MBA_PATHS.catResult, label: "CAT 2026 result", detail: "Status, scorecard download and what to do next" },
   { to: MBA_PATHS.shortlists2027, label: "IIM shortlists 2027 tracker", detail: "Interview call status for all 21 IIMs" },
   { to: MBA_PATHS.catPercentileOptions, label: "CAT 50 to 85 percentile options", detail: "Colleges in your band, other exams and next steps" },
+  { to: MBA_PATHS.examCalendar, label: "MBA exam calendar 2027", detail: "XAT, SNAP, NMAT, MAT, CMAT and CAT dates on one timeline" },
   { to: MBA_PATHS.hub, label: "MBA Admission Guide 2027", detail: "Exams, dates, colleges and the process" },
   { to: MBA_PATHS.colleges, label: "Best MBA colleges in India", detail: "NIRF ranking and verified profiles" },
   { to: MBA_PATHS.iimCutoffs, label: "IIM CAT cut-offs", detail: "Official minimums by category" },

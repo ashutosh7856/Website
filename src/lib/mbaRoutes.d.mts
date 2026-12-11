@@ -98,6 +98,7 @@ export declare const MBA_PATHS: Readonly<{
   catResult: string;
   shortlists2027: string;
   catPercentileOptions: string;
+  examCalendar: string;
   percentilePredictor: string;
   callPredictor: string;
   shortlistingCriteria: string;

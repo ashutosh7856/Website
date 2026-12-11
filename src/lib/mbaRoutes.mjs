@@ -31,6 +31,8 @@ export const MBA_PATHS = Object.freeze({
   shortlists2027: "/iim-shortlists-2027",
   /** Guide for CAT percentiles 50 to 85 (src/pages/mba-public/CatPercentileOptions.tsx). */
   catPercentileOptions: "/mba-resources/cat-50-to-85-percentile-options",
+  /** Every MBA entrance exam date after CAT 2026 on one timeline (src/pages/mba-public/MbaExamCalendar.tsx). */
+  examCalendar: "/mba-resources/mba-exam-calendar-2027",
   percentilePredictor: "/cat-percentile-predictor",
   callPredictor: "/iim-call-predictor",
   shortlistingCriteria: "/mba-resources/iim-shortlisting-criteria",
@@ -567,6 +569,8 @@ export function mbaPublishedRoutes(snapshot) {
     MBA_PATHS.shortlists2027,
     // Lists the institutes whose published CAT figure is between 50 and 85: needs a band's worth of them.
     ...(midBandInstituteCount(snapshot) >= MIN_INSTITUTES_PER_BAND ? [MBA_PATHS.catPercentileOptions] : []),
+    // The exam planner dates its steps from exams/<id>.json and the CAT result tracker: needs a few exams' dates.
+    ...(exams.length >= 3 ? [MBA_PATHS.examCalendar] : []),
     MBA_PATHS.percentilePredictor,
     // Describes the app's AI mock interview (src/pages/mba/MbaLiveInterview.tsx); no data dependency.
     MBA_PATHS.mockInterview,
