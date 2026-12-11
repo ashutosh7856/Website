@@ -283,9 +283,9 @@ export default function Snap2026AnswerKey() {
             <TableWrap caption="SNAP 2026 sections, questions and marks" fit>
               <thead>
                 <tr>
-                  <Th>Section</Th>
-                  <Th className="text-right">Questions</Th>
-                  <Th className="text-right">Marks</Th>
+                  <Th className="w-1/2">Section</Th>
+                  <Th className="whitespace-nowrap text-right">Questions</Th>
+                  <Th className="whitespace-nowrap text-right">Marks</Th>
                 </tr>
               </thead>
               <tbody className="text-[15px]">
