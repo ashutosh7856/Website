@@ -172,11 +172,18 @@ const StudyAbroadUniversityPage = lazy(() => import('@/pages/StudyAbroadUniversi
 const CounsellingHubPage = lazy(() => import('@/pages/counselling/CounsellingHub'));
 const ExamsHubPage = lazy(() => import('@/pages/exams/ExamsHub'));
 const ExamGuidePage = lazy(() => import('@/pages/exams/ExamGuidePage'));
+const JeeMainSyllabusPage = lazy(() => import('@/pages/exams/JeeMainSyllabusPage'));
 const IndiaCampusesHubPage = lazy(() => import('@/pages/campuses/IndiaCampusesHub'));
 const IndiaCampusPage = lazy(() => import('@/pages/campuses/IndiaCampusPage'));
 const LawCollegesHubPage = lazy(() => import('@/pages/law/LawCollegesHub'));
 const LawCollegePage = lazy(() => import('@/pages/law/LawCollegePage'));
 const ClatCutoffPage = lazy(() => import('@/pages/law/ClatCutoffPage'));
+const FreeMockTestPage = lazy(() => import('@/pages/free-mocks/FreeMockTestPage'));
+const FreeMockTestsHub = lazy(() => import('@/pages/free-mocks/FreeMockTestsHub'));
+const FreeMockLayout = lazy(() => import('@/layouts/FreeMockLayout'));
+const JeeAdmitCard2027Page = lazy(() => import('@/pages/jee/JeeAdmitCard2027'));
+const JeeAnswerKey2027Page = lazy(() => import('@/pages/jee/JeeAnswerKey2027'));
+const JeeMarksVsPercentilePage = lazy(() => import('@/pages/jee/JeeMarksVsPercentile'));
 const CounsellingCityPage = lazy(() => import('@/pages/counselling/CounsellingCityPage'));
 const CounsellingCategoryPage = lazy(() => import('@/pages/counselling/CounsellingCategoryPage'));
 // Slugs only — importing them from the page-data modules dragged 166 KB of
@@ -289,6 +296,12 @@ export default function AppRoutes() {
                         <Route path="/mba/*" element={<Navigate to="/mba/dashboard" replace />} />
                     </Route>
 
+                    {/* Free JEE Main / NEET mocks: the MBA player and result for any signed-in student (never indexed). */}
+                    <Route element={<FreeMockLayout />}>
+                        <Route path="/mock-test/result/:attemptId" element={<MbaResult />} />
+                        <Route path="/mock-test/:testId" element={<MbaExam />} />
+                    </Route>
+
                     {/* All pages under RevampLayout */}
                     <Route element={<RevampLayout />}>
                         {/* Core Revamp Pages */}
@@ -325,6 +338,9 @@ export default function AppRoutes() {
                         <Route path="/college-details/:id" element={<CollegeDetailsPageNew />} />
                         <Route path='/jee-rank-predictor' element={<JEERankPredictorPage />} />
                         <Route path='/jee-college-predictor' element={<JEECollegePredictorPage />} />
+                        <Route path='/jee-main-2027-admit-card' element={<JeeAdmitCard2027Page />} />
+                        <Route path='/jee-main-2027-answer-key' element={<JeeAnswerKey2027Page />} />
+                        <Route path='/jee-main-marks-vs-percentile' element={<JeeMarksVsPercentilePage />} />
                         <Route path='/mhtcet-college-predictor' element={<MHTCETCollegePredictorPage />} />
                         <Route path='/neet-rank-predictor' element={<NEETRankPredictorPage />} />
                         {/* Rebuilt on the v1 counselling API. Same URL as before:
@@ -341,6 +357,7 @@ export default function AppRoutes() {
                         <Route path='/predictors' element={<PredictorsHubPage />} />
                         <Route path='/exams' element={<ExamsHubPage />} />
                         <Route path='/exams/:exam' element={<ExamGuidePage />} />
+                        <Route path='/jee-main-syllabus' element={<JeeMainSyllabusPage />} />
                         {/* International university campuses in India (src/data/indiaCampuses.ts) */}
                         <Route path='/international-campuses' element={<IndiaCampusesHubPage />} />
                         <Route path='/international-campuses/:slug' element={<IndiaCampusPage />} />
@@ -363,6 +380,9 @@ export default function AppRoutes() {
                         <Route path='/cat-college-predictor' element={<CatEligibilityToolPage />} />
                         <Route path='/cat-score-calculator' element={<CatScoreCalculatorPage />} />
                         <Route path='/free-cat-mock-test' element={<FreeCatMockTestPage />} />
+                        <Route path='/free-mock-tests' element={<FreeMockTestsHub />} />
+                        <Route path='/free-jee-main-mock-test' element={<FreeMockTestPage slug="jee-main" />} />
+                        <Route path='/free-neet-mock-test' element={<FreeMockTestPage slug="neet-ug" />} />
                         <Route path='/cat-2026-answer-key' element={<Cat2026AnswerKeyPage />} />
                         <Route path='/cat-2026-result' element={<Cat2026ResultPage />} />
                         <Route path='/iim-shortlists-2027' element={<IimShortlists2027Page />} />

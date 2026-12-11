@@ -6,9 +6,10 @@ import { CAT_2026_OBJECTION_WINDOW, catPhase } from "@/lib/catSeason";
  * season strip, the free-tools section and the daily cards stay in sync and a
  * date change is a one-line edit.
  *
- * Dates: only CAT 2026 (29 Nov 2026) is confirmed in our data (mbaSnapshot).
- * NEET UG 2027 and JEE Main 2027 dates are not announced yet — leave them null
- * and the UI says so instead of guessing.
+ * Dates: an exam's date stays null until it is official, and the UI then says
+ * so instead of guessing. CAT 2026 (29 Nov 2026) and JEE Main 2027 Session 1
+ * (20–28 Jan 2027, NTA notice of 24 Oct 2026) are set; NEET UG 2027 is not
+ * announced yet.
  */
 
 export type ExamKey = "mba" | "neet" | "jee";
@@ -21,8 +22,11 @@ export const EXAM_LABEL: Record<ExamKey, string> = { mba: "MBA", neet: "NEET", j
 export const NEXT_EXAM: Record<ExamKey, { name: string; date: string | null }> = {
   mba: { name: "CAT 2026", date: "2026-11-29" },
   neet: { name: "NEET UG 2027", date: null },
-  jee: { name: "JEE Main 2027", date: null },
+  jee: { name: "JEE Main 2027", date: "2027-01-20" },
 };
+
+/** JEE Main 2027 Session 1 window (NTA notice of 24 Oct 2026); Session 2 is in April 2027. */
+export const JEE_SESSION1 = { start: "2027-01-20", end: "2027-01-28", label: "20–24 & 28 Jan", long: "20, 21, 22, 23, 24 and 28 January 2027" };
 
 /** When EXAM_DATES was last checked against the official exam websites. */
 export const EXAM_DATES_CHECKED = { iso: "2026-11-14", label: "14 Nov 2026" };
@@ -107,14 +111,14 @@ export const EXAM_TOOLS: Record<ExamKey, ExamTool[]> = {
     { label: "NEET cut-offs", desc: "Closing ranks, round by round", to: "/neet-cutoffs", free: true },
     { label: "State counselling guide", desc: "Rules, rounds and documents", to: "/neet-counselling", free: true },
     { label: "MBBS colleges", desc: "Browse medical colleges", to: "/mbbs-colleges", free: true },
-    { label: "All free predictors", desc: "NEET, JEE, MHT-CET and CAT", to: "/predictors", free: true },
+    { label: "Free NEET mock test", desc: "Full 180-question paper with solutions (free sign-in)", to: "/free-neet-mock-test", free: true },
   ],
   jee: [
     { label: "JEE college predictor", desc: "NITs, IIITs & GFTIs for your percentile", to: "/jee-college-predictor", free: true },
     { label: "JEE rank predictor", desc: "Your expected rank from percentile", to: "/jee-rank-predictor", free: true },
     { label: "MHT-CET college predictor", desc: "Maharashtra colleges for your score", to: "/mhtcet-college-predictor", free: true },
+    { label: "Free JEE Main mock test", desc: "Full 3-hour paper with solutions (free sign-in)", to: "/free-jee-main-mock-test", free: true },
     { label: "Engineering colleges", desc: "Browse verified college profiles", to: "/colleges", free: true },
-    { label: "All free predictors", desc: "NEET, JEE, MHT-CET and CAT", to: "/predictors", free: true },
     { label: "Talk to a JEE counsellor", desc: "JoSAA & CAP choice filling", to: "/counsellor-listing", free: false },
   ],
 };
@@ -141,7 +145,7 @@ export const QUICK_LINKS: Record<ExamKey, { label: string; to: string }[]> = {
     { label: "JEE Advanced guide", to: "/exams/jee-advanced" },
     { label: "MHT-CET exam guide", to: "/exams/mht-cet" },
     { label: "MHT-CET predictor", to: "/mhtcet-college-predictor" },
-    { label: "JEE rank predictor", to: "/jee-rank-predictor" },
+    { label: "All free predictors", to: "/predictors" },
     { label: "JoSAA & CAP help", to: "/counsellor-listing" },
     { label: "Admission deadlines", to: "/admissions/deadlines" },
   ],

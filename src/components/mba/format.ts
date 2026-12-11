@@ -81,6 +81,7 @@ const EXAM_SECTION_SHORT: Record<string, string> = {
   LCM: 'Language', ICR: 'Reasoning', MS: 'Maths', DAS: 'Data analysis', EBE: 'Economy',
   QR: 'Quant', VR: 'Verbal', DI: 'Data insights',
   LOGR: 'Logical reasoning', ABR: 'Abstract reasoning', QAPT: 'Quant', VERB: 'Verbal',
+  PHY: 'Physics', CHEM: 'Chemistry', MATH: 'Maths', BOT: 'Botany', ZOO: 'Zoology',
 };
 
 /** Short label for any exam's section id (CAT ids keep their usual labels). */

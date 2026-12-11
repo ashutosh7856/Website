@@ -244,7 +244,7 @@ function Page({ inst }: { inst: MbaCollege }) {
   return (
     <>
       <PageSEO
-        title={profileTitle(inst.shortName, acceptsCat)}
+        title={profileTitle(inst.shortName, acceptsCat, { fee: main?.feeTotal, catMin: generalOverall, isIim: inst.group === "IIM" })}
         description={description.length > 155 ? `${description.slice(0, 152)}…` : description}
         canonical={path}
         jsonLd={[

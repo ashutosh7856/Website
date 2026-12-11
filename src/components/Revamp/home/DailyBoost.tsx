@@ -12,6 +12,7 @@ import SectionLabel from "./SectionLabel";
 import {
   DAILY_QUESTIONS,
   EXAM_LABEL,
+  JEE_SESSION1,
   MYTHS,
   NEXT_EXAM,
   WHATSAPP_CHAT_ENABLED,
@@ -203,8 +204,38 @@ function SeasonCard({ exam, onReadiness }: { exam: ExamKey; onReadiness: () => v
   // Outside CAT season (more than 60 days after the exam) the MBA card falls
   // back to the same "next big date" card as NEET/JEE.
   const catOver = exam === "mba" && days !== null && days < -60;
+
+  // JEE Main 2027 dates are out: count down to Session 1 and offer the free mock.
+  if (exam === "jee" && today <= JEE_SESSION1.end) {
+    const toGo = isoDaysBetween(today, JEE_SESSION1.start);
+    return (
+      <div className={card}>
+        <p className={`${eyebrow} text-[#2F43F2]`}>Next big date</p>
+        <p className="font-[Poppins] font-semibold text-[18px] text-[#0E1629] mt-3">JEE Main 2027 · Session 1</p>
+        <p className="font-[Poppins] text-[14px] text-[#4B5563] mt-1 leading-snug">{JEE_SESSION1.long}.</p>
+        <p className="font-[Poppins] font-semibold text-[28px] leading-none text-[#0E1629] mt-4">
+          {toGo > 1 ? `${toGo} days to go` : toGo === 1 ? "Tomorrow" : "Exams on now"}
+        </p>
+        <p className="font-[Poppins] text-[14px] text-[#4B5563] mt-2 leading-snug">
+          Sit a full 3-hour paper under exam conditions and check where you lose marks.
+        </p>
+        <div className="mt-auto pt-4 flex flex-wrap items-center gap-3">
+          <Link
+            to="/free-jee-main-mock-test"
+            className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#2F43F2] hover:bg-[#2437d1] px-4 h-11 font-[Poppins] font-semibold text-[14px] text-white"
+          >
+            Take the free mock
+          </Link>
+          <a href={whatsappHref(exam)} target="_blank" rel="noopener noreferrer" className="font-[Poppins] text-[14px] font-semibold text-[#146C43] hover:underline">
+            {WHATSAPP_CHAT_ENABLED ? "or ask on WhatsApp" : "or follow on WhatsApp"}
+          </a>
+        </div>
+      </div>
+    );
+  }
+
   if (exam !== "mba" || catOver) {
-    const next = catOver ? { name: "Next MBA entrance exams" } : NEXT_EXAM[exam];
+    const next = catOver ? { name: "Next MBA entrance exams" } : exam === "jee" ? { name: "JEE Main 2027 Session 2" } : NEXT_EXAM[exam];
     return (
       <div className={card}>
         <p className={`${eyebrow} text-[#2F43F2]`}>Next big date</p>
