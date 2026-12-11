@@ -122,20 +122,20 @@ export default function JeeScoreCalculator2027() {
               <thead>
                 <tr>
                   <Th>Section</Th>
-                  <Th className="text-right">Questions</Th>
-                  <Th className="text-right">Correct</Th>
-                  <Th className="text-right">Wrong</Th>
+                  <Th className="whitespace-nowrap text-right">Qs</Th>
+                  <Th className="whitespace-nowrap text-right">Correct</Th>
+                  <Th className="whitespace-nowrap text-right">Wrong</Th>
                 </tr>
               </thead>
               <tbody className="text-[14.5px]">
                 <tr>
-                  <Td>A: multiple choice</Td>
+                  <Td className="whitespace-nowrap">A: MCQ</Td>
                   <Td className="text-right tabular-nums">{SECTION_QUESTIONS.A}</Td>
                   <Td className="text-right font-semibold tabular-nums">+{RIGHT}</Td>
                   <Td className="text-right font-semibold tabular-nums">−{WRONG}</Td>
                 </tr>
                 <tr>
-                  <Td>B: numerical value</Td>
+                  <Td className="whitespace-nowrap">B: Numerical</Td>
                   <Td className="text-right tabular-nums">{SECTION_QUESTIONS.B}</Td>
                   <Td className="text-right font-semibold tabular-nums">+{RIGHT}</Td>
                   <Td className="text-right font-semibold tabular-nums">−{WRONG}</Td>
