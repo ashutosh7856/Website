@@ -206,6 +206,9 @@ export declare function examsWithEligibility<E extends { id: string; facts?: { l
 }): E[];
 export declare function publishedSpecialisations(snapshot: RoutableSnapshot): string[];
 export declare function publishedExams(snapshot: RoutableSnapshot): string[];
+export declare function publishedFreeMockExams(snapshot: RoutableSnapshot): string[];
+export declare const PUBLISHED_MOCKS: Readonly<Record<string, number>>;
+export declare const freeMockPath: (id: string) => string;
 export declare const OLDEST_BAND_BATCH_YEAR: number;
 export declare function bandFigure(records: BandRecord[] | undefined, category?: string): number | null;
 export declare function bandInstitutes(snapshot: RoutableSnapshot): { slug: string; overall: number; isIim: boolean }[];

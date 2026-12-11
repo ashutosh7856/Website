@@ -41,6 +41,17 @@ export const MBA_PATHS = Object.freeze({
   mockInterview: "/mba-mock-interview",
 });
 
+/**
+ * ProCounsel original full-length mocks published in the student app for exams other
+ * than CAT (Admin panel, "MBA Content"), per exam. Updated by hand when a paper is
+ * published: the public pages render from build-time data only. An exam with at least
+ * one gets a /free-<exam>-mock-test page and the "Practise" links on its exam page.
+ */
+export const PUBLISHED_MOCKS = Object.freeze({ xat: 1, snap: 1, nmat: 1, cmat: 1 });
+
+/** The public free-mock page of an exam: CAT keeps /free-cat-mock-test. */
+export const freeMockPath = (id) => (id === "cat" ? MBA_PATHS.freeMocks : `/free-${id}-mock-test`);
+
 export const collegePath = (slug) => `/mba-colleges/${slug}`;
 export const percentilePath = (p) => `/mba-colleges/mba-colleges-at-${p}-percentile`;
 export const cityPath = (slug) => `/mba-colleges-in/${slug}`;
@@ -434,6 +445,12 @@ export function publishedExams(snapshot) {
   return MBA_EXAMS.filter((e) => (e.id === "cat" ? Boolean(snapshot.catExam) : have.has(e.id))).map((e) => e.id);
 }
 
+/** Exams (other than CAT) with published mocks and an exam page: each gets a free-mock page. */
+export function publishedFreeMockExams(snapshot) {
+  const have = new Set(publishedExams(snapshot));
+  return Object.keys(PUBLISHED_MOCKS).filter((id) => PUBLISHED_MOCKS[id] > 0 && have.has(id) && id !== "cat");
+}
+
 /**
  * The one General, non-PwD overall figure an institute is placed in a band by:
  * its latest batch (from 2025-27 on), the all-gender (or male/default) row,
@@ -533,6 +550,8 @@ export function mbaPublishedRoutes(snapshot) {
     MBA_PATHS.predictor,
     // Both render from cat_exam.json (marking scheme, pattern), which every snapshot has.
     ...(snapshot.catExam ? [MBA_PATHS.scoreCalculator, MBA_PATHS.freeMocks] : []),
+    // Describe the student app's XAT / SNAP / NMAT / CMAT mocks; the pattern comes from the exam's data.
+    ...publishedFreeMockExams(snapshot).map(freeMockPath),
     // Memory-based questions and our solutions (src/content/cat2026AnswerKey.ts); no data dependency.
     MBA_PATHS.answerKey,
     // Result status and the IIM shortlist tracker (src/content/cat2026Result.ts, iimShortlists2027.ts):

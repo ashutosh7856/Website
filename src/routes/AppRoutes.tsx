@@ -114,6 +114,7 @@ const CatExamPatternPage = lazy(() => import('@/pages/mba-public/CatExamPattern'
 const CatEligibilityToolPage = lazy(() => import('@/pages/mba-public/CatEligibilityTool'));
 const CatScoreCalculatorPage = lazy(() => import('@/pages/mba-public/CatScoreCalculator'));
 const FreeCatMockTestPage = lazy(() => import('@/pages/mba-public/FreeCatMockTest'));
+const FreeExamMockTestPage = lazy(() => import('@/pages/mba-public/FreeExamMockTest'));
 const Cat2026AnswerKeyPage = lazy(() => import('@/pages/mba-public/Cat2026AnswerKey'));
 const Cat2026ResultPage = lazy(() => import('@/pages/mba-public/Cat2026Result'));
 const IimShortlists2027Page = lazy(() => import('@/pages/mba-public/IimShortlists2027'));
@@ -380,6 +381,10 @@ export default function AppRoutes() {
                         <Route path='/cat-college-predictor' element={<CatEligibilityToolPage />} />
                         <Route path='/cat-score-calculator' element={<CatScoreCalculatorPage />} />
                         <Route path='/free-cat-mock-test' element={<FreeCatMockTestPage />} />
+                        <Route path='/free-xat-mock-test' element={<FreeExamMockTestPage examId="xat" />} />
+                        <Route path='/free-snap-mock-test' element={<FreeExamMockTestPage examId="snap" />} />
+                        <Route path='/free-nmat-mock-test' element={<FreeExamMockTestPage examId="nmat" />} />
+                        <Route path='/free-cmat-mock-test' element={<FreeExamMockTestPage examId="cmat" />} />
                         <Route path='/free-mock-tests' element={<FreeMockTestsHub />} />
                         <Route path='/free-jee-main-mock-test' element={<FreeMockTestPage slug="jee-main" />} />
                         <Route path='/free-neet-mock-test' element={<FreeMockTestPage slug="neet-ug" />} />
