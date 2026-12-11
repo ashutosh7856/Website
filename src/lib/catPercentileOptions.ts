@@ -86,7 +86,8 @@ export function bandOptionRows(band: OptionBand, category: MbaCategory = "Genera
 /** Programmes whose published General overall figure is below 50: open to anyone in the 50–85 range too. */
 export function belowFiftyRows(): OptionRow[] {
   return percentileRows("General")
-    .filter((r) => r.figure !== null && r.figure < CAT_OPTION_BANDS[0].from)
+    // A figure under 1 is a data-entry slip (a fraction typed for a percentile), not a cut-off.
+    .filter((r) => r.figure !== null && r.figure >= 1 && r.figure < CAT_OPTION_BANDS[0].from)
     .map(toOption)
     .sort(byFigure);
 }
