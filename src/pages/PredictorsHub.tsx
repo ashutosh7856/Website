@@ -17,12 +17,19 @@ const EXAM_GUIDE_LINKS = [
   { label: "All entrance exams", to: "/exams" },
 ];
 
+const FREE_MOCK_LINKS = [
+  { label: "JEE Main mock test", to: "/free-jee-main-mock-test" },
+  { label: "NEET mock test", to: "/free-neet-mock-test" },
+  { label: "CAT mock tests", to: "/free-cat-mock-test" },
+  { label: "All free mock tests", to: "/free-mock-tests" },
+];
+
 export default function PredictorsHub() {
   return (
     <>
       <PageSEO
         title="Free Rank & College Predictors – NEET, JEE, MHT-CET, CAT | ProCounsel"
-        description="Free rank and college predictors for NEET, JEE Main, MHT-CET and CAT, plus a study abroad university predictor. No login needed to see your results."
+        description="Free rank and college predictors for NEET, JEE Main, MHT-CET and CAT, plus a study abroad university predictor. Free to use: sign in with your mobile number to see your full result."
         canonical="/predictors"
         jsonLd={webPageJsonLd({
           type: "CollectionPage",
@@ -53,7 +60,7 @@ export default function PredictorsHub() {
               All Rank & College Predictors
             </h1>
             <p className="mt-3 text-gray-300 text-sm md:text-base max-w-2xl mx-auto">
-              Everything in one place, free and with no login. Pick your exam to estimate
+              Everything in one place, and free. Pick your exam to estimate
               your rank or find the colleges you can get into, based on past cut-off data.
             </p>
           </div>
@@ -105,6 +112,27 @@ export default function PredictorsHub() {
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {EXAM_GUIDE_LINKS.map((g) => (
+                <li key={g.to}>
+                  <Link
+                    to={g.to}
+                    className="inline-flex min-h-11 items-center rounded-lg border border-gray-200 px-4 text-[14px] font-medium text-gray-700 transition-colors hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
+                  >
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="free-mocks-heading" className="mt-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+            <h2 id="free-mocks-heading" className="text-lg font-bold text-gray-900">
+              Free mock tests
+            </h2>
+            <p className="mt-1 text-sm text-gray-600">
+              Full-length timed mocks in the latest exam pattern, with your score and a solution for every question.
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {FREE_MOCK_LINKS.map((g) => (
                 <li key={g.to}>
                   <Link
                     to={g.to}

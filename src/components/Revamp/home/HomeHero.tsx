@@ -59,9 +59,10 @@ const POPULAR = [
 
 /** NEET UG 2027 is not announced yet (shown as such rather than guessed); JEE
  *  Main 2027 Session 1 is from NTA's public notice of 24.10.2026. */
+// Dated exams first. The card shows 5 rows: 3 MBA exams, then these two.
 const OTHER_UPDATES = [
+  { name: "JEE Main 2027", when: "20–24 & 28 Jan", to: "/exams/jee-main" },
   { name: "NEET UG 2027", when: "Dates awaited", to: "/neet-counselling" },
-  { name: "JEE Main 2027", when: "20–24 & 28 Jan", to: "/jee-college-predictor" },
 ];
 
 export default function HomeHero() {
@@ -82,11 +83,11 @@ export default function HomeHero() {
   // Exams already held by the build date never reach the prerendered HTML (the
   // first client render uses the same BUILD_DATE, so it hydrates); exams that
   // pass after the build drop off after mount.
-  const [upcoming, setUpcoming] = useState(() => UPCOMING_MBA_EXAMS.filter((e) => !e.date || e.date >= BUILD_DATE).slice(0, 4));
+  const [upcoming, setUpcoming] = useState(() => UPCOMING_MBA_EXAMS.filter((e) => !e.date || e.date >= BUILD_DATE).slice(0, 3));
   useEffect(() => {
     // Prerender keeps the build-date first render (see lib/clientReady).
     if (IS_PRERENDER) return;
-    setUpcoming(UPCOMING_MBA_EXAMS.filter((e) => !e.date || daysUntil(e.date) >= 0).slice(0, 4));
+    setUpcoming(UPCOMING_MBA_EXAMS.filter((e) => !e.date || daysUntil(e.date) >= 0).slice(0, 3));
   }, []);
 
   // The header's search effect already runs the search when the shared query changes;

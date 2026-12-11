@@ -1,4 +1,4 @@
-import { Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { CalendarClock, ExternalLink } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
 import QuickLeadForm from "@/components/leads/QuickLeadForm";
@@ -25,6 +25,7 @@ import { ORGANIZATION_ID, ORGANIZATION_REF } from "@/lib/organizationSchema";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import { LAW_COLLEGES } from "@/data/lawColleges";
 import { lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
+import { FREE_MOCK_PAGES } from "@/lib/freeMockRoutes.mjs";
 
 /**
  * /exams/<slug>: one entrance exam (NEET UG, JEE Main, JEE Advanced, MHT-CET,
@@ -229,6 +230,28 @@ function CollegesSection({ guide }: { guide: ExamGuide }) {
   );
 }
 
+/** For exams with a free full-length mock (JEE Main, NEET UG): practise the pattern just described. */
+function FreeMockCta({ guide }: { guide: ExamGuide }) {
+  const mock = FREE_MOCK_PAGES.find((p) => p.slug === guide.slug);
+  if (!mock) return null;
+  return (
+    <Card className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h3 className="font-[Poppins] text-[16px] font-semibold">Try this pattern in a free {guide.name} mock test</h3>
+        <p className="mt-1 text-[14px] leading-6 text-slate-600">
+          A full-length timed mock with the same marking, subject tests, your score on submit and a solution for every question.
+        </p>
+      </div>
+      <Link
+        to={mock.path}
+        className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[#2F43F2] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#2335d0]"
+      >
+        Free {guide.name} mock test
+      </Link>
+    </Card>
+  );
+}
+
 function GuideBody({ guide }: { guide: ExamGuide }) {
   const path = examGuidePath(guide.slug);
   const crumbs = [{ name: "Home", to: "/" }, { name: "Entrance exams", to: EXAMS_HUB_PATH }, { name: guide.name }];
@@ -345,6 +368,15 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
                 <li key={n}>{n}</li>
               ))}
             </ul>
+            {guide.syllabusPath && (
+              <p className="mt-3 text-[14px] text-slate-700">
+                Every unit and topic, subject by subject:{" "}
+                <Link to={guide.syllabusPath} className="font-semibold text-[#2F43F2] hover:underline">
+                  {guide.name} syllabus
+                </Link>
+              </p>
+            )}
+            <FreeMockCta guide={guide} />
           </Section>
 
           <DatesSection guide={guide} />

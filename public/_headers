@@ -74,6 +74,10 @@
   X-Robots-Tag: noindex, nofollow
 /mba/mocks/*
   X-Robots-Tag: noindex, nofollow
+/mock-test
+  X-Robots-Tag: noindex, nofollow
+/mock-test/*
+  X-Robots-Tag: noindex, nofollow
 /mba/exam
   X-Robots-Tag: noindex, nofollow
 /mba/exam/*

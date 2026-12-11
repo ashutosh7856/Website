@@ -1,4 +1,5 @@
 import { EXAM_DATES } from "@/data/homeExams";
+import { JEE_MAIN_SYLLABUS_PATH } from "@/content/jeeMainSyllabus";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import type { ExamGuideSlug } from "@/lib/examGuideRoutes.mjs";
 import type { PredictorStripExam } from "@/lib/predictorPartnerData";
@@ -63,6 +64,8 @@ export interface ExamGuide {
     rows: { part: string; questions: string; marks: string }[];
     notes: string[];
   };
+  /** A page listing the full syllabus, linked under the pattern. */
+  syllabusPath?: string;
   dates: {
     /**
      * Announced dates: from EXAM_DATES, or quoted from an official notice
@@ -281,6 +284,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
         "Scores are normalised across shifts and reported as NTA percentiles.",
       ],
     },
+    syllabusPath: JEE_MAIN_SYLLABUS_PATH,
     dates: {
       announced: JEE_MAIN_DATES,
       usual: [
@@ -301,6 +305,9 @@ export const EXAM_GUIDES: ExamGuide[] = [
     tools: [
       { label: "JEE Main rank predictor", to: "/jee-rank-predictor", detail: "Your expected rank from your marks" },
       { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs, IIITs and GFTIs by marks or percentile" },
+      { label: "JEE Main 2027 admit card", to: "/jee-main-2027-admit-card", detail: "City slip and admit card dates, what to carry" },
+      { label: "JEE Main 2027 answer key", to: "/jee-main-2027-answer-key", detail: "Session 1 shift-wise key and objections" },
+      { label: "JEE Main marks vs percentile", to: "/jee-main-marks-vs-percentile", detail: "Percentile and rank for your marks" },
       { label: "JEE counselling guide", to: "/jee-counselling", detail: "JoSAA, CSAB and state counselling" },
       { label: "Engineering colleges", to: "/colleges", detail: "Verified college profiles" },
     ],

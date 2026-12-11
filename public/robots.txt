@@ -32,6 +32,8 @@ Disallow: /mba/insights
 Disallow: /mba/community
 Disallow: /mba/coach
 Disallow: /mba/help
+# The free JEE Main / NEET mock player and results (signed in; the public pages are /free-*-mock-test/).
+Disallow: /mock-test/
 
 # Test / exam pages (session-based, no SEO value)
 Disallow: /take-test/

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { BellRing, MessageCircle } from "lucide-react";
 import PageSEO from "@/components/SEO/PageSEO";
+import PercentileQuickCheck from "@/components/mba-public/PercentileQuickCheck";
 import {
   Card,
   Cite,
@@ -173,29 +174,31 @@ export default function Cat2026Result() {
             ) : (
               <p>
                 The CAT 2026 result has not been declared yet. The CAT Centre says it is likely by the first week of January
-                2027, with scorecards in your login on iimcat.ac.in. Response sheets and the provisional answer key have been
-                out since 3 December 2026; the objection window is 8 to 10 December.
+                2027, with scorecards in your login on iimcat.ac.in. Response sheets and the provisional answer key came out
+                on 3 December 2026 and objections closed on 10 December; the final answer key comes next.
               </p>
             )
           }
         >
           <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href="#status"
+              href="#check-percentile"
               className="inline-flex items-center gap-2 rounded-xl bg-[#2F43F2] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
+            >
+              Check which IIMs your percentile clears
+            </a>
+            <a
+              href="#status"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
             >
               See the result timeline
             </a>
-            <Link
-              to={MBA_PATHS.percentilePredictor}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-800 hover:border-[#2F43F2] hover:text-[#2F43F2]"
-            >
-              Predict your percentile
-            </Link>
           </div>
         </Hero>
 
         <Container className="mt-8 space-y-12">
+          <PercentileQuickCheck />
+
           <Section
             id="status"
             title="CAT 2026 result status: what is done and what is awaited"

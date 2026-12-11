@@ -4,16 +4,14 @@ on:
   push:
     branches:
       - main
-  # Daily rebuild at 00:15 UTC (05:45 IST). Date-based copy is fixed at build
-  # time (BUILD_DATE, UTC): "objections open", "result awaited", "last updated"
-  # and deadline wording only change when the site is rebuilt, so without this
-  # it stays stale between deploys.
+  # Daily rebuild at 05:30 IST so date-driven pages (exam countdowns, CAT and
+  # JEE season phases, "result awaited" copy) switch on the right day even when
+  # nothing is merged. workflow_dispatch allows a manual rebuild on result days.
   schedule:
-    - cron: '15 0 * * *'
+    - cron: '0 0 * * *'
   workflow_dispatch:
 
-# Never run two deploys at once: a scheduled build that starts while a push is
-# deploying waits for it instead of racing it to Cloudflare.
+# Never run two deploys at once; a newer run replaces a queued one.
 concurrency:
   group: deploy-production
   cancel-in-progress: false
@@ -108,8 +106,8 @@ jobs:
       # deploy above has succeeded. The key file is public/<key>.txt (see
       # scripts/indexnow.mjs). This step can never fail the deploy: the script
       # exits 0 on any error, and continue-on-error / `|| true` cover the rest.
+      # Only on a real change: a daily rebuild of unchanged pages is not news to search engines.
       - name: Ping IndexNow
-        # Only when content changed (a push), not on the daily rebuild.
         if: success() && github.event_name == 'push'
         continue-on-error: true
         timeout-minutes: 5
