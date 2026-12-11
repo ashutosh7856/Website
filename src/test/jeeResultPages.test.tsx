@@ -130,7 +130,11 @@ describe("marks vs percentile helper", () => {
 describe("JEE result-season routes and SEO", () => {
   it("prerenders both pages and lists them in the sitemap at priority 0.9", () => {
     const prerendered = new Set(getPrerenderRoutes());
-    expect([...JEE_RESULT_ROUTES]).toEqual(["/jee-main-2027-answer-key", "/jee-main-marks-vs-percentile"]);
+    expect([...JEE_RESULT_ROUTES]).toEqual([
+      "/jee-main-2027-admit-card",
+      "/jee-main-2027-answer-key",
+      "/jee-main-marks-vs-percentile",
+    ]);
     for (const route of JEE_RESULT_ROUTES) {
       expect(STATIC_ROUTES).toContain(route);
       expect(prerendered.has(route), route).toBe(true);

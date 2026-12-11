@@ -28,6 +28,7 @@ export const JEE_PAGES: { label: string; to: string; detail: string }[] = [
   { label: "JEE Main rank predictor", to: "/jee-rank-predictor", detail: "Your expected rank from your marks" },
   { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs, IIITs and GFTIs for your rank" },
   { label: "JEE Main marks vs percentile", to: "/jee-main-marks-vs-percentile", detail: "Percentile and rank for your marks" },
+  { label: "JEE Main 2027 admit card", to: "/jee-main-2027-admit-card", detail: "City slip and admit card dates, what to carry" },
   { label: "JEE Main 2027 answer key", to: "/jee-main-2027-answer-key", detail: "Session 1 shift-wise key and objections" },
   { label: "JEE Main exam guide", to: "/exams/jee-main", detail: "Pattern, eligibility and colleges" },
   { label: "JEE Advanced exam guide", to: "/exams/jee-advanced", detail: "The IIT entrance test" },

@@ -39,6 +39,7 @@ const TOOL_LINKS: { name: string; to: string }[] = [
   { name: "CAT Percentile Predictor", to: "/cat-percentile-predictor" },
   { name: "CAT Score Calculator", to: "/cat-score-calculator" },
   { name: "Free JEE Main Mock Test", to: "/free-jee-main-mock-test" },
+  { name: "JEE Main 2027 Admit Card", to: "/jee-main-2027-admit-card" },
   { name: "JEE Main 2027 Answer Key", to: "/jee-main-2027-answer-key" },
   { name: "JEE Main Marks vs Percentile", to: "/jee-main-marks-vs-percentile" },
   { name: "Free NEET Mock Test", to: "/free-neet-mock-test" },

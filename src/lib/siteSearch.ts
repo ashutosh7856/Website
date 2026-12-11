@@ -108,6 +108,7 @@ const PAGES: Page[] = [
   ["MBA counselling", "Free counselling for MBA admission", "/mba-counselling", "admission", "mba counselling admission pgdm", 8],
   ["Compare MBA colleges", "Fees, cut-offs and placements side by side", "/mba-colleges/compare", "admission", "compare mba colleges vs", 7],
   ["Free CAT mock test", "Full-length CAT mock", "/free-cat-mock-test", "admission", "free cat mock test practice", 7],
+  ["JEE Main 2027 admit card", "City intimation slip and admit card dates, exam-day rules", "/jee-main-2027-admit-card", "admission", "jee main admit card 2027 city intimation slip exam city slip hall ticket download session 1", 9],
   ["JEE Main 2027 answer key", "Session 1 shift-wise key, objections and score", "/jee-main-2027-answer-key", "admission", "jee main answer key 2027 session 1 shift wise response sheet objection challenge", 9],
   ["JEE Main marks vs percentile", "Percentile and rank for your marks", "/jee-main-marks-vs-percentile", "admission", "jee main marks vs percentile rank calculator 2027", 9],
   ["Free JEE Main mock test", "Full-length JEE Main mock with solutions", "/free-jee-main-mock-test", "admission", "free jee main mock test online practice paper", 9],

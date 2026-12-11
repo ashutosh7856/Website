@@ -181,6 +181,7 @@ const ClatCutoffPage = lazy(() => import('@/pages/law/ClatCutoffPage'));
 const FreeMockTestPage = lazy(() => import('@/pages/free-mocks/FreeMockTestPage'));
 const FreeMockTestsHub = lazy(() => import('@/pages/free-mocks/FreeMockTestsHub'));
 const FreeMockLayout = lazy(() => import('@/layouts/FreeMockLayout'));
+const JeeAdmitCard2027Page = lazy(() => import('@/pages/jee/JeeAdmitCard2027'));
 const JeeAnswerKey2027Page = lazy(() => import('@/pages/jee/JeeAnswerKey2027'));
 const JeeMarksVsPercentilePage = lazy(() => import('@/pages/jee/JeeMarksVsPercentile'));
 const CounsellingCityPage = lazy(() => import('@/pages/counselling/CounsellingCityPage'));
@@ -337,6 +338,7 @@ export default function AppRoutes() {
                         <Route path="/college-details/:id" element={<CollegeDetailsPageNew />} />
                         <Route path='/jee-rank-predictor' element={<JEERankPredictorPage />} />
                         <Route path='/jee-college-predictor' element={<JEECollegePredictorPage />} />
+                        <Route path='/jee-main-2027-admit-card' element={<JeeAdmitCard2027Page />} />
                         <Route path='/jee-main-2027-answer-key' element={<JeeAnswerKey2027Page />} />
                         <Route path='/jee-main-marks-vs-percentile' element={<JeeMarksVsPercentilePage />} />
                         <Route path='/mhtcet-college-predictor' element={<MHTCETCollegePredictorPage />} />
