@@ -97,6 +97,7 @@ export declare const MBA_PATHS: Readonly<{
   answerKey: string;
   catResult: string;
   shortlists2027: string;
+  catPercentileOptions: string;
   percentilePredictor: string;
   callPredictor: string;
   shortlistingCriteria: string;
@@ -213,6 +214,7 @@ export declare const OLDEST_BAND_BATCH_YEAR: number;
 export declare function bandFigure(records: BandRecord[] | undefined, category?: string): number | null;
 export declare function bandInstitutes(snapshot: RoutableSnapshot): { slug: string; overall: number; isIim: boolean }[];
 export declare function bandCount(snapshot: RoutableSnapshot, p: number): number;
+export declare function midBandInstituteCount(snapshot: RoutableSnapshot): number;
 export declare function publishedPercentiles(snapshot: RoutableSnapshot): number[];
 export declare function publishedCollegeSlugs(snapshot: RoutableSnapshot): string[];
 export declare function mbaPublishedRoutes(snapshot: RoutableSnapshot | null | undefined): string[];

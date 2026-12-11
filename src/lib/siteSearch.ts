@@ -93,6 +93,7 @@ const PAGES: Page[] = [
   ["CAT score calculator", "Score from your response sheet", "/cat-score-calculator", "admission", "cat score calculator response sheet marks mba", 9],
   ["CAT 2026 answer key", "Memory-based questions, solutions, official key", "/cat-2026-answer-key", "admission", "cat 2026 answer key solutions official key mba", 10],
   ["CAT 2026 result", "Result date, scorecard and what to do next", "/cat-2026-result", "admission", "cat 2026 result scorecard percentile mba", 10],
+  ["CAT 50 to 85 percentile options", "Colleges in your band, other exams and next steps", "/mba-resources/cat-50-to-85-percentile-options", "admission", "cat percentile 50 55 60 65 70 75 80 85 low good mba colleges options what to do retake", 8],
   ["IIM call predictor", "Which IIMs may shortlist you", "/iim-call-predictor", "admission", "iim call predictor shortlist cat mba", 9],
   ["IIM shortlists 2027", "Shortlist and interview call tracker", "/iim-shortlists-2027", "admission", "iim shortlists 2027 interview calls tracker cat mba", 8],
   ["IIM cut-offs", "CAT cut-offs of every IIM", "/mba-colleges/iim-cutoffs", "admission", "iim cutoff cut off cat percentile mba", 9],

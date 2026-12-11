@@ -19,6 +19,7 @@ import MbaMockInterview from "@/pages/mba-public/MbaMockInterview";
 import CatPreviousYearPapers from "@/pages/mba-public/CatPreviousYearPapers";
 import IimCallPredictor from "@/pages/mba-public/IimCallPredictor";
 import IimShortlistingCriteria from "@/pages/mba-public/IimShortlistingCriteria";
+import CatPercentileOptions from "@/pages/mba-public/CatPercentileOptions";
 import IimShortlistingCollege from "@/pages/mba-public/IimShortlistingCollege";
 import IimCutoffs from "@/pages/mba-public/IimCutoffs";
 import MbaCollegeSlug from "@/pages/mba-public/MbaCollegeSlug";
@@ -100,6 +101,7 @@ function MbaRoutes() {
       <Route path="/mba-placements" element={<MbaFeesPlacements mode="placements" />} />
       <Route path="/mba-resources" element={<MbaResourcesHub />} />
       <Route path="/mba-resources/iim-shortlisting-criteria" element={<IimShortlistingCriteria />} />
+      <Route path="/mba-resources/cat-50-to-85-percentile-options" element={<CatPercentileOptions />} />
       <Route path="/mba-resources/:guide" element={<MbaGuidePage />} />
       <Route path="/mba-without-cat" element={<MbaGuidePage />} />
       <Route path="/mba-fees-roi-calculator" element={<MbaRoiCalculator />} />
