@@ -47,7 +47,7 @@ export const MBA_PATHS = Object.freeze({
  * published: the public pages render from build-time data only. An exam with at least
  * one gets a /free-<exam>-mock-test page and the "Practise" links on its exam page.
  */
-export const PUBLISHED_MOCKS = Object.freeze({ xat: 1, snap: 1, nmat: 1, cmat: 1 });
+export const PUBLISHED_MOCKS = Object.freeze({ xat: 3, snap: 3, nmat: 3, cmat: 3 });
 
 /** The public free-mock page of an exam: CAT keeps /free-cat-mock-test. */
 export const freeMockPath = (id) => (id === "cat" ? MBA_PATHS.freeMocks : `/free-${id}-mock-test`);
