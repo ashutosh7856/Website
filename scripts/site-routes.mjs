@@ -7,6 +7,7 @@ import { EXAM_GUIDE_ROUTES } from "../src/lib/examGuideRoutes.mjs";
 import { INDIA_CAMPUS_ROUTES } from "../src/lib/indiaCampusRoutes.mjs";
 import { LAW_COLLEGE_ROUTES } from "../src/lib/lawCollegeRoutes.mjs";
 import { FREE_MOCK_ROUTES } from "../src/lib/freeMockRoutes.mjs";
+import { JEE_RESULT_ROUTES } from "../src/lib/jeeResultRoutes.mjs";
 import { isDeadlinePast } from "../src/lib/deadlineStatus.mjs";
 import { abroadUniversityRoutes, indexableAbroadUniversityRoutes } from "./abroad-universities.mjs";
 
@@ -161,6 +162,9 @@ export const STATIC_ROUTES = [
 
   // Free JEE Main / NEET mock tests and their hub (src/lib/freeMockRoutes.mjs).
   ...FREE_MOCK_ROUTES,
+
+  // JEE Main answer key and marks vs percentile (src/lib/jeeResultRoutes.mjs).
+  ...JEE_RESULT_ROUTES,
 
   // Tools
   "/predictors",
@@ -580,6 +584,7 @@ export function routeToPriority(route) {
   ) return "0.85";
   if (FREE_MOCK_ROUTES.includes(route)) return "0.9";
   if (route === "/jee-main-syllabus") return "0.9";
+  if (JEE_RESULT_ROUTES.includes(route)) return "0.9";
   if (route === "/exams") return "0.85";
   if (route.startsWith("/exams/")) return "0.9";
   if (route.startsWith("/study-abroad/universities/") && route.split("/").length === 5) return "0.7";
