@@ -23,6 +23,7 @@ import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import { EXAM_GUIDE_FOR_EXAM_ID } from "@/lib/examGuideColleges";
+import { collegeDetailsDescription, collegeDetailsTitle, type CollegeSerpFacts } from "@/lib/collegeDetailsText";
 
 const COLLEGES_SEED = COLLEGES_SNAPSHOT as unknown as CollegeApiResponse[];
 
@@ -213,6 +214,17 @@ const CollegeDetailsPageNew = () => {
     .filter(Boolean)
     .join(', ');
   const summary = stripHtml(collegeData.collegeInfo || '').slice(0, 155);
+  const serpFacts: CollegeSerpFacts = {
+    name: collegeData.collegeName,
+    city: collegeData.collegesLocationCity,
+    collegeInfo: collegeData.collegeInfo,
+    naacGrade: collegeData.naacGrade,
+    nirfOverallRank: collegeData.nirfOverallRank,
+    establishedYear: collegeData.establishedYear,
+    exams: coursesOffered.flatMap((course) => (course.examsAccepted ?? []).map((exam) => exam.examName)),
+    hasImportantDates: Boolean(collegeData.importantDates?.length),
+    admissionYear: ADMISSION_YEAR,
+  };
   // Colleges that also have a verified MBA profile canonicalise to it, so the
   // two pages stop competing for the same search (see collegeProfileAlias.mjs).
   const mbaProfilePath = mbaProfilePathFor(id);
@@ -221,8 +233,9 @@ const CollegeDetailsPageNew = () => {
   return (
     <div className="min-h-screen bg-[#FFFFFF] pb-20">
       <PageSEO
-        title={`${collegeData.collegeName} — Admissions, Courses, Cutoffs & Reviews`}
+        title={collegeDetailsTitle(serpFacts)}
         description={
+          collegeDetailsDescription(serpFacts) ||
           summary ||
           `Explore ${collegeData.collegeName}${location ? ` in ${location}` : ''}: courses, fees, admissions, cutoffs, scholarships, placements and reviews. Get expert admission counselling from ProCounsel.`
         }
