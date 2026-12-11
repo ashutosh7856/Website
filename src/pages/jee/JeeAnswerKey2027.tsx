@@ -20,7 +20,7 @@ import {
   examDayLabel,
   type ShiftKey,
 } from "@/content/jeeMain2027AnswerKey";
-import { JEE_ANSWER_KEY_PATH, JEE_MARKS_PERCENTILE_PATH } from "@/lib/jeeResultRoutes.mjs";
+import { JEE_ANSWER_KEY_PATH, JEE_MARKS_PERCENTILE_PATH, JEE_SCORE_CALCULATOR_PATH } from "@/lib/jeeResultRoutes.mjs";
 import { faqJsonLd, type Crumb, type Faq } from "@/lib/mbaPublic";
 import { webPageJsonLd } from "@/lib/webPageSchema";
 
@@ -285,7 +285,11 @@ export default function JeeAnswerKey2027() {
                 wrong gives 200 − 12 = 188. Numerical answers are marked right only if your integer matches the key.
               </p>
               <p>
-                Then see what that score has meant in past sessions in the{" "}
+                Or enter your counts subject by subject in the{" "}
+                <Link to={JEE_SCORE_CALCULATOR_PATH} className="font-semibold text-[#2F43F2] underline">
+                  JEE Main score calculator
+                </Link>
+                . Then see what that score has meant in past sessions in the{" "}
                 <Link to={JEE_MARKS_PERCENTILE_PATH} className="font-semibold text-[#2F43F2] underline">
                   JEE Main marks vs percentile guide
                 </Link>

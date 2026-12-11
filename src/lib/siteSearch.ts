@@ -117,6 +117,7 @@ const PAGES: Page[] = [
   ["JEE Main 2027 admit card", "City intimation slip and admit card dates, exam-day rules", "/jee-main-2027-admit-card", "admission", "jee main admit card 2027 city intimation slip exam city slip hall ticket download session 1", 9],
   ["JEE Main 2027 answer key", "Session 1 shift-wise key, objections and score", "/jee-main-2027-answer-key", "admission", "jee main answer key 2027 session 1 shift wise response sheet objection challenge", 9],
   ["JEE Main marks vs percentile", "Percentile and rank for your marks", "/jee-main-marks-vs-percentile", "admission", "jee main marks vs percentile rank calculator 2027", 9],
+  ["JEE Main score calculator", "Marks, percentile and rank from your answers", "/jee-main-score-calculator", "admission", "jee main score calculator marks calculator 2027 response sheet correct wrong", 9],
   ["Free JEE Main mock test", "Full-length JEE Main mock with solutions", "/free-jee-main-mock-test", "admission", "free jee main mock test online practice paper", 9],
   ["Free NEET mock test", "Full-length NEET mock with solutions", "/free-neet-mock-test", "admission", "free neet mock test online practice paper ug", 9],
   ["Free mock tests", "JEE Main, NEET and CAT mocks", "/free-mock-tests", "admission", "free mock test online practice test series", 8],

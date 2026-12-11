@@ -88,6 +88,13 @@ export const PAST_TIMELINE: { step: string; y2025: string; y2026: string }[] = [
   { step: "Final answer key", y2025: "10 Feb 2025", y2026: "16 Feb 2026" },
 ];
 
+/** Paper 1 marking (NTA 2026 bulletin): the same in Section A (MCQ) and Section B (numerical). */
+export const MARKING = { correct: 4, wrong: -1, unanswered: 0, dropped: 4 } as const;
+
+/** Paper 1 pattern: Physics, Chemistry and Mathematics, each 20 MCQs + 5 numerical, all compulsory. */
+export const JEE_SUBJECTS = ["Physics", "Chemistry", "Mathematics"] as const;
+export const SECTION_QUESTIONS = { A: 20, B: 5 } as const;
+
 export const SCORE_RULES: { answer: string; marks: string }[] = [
   { answer: "Correct answer (MCQ or numerical)", marks: "+4" },
   { answer: "Wrong answer (MCQ or numerical)", marks: "−1" },

@@ -187,6 +187,7 @@ const FreeMockLayout = lazy(() => import('@/layouts/FreeMockLayout'));
 const JeeAdmitCard2027Page = lazy(() => import('@/pages/jee/JeeAdmitCard2027'));
 const JeeAnswerKey2027Page = lazy(() => import('@/pages/jee/JeeAnswerKey2027'));
 const JeeMarksVsPercentilePage = lazy(() => import('@/pages/jee/JeeMarksVsPercentile'));
+const JeeScoreCalculatorPage = lazy(() => import('@/pages/jee/JeeScoreCalculator2027'));
 const CounsellingCityPage = lazy(() => import('@/pages/counselling/CounsellingCityPage'));
 const CounsellingCategoryPage = lazy(() => import('@/pages/counselling/CounsellingCategoryPage'));
 // Slugs only — importing them from the page-data modules dragged 166 KB of
@@ -344,6 +345,7 @@ export default function AppRoutes() {
                         <Route path='/jee-main-2027-admit-card' element={<JeeAdmitCard2027Page />} />
                         <Route path='/jee-main-2027-answer-key' element={<JeeAnswerKey2027Page />} />
                         <Route path='/jee-main-marks-vs-percentile' element={<JeeMarksVsPercentilePage />} />
+                        <Route path='/jee-main-score-calculator' element={<JeeScoreCalculatorPage />} />
                         <Route path='/mhtcet-college-predictor' element={<MHTCETCollegePredictorPage />} />
                         <Route path='/neet-rank-predictor' element={<NEETRankPredictorPage />} />
                         {/* Rebuilt on the v1 counselling API. Same URL as before:
