@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "@/components/SEO/PageSEO";
 import {
@@ -39,6 +40,20 @@ import {
 } from "@/lib/mbaPublic";
 import { MBA_PATHS, MBA_PERCENTILES, percentilePath } from "@/lib/mbaRoutes.mjs";
 import { CALL_PREDICTOR, GDPI_PLAN_PATH, LOW_ACADEMICS_PATH } from "@/content/mbaInterviewGuides";
+import PercentileFilterBar from "@/components/mba-public/PercentileFilterBar";
+import { trackEvent } from "@/lib/analytics";
+import {
+  DEFAULT_FILTERS,
+  filterRows,
+  filtersFromSearch,
+  filtersToSearch,
+  formatLakhShort,
+  isFiltered,
+  rowFacts,
+  type FilterField,
+  type PercentileFilters,
+  type RowFacts,
+} from "@/lib/percentileFilters";
 
 const KIND_LABEL = CUTOFF_KIND_LABEL;
 
@@ -52,7 +67,19 @@ function RowName({ row }: { row: PercentileRow }) {
   );
 }
 
-function BandTable({ rows, caption }: { rows: PercentileRow[]; caption: string }) {
+/** City, total fee and median salary under the name, so a filtered row shows why it is there. */
+function RowMeta({ facts }: { facts: RowFacts | undefined }) {
+  if (!facts) return null;
+  const parts = [
+    facts.city,
+    facts.feeTotal !== null ? `Fee ${formatLakhShort(facts.feeTotal)}` : null,
+    facts.medianSalary !== null ? `Median salary ${formatLakhShort(facts.medianSalary)}` : null,
+  ].filter(Boolean);
+  if (parts.length === 0) return null;
+  return <span className="mt-0.5 block text-[12px] text-slate-500">{parts.join(" · ")}</span>;
+}
+
+function BandTable({ rows, caption, facts }: { rows: PercentileRow[]; caption: string; facts: ReadonlyMap<string, RowFacts> }) {
   return (
     <TableWrap caption={caption}>
       <thead>
@@ -68,6 +95,7 @@ function BandTable({ rows, caption }: { rows: PercentileRow[]; caption: string }
           <tr key={r.key}>
             <Td>
               <RowName row={r} />
+              <RowMeta facts={facts.get(r.key)} />
             </Td>
             <Td>
               <ThresholdCell records={r.records} />
@@ -87,6 +115,67 @@ function BandTable({ rows, caption }: { rows: PercentileRow[]; caption: string }
   );
 }
 
+const MISSING_WORD: Record<FilterField, string> = { fee: "fee", salary: "median salary", state: "state" };
+
+/**
+ * One band's table after filtering. With no filter on it is exactly the full
+ * table. Rows we cannot judge (no fee, salary or state in our data) are listed
+ * under the table, never silently dropped.
+ */
+function FilteredBand({
+  rows,
+  caption,
+  facts,
+  filters,
+}: {
+  rows: PercentileRow[];
+  caption: string;
+  facts: ReadonlyMap<string, RowFacts>;
+  filters: PercentileFilters;
+}) {
+  if (!isFiltered(filters)) return <BandTable rows={rows} caption={caption} facts={facts} />;
+  const { shown, unknown } = filterRows(rows, (r) => facts.get(r.key)!, filters);
+  const missing = joinNames([...new Set(unknown.flatMap((u) => u.missing))].map((m) => MISSING_WORD[m]));
+  return (
+    <>
+      {shown.length > 0 ? (
+        <BandTable rows={shown} caption={caption} facts={facts} />
+      ) : (
+        <p className="rounded-2xl border border-dashed border-slate-300 bg-white/60 px-4 py-3 text-[13.5px] text-slate-600">
+          No programme in this group matches your filters.
+        </p>
+      )}
+      {unknown.length > 0 && (
+        <div className="mt-3 text-[13px] leading-6 text-slate-600">
+          <p>
+            <span className="font-medium text-slate-700">{missing.charAt(0).toUpperCase() + missing.slice(1)} not published</span>{" "}
+            for these, so check them yourself:
+          </p>
+          <ul className="mt-1.5 flex flex-wrap gap-2">
+            {unknown.map(({ row }) => (
+              <li key={row.key}>
+                {row.slug ? (
+                  <Link
+                    to={institutePath(row.slug)}
+                    className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 bg-white px-3 font-medium text-[#2F43F2] hover:border-[#2F43F2]/40"
+                  >
+                    {row.name}
+                  </Link>
+                ) : (
+                  <span className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 bg-white px-3 text-slate-700">{row.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** A filter group is offered only when at least half the rows carry the figure it filters on. */
+const ENOUGH_DATA = 0.5;
+
 const pctWord = (p: number) => `${p} percentile`;
 /** When this page's copy last changed (the figures carry their own verified date). */
 const CONTENT_UPDATED = "2026-12-01";
@@ -95,8 +184,48 @@ export default function PercentileColleges({ p }: { p: number }) {
   const path = percentilePath(p);
   const crumbs = mbaCrumbs({ name: "MBA colleges", to: MBA_PATHS.colleges }, { name: `At ${pctWord(p)}` });
 
-  const general = percentileRows("General");
-  const meets = general.filter((r) => bandStatus(r, p) === "meets");
+  const general = useMemo(() => percentileRows("General"), []);
+  const facts = useMemo(() => new Map(general.map((r) => [r.key, rowFacts(r)] as const)), [general]);
+  const factList = [...facts.values()];
+  const showFee = factList.filter((f) => f.feeTotal !== null).length >= general.length * ENOUGH_DATA;
+  const showSalary = factList.filter((f) => f.medianSalary !== null).length >= general.length * ENOUGH_DATA;
+  const states = useMemo(() => {
+    const count = new Map<string, number>();
+    for (const f of facts.values()) if (f.state) count.set(f.state, (count.get(f.state) ?? 0) + 1);
+    return [...count].map(([name, n]) => ({ name, count: n })).sort((a, b) => a.name.localeCompare(b.name));
+  }, [facts]);
+
+  // Filters are client state. The prerender and the first client render are
+  // always the full, unfiltered list; a shared ?fee=…&state=… link is applied
+  // only after mount, so hydration matches.
+  const [filters, setFilters] = useState<PercentileFilters>(DEFAULT_FILTERS);
+  useEffect(() => {
+    const fromUrl = filtersFromSearch(window.location.search, states.map((s) => s.name));
+    setFilters({ ...fromUrl, fee: showFee ? fromUrl.fee : "any", salary: showSalary ? fromUrl.salary : "any" });
+  }, [p, states, showFee, showSalary]);
+  const filtered = filterRows(general, (r) => facts.get(r.key)!, filters);
+
+  const applyFilters = useCallback(
+    (next: PercentileFilters, filter: "type" | "fee" | "salary" | "state" | "clear", value: string) => {
+      setFilters(next);
+      // Reflect the filters in the address bar without a router navigation:
+      // the canonical stays the bare page URL, and no new URL is linked anywhere.
+      const search = filtersToSearch(next, window.location.search);
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${search}${window.location.hash}`);
+      trackEvent("mba_percentile_filter", {
+        percentile: p,
+        filter,
+        value,
+        results: filterRows(general, (r) => facts.get(r.key)!, next).shown.length,
+      });
+    },
+    [p, general, facts],
+  );
+  const onFilterChange = (key: "type" | "fee" | "salary" | "state", value: string) =>
+    applyFilters({ ...filters, [key]: value }, key, value || "all");
+  const onClear = () => applyFilters(DEFAULT_FILTERS, "clear", "all");
+
+  const meets =general.filter((r) => bandStatus(r, p) === "meets");
   const below = general.filter((r) => bandStatus(r, p) === "below");
   const noOverall = general.filter((r) => bandStatus(r, p) === "no-overall");
   const iimMeets = meets.filter((r) => r.isIim);
@@ -246,6 +375,36 @@ export default function PercentileColleges({ p }: { p: number }) {
         </Hero>
 
         <Container className="mt-8 space-y-12">
+          {general.length > 1 && (
+            <div className="space-y-4">
+              <PercentileFilterBar
+                filters={filters}
+                onChange={onFilterChange}
+                onClear={onClear}
+                states={states}
+                showFee={showFee}
+                showSalary={showSalary}
+                shownCount={filtered.shown.length}
+                totalCount={general.length}
+              />
+              {isFiltered(filters) && filtered.shown.length === 0 && (
+                <div className="rounded-2xl border border-slate-200 bg-white px-5 py-8 text-center sm:px-8">
+                  <p className="font-[Poppins] text-[17px] font-semibold text-[#0E1629]">No programme matches all of these filters</p>
+                  <p className="mx-auto mt-2 max-w-md text-[13.5px] leading-6 text-slate-600">
+                    Try a wider fee or salary band, or another state.
+                    {filtered.unknown.length > 0 ? " Programmes whose figures we don’t hold are listed in each section below." : ""}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={onClear}
+                    className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#2F43F2] px-5 text-[14px] font-semibold text-white hover:bg-[#2335d0]"
+                  >
+                    Show all {general.length} programmes
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
           <Section
             id="meets"
             title={`Which MBA programmes' minimums does ${pctWord(p)} clear?`}
@@ -257,7 +416,7 @@ export default function PercentileColleges({ p }: { p: number }) {
             }
           >
             {meets.length ? (
-              <BandTable rows={meets} caption={`Programmes whose General overall CAT figure is at or below ${p}`} />
+              <FilteredBand rows={meets} facts={facts} filters={filters} caption={`Programmes whose General overall CAT figure is at or below ${p}`} />
             ) : (
               <p className="text-[14px] text-slate-700">
                 None of the programmes we hold official figures for sets a General overall minimum at or below {p}.
@@ -271,7 +430,7 @@ export default function PercentileColleges({ p }: { p: number }) {
               title={`Which programmes need more than ${pctWord(p)}?`}
               lead={<p>Their published General overall figure is above {p}, so this percentile is below their minimum.</p>}
             >
-              <BandTable rows={below} caption={`Programmes whose General overall CAT figure is above ${p}`} />
+              <FilteredBand rows={below} facts={facts} filters={filters} caption={`Programmes whose General overall CAT figure is above ${p}`} />
             </Section>
           )}
 
@@ -281,7 +440,7 @@ export default function PercentileColleges({ p }: { p: number }) {
               title="Which programmes set only sectional minimums?"
               lead={<p>These publish no General overall minimum, so eligibility depends on your sectional percentiles.</p>}
             >
-              <BandTable rows={noOverall} caption="Programmes with sectional minimums only" />
+              <FilteredBand rows={noOverall} facts={facts} filters={filters} caption="Programmes with sectional minimums only" />
             </Section>
           )}
 

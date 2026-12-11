@@ -59,6 +59,8 @@ export interface AnalyticsEvents {
   jee_score_calculated: { total_bucket: string };
   login_gate: { tool: string; action: "shown" | "login_click" };
   mba_college_predictor_used: { tool: string; percentile_bucket?: string; results?: number };
+  /** A filter on an "MBA colleges at N percentile" page was changed or cleared (value = the band id or state). */
+  mba_percentile_filter: { percentile: number; filter: "type" | "fee" | "salary" | "state" | "clear"; value: string; results: number };
   free_mock_cta_click: { location: string; cta: string; logged_in: boolean; test?: string };
   /** A logged-in non-MBA account hit an MBA-only tool: shown / switched / asked for a call. */
   mba_switch_prompt: { location: string; tool: string; role: string; action: "shown" | "switched" | "counsellor" | "failed" };
