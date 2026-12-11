@@ -172,6 +172,7 @@ const StudyAbroadUniversityPage = lazy(() => import('@/pages/StudyAbroadUniversi
 const CounsellingHubPage = lazy(() => import('@/pages/counselling/CounsellingHub'));
 const ExamsHubPage = lazy(() => import('@/pages/exams/ExamsHub'));
 const ExamGuidePage = lazy(() => import('@/pages/exams/ExamGuidePage'));
+const JeeMainSyllabusPage = lazy(() => import('@/pages/exams/JeeMainSyllabusPage'));
 const IndiaCampusesHubPage = lazy(() => import('@/pages/campuses/IndiaCampusesHub'));
 const IndiaCampusPage = lazy(() => import('@/pages/campuses/IndiaCampusPage'));
 const LawCollegesHubPage = lazy(() => import('@/pages/law/LawCollegesHub'));
@@ -350,6 +351,7 @@ export default function AppRoutes() {
                         <Route path='/predictors' element={<PredictorsHubPage />} />
                         <Route path='/exams' element={<ExamsHubPage />} />
                         <Route path='/exams/:exam' element={<ExamGuidePage />} />
+                        <Route path='/jee-main-syllabus' element={<JeeMainSyllabusPage />} />
                         {/* International university campuses in India (src/data/indiaCampuses.ts) */}
                         <Route path='/international-campuses' element={<IndiaCampusesHubPage />} />
                         <Route path='/international-campuses/:slug' element={<IndiaCampusPage />} />
