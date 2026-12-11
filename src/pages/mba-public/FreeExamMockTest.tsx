@@ -42,7 +42,7 @@ function Page({ e, examId }: { e: ExamInfo; examId: FreeMockExamId }) {
   const studentTo = `/mba/mocks?exam=${encodeURIComponent(examId)}`;
   const crumbs = mbaCrumbs({ name: "Entrance exams", to: MBA_PATHS.exams }, { name: `Free ${name} mock test` });
   const examDays = e.dates.filter((d) => m.examDayLabel.test(d.label));
-  const mockLine = `${mocks === 1 ? "a free full-length" : `${mocks} free full-length`} ${name} ${mocks === 1 ? "mock" : "mocks"}`;
+  const mockLine = `${mocks === 1 ? "a full-length" : `${mocks} full-length`} ${name} ${mocks === 1 ? "mock" : "mocks"}`;
   const others = FREE_MOCK_EXAMS.filter((id) => id !== examId && isPublished(freeMockPath(id)));
 
   const features: { title: string; body: string }[] = [
@@ -105,7 +105,11 @@ function Page({ e, examId }: { e: ExamInfo; examId: FreeMockExamId }) {
     <>
       <PageSEO
         title={`Free ${name} Mock Test ${m.cycle} with Solutions`}
-        description={`Free ${name} mock test with ${m.questions} original questions in the official ${name} pattern, timed and marked like the real test, with step-by-step solutions.`}
+        description={
+          mocks > 1
+            ? `Free ${name} mock tests: ${mocks} full-length mocks of ${m.questions} original questions each in the official ${name} pattern, timed and marked like the real test, with solutions.`
+            : `Free ${name} mock test with ${m.questions} original questions in the official ${name} pattern, timed and marked like the real test, with step-by-step solutions.`
+        }
         canonical={path}
         jsonLd={jsonLd}
       />
@@ -117,7 +121,7 @@ function Page({ e, examId }: { e: ExamInfo; examId: FreeMockExamId }) {
           officialData={false}
           answer={
             <p>
-              ProCounsel gives you {mockLine} for free: {m.questions} original questions in {m.minutes} minutes, in the
+              ProCounsel gives you {mockLine} for free{mocks > 1 ? ", each with" : ":"} {m.questions} original questions in {m.minutes} minutes, in the
               official {name} pattern, with step-by-step solutions and section-wise results.{" "}
               {sectionals > 0 && m.sectionalsText ? `${m.sectionalsText} ` : ""}
               The questions are our own originals written in the {name} pattern, not past {name} papers.

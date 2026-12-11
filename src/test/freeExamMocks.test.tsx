@@ -63,6 +63,8 @@ describe("free XAT / SNAP / NMAT / CMAT mock test pages", () => {
     const h1 = await screen.findByRole("heading", { level: 1 });
     expect(h1.textContent).toContain(`Free ${name} Mock Test`);
     expect(document.body.textContent).toContain(`${EXAM_MOCKS[id].questions} original questions`);
+    const n = PUBLISHED_MOCKS[id];
+    expect(document.body.textContent).toContain(n === 1 ? `a full-length ${name} mock` : `${n} full-length ${name} mocks`);
     expect(screen.getAllByRole("button", { name: `Start a free ${name} mock` }).length).toBeGreaterThan(0);
     expect(hrefs()).toContain(`/mba-entrance-exams/${id}`);
     expect(hrefs()).toContain("/free-cat-mock-test");
