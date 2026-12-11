@@ -41,6 +41,7 @@
 - [CAT preparation strategy](https://procounsel.co.in/mba-resources/cat-preparation-strategy/): a plan for the next CAT
 - [CAT syllabus](https://procounsel.co.in/mba-resources/cat-syllabus/): VARC, DILR and Quant topics
 - [Free CAT mock tests](https://procounsel.co.in/free-cat-mock-test/): full-length and sectional, timed, with solutions
+- [Free XAT, SNAP, NMAT and CMAT mock tests](https://procounsel.co.in/free-xat-mock-test/): original full-length mocks in each exam's pattern, with solutions (also /free-snap-mock-test/, /free-nmat-mock-test/, /free-cmat-mock-test/)
 - [CAT previous year papers](https://procounsel.co.in/cat-previous-year-papers/): actual papers as free timed tests
 
 ## Law admissions

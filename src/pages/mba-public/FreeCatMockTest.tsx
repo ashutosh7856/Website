@@ -7,6 +7,7 @@ import {
   FaqList,
   Hero,
   HowToSteps,
+  LinkChips,
   MbaConversion,
   MbaToolsNav,
   PageShell,
@@ -24,6 +25,7 @@ import {
   CAT_MARKING_SOURCE,
   CAT_PATTERN_PATH,
   FREE_MOCKS_PATH,
+  examInfo,
   PYQ_PAPERS_PATH,
   SCORE_CALCULATOR_PATH,
   breadcrumbJsonLd,
@@ -36,6 +38,14 @@ import {
 } from "@/lib/mbaPublic";
 import { BUILD_DATE } from "@/lib/clientReady";
 import { catHeld } from "@/lib/catSeason";
+import { freeMockPath } from "@/lib/mbaRoutes.mjs";
+import { FREE_MOCK_EXAMS } from "@/content/examFreeMocks";
+
+/** Free mock pages for the other MBA exams (XAT, SNAP, NMAT, CMAT) that are live. */
+const OTHER_EXAM_MOCKS = FREE_MOCK_EXAMS.filter((id) => isPublished(freeMockPath(id))).map((id) => ({
+  label: `Free ${examInfo(id)?.shortName ?? id.toUpperCase()} mock test`,
+  to: freeMockPath(id),
+}));
 
 const YEAR = CAT_LATEST.year;
 /** After CAT 2026 the page targets the next cycle; the pattern stays CAT 2026's until a CAT 2027 notice says otherwise. */
@@ -272,6 +282,12 @@ export default function FreeCatMockTest() {
           <Section id="faq" title="Frequently asked questions">
             <FaqList faqs={FAQS} />
           </Section>
+
+          {OTHER_EXAM_MOCKS.length > 0 && (
+            <Section id="other-exams" title="Free mock tests for XAT, SNAP, NMAT and CMAT">
+              <LinkChips label="Free mock tests for other MBA exams" items={OTHER_EXAM_MOCKS} />
+            </Section>
+          )}
 
           <MbaToolsNav current={FREE_MOCKS_PATH} />
 

@@ -564,6 +564,7 @@ export function routeToPriority(route) {
     route === "/mba-mock-interview" ||
     route === "/iim-call-predictor" ||
     route === "/free-cat-mock-test" ||
+    /^\/free-(xat|snap|nmat|cmat)-mock-test$/.test(route) ||
     route === "/cat-previous-year-papers" ||
     route === "/mba-colleges" ||
     route === "/mba-entrance-exams/cat" ||

@@ -10,6 +10,7 @@ import CatExamPattern from "@/pages/mba-public/CatExamPattern";
 import CatEligibilityTool from "@/pages/mba-public/CatEligibilityTool";
 import CatScoreCalculator from "@/pages/mba-public/CatScoreCalculator";
 import FreeCatMockTest from "@/pages/mba-public/FreeCatMockTest";
+import FreeExamMockTest from "@/pages/mba-public/FreeExamMockTest";
 import Cat2026AnswerKey from "@/pages/mba-public/Cat2026AnswerKey";
 import Cat2026Result from "@/pages/mba-public/Cat2026Result";
 import IimShortlists2027 from "@/pages/mba-public/IimShortlists2027";
@@ -72,6 +73,10 @@ function MbaRoutes() {
       <Route path="/cat-college-predictor" element={<CatEligibilityTool />} />
       <Route path="/cat-score-calculator" element={<CatScoreCalculator />} />
       <Route path="/free-cat-mock-test" element={<FreeCatMockTest />} />
+      <Route path="/free-xat-mock-test" element={<FreeExamMockTest examId="xat" />} />
+      <Route path="/free-snap-mock-test" element={<FreeExamMockTest examId="snap" />} />
+      <Route path="/free-nmat-mock-test" element={<FreeExamMockTest examId="nmat" />} />
+      <Route path="/free-cmat-mock-test" element={<FreeExamMockTest examId="cmat" />} />
       <Route path="/cat-2026-answer-key" element={<Cat2026AnswerKey />} />
       <Route path="/cat-2026-result" element={<Cat2026Result />} />
       <Route path="/iim-shortlists-2027" element={<IimShortlists2027 />} />

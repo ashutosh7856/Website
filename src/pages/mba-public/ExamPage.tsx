@@ -32,7 +32,7 @@ import {
   type Faq,
 } from "@/lib/mbaPublic";
 import { CAP_META } from "@/lib/mahCap";
-import { MBA_EXAMS, MBA_PATHS, cityPath, examPath } from "@/lib/mbaRoutes.mjs";
+import { MBA_EXAMS, MBA_PATHS, cityPath, examPath, freeMockPath } from "@/lib/mbaRoutes.mjs";
 import { PRACTICE_READY_EXAMS } from "@/content/mbaPracticeExams";
 import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
 import { ExamKeyFacts, ExamTabNav, type ExamTab, type KeyFact } from "@/components/mba-public/ExamSections";
@@ -86,6 +86,14 @@ function PractiseCta({ examId, shortName }: { examId: string; shortName: string 
         <p className="mt-1 text-[13.5px] leading-6 text-slate-600">
           {count === 1 ? "A full-length mock" : `${count} full-length mocks`} of original questions in the official {shortName} pattern,
           timed and marked the way the exam body describes it, with solutions.
+          {isPublished(freeMockPath(examId)) && (
+            <>
+              {" "}
+              <Link to={freeMockPath(examId)} className="font-medium text-[#2F43F2] hover:underline">
+                What the free {shortName} mock test includes
+              </Link>
+            </>
+          )}
         </p>
       </div>
       <Link
@@ -131,7 +139,9 @@ function Page({ e }: { e: ExamInfo }) {
     ...(fees.length ? [{ label: "Fees", anchor: "fees" }] : []),
     ...(isMah && CAP_META ? [{ label: "Cut-offs", anchor: "cap-cutoffs" }] : []),
     ...(e.acceptedBy.length > 0 || accepting.length > 0 ? [{ label: "Colleges", anchor: "colleges" }] : []),
-    ...((PRACTICE_READY_EXAMS[e.id] ?? 0) > 0 ? [{ label: "Mock test", to: `/mba/mocks?exam=${encodeURIComponent(e.id)}` }] : []),
+    ...((PRACTICE_READY_EXAMS[e.id] ?? 0) > 0
+      ? [{ label: "Mock test", to: isPublished(freeMockPath(e.id)) ? freeMockPath(e.id) : `/mba/mocks?exam=${encodeURIComponent(e.id)}` }]
+      : []),
     ...(prep ? [{ label: "Preparation", to: prep }] : []),
     ...(isPublished(MBA_PATHS.deadlines) ? [{ label: "Deadlines", to: MBA_PATHS.deadlines }] : []),
     ...(faqs.length ? [{ label: "FAQs", anchor: "faq" }] : []),
