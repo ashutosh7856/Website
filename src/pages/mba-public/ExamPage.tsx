@@ -39,12 +39,18 @@ import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget
 import { ExamKeyFacts, ExamTabNav, type ExamTab, type KeyFact } from "@/components/mba-public/ExamSections";
 import { LeadHooks } from "@/components/mba-public/LeadHooks";
 import { officialBrochure } from "@/lib/mbaCollegeText";
+import { XAT_ANSWER_KEY_PATH } from "@/lib/xatRoutes.mjs";
 
 /** The preparation guide for an exam, where one is written (src/content/mbaPrepGuides.ts). */
 const PREP_GUIDE: Record<string, string> = {
   xat: "/mba-resources/xat-preparation",
   snap: "/mba-resources/snap-preparation",
   nmat: "/mba-resources/nmat-preparation",
+};
+
+/** The exam's answer-key page during its result season. */
+const ANSWER_KEY_PAGE: Record<string, { label: string; to: string }> = {
+  xat: { label: "Answer key", to: XAT_ANSWER_KEY_PATH },
 };
 
 const factValue = (e: ExamInfo, label: string) => e.facts.find((f) => f.label === label)?.value ?? null;
@@ -144,6 +150,7 @@ function Page({ e }: { e: ExamInfo }) {
       ? [{ label: "Mock test", to: isPublished(freeMockPath(e.id)) ? freeMockPath(e.id) : `/mba/mocks?exam=${encodeURIComponent(e.id)}` }]
       : []),
     ...(e.id === "snap" ? [{ label: "Answer key", to: SNAP_ANSWER_KEY_PATH }] : []),
+    ...(ANSWER_KEY_PAGE[e.id] ? [ANSWER_KEY_PAGE[e.id]] : []),
     ...(prep ? [{ label: "Preparation", to: prep }] : []),
     ...(isPublished(MBA_PATHS.deadlines) ? [{ label: "Deadlines", to: MBA_PATHS.deadlines }] : []),
     ...(faqs.length ? [{ label: "FAQs", anchor: "faq" }] : []),

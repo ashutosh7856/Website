@@ -118,6 +118,7 @@ const FreeExamMockTestPage = lazy(() => import('@/pages/mba-public/FreeExamMockT
 const Cat2026AnswerKeyPage = lazy(() => import('@/pages/mba-public/Cat2026AnswerKey'));
 const Snap2026AnswerKeyPage = lazy(() => import('@/pages/mba-public/Snap2026AnswerKey'));
 const Cat2026ResultPage = lazy(() => import('@/pages/mba-public/Cat2026Result'));
+const Xat2027AnswerKeyPage = lazy(() => import('@/pages/mba-public/Xat2027AnswerKey'));
 const IimShortlists2027Page = lazy(() => import('@/pages/mba-public/IimShortlists2027'));
 const CatPercentilePredictorPage = lazy(() => import('@/pages/mba-public/CatPercentilePredictor'));
 const MbaMockInterviewPage = lazy(() => import('@/pages/mba-public/MbaMockInterview'));
@@ -392,6 +393,7 @@ export default function AppRoutes() {
                         <Route path='/free-neet-mock-test' element={<FreeMockTestPage slug="neet-ug" />} />
                         <Route path='/cat-2026-answer-key' element={<Cat2026AnswerKeyPage />} />
                         <Route path='/cat-2026-result' element={<Cat2026ResultPage />} />
+                        <Route path='/xat-2027-answer-key' element={<Xat2027AnswerKeyPage />} />
                         <Route path='/iim-shortlists-2027' element={<IimShortlists2027Page />} />
                         <Route path='/cat-percentile-predictor' element={<CatPercentilePredictorPage />} />
                         <Route path='/mba-mock-interview' element={<MbaMockInterviewPage />} />

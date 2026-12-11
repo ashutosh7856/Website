@@ -98,6 +98,7 @@ const PAGES: Page[] = [
   ["IIM cut-offs", "CAT cut-offs of every IIM", "/mba-colleges/iim-cutoffs", "admission", "iim cutoff cut off cat percentile mba", 9],
   ["CAT counselling", "MBA admission help after CAT", "/cat-counselling", "admission", "cat counselling mba admission iim", 8],
   ["XAT counselling", "MBA admission help after XAT", "/xat-counselling", "admission", "xat counselling mba admission xlri", 7],
+  ["XAT 2027 answer key", "Response sheet, answer key status and score calculator", "/xat-2027-answer-key", "admission", "xat answer key 2027 response sheet score calculator percentile result date xlri", 9],
   ["MBA admission 2027", "Exams, dates, colleges and the process", "/mba-admission-2027", "admission", "mba admission 2027 process cat pgdm", 10],
   ["MBA admission deadlines", "Application last dates of MBA colleges", "/mba-admission-deadlines", "admission", "mba admission deadlines last date application form", 9],
   ["MBA eligibility", "Who can apply to MBA programmes", "/mba-eligibility", "admission", "mba eligibility criteria graduation percentage", 8],
