@@ -368,6 +368,14 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
                 <li key={n}>{n}</li>
               ))}
             </ul>
+            {guide.syllabusPath && (
+              <p className="mt-3 text-[14px] text-slate-700">
+                Every unit and topic, subject by subject:{" "}
+                <Link to={guide.syllabusPath} className="font-semibold text-[#2F43F2] hover:underline">
+                  {guide.name} syllabus
+                </Link>
+              </p>
+            )}
             <FreeMockCta guide={guide} />
           </Section>
 

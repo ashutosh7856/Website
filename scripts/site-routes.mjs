@@ -152,6 +152,8 @@ export const STATIC_ROUTES = [
 
   // Exam guides: NEET UG, JEE Main, JEE Advanced, MHT-CET (src/lib/examGuideRoutes.mjs).
   ...EXAM_GUIDE_ROUTES,
+  // JEE Main Paper 1 syllabus, unit by unit (src/content/jeeMainSyllabus.ts).
+  "/jee-main-syllabus",
 
   // International university campuses in India (src/lib/indiaCampusRoutes.mjs).
   ...INDIA_CAMPUS_ROUTES,
@@ -577,6 +579,7 @@ export function routeToPriority(route) {
     route === "/mba-admission-deadlines"
   ) return "0.85";
   if (FREE_MOCK_ROUTES.includes(route)) return "0.9";
+  if (route === "/jee-main-syllabus") return "0.9";
   if (route === "/exams") return "0.85";
   if (route.startsWith("/exams/")) return "0.9";
   if (route.startsWith("/study-abroad/universities/") && route.split("/").length === 5) return "0.7";

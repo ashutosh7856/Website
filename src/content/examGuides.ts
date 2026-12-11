@@ -1,4 +1,5 @@
 import { EXAM_DATES } from "@/data/homeExams";
+import { JEE_MAIN_SYLLABUS_PATH } from "@/content/jeeMainSyllabus";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import type { ExamGuideSlug } from "@/lib/examGuideRoutes.mjs";
 import type { PredictorStripExam } from "@/lib/predictorPartnerData";
@@ -63,6 +64,8 @@ export interface ExamGuide {
     rows: { part: string; questions: string; marks: string }[];
     notes: string[];
   };
+  /** A page listing the full syllabus, linked under the pattern. */
+  syllabusPath?: string;
   dates: {
     /**
      * Announced dates: from EXAM_DATES, or quoted from an official notice
@@ -281,6 +284,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
         "Scores are normalised across shifts and reported as NTA percentiles.",
       ],
     },
+    syllabusPath: JEE_MAIN_SYLLABUS_PATH,
     dates: {
       announced: JEE_MAIN_DATES,
       usual: [

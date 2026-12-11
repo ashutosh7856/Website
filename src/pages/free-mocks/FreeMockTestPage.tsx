@@ -244,6 +244,15 @@ export default function FreeMockTestPage({ slug }: { slug: FreeMockSlug }) {
                 </div>
               ))}
             </div>
+            {mock.syllabusPath && (
+              <p className="mt-3 text-[14px] text-slate-700">
+                The full list of units and topics is in the{" "}
+                <Link to={mock.syllabusPath} className="font-semibold text-[#2F43F2] hover:underline">
+                  {mock.name} syllabus
+                </Link>
+                .
+              </p>
+            )}
           </Section>
 
           <HowToSteps title={`How do you get the most out of a ${mock.name} mock?`} steps={mock.steps} />

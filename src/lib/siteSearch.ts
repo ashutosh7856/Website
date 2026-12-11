@@ -52,6 +52,7 @@ const PAGES: Page[] = [
   // Exams
   ["NEET UG", "Exam guide: pattern, eligibility, dates", "/exams/neet-ug", "exam", "neet ug medical mbbs bds nta exam", 12],
   ["JEE Main", "Exam guide: pattern, eligibility, dates", "/exams/jee-main", "exam", "jee main engineering btech nta nit iiit exam", 13],
+  ["JEE Main syllabus", "Physics, Chemistry and Maths units and topics", "/jee-main-syllabus", "exam", "jee main syllabus chapters chapter wise topics pdf deleted removed physics chemistry maths", 12],
   ["JEE Advanced", "Exam guide: pattern, eligibility, dates", "/exams/jee-advanced", "exam", "jee advanced engineering iit btech exam", 12],
   ["MHT-CET", "Exam guide: pattern, eligibility, dates", "/exams/mht-cet", "exam", "mht cet mhtcet maharashtra engineering pharmacy exam", 11],
   ["CLAT", "Answer key, pattern, eligibility, NLUs", "/exams/clat", "exam", "clat common law admission test law llb nlu nlus consortium answer key exam", 12],
