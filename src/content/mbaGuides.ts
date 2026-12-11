@@ -18,6 +18,7 @@ import {
 import { MBA_SNAPSHOT } from "@/data/mbaSnapshot";
 import { BUILD_DATE } from "@/lib/clientReady";
 import { catHeld } from "@/lib/catSeason";
+import { SNAP_ANSWER_KEY_PATH } from "@/lib/snapAnswerKeyRoutes.mjs";
 import type { MbaCollege } from "@/data/mbaSnapshotTypes";
 import {
   ALL_COLLEGES,
@@ -153,7 +154,7 @@ const selectionTable = (c: MbaCollege | undefined): GuideTable | undefined =>
 /** CAT tools that live outside the MBA route list; guides link them directly. */
 export const CAT_SCORE_CALCULATOR_PATH = "/cat-score-calculator";
 export const FREE_CAT_MOCK_PATH = "/free-cat-mock-test";
-export const GUIDE_TOOL_PATHS: readonly string[] = [CAT_SCORE_CALCULATOR_PATH, FREE_CAT_MOCK_PATH];
+export const GUIDE_TOOL_PATHS: readonly string[] = [CAT_SCORE_CALCULATOR_PATH, FREE_CAT_MOCK_PATH, SNAP_ANSWER_KEY_PATH];
 
 const IIM_BANGALORE = named("iim-bangalore");
 const IIM_KOZHIKODE = named("iim-kozhikode");

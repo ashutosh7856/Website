@@ -10,6 +10,7 @@
 - [IIM call predictor](https://procounsel.co.in/iim-call-predictor/): composite score against each IIM's published shortlisting formula and minimums
 - [IIM shortlisting criteria](https://procounsel.co.in/mba-resources/iim-shortlisting-criteria/): every IIM's shortlisting weights, from its admission policy
 - [IIM cut-offs](https://procounsel.co.in/mba-colleges/iim-cutoffs/): official minimum CAT percentiles by category
+- [XAT 2027 answer key](https://procounsel.co.in/xat-2027-answer-key/): response sheet and answer key status, 2025 and 2026 release dates, and a score calculator with the 2027 marking (+1, −0.25, −0.10 per unanswered question after 12)
 - [Good CAT percentile](https://procounsel.co.in/mba-resources/good-cat-percentile/): what a given percentile means for IIM and non-IIM options
 - [IIM calls with low academics](https://procounsel.co.in/mba-resources/iim-calls-with-low-academics/): options with low 10th/12th marks or no work experience
 - [GD-PI preparation plan after CAT](https://procounsel.co.in/mba-resources/how-to-prepare-for-gdpi-after-cat/): week-by-week plan to the interviews
@@ -49,6 +50,7 @@
 - [CAT syllabus](https://procounsel.co.in/mba-resources/cat-syllabus/): VARC, DILR and Quant topics
 - [Free CAT mock tests](https://procounsel.co.in/free-cat-mock-test/): full-length and sectional, timed, with solutions
 - [Free XAT, SNAP, NMAT and CMAT mock tests](https://procounsel.co.in/free-xat-mock-test/): original full-length mocks in each exam's pattern, with solutions (also /free-snap-mock-test/, /free-nmat-mock-test/, /free-cmat-mock-test/)
+- [SNAP 2026 answer key](https://procounsel.co.in/snap-2026-answer-key/): test-wise key status for SNAP 01, 02 and 03 (13, 19 and 26 Dec 2026), score calculator (+1/−0.25, out of 60), pattern and the 12 Jan 2027 result date
 - [CAT previous year papers](https://procounsel.co.in/cat-previous-year-papers/): actual papers as free timed tests
 
 ## Law admissions
