@@ -33,6 +33,7 @@ import {
 } from "@/lib/mbaPublic";
 import { CAP_META } from "@/lib/mahCap";
 import { MBA_EXAMS, MBA_PATHS, cityPath, examPath, freeMockPath } from "@/lib/mbaRoutes.mjs";
+import { SNAP_ANSWER_KEY_PATH } from "@/lib/snapAnswerKeyRoutes.mjs";
 import { PRACTICE_READY_EXAMS } from "@/content/mbaPracticeExams";
 import PartnerCollegesWidget from "@/components/mba-public/PartnerCollegesWidget";
 import { ExamKeyFacts, ExamTabNav, type ExamTab, type KeyFact } from "@/components/mba-public/ExamSections";
@@ -142,6 +143,7 @@ function Page({ e }: { e: ExamInfo }) {
     ...((PRACTICE_READY_EXAMS[e.id] ?? 0) > 0
       ? [{ label: "Mock test", to: isPublished(freeMockPath(e.id)) ? freeMockPath(e.id) : `/mba/mocks?exam=${encodeURIComponent(e.id)}` }]
       : []),
+    ...(e.id === "snap" ? [{ label: "Answer key", to: SNAP_ANSWER_KEY_PATH }] : []),
     ...(prep ? [{ label: "Preparation", to: prep }] : []),
     ...(isPublished(MBA_PATHS.deadlines) ? [{ label: "Deadlines", to: MBA_PATHS.deadlines }] : []),
     ...(faqs.length ? [{ label: "FAQs", anchor: "faq" }] : []),

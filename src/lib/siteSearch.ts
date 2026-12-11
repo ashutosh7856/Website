@@ -109,6 +109,7 @@ const PAGES: Page[] = [
   ["Compare MBA colleges", "Fees, cut-offs and placements side by side", "/mba-colleges/compare", "admission", "compare mba colleges vs", 7],
   ["Free CAT mock test", "Full-length CAT mock", "/free-cat-mock-test", "admission", "free cat mock test practice", 7],
   ["Free XAT mock test", "Full-length XAT mock with solutions", "/free-xat-mock-test", "admission", "free xat mock test practice xlri", 7],
+  ["SNAP 2026 answer key", "Test-wise key status, score calculator, result date", "/snap-2026-answer-key", "admission", "snap 2026 answer key score calculator result date percentile symbiosis test 1 2 3", 9],
   ["Free SNAP mock test", "Full-length SNAP mock with solutions", "/free-snap-mock-test", "admission", "free snap mock test practice symbiosis", 7],
   ["Free NMAT mock test", "Full-length NMAT mock with solutions", "/free-nmat-mock-test", "admission", "free nmat mock test practice nmims", 7],
   ["Free CMAT mock test", "Full-length CMAT mock with solutions", "/free-cmat-mock-test", "admission", "free cmat mock test practice", 7],

@@ -12,6 +12,7 @@ import {
 import { BUILD_DATE } from "@/lib/clientReady";
 import { CAT_2026_AFTER_EXAM, CAT_2026_OBJECTION_WINDOW, catHeld } from "@/lib/catSeason";
 import { MBA_PATHS, examPath, percentilePath } from "@/lib/mbaRoutes.mjs";
+import { SNAP_ANSWER_KEY_PATH } from "@/lib/snapAnswerKeyRoutes.mjs";
 
 /**
  * CAT and MBA exam preparation guides. Exam facts (sections, timing, marking,
@@ -1046,7 +1047,7 @@ export const CAT_PREP_GUIDES: MbaGuide[] = [
           SNAP_BEST_SCORE ? "If you take more than one test, the higher score is used for your percentile." : null,
           SNAP_RESULT ? `The result is announced on ${SNAP_RESULT.value}.` : null,
         ]),
-        links: [L.deadlines],
+        links: [{ to: SNAP_ANSWER_KEY_PATH, label: "SNAP 2026 answer key and score calculator" }, L.deadlines],
       },
       {
         h2: "What happens after the SNAP result?",

@@ -8,6 +8,7 @@ import { INDIA_CAMPUS_ROUTES } from "../src/lib/indiaCampusRoutes.mjs";
 import { LAW_COLLEGE_ROUTES } from "../src/lib/lawCollegeRoutes.mjs";
 import { FREE_MOCK_ROUTES } from "../src/lib/freeMockRoutes.mjs";
 import { JEE_RESULT_ROUTES } from "../src/lib/jeeResultRoutes.mjs";
+import { SNAP_ANSWER_KEY_ROUTES } from "../src/lib/snapAnswerKeyRoutes.mjs";
 import { isDeadlinePast } from "../src/lib/deadlineStatus.mjs";
 import { abroadUniversityRoutes, indexableAbroadUniversityRoutes } from "./abroad-universities.mjs";
 
@@ -165,6 +166,9 @@ export const STATIC_ROUTES = [
 
   // JEE Main admit card, answer key and marks vs percentile (src/lib/jeeResultRoutes.mjs).
   ...JEE_RESULT_ROUTES,
+
+  // SNAP 2026 test-wise answer key and score calculator (src/lib/snapAnswerKeyRoutes.mjs).
+  ...SNAP_ANSWER_KEY_ROUTES,
 
   // Tools
   "/predictors",
@@ -586,6 +590,7 @@ export function routeToPriority(route) {
   if (FREE_MOCK_ROUTES.includes(route)) return "0.9";
   if (route === "/jee-main-syllabus") return "0.9";
   if (JEE_RESULT_ROUTES.includes(route)) return "0.9";
+  if (SNAP_ANSWER_KEY_ROUTES.includes(route)) return "0.9";
   if (route === "/exams") return "0.85";
   if (route.startsWith("/exams/")) return "0.9";
   if (route.startsWith("/study-abroad/universities/") && route.split("/").length === 5) return "0.7";

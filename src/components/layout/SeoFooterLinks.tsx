@@ -47,6 +47,7 @@ const TOOL_LINKS: { name: string; to: string }[] = [
   { name: "Free CAT Mock Tests", to: "/free-cat-mock-test" },
   { name: "Free XAT Mock Test", to: "/free-xat-mock-test" },
   { name: "Free SNAP Mock Test", to: "/free-snap-mock-test" },
+  { name: "SNAP 2026 Answer Key", to: "/snap-2026-answer-key" },
   { name: "Free NMAT Mock Test", to: "/free-nmat-mock-test" },
   { name: "Free CMAT Mock Test", to: "/free-cmat-mock-test" },
   { name: "Free AI MBA Mock Interview", to: "/mba-mock-interview" },
