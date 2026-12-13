@@ -74,6 +74,11 @@ export function stripQuotes(value) {
 
 const numOrNull = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const strOrNull = (v) => (typeof v === "string" && v.trim() ? v : null);
+/** "SNAP 2026" → 2026; a cycle with any more words than a name and a year → null. */
+const cycleYear = (v) => {
+  const m = /^[A-Za-z][\w/-]*\s+(20\d{2})$/.exec(String(v ?? "").trim());
+  return m ? Number(m[1]) : null;
+};
 
 function officialSource(src, where) {
   if (src === null || src === undefined) return null;
@@ -711,6 +716,7 @@ export function adaptResearchExam(data) {
     shortName: data.name,
     conductingBody: data.conductingBody,
     officialUrl: data.officialUrl,
+    cycle: strOrNull(data.cycle),
     source: list[0],
     pattern: p
       ? {
@@ -786,7 +792,9 @@ export function buildExamInfo(raw, expectedId) {
     shortName: strOrNull(data.shortName) ?? MBA_EXAMS.find((e) => e.id === id)?.short ?? data.name,
     conductingBody: typeof data.conductingBody === "string" ? data.conductingBody : strOrNull(data.conductingBody?.text),
     officialUrl,
-    year: numOrNull(version?.year) ?? numOrNull(data.year),
+    // A plain cycle ("SNAP 2026", "XAT 2027") names the year the pages lead with. A cycle that
+    // explains itself (CMAT, MAH-CET: last one held, next not announced) gives no year.
+    year: numOrNull(version?.year) ?? numOrNull(data.year) ?? cycleYear(data.cycle),
     sections,
     totalDurationMinutes: numOrNull(version?.totalDurationMinutes),
     marking,
