@@ -23,6 +23,7 @@ import {
   PeerTable,
   ProgramFacts,
   PublishedCutoffTable,
+  ExamCutoffTable,
   SelectionSteps,
   type PeerRow,
 } from "@/components/mba-public/CollegeSections";
@@ -69,6 +70,10 @@ type Tab = "fees" | "cutoff" | "placements" | "admission";
 const TAB_LABEL: Record<Tab, string> = Object.fromEntries(COLLEGE_TABS.map((t) => [t.id, t.label])) as Record<Tab, string>;
 
 /** The longest title that fits a results page (≤ 47 characters + " | ProCounsel"). */
+/** The exam name students type in a cut-off search ("jbims cutoff mah cet"). */
+const pct2 = (v: number) => v.toFixed(2).replace(/\.?0+$/, "");
+const searchExam = (id: string) => (id === "mah-mba-cet" ? "MAH-CET" : examShort(id));
+
 const fit = (options: string[]) => options.find((t) => t.length <= 47) ?? options[options.length - 1];
 
 // ── Peers ───────────────────────────────────────────────────────────────────
@@ -446,7 +451,29 @@ function CutoffPage({ inst, partner }: { inst: MbaCollege; partner: boolean }) {
   // With a policy on the page, its minimum is already shown: only other stages (shortlisting, closing, final) add anything.
   const published = (inst.group === "IIM" ? [] : publishedCatCutoffs(inst.slug)).filter((r) => !policy || r.kind !== "minimum");
   const genPublished = published.find((r) => r.category === "General" && !r.pwd && r.overall !== null);
+  // Official cut-offs on other exams (MAH-CET CAP, SNAP, XAT...). With no CAT figure at all they are the page.
+  const examCuts = inst.examCutoffs ?? [];
+  const catAny = policy || published.length > 0;
+  const examOnly = !catAny && examCuts.length > 0;
+  const leadCut = examCuts.find((r) => /general|open/i.test(r.category)) ?? examCuts[0];
+  const cutExams = [...new Set(examCuts.map((r) => searchExam(r.examId)))];
+  const examList = listJoin(cutExams, "and");
+  const leadSentence = leadCut
+    ? `${inst.shortName}'s latest published ${searchExam(leadCut.examId)} cut-off is ${pct2(leadCut.overall)} percentile for ${leadCut.category}${
+        leadCut.batch ? ` (${leadCut.batch} batch)` : ""
+      }${leadCut.stage === "final" ? ": the closing percentile of the last candidate admitted" : ""}. It is a ${searchExam(
+        leadCut.examId,
+      )} percentile, not a CAT percentile.`
+    : "";
   const faqs: Faq[] = [
+    ...(leadCut
+      ? [
+          {
+            q: `What is the ${inst.shortName} cutoff in ${searchExam(leadCut.examId)}?`,
+            a: `${leadSentence} Cut-offs change every year with the applicants, so treat it as a guide, not a promise.`,
+          },
+        ]
+      : []),
     ...faqsMatching(inst, /percentile|exams does/i, partner),
     ...(!policy && genPublished
       ? [
@@ -468,15 +495,27 @@ function CutoffPage({ inst, partner }: { inst: MbaCollege; partner: boolean }) {
     <TabLayout
       inst={inst}
       tab="cutoff"
-      h1={`${inst.shortName} Cut-off for CAT 2026: Percentile by Category`}
-      seoTitle={fit([
-        `${inst.shortName} Cutoff 2026: CAT Percentile by Category`,
-        `${inst.shortName} CAT Cutoff 2026 by Category`,
-        `${inst.shortName} CAT Cutoff 2026`,
-        `${inst.shortName} Cut-off`,
-      ])}
+      h1={
+        examOnly
+          ? `${inst.shortName} Cut-off: ${examList} Percentile${examCuts.length > 1 ? " by Category" : ""}`
+          : `${inst.shortName} Cut-off for CAT 2026: Percentile by Category`
+      }
+      seoTitle={fit(
+        examOnly
+          ? [`${inst.shortName} Cutoff: ${examList} Percentile`, `${inst.shortName} ${examList} Cutoff`, `${inst.shortName} Cutoff`]
+          : [
+              `${inst.shortName} Cutoff 2026: CAT Percentile by Category`,
+              `${inst.shortName} CAT Cutoff 2026 by Category`,
+              `${inst.shortName} CAT Cutoff 2026`,
+              `${inst.shortName} Cut-off`,
+            ],
+      )}
       description={
-        generalText
+        examOnly && leadCut
+          ? `${inst.shortName} cut-off: ${pct2(leadCut.overall)} ${searchExam(leadCut.examId)} percentile for ${leadCut.category.replace(/\s*\(.*\)$/, "")}${
+              leadCut.batch ? ` (${leadCut.batch})` : ""
+            }, from the official cut-off list. Every figure links to its source.`
+          : generalText
           ? `${inst.shortName} CAT cut-off: minimum ${generalText} for General (${general!.policyBatch} policy), with every category and sectional, from the admission policy.`
           : `${inst.shortName} CAT cut-off${genPublished ? `: ${genPublished.overall} overall for General (${genPublished.label})` : ""}, by stage and category, from the institute's own document.`
       }
@@ -491,6 +530,11 @@ function CutoffPage({ inst, partner }: { inst: MbaCollege; partner: boolean }) {
             <>
               {inst.shortName}&rsquo;s published {genPublished.label} CAT figure for General candidates is {genPublished.overall} overall
               {genPublished.programme ? ` (${genPublished.programme})` : ""}.{" "}
+            </>
+          ) : examOnly ? (
+            <>
+              {leadSentence}
+              {inst.acceptedExams.includes("cat") ? ` No official CAT cut-off for ${inst.shortName} is in our data yet.` : ""}{" "}
             </>
           ) : (
             <>{inst.shortName}&rsquo;s published CAT cut-offs are below, as the institute states them. </>
@@ -524,17 +568,44 @@ function CutoffPage({ inst, partner }: { inst: MbaCollege; partner: boolean }) {
         </Section>
       )}
 
-      <Section id="check" title={`Can you get into ${inst.shortName} with your CAT score?`}>
-        <LinkChips
-          label="CAT tools"
-          items={[
-            ...(isPublished(MBA_PATHS.percentilePredictor) ? [{ to: MBA_PATHS.percentilePredictor, label: "CAT percentile predictor" }] : []),
-            ...(isPublished(MBA_PATHS.predictor) ? [{ to: MBA_PATHS.predictor, label: "CAT college predictor" }] : []),
-            ...(inst.group === "IIM" && isPublished(MBA_PATHS.callPredictor) ? [{ to: MBA_PATHS.callPredictor, label: "IIM call predictor" }] : []),
-            ...(isPublished(MBA_PATHS.iimCutoffs) ? [{ to: MBA_PATHS.iimCutoffs, label: "All IIM CAT cut-offs" }] : []),
-          ]}
-        />
-      </Section>
+      {examCuts.length > 0 && (
+        <Section
+          id="exam-cutoffs"
+          title={examOnly ? `What are ${inst.shortName}'s ${examList} cut-offs?` : `What are ${inst.shortName}'s cut-offs on other exams?`}
+          lead={
+            <p>
+              As {inst.shortName} or the admission authority published them. Each is a percentile on that exam&rsquo;s own scale.
+            </p>
+          }
+        >
+          <ExamCutoffTable inst={inst} records={examCuts} />
+          {cutExams.length > 0 && (
+            <p className="mt-3 text-[13.5px]">
+              {[...new Set(examCuts.map((r) => r.examId))]
+                .filter((id) => isPublished(examPath(id)))
+                .map((id) => (
+                  <Link key={id} to={examPath(id)} className="mr-4 font-medium text-[#2F43F2] hover:underline">
+                    {examShort(id)} exam: dates, pattern and colleges
+                  </Link>
+                ))}
+            </p>
+          )}
+        </Section>
+      )}
+
+      {(catAny || inst.acceptedExams.includes("cat")) && (
+        <Section id="check" title={`Can you get into ${inst.shortName} with your CAT score?`}>
+          <LinkChips
+            label="CAT tools"
+            items={[
+              ...(isPublished(MBA_PATHS.percentilePredictor) ? [{ to: MBA_PATHS.percentilePredictor, label: "CAT percentile predictor" }] : []),
+              ...(isPublished(MBA_PATHS.predictor) ? [{ to: MBA_PATHS.predictor, label: "CAT college predictor" }] : []),
+              ...(inst.group === "IIM" && isPublished(MBA_PATHS.callPredictor) ? [{ to: MBA_PATHS.callPredictor, label: "IIM call predictor" }] : []),
+              ...(isPublished(MBA_PATHS.iimCutoffs) ? [{ to: MBA_PATHS.iimCutoffs, label: "All IIM CAT cut-offs" }] : []),
+            ]}
+          />
+        </Section>
+      )}
     </TabLayout>
   );
 }

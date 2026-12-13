@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Cite, MinimumsCaveat, TableWrap, Td, Th, ThresholdCell } from "@/components/mba-public/MbaPublicUi";
 import { SelectionTimeline } from "@/components/mba-public/PartnerCollegeUi";
 import { MBA_CATEGORIES, type ProgramDetail } from "@/api/mba";
-import type { CatCutoffRecord, MbaCollege } from "@/data/mbaSnapshotTypes";
+import type { CatCutoffRecord, ExamCutoff, MbaCollege } from "@/data/mbaSnapshotTypes";
 import { MBA_SNAPSHOT } from "@/data/mbaSnapshot";
 import {
   IIM_CUTOFFS_PATH,
@@ -13,7 +13,7 @@ import {
   programsWithCutoffs,
   thresholdRows,
 } from "@/lib/mbaPublic";
-import { TAB_ROW, bandFor } from "@/lib/mbaCollegeText";
+import { TAB_ROW, bandFor, examShort } from "@/lib/mbaCollegeText";
 import { DEFAULT_COMPARE, comparePath } from "@/lib/mbaCompare";
 import {
   COLLEGE_TABS,
@@ -301,6 +301,57 @@ export function PublishedCutoffTable({ inst, records }: { inst: MbaCollege; reco
       </TableWrap>
       <p className="mt-2 text-[12.5px] text-slate-500">
         {records[0]?.label}.{" "}
+        {sources.map((s) => (
+          <span key={s.url} className="mr-2">
+            <Cite source={s} />
+          </span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
+const EXAM_STAGE: Record<string, string> = {
+  final: "Closing (last admitted)",
+  shortlisting: "Shortlisting cut-off",
+  minimum: "Minimum to apply",
+};
+
+/**
+ * Official cut-offs on an exam other than CAT (SNAP, MAH-CET CAP, XAT, NMAT, CMAT),
+ * as the institute or the admission authority publishes them. Each figure is a
+ * percentile on that exam's own scale, so the table says which exam it is on.
+ * Notes are research notes and are not rendered (as in PublishedCutoffTable).
+ */
+export function ExamCutoffTable({ inst, records }: { inst: MbaCollege; records: ExamCutoff[] }) {
+  const exams = [...new Set(records.map((r) => examShort(r.examId)))];
+  const sources = records.map((r) => r.source).filter((s, i, all) => all.findIndex((o) => o.url === s.url) === i);
+  return (
+    <div>
+      <TableWrap caption={`${inst.shortName} ${exams.join(" and ")} cut-offs`}>
+        <thead>
+          <tr>
+            <Th>Exam</Th>
+            <Th>Category / seats</Th>
+            <Th>Batch</Th>
+            <Th>Stage</Th>
+            <Th className="text-right">Percentile</Th>
+          </tr>
+        </thead>
+        <tbody>
+          {records.map((r, i) => (
+            <tr key={`${r.examId}-${r.category}-${r.batch}-${i}`}>
+              <Td>{examShort(r.examId)}</Td>
+              <Td>{r.category}</Td>
+              <Td>{r.batch ?? "—"}</Td>
+              <Td>{(r.stage && EXAM_STAGE[r.stage]) ?? "Published cut-off"}</Td>
+              <Td className="text-right font-semibold tabular-nums">{pct(r.overall)}</Td>
+            </tr>
+          ))}
+        </tbody>
+      </TableWrap>
+      <p className="mt-2 text-[12.5px] text-slate-500">
+        Percentiles on each exam&rsquo;s own scale, not CAT percentiles.{" "}
         {sources.map((s) => (
           <span key={s.url} className="mr-2">
             <Cite source={s} />

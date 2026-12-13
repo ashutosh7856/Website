@@ -91,7 +91,10 @@ export function collegeTabsFor(snapshot, college) {
   const programs = college.programs ?? [];
   const has = {
     fees: programs.some((p) => p.feeTotal !== null && p.feeTotal !== undefined),
-    cutoff: (college.cutoffs ?? []).length > 0 || catCutoffRecordsFor(snapshot, college.slug).length > 0,
+    cutoff:
+      (college.cutoffs ?? []).length > 0 ||
+      catCutoffRecordsFor(snapshot, college.slug).length > 0 ||
+      (college.examCutoffs ?? []).length > 0,
     placements: programs.some((p) => p.medianSalary !== null && p.medianSalary !== undefined),
     // An admission page needs more than one line: the exams plus the steps or the dates.
     admission:

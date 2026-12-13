@@ -157,3 +157,21 @@ describe("exam pages", () => {
     expect(screen.getByRole("button", { name: "Get updates" })).toBeInTheDocument();
   });
 });
+
+describe("cut-off pages on another exam (MAH-CET CAP, SNAP)", () => {
+  const base = { slug: "x", name: "X", city: "Pune", programs: [], cutoffs: [], acceptedExams: [], selectionProcess: [], keyDates: null };
+  it("an official non-CAT cut-off earns a cut-off tab", () => {
+    const cut = { examId: "snap", exam: "SNAP", batch: "2026-28", category: "General", overall: 97, stage: "shortlisting", notes: null, source: {} };
+    expect(collegeTabsFor({ institutes: [] }, { ...base, examCutoffs: [cut] })).toEqual(["cutoff"]);
+  });
+
+  it("JBIMS: MAH-CET closing percentile, labelled as not a CAT percentile, linked to its source", async () => {
+    renderAt("/mba-colleges/jbims-mumbai/cutoff");
+    await waitFor(() => expect(document.title).toMatch(/^JBIMS.*Cutoff.*MAH-CET/));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/JBIMS.*Cut-off: MAH-CET Percentile/);
+    const table = screen.getByRole("table", { name: /MAH-MBA\/MMS CET cut-offs/ });
+    expect(within(table).getByText("99.96")).toBeTruthy();
+    expect(document.body.textContent).toMatch(/not a CAT percentile/);
+    expect(document.body.textContent).not.toMatch(/Closing percentile, CAP Round I/); // research notes stay out
+  });
+});
