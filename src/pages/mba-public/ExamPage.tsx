@@ -89,7 +89,13 @@ function examWhen(e: ExamInfo, today: string = BUILD_DATE): string | null {
       // "Exam date: 20 Dec" would be wrong: 20 Dec is the last day of a weeks-long window.
       const where = region(next) ? ` in ${region(next)}` : "";
       const opened = lastHeld && /window opens/i.test(lastHeld.label) ? `opened on ${lastHeld.value} and ` : "";
-      return `${e.shortName} is taken in a testing window, not on one day: the window${where} ${opened}closes on ${tent(next)}. Book a slot before it closes.`;
+      // Booking usually closes weeks before the window does (NMAT: 31 Oct vs 20 Dec), so say so rather than "book now".
+      const booking = e.dates
+        .filter((d) => d.iso && d.iso < today && /^(registration|scheduling) closes/i.test(d.label))
+        .sort((a, b) => b.iso!.localeCompare(a.iso!))[0];
+      return `${e.shortName} is taken in a testing window, not on one day: the window${where} ${opened}closes on ${tent(next)}.${
+        booking ? ` Registration and slot booking closed on ${booking.value}, so only candidates who have already booked can take it this cycle.` : ""
+      }`;
     }
     return `${next.label}: ${tent(next)}${rest.length ? `; then ${rest.map((d) => `${d.label}: ${tent(d)}`).join("; ")}` : ""}.`;
   }
