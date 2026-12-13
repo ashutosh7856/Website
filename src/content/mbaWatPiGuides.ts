@@ -25,9 +25,10 @@ import { MBA_PATHS, collegePath } from "@/lib/mbaRoutes.mjs";
  * Every process fact, weight and date is from an official document, cited in
  * the page's Sources:
  *   - IIM Ahmedabad's and IIM Calcutta's 2027-29 policies (mbaInterviewGuides.ts);
- *   - IIM Kozhikode's and IIM Lucknow's 2026-28 policies, the CAP 2026 notice,
- *     IIM Sirmaur's and IIM Raipur's 2026-28 policies and IIM Tiruchirappalli's
- *     JAP 2027 notice, read on 7 Dec 2026 and transcribed below;
+ *   - IIM Kozhikode's 2026-28 policy, the CAP 2026 notice, IIM Sirmaur's and
+ *     IIM Raipur's 2026-28 policies and IIM Tiruchirappalli's JAP 2027 notice,
+ *     read on 7 Dec 2026, and IIM Lucknow's 2027-29 policy, read on 13 Dec 2026,
+ *     transcribed below;
  *   - the official snapshot (each IIM's shortlisting record), each sentence
  *     guarded so it only appears while the data still says it.
  * Questions, topics and sample answers are ProCounsel's own practice material,
@@ -39,6 +40,8 @@ import { MBA_PATHS, collegePath } from "@/lib/mbaRoutes.mjs";
  */
 
 const UPDATED = "2026-12-07";
+/** The question bank and WAT topics pages, updated for IIM Lucknow's 2027-29 policy. */
+const UPDATED_IIML = "2026-12-13";
 
 export const QUESTION_BANK_PATH = "/mba-resources/mba-interview-questions";
 export const WAT_TOPICS_PATH = "/mba-resources/wat-topics-2027";
@@ -67,12 +70,12 @@ const IIMK_FINAL = { cat: 35, pi: 35, wat: 20, resume: 10 };
 
 const IIML_POLICY: OfficialSource = {
   kind: "official",
-  title: "IIM Lucknow — Admission Policy, Batch 2026-2028",
-  url: "https://www.iiml.ac.in/sites/default/files/2025-07/IIML%20Admission%20Policy%20Batch%202026-2028.pdf",
-  year: 2025,
-  retrievedAt: "2026-12-07",
+  title: "IIM Lucknow — Admission Policy, Batch 2027-2029",
+  url: "https://www.iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf",
+  year: 2026,
+  retrievedAt: "2026-12-13",
 };
-/** IIML Table 4 (2026-28), MBA and MBA-SM: final score out of 100 after the WAT-PI stage. */
+/** IIML Table 4 (2027-29), MBA and MBA-SM: final score out of 100 after the WAT-PI stage. */
 const IIML_FINAL = { cat: 30, pi: 40, wat: 10 };
 
 const CAP_2026_NOTICE: OfficialSource = {
@@ -307,7 +310,7 @@ const questionBank: MbaGuide = {
   answer:
     "MBA interview panels mostly ask about six things: you and your choices, why an MBA and why this institute, your degree subjects, your work or internships, current affairs, and how you handle pressure or a dilemma. Below are 60 practice questions grouped by type, each with what the panel is testing and how to approach it.",
   cardDetail: "60 practice questions with what panels test and how to answer",
-  updated: UPDATED,
+  updated: UPDATED_IIML,
   takeaways: [
     `The interview is often the largest part of final selection: ${IIMA_FINAL.pi}% at IIM Ahmedabad and ${IIMC_FINAL.pi} of 100 points at IIM Calcutta (2027-29 policies).`,
     "Prepare the questions about you first — introduction, why an MBA, goals — because almost every interview starts there.",
@@ -320,7 +323,7 @@ const questionBank: MbaGuide = {
       h2: "How should you use this question bank?",
       paragraphs: [
         "These are practice questions written by ProCounsel's counselling team, grouped by the areas MBA interview panels commonly cover. They are not a list of questions any institute has announced or will ask in 2027, and real interviews move with your answers rather than a script.",
-        `The interview matters. IIM Ahmedabad's 2027-29 policy gives it ${IIMA_FINAL.pi}% of the final score, and IIM Calcutta's ${IIMC_FINAL.pi} of 100 points. In their 2026-28 policies, IIM Lucknow gave it ${IIML_FINAL.pi} of 100 points and IIM Kozhikode ${IIMK_FINAL.pi}%.`,
+        `The interview matters. In the 2027-29 policies, IIM Ahmedabad gives it ${IIMA_FINAL.pi}% of the final score, IIM Calcutta ${IIMC_FINAL.pi} of 100 points and IIM Lucknow ${IIML_FINAL.pi} of 100. In its 2026-28 policy, IIM Kozhikode gave it ${IIMK_FINAL.pi}%.`,
         "Don't memorise answers. For each question, note what the panel is testing, then prepare two or three points and one example from your own life.",
       ],
       links: [
@@ -439,7 +442,7 @@ const WAT_ROWS: string[][] = present([
   ["IIM Calcutta", "Writing Ability Test (WAT)", `${IIMC_FINAL.wat} of 100 points (interview ${IIMC_FINAL.pi})`, "2027-29"],
   IIMB_WAT ? [IIMB_WAT.shortName, "Written Ability Test (WAT), with the interview", "Check the policy", IIMB_WAT.policyBatch] : null,
   ["IIM Kozhikode", "Written Ability Test (WAT): an essay, topic announced at the venue", `${IIMK_FINAL.wat}% of the final score (interview ${IIMK_FINAL.pi}%)`, "2026-28"],
-  ["IIM Lucknow", "Writing Ability Test (WAT), as part of a WAT-PI stage", `${IIML_FINAL.wat} of 100 points (interview ${IIML_FINAL.pi})`, "2026-28"],
+  ["IIM Lucknow", "Writing Ability Test (WAT), as part of a WAT-PI stage", `${IIML_FINAL.wat} of 100 points (interview ${IIML_FINAL.pi})`, "2027-29"],
   TRICHY_WAT ? [TRICHY_WAT.shortName, "WAT named with the interview shortlist", "Not shown in its final weights table", TRICHY_WAT.policyBatch] : null,
 ]);
 
@@ -524,7 +527,7 @@ const watTopics: MbaGuide = {
   answer:
     "A WAT (written ability test) gives you a topic and a short, fixed time to write an essay; IIM Ahmedabad, IIM Calcutta and other IIMs hold one alongside the interview. Take a clear position early, support it with two or three reasoned points and examples, answer the other side, and conclude. Practise against the clock with the 40 topics below.",
   cardDetail: "40 practice topics, essay structure and two worked essays",
-  updated: UPDATED,
+  updated: UPDATED_IIML,
   takeaways: [
     `The written test carries real weight where it is published: ${IIMA_FINAL.awt}% at IIM Ahmedabad and ${IIMC_FINAL.wat} of 100 points at IIM Calcutta (2027-29), ${IIMK_FINAL.wat}% at IIM Kozhikode (2026-28).`,
     "None of the policies we read states the time limit or word count, so practise to a range rather than one format.",
@@ -545,7 +548,7 @@ const watTopics: MbaGuide = {
         rows: WAT_ROWS,
       },
       notes: present([
-        "IIM Kozhikode and IIM Lucknow had not published 2027-29 policies when we checked on 7 Dec 2026; their rows are from 2026-28. Check the current policy before you rely on a row.",
+        "IIM Kozhikode had not published a 2027-29 policy when we checked on 7 Dec 2026; its row is from 2026-28. Check the current policy before you rely on a row.",
         INDORE_PI_ONLY ? "IIM Indore's 2027-29 process lists a personal interview after shortlisting but no separate written test." : null,
         "For CAP 2026, the common notice and IIM Sirmaur's 2026-28 policy describe a personal interview and no written test. IIM Raipur's 2026-28 page for JAP names no written test either.",
         "Other IIMs' policies do not name a written test in the parts we hold. Where an institute is not listed, it is not stated — not necessarily absent; read its own policy.",
@@ -649,7 +652,7 @@ const watTopics: MbaGuide = {
   faqs: [
     {
       q: "Which IIMs have a WAT in 2027?",
-      a: `Among the policies we read, IIM Ahmedabad (an analytical writing test) and IIM Calcutta name a written test for 2027-29${IIMB_WAT ? ", as does IIM Bangalore" : ""}. IIM Kozhikode's and IIM Lucknow's 2026-28 policies also include one. Check each IIM's current policy, as processes change.`,
+      a: `Among the policies we read, IIM Ahmedabad (an analytical writing test), IIM Calcutta and IIM Lucknow name a written test for 2027-29${IIMB_WAT ? ", as does IIM Bangalore" : ""}. IIM Kozhikode's 2026-28 policy also includes one. Check each IIM's current policy, as processes change.`,
     },
     {
       q: "How many words should a WAT essay be?",
@@ -657,7 +660,7 @@ const watTopics: MbaGuide = {
     },
     {
       q: "How much does the WAT count?",
-      a: `Where it is published: ${IIMA_FINAL.awt}% of the final score at IIM Ahmedabad and ${IIMC_FINAL.wat} of 100 points at IIM Calcutta (2027-29); ${IIMK_FINAL.wat}% at IIM Kozhikode and ${IIML_FINAL.wat} of 100 at IIM Lucknow (2026-28).`,
+      a: `Where it is published: ${IIMA_FINAL.awt}% of the final score at IIM Ahmedabad, ${IIMC_FINAL.wat} of 100 points at IIM Calcutta and ${IIML_FINAL.wat} of 100 at IIM Lucknow (2027-29); ${IIMK_FINAL.wat}% at IIM Kozhikode (2026-28).`,
     },
     {
       q: "Are these WAT topics from 2027 IIM interviews?",

@@ -302,6 +302,20 @@ export const INSTITUTES_WITH_LATEST_POLICY = (() => {
 /** Of those, the ones whose latest-batch minimums are not in the cut-off table yet. */
 export const LATEST_POLICY_WITHOUT_MINIMUMS = INSTITUTES_WITH_LATEST_POLICY.filter((i) => !INSTITUTES_ON_LATEST_BATCH.includes(i));
 
+/**
+ * Of those, the ones whose latest-batch policy sets no new minimums in advance
+ * and only reprints last year's (IIM Bangalore): the minimums we hold cite that
+ * same latest-batch document. Nothing is waiting to be added for these.
+ */
+export const LATEST_POLICY_REPRINTS_MINIMUMS = (() => {
+  const latest = [...POLICY_BATCHES].sort().pop();
+  const urls = new Map((MBA_SNAPSHOT.composite ?? []).filter((c) => c.policyBatch === latest).map((c) => [c.slug, c.source.url]));
+  return LATEST_POLICY_WITHOUT_MINIMUMS.filter((i) => {
+    const url = urls.get(i.slug);
+    return !!url && i.cutoffs.some((c) => c.source.url === url);
+  });
+})();
+
 /** The flagship (first) programme. */
 export const flagship = (inst: InstituteDetail): ProgramDetail | undefined => inst.programs[0];
 

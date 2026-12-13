@@ -104,7 +104,7 @@ describe("IIM call predictor", () => {
 describe("IIM shortlisting criteria pages", () => {
   it("the hub compares every IIM with its source", () => {
     renderAt(MBA_PATHS.shortlistingCriteria);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("IIM Shortlisting Criteria 2027");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("IIM Shortlisting Criteria for CAT 2026");
     const table = screen.getByRole("table", { name: "IIM shortlisting composite score weights" });
     expect(table.querySelectorAll("tbody tr")).toHaveLength(21);
     expect(table.querySelectorAll('a[href^="http"]').length).toBe(21);
@@ -123,7 +123,7 @@ describe("IIM shortlisting criteria pages", () => {
   });
 
   it("a page from last year's policy says so up front", () => {
-    renderAt(shortlistingPath("iim-lucknow"));
+    renderAt(shortlistingPath("iim-kozhikode"));
     expect(screen.getByText(/This is the 2026-28 policy \(CAT 2025\)/)).toBeInTheDocument();
     expect(screen.getAllByText("Not computable by a student").length).toBeGreaterThan(0);
   });

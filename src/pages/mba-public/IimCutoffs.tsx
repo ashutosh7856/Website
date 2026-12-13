@@ -26,6 +26,7 @@ import {
   IIM_CUTOFFS_PATH,
   INSTITUTES_ON_LATEST_BATCH,
   INSTITUTES_WITH_LATEST_POLICY,
+  LATEST_POLICY_REPRINTS_MINIMUMS,
   LATEST_POLICY_WITHOUT_MINIMUMS,
   LAST_VERIFIED,
   LAST_VERIFIED_ISO,
@@ -52,10 +53,15 @@ const SC = overallRange("SC");
 const LATEST = joinNames(INSTITUTES_ON_LATEST_BATCH.map((i) => i.shortName));
 /** Every IIM with a 2027-29 policy, and those whose new minimums this table does not have yet. */
 const PUBLISHED = joinNames(INSTITUTES_WITH_LATEST_POLICY.map((i) => i.shortName));
-const PENDING = LATEST_POLICY_WITHOUT_MINIMUMS.map((i) => i.shortName);
-const PENDING_NOTE = PENDING.length
-  ? ` ${joinNames(PENDING)} ${PENDING.length === 1 ? "has" : "have"} also published a 2027-29 policy; until its minimums are added here, ${PENDING.length === 1 ? "its row shows" : "their rows show"} the 2026-28 figures.`
-  : "";
+const REPRINTS = LATEST_POLICY_REPRINTS_MINIMUMS.map((i) => i.shortName);
+const PENDING = LATEST_POLICY_WITHOUT_MINIMUMS.filter((i) => !LATEST_POLICY_REPRINTS_MINIMUMS.includes(i)).map((i) => i.shortName);
+const PENDING_NOTE =
+  (PENDING.length
+    ? ` ${joinNames(PENDING)} ${PENDING.length === 1 ? "has" : "have"} also published a 2027-29 policy; until its minimums are added here, ${PENDING.length === 1 ? "its row shows" : "their rows show"} the 2026-28 figures.`
+    : "") +
+  (REPRINTS.length
+    ? ` ${joinNames(REPRINTS)}'s 2027-29 policy sets no CAT 2026 minimums in advance: it reprints the cut-offs applied to CAT 2025 (batch 2026-28), which ${REPRINTS.length === 1 ? "its row shows" : "their rows show"}.`
+    : "");
 const SOURCES = cutoffSources();
 const NOTED = MBA_INSTITUTES.filter((i) => i.cutoffNotes);
 const GENDERED = joinNames(MBA_INSTITUTES.filter((i) => i.cutoffs.some((c) => c.gender)).map((i) => i.shortName));
@@ -98,7 +104,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "How current is this table?",
-    a: `Every row was checked against the IIM's own policy on ${LAST_VERIFIED}. ${PUBLISHED} have published 2027-29 policies; rows for ${LATEST} use them, the others show the latest official 2026-28 policy, and the batch is printed in every row.`,
+    a: `Every row comes from the IIM's own policy and links to it; the table was last updated on ${LAST_VERIFIED}. ${PUBLISHED} have published 2027-29 policies; rows for ${LATEST} use them, the others show the latest official 2026-28 policy, and the batch is printed in every row.`,
   },
 ];
 
