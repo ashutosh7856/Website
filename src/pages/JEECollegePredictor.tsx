@@ -13,7 +13,8 @@ import {
   type JEECollegePredictionResponse,
   type College,
 } from "@/api/jee";
-import { Loader2, ChevronLeft, ChevronRight, ChevronDown, ChevronUp } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Loader2, ChevronLeft, ChevronRight, ChevronDown, ChevronUp } from "lucide-react";
 import toast from "react-hot-toast";
 import { readNumberParam } from "@/lib/predictorPrefill";
 import PageSEO from "@/components/SEO/PageSEO";
@@ -41,6 +42,8 @@ import {
   SkeletonBlock,
 } from "@/components/jee/JeeUi";
 import { jeeCrumbs, jeeToolJsonLd } from "@/lib/jeeTools";
+import { estimateJeeRank, type JeeRankEstimate } from "@/lib/jeeRankEstimate";
+import { trackEvent } from "@/lib/analytics";
 
 type PredictionMode = "marks" | "percentile";
 
@@ -83,6 +86,9 @@ export default function JEECollegePredictor() {
   const [search, setSearch] = useState<PredictorSearch | null>(null);
   // A failed prediction still offers the call-back form (see the rank predictor).
   const [predictionFailed, setPredictionFailed] = useState(false);
+  // When the list can't load, the rank worked out in the browser from the same score.
+  const [rankEstimate, setRankEstimate] = useState<JeeRankEstimate | null>(null);
+  const [failedMarks, setFailedMarks] = useState<number | null>(null);
 
   // Filter and sort states
   const [instituteFilter, setInstituteFilter] =
@@ -156,6 +162,7 @@ export default function JEECollegePredictor() {
 
     setIsLoading(true);
     setPrediction(null);
+    trackEvent("jee_predictor_submitted", { tool: "college", input: mode });
 
     try {
       // Open to everyone: the college API needs no account.
@@ -176,12 +183,23 @@ export default function JEECollegePredictor() {
       const response = await predictJEEColleges(requestData);
       setPrediction(response);
       setPredictionFailed(false);
+      setRankEstimate(null);
       setCurrentPage(1);
       lastParamsRef.current = currentParams;
+      trackEvent("jee_predictor_result", { tool: "college", path: "server", results: response.colleges?.length ?? 0 });
     } catch (error) {
       console.error("[ProCounsel] JEE college prediction failed:", error);
+      trackEvent("jee_predictor_error", { tool: "college", path: "server" });
+      // No college list without the closing-rank data, but the rank itself can
+      // still be worked out here, so the student leaves with something.
+      const estimate = estimateJeeRank(
+        mode === "marks" ? { marks: parseFloat(marks) } : { percentile: parseFloat(percentile) },
+      );
+      setRankEstimate(estimate);
+      setFailedMarks(mode === "marks" ? parseFloat(marks) : null);
+      if (estimate) trackEvent("jee_predictor_result", { tool: "college", path: "estimate", results: 0 });
+      else trackEvent("jee_predictor_error", { tool: "college", path: "estimate" });
       setPredictionFailed(true);
-      toast.error("Our prediction service isn't responding right now. Please try again in a minute, or call +91 70047 89484 for help.", { duration: 7000 });
       setPrediction(null);
     } finally {
       setIsLoading(false);
@@ -443,7 +461,7 @@ export default function JEECollegePredictor() {
                     {isLoading ? (
                       <>
                         <Loader2 className="h-5 w-5 animate-spin motion-reduce:animate-none" aria-hidden />
-                        Predicting
+                        Finding colleges
                       </>
                     ) : (
                       "Predict colleges"
@@ -456,9 +474,9 @@ export default function JEECollegePredictor() {
             {/* Loading */}
             {isLoading && (
               <div aria-busy="true" aria-live="polite" className="mt-6 overflow-hidden rounded-2xl border border-[#E3E7F0] bg-white">
-                <span className="sr-only">Finding colleges for your rank</span>
                 <div className="border-b border-slate-100 p-5 sm:p-6">
-                  <SkeletonBlock className="h-6 w-52" />
+                  <p className="text-[14px] font-medium text-slate-600">Finding colleges for your rank…</p>
+                  <SkeletonBlock className="mt-3 h-6 w-52" />
                   <SkeletonBlock className="mt-3 h-4 w-72 max-w-full" />
                 </div>
                 <ul className="divide-y divide-slate-100">
@@ -480,7 +498,47 @@ export default function JEECollegePredictor() {
 
             {/* Error */}
             {predictionFailed && !isLoading && !prediction && (
-              <PredictionError onRetry={() => void runPrediction()} busy={isLoading} />
+              <PredictionError
+                onRetry={() => void runPrediction()}
+                busy={isLoading}
+                title="We couldn't load your college list just now"
+              >
+                <p className="mt-1.5 max-w-xl text-[14px] leading-6 text-amber-900">
+                  Your details are still here, so try again in a minute.
+                  {rankEstimate ? " Meanwhile, here is where your score puts you." : ""}
+                </p>
+                {rankEstimate && (
+                  <LoginGate tool="jee_college_predictor" className="mt-4">
+                    <div className="rounded-xl border border-amber-200/80 bg-white p-4 sm:p-5">
+                      <p className="text-[13px] text-slate-500">Estimated JEE Main rank</p>
+                      <p className="mt-1 font-[Poppins] text-[26px] font-semibold leading-tight tabular-nums text-[#182452]">
+                        {formatRank(rankEstimate.rank.best)} – {formatRank(rankEstimate.rank.worst)}
+                      </p>
+                      <p className="mt-1 text-[13px] leading-5 text-slate-500">
+                        Worked out from {failedMarks !== null ? "past years' marks vs percentile" : "the number of candidates who sat the exam"}. Your official rank comes with the result.
+                      </p>
+                      <Link
+                        to={failedMarks !== null ? `/jee-rank-predictor?marks=${encodeURIComponent(String(failedMarks))}` : "/jee-rank-predictor"}
+                        className="group mt-3 inline-flex min-h-11 items-center gap-1.5 font-[Poppins] text-[14px] font-semibold text-[#2F43F2] hover:underline"
+                      >
+                        See your rank in detail
+                        <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
+                      </Link>
+                    </div>
+                  </LoginGate>
+                )}
+                <p className="mt-4 max-w-xl text-[14px] leading-6 text-amber-900">
+                  Want a shortlist today?{" "}
+                  <a href="#jee-college-callback" className="font-medium underline underline-offset-2">
+                    Ask a counsellor
+                  </a>{" "}
+                  or call{" "}
+                  <a href="tel:+917004789484" className="font-medium underline underline-offset-2">
+                    +91 70047 89484
+                  </a>
+                  .
+                </p>
+              </PredictionError>
             )}
 
             {/* Results */}
@@ -712,13 +770,15 @@ export default function JEECollegePredictor() {
               />
             )}
             {predictionFailed && !prediction && search && (
-              <PredictorLeadPrompt
-                search={search}
-                course="Engineering (B.Tech)"
-                formId="jee_college_predictor"
-                heading="Our predictor is busy. A counsellor can shortlist colleges for you."
-                className="mt-6"
-              />
+              <div id="jee-college-callback" className="scroll-mt-28">
+                <PredictorLeadPrompt
+                  search={search}
+                  course="Engineering (B.Tech)"
+                  formId="jee_college_predictor"
+                  heading="A counsellor can shortlist colleges for your rank with you."
+                  className="mt-6"
+                />
+              </div>
             )}
             <JeeToolContent copy={COPY} />
           </>
