@@ -7,6 +7,7 @@ import {
   JEE_ANSWER_KEY_PATH,
   JEE_MARKS_PERCENTILE_PATH,
   JEE_SCORE_CALCULATOR_PATH,
+  JEE_SHIFT_PERCENTILE_PATH,
 } from "@/lib/jeeResultRoutes.mjs";
 import { FREE_MOCK_PAGES } from "@/lib/freeMockRoutes.mjs";
 
@@ -23,6 +24,7 @@ const NEXT_STEPS: LinkItem[] = [
   { to: JEE_ADMIT_CARD_PATH, label: "JEE Main 2027 admit card", detail: "City slip and admit card dates, what to carry" },
   { to: JEE_SCORE_CALCULATOR_PATH, label: "JEE Main score calculator", detail: "Marks from your correct and wrong answers" },
   { to: JEE_MARKS_PERCENTILE_PATH, label: "Marks vs percentile", detail: "What your score meant in 2025 and 2026" },
+  { to: JEE_SHIFT_PERCENTILE_PATH, label: "Shift-wise percentile predictor", detail: "Percentile for your marks in your own shift" },
   { to: JEE_ANSWER_KEY_PATH, label: "JEE Main 2027 answer key", detail: "Shift-wise key, objections and scoring" },
   { to: "/jee-rank-predictor", label: "JEE Main rank predictor", detail: "Your expected rank from your marks" },
   { to: "/jee-college-predictor", label: "JEE Main college predictor", detail: "NITs for your rank" },

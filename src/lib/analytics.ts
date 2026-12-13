@@ -57,6 +57,8 @@ export interface AnalyticsEvents {
   jee_percentile_calculated: { marks_bucket: string };
   /** The JEE Main score calculator gave a total out of 300 (in 20-mark buckets, or "below 0"). */
   jee_score_calculated: { total_bucket: string };
+  /** The shift-wise JEE Main percentile predictor gave an estimate (shift key or "overall", marks in 20-mark buckets or "below 0"). */
+  jee_shift_percentile_calculated: { shift: string; marks_bucket: string };
   /** JEE rank / college predictor: a prediction was asked for. */
   jee_predictor_submitted: { tool: "rank" | "college"; input: "marks" | "percentile" };
   /** A result was shown: the server's answer, or the in-browser rank estimate when the server didn't answer. */

@@ -47,6 +47,7 @@ const TOOL_LINKS: { name: string; to: string }[] = [
   { name: "JEE Main 2027 Answer Key", to: "/jee-main-2027-answer-key" },
   { name: "JEE Main Marks vs Percentile", to: "/jee-main-marks-vs-percentile" },
   { name: "JEE Main Score Calculator", to: "/jee-main-score-calculator" },
+  { name: "JEE Main Shift-wise Percentile", to: "/jee-main-shift-wise-percentile-predictor" },
   { name: "Free NEET Mock Test", to: "/free-neet-mock-test" },
   { name: "Free CAT Mock Tests", to: "/free-cat-mock-test" },
   { name: "Free XAT Mock Test", to: "/free-xat-mock-test" },
