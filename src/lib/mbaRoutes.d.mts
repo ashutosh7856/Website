@@ -13,6 +13,8 @@ export interface RoutableCollege {
   cutoffs?: BandRecord[];
   nirfInstituteId?: string | null;
   selectionProcess?: unknown[];
+  /** Official cut-offs on another exam (SNAP, MAH-CET CAP...): enough for a cut-off tab. */
+  examCutoffs?: unknown[];
 }
 export interface RoutableSource {
   kind: "official";

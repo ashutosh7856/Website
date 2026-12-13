@@ -60,6 +60,25 @@ export interface CollegeExtras {
   selectionSource: OfficialSource | null;
   nirfInstituteId: string | null;
   keyDates: CollegeKeyDates | null;
+  /** Official cut-offs on another exam (SNAP, MAH-CET CAP, XAT, NMAT, CMAT), as published. Colleges only. */
+  examCutoffs?: ExamCutoff[];
+}
+
+/** One official cut-off on an exam other than CAT, as the institute or admission authority states it. */
+export interface ExamCutoff {
+  /** MBA_EXAMS id: "snap", "mah-mba-cet", "xat", "nmat" or "cmat". */
+  examId: string;
+  /** The exam as the source names it. */
+  exam: string;
+  batch: string | null;
+  /** As the source words it ("General (OPEN, State Level seats, GOPENS)"). */
+  category: string;
+  /** A percentile on that exam's own scale; never a CAT percentile. */
+  overall: number;
+  /** "final" (closing), "shortlisting" or "minimum", as published. */
+  stage: string | null;
+  notes: string | null;
+  source: OfficialSource;
 }
 
 export type MbaCollege = InstituteDetail & CollegeExtras;

@@ -256,6 +256,9 @@ function hostOf(url) {
 
 const EXAM_IDS = new Set(MBA_EXAMS.map((e) => e.id));
 /** "CAT", "MAH-CET", "MAH MBA/MMS CET" → the MBA_EXAMS ids. */
+/** Exams whose official per-college cut-offs get their own rows on the college's cut-off page. */
+const EXAM_CUTOFF_EXAMS = new Set(["snap", "mah-mba-cet", "xat", "nmat", "cmat"]);
+
 export function examIdFor(value) {
   const n = String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (!n) return null;
@@ -422,6 +425,29 @@ export function adaptResearchCollege(data) {
       source,
     });
   }
+  // The same non-CAT figures, structured for the cut-off page ("JBIMS cut-off in MAH-CET", "SIBM SNAP cut-off").
+  // Only exams students search a college cut-off for, and only values that read as a percentile: a CAP
+  // "merit score" or a figure on an unstated scale (e.g. 1.71) stays a labelled fact, never a cut-off row.
+  const examCutoffs = [];
+  for (const c of Array.isArray(data.officialCutoffs) ? data.officialCutoffs : []) {
+    const examId = c ? examIdFor(c.exam ?? "CAT") : null;
+    const overall = c ? numOrNull(c.overall) : null;
+    if (!examId || !EXAM_CUTOFF_EXAMS.has(examId) || overall === null || overall < 50 || overall > 100) continue;
+    if (strOrNull(c.metric) && (!/percentile/i.test(c.metric) || /composite|index|score/i.test(c.metric))) continue;
+    if (/merit score/i.test(String(c.exam))) continue;
+    const source = src(c.source, c.year);
+    if (!source) continue;
+    examCutoffs.push({
+      examId,
+      exam: String(c.exam),
+      batch: strOrNull(c.batch) ?? (c.year ? String(c.year) : null),
+      category: String(c.category ?? "General"),
+      overall,
+      stage: strOrNull(c.stage),
+      notes: strOrNull(c.note) ?? strOrNull(c.notes),
+      source,
+    });
+  }
   const kd = data.keyDates && typeof data.keyDates === "object" ? data.keyDates : null;
   const kdSource = kd ? src(kd.source) : null;
   // Kept structured too, for the deadline tracker: exact days (YYYY-MM-DD) or months (YYYY-MM) only.
@@ -479,6 +505,7 @@ export function adaptResearchCollege(data) {
     cutoffs,
     cutoffNotes: null,
     facts,
+    examCutoffs,
     acceptedExams: [...new Set(data.programs.flatMap((p) => (Array.isArray(p.examsAccepted) ? p.examsAccepted : [])))],
     acceptedExamsSource: src(admissionUrl),
     specialisations: [...new Set(data.programs.flatMap((p) => (Array.isArray(p.specialisations) ? p.specialisations : [])))],
@@ -551,6 +578,7 @@ export function buildCollege(raw, expectedSlug) {
       keyDates,
       acceptedExamsSource: acceptedExams.length ? examSource : null,
     }),
+    examCutoffs: Array.isArray(data.examCutoffs) ? data.examCutoffs : [],
   };
 }
 
@@ -1342,10 +1370,13 @@ export function buildMbaSnapshot({
     "composite",
   ).sort((a, b) => a.slug.localeCompare(b.slug));
 
+  // Same for cut-off lists on other exams (State CET Cell CAP PDFs): re-checking one college's
+  // cut-off must not re-date every MBA page's "last updated".
+  const examCutoffUrls = new Set(otherColleges.flatMap((c) => (c.examCutoffs ?? []).map((r) => r.source.url)));
   const allDates = [
     dataFreshness.retrievedAt,
     examDates[examDates.length - 1],
-    ...otherColleges.flatMap((c) => c.sources.map((s) => s.retrievedAt)),
+    ...otherColleges.flatMap((c) => c.sources.filter((s) => !examCutoffUrls.has(s.url)).map((s) => s.retrievedAt)),
     ...examInfos.flatMap((e) => e.sources.map((s) => s.retrievedAt)),
     ...cutoffSets.flatMap((c) => c.records.map((r) => r.source.retrievedAt)),
     ...specialisationListings.map((l) => l.source.retrievedAt),

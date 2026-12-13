@@ -8053,7 +8053,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "amsom-ahmedabad-university",
@@ -8201,7 +8202,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "asbm-alard-pune",
@@ -8368,7 +8370,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "isme-atlas-mumbai",
@@ -8565,7 +8568,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-12-02"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "bk-school-ahmedabad",
@@ -8662,7 +8666,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "bvdu-imed-pune",
@@ -8834,7 +8839,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-12-02"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "calcutta-business-school",
@@ -8931,7 +8937,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "dms-iit-delhi",
@@ -9161,7 +9168,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "dpu-gbsrc-pune",
@@ -9350,7 +9358,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-12-02"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "edii-gandhinagar",
@@ -9452,7 +9461,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "fms-delhi",
@@ -9610,7 +9620,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "globsyn-kolkata",
@@ -9705,7 +9716,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "great-lakes-chennai",
@@ -9852,7 +9864,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "ibs-hyderabad",
@@ -9988,7 +10001,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "ibs-mumbai",
@@ -10124,7 +10138,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-12-02"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "ibs-pune",
@@ -10260,7 +10275,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-12-02"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "iiebm-pune",
@@ -10469,7 +10485,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-12-02"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "iiest-shibpur-soms",
@@ -10597,7 +10614,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "iift-delhi",
@@ -10716,7 +10734,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "iimhrd-pune",
@@ -10847,7 +10866,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "iims-pune",
@@ -11101,7 +11121,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "iips-davv-indore",
@@ -11212,7 +11233,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "iiswbm-kolkata",
@@ -11338,7 +11360,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "imi-kolkata",
@@ -11443,7 +11466,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "imi-delhi",
@@ -11590,7 +11614,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "nirma-ahmedabad",
@@ -11755,7 +11780,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "ims-davv-indore",
@@ -11920,7 +11946,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "imt-ghaziabad",
@@ -12083,7 +12110,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "imt-hyderabad",
@@ -12171,7 +12199,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": "IR-M-I-1132",
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "indira-isbs-pune",
@@ -12431,7 +12460,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "indira-school-of-business-pune",
@@ -12656,7 +12686,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-12-02"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "ipe-hyderabad",
@@ -12779,7 +12810,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "ips-academy-ibmr-indore",
@@ -12891,7 +12923,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "isb-hyderabad",
@@ -13018,7 +13051,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "jaipuria-indore",
@@ -13134,7 +13168,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "jbims-mumbai",
@@ -13204,6 +13239,13 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         },
         {
           "kind": "official",
+          "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+          "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+          "year": 2025,
+          "retrievedAt": "2026-12-12"
+        },
+        {
+          "kind": "official",
           "title": "JBIMS MMS course page",
           "url": "https://jbims.edu/courses-details/master-of-management-studies/",
           "year": null,
@@ -13242,6 +13284,201 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
             "year": 2026,
             "retrievedAt": "2026-11-11"
           }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, General (OPEN), State Level seats (GOPENS), CAP Round I (2025-27)",
+          "value": "99.94",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 47); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, SC, State Level seats (GSCS), CAP Round I (2025-27)",
+          "value": "99.51",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 397); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, ST, State Level seats (GSTS), CAP Round I (2025-27)",
+          "value": "97.33",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 1739); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, NT-A, State Level seats (GNTAS), CAP Round I (2025-27)",
+          "value": "99.75",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 211); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, NT-B, State Level seats (GNTBS), CAP Round I (2025-27)",
+          "value": "99.5",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 406); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, NT-C, State Level seats (GNTCS), CAP Round I (2025-27)",
+          "value": "99.74",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 217); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, NT-D, State Level seats (GNTDS), CAP Round I (2025-27)",
+          "value": "99.9",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 82); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, OBC, State Level seats (GOBCS), CAP Round I (2025-27)",
+          "value": "99.81",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 154); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, SEBC, State Level seats (GSEBCS), CAP Round I (2025-27)",
+          "value": "99.78",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 179); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, PwD (OPEN), State Level seats (PWDOPENS), CAP Round I (2025-27)",
+          "value": "98.34",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 1162); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, PwD (SC), State Level seats (PWDRSCS), CAP Round I (2025-27)",
+          "value": "95.42",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 2835); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, PwD (NT-C), State Level seats (PWDRNTCS), CAP Round I (2025-27)",
+          "value": "97.15",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 1893); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, PwD (NT-D), State Level seats (PWDRNTDS), CAP Round I (2025-27)",
+          "value": "98.14",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 1266); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, EWS, State Level seats (EWS), CAP Round I (2025-27)",
+          "value": "99.87",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 107); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "label": "Closing MAH-MBA/MMS CET figure, TFWS (tuition fee waiver), State Level seats (TFWS), CAP Round I (2025-27)",
+          "value": "99.93",
+          "note": "State CET Cell CAP, MAH-CET basis; not a CAT percentile. Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 57); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
         }
       ],
       "establishedYear": null,
@@ -13267,7 +13504,265 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-11"
       },
       "nirfInstituteId": "IR-M-I-1495",
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": [
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2026-28",
+          "category": "General (OPEN, State Level seats, GOPENS)",
+          "overall": 99.9618138,
+          "stage": "final",
+          "notes": "Closing percentile, CAP Round I, Maharashtra State seats, A.Y. 2026-27 (closing state merit no. 41). Published by State CET Cell, Maharashtra (CAP authority), not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2026-27",
+            "url": "https://mbaproject26api.4pindia.com/platform_api_26/common/getFile?filename=PG_MBA_CAP1_Cutoff_All_Institutes_2025_26.pdf&flag=11&round=cap1&course_name=mba",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "General (OPEN), State Level seats (GOPENS), CAP Round I",
+          "overall": 99.94,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 47); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "SC, State Level seats (GSCS), CAP Round I",
+          "overall": 99.51,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 397); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "ST, State Level seats (GSTS), CAP Round I",
+          "overall": 97.33,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 1739); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "NT-A, State Level seats (GNTAS), CAP Round I",
+          "overall": 99.75,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 211); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "NT-B, State Level seats (GNTBS), CAP Round I",
+          "overall": 99.5,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 406); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "NT-C, State Level seats (GNTCS), CAP Round I",
+          "overall": 99.74,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 217); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "NT-D, State Level seats (GNTDS), CAP Round I",
+          "overall": 99.9,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 82); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "OBC, State Level seats (GOBCS), CAP Round I",
+          "overall": 99.81,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 154); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "SEBC, State Level seats (GSEBCS), CAP Round I",
+          "overall": 99.78,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 179); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "PwD (OPEN), State Level seats (PWDOPENS), CAP Round I",
+          "overall": 98.34,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 1162); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "PwD (SC), State Level seats (PWDRSCS), CAP Round I",
+          "overall": 95.42,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 2835); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "PwD (NT-C), State Level seats (PWDRNTCS), CAP Round I",
+          "overall": 97.15,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 1893); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "PwD (NT-D), State Level seats (PWDRNTDS), CAP Round I",
+          "overall": 98.14,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 1266); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "EWS, State Level seats (EWS), CAP Round I",
+          "overall": 99.87,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 107); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        },
+        {
+          "examId": "mah-mba-cet",
+          "exam": "MAH-MBA/MMS CET",
+          "batch": "2025-27",
+          "category": "TFWS (tuition fee waiver), State Level seats (TFWS), CAP Round I",
+          "overall": 99.93,
+          "stage": "final",
+          "notes": "Closing figure, CAP Round I, Maharashtra State Level seats, A.Y. 2025-26 (closing state merit no. 57); the CET Cell prints it in brackets as the merit score. Published by State CET Cell, Maharashtra, not by JBIMS.",
+          "source": {
+            "kind": "official",
+            "title": "State CET Cell Maharashtra: Cut Off Merit for Maharashtra & Minority Seats, CAP Round-I, MBA/MMS A.Y. 2025-26 (31-07-2025)",
+            "url": "https://mba2025.mahacet.org.in/cetmba25/mba25/downloaddoc.php?fname=UEdfTUJBX0NBUDFfQ3V0b2ZmX01IXzIwMjVfMjYwODAxMjAyNTEzMDc1MS5wZGY=&flag=Tk9U",
+            "year": 2025,
+            "retrievedAt": "2026-12-12"
+          }
+        }
+      ]
     },
     {
       "slug": "kjsim-mumbai",
@@ -13394,7 +13889,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-11"
       },
       "nirfInstituteId": "IR-M-S-220",
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "lexicon-mile-pune",
@@ -13542,7 +14038,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "manage-hyderabad",
@@ -13656,7 +14153,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "masters-union-gurugram",
@@ -13975,7 +14473,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "mdi-gurgaon",
@@ -14154,7 +14653,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "mica-ahmedabad",
@@ -14350,7 +14850,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "nmims-mumbai",
@@ -14501,7 +15002,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "pibm-pune",
@@ -14718,7 +15220,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "pimr-indore",
@@ -14852,7 +15355,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "praxis-kolkata",
@@ -14987,7 +15491,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "riim-pune",
@@ -15233,7 +15738,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "sbiims-pune",
@@ -15392,7 +15898,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "scmhrd-pune",
@@ -15550,7 +16057,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "sibm-hyderabad",
@@ -15701,7 +16209,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "sibm-pune",
@@ -15853,7 +16362,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "sjmsom-iit-bombay",
@@ -16104,7 +16614,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-11"
       },
       "nirfInstituteId": "IR-M-U-0306",
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "uoh-sms-hyderabad",
@@ -16212,7 +16723,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "pdeu-som-gandhinagar",
@@ -16340,7 +16852,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-12"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "spjimr-mumbai",
@@ -16553,7 +17066,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     },
     {
       "slug": "svims-indore",
@@ -16665,7 +17179,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-12"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "tiss-mumbai",
@@ -16860,7 +17375,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-11"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "universal-ai-university",
@@ -17043,7 +17559,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-12-02"
       },
       "nirfInstituteId": null,
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": []
     },
     {
       "slug": "welingkar-mumbai",
@@ -17212,7 +17729,41 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
         "retrievedAt": "2026-11-11"
       },
       "nirfInstituteId": "IR-M-S-19472",
-      "keyDates": null
+      "keyDates": null,
+      "examCutoffs": [
+        {
+          "examId": "xat",
+          "exam": "XAT",
+          "batch": "2026-28",
+          "category": "General",
+          "overall": 80,
+          "stage": "shortlisting",
+          "notes": null,
+          "source": {
+            "kind": "official",
+            "title": "WeSchool PGDM Mumbai programme page",
+            "url": "https://www.welingkar.org/programmes/full-time-programme-in-mumbai/pgdm",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        },
+        {
+          "examId": "cmat",
+          "exam": "CMAT",
+          "batch": "2026-28",
+          "category": "General",
+          "overall": 85,
+          "stage": "shortlisting",
+          "notes": "Listed under 'ATMA Feb 2026 / CMAT 2026' column; page header says 'Score' but value appears to be a percentile.",
+          "source": {
+            "kind": "official",
+            "title": "WeSchool PGDM Mumbai programme page",
+            "url": "https://www.welingkar.org/programmes/full-time-programme-in-mumbai/pgdm",
+            "year": 2026,
+            "retrievedAt": "2026-11-11"
+          }
+        }
+      ]
     },
     {
       "slug": "xlri-jamshedpur",
@@ -17362,7 +17913,8 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "year": null,
           "retrievedAt": "2026-11-11"
         }
-      }
+      },
+      "examCutoffs": []
     }
   ],
   "exams": [
