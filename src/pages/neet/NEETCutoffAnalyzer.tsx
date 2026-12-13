@@ -39,21 +39,28 @@ import {
 import { getMccRoundCutoffs, MCC_YEAR } from "@/api/neetMcc";
 import { MCC_COURSES, MCC_QUOTAS, mccQuotaLabel } from "@/lib/neetMcc";
 import NeetMccTopCutoffs from "@/components/neet/NeetMccTopCutoffs";
+import { getStateRoundCutoffs } from "@/api/neetStateCutoffs";
+import {
+  MH_ONLY_CATEGORIES,
+  MH_STATE_QUOTA,
+  MH_STATE_QUOTA_LABEL,
+  isMhOnlyCategory,
+} from "@/lib/neetStateCutoffs";
+import { groupCutoffRows, type CutoffGroup } from "@/lib/neetCutoffGroups";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
 const ACCENT = "#059669";
 const GROUPS_PER_PAGE = 15;
 
-interface CutoffGroup {
-  key: string;
-  college: string;
-  state: string;
-  type: string;
-  quota: string;
-  category: string;
-  year: number;
-  byRound: Map<number, NEETCutoffRow>;
-  bestClosingRank: number;
+// 2026 quotas: the MCC ones, with Maharashtra state quota right after AIQ.
+const QUOTAS_2026: { value: string; label: string }[] = [
+  MCC_QUOTAS[0],
+  { value: MH_STATE_QUOTA, label: MH_STATE_QUOTA_LABEL },
+  ...MCC_QUOTAS.slice(1),
+];
+
+function quota2026Label(value: string): string {
+  return value === MH_STATE_QUOTA ? MH_STATE_QUOTA_LABEL : mccQuotaLabel(value);
 }
 
 export default function NEETCutoffAnalyzer() {
@@ -69,6 +76,8 @@ export default function NEETCutoffAnalyzer() {
   // MCC_YEAR comes from procounsel-neet-api (MCC All India Quota only: no state,
   // college type, closing score or seats); earlier years from the older source.
   const isMcc = year >= MCC_YEAR;
+  // Maharashtra state quota (2026): Maharashtra CAP rounds from /state-cutoffs.
+  const isMhState = isMcc && quota === MH_STATE_QUOTA;
 
   const [rows, setRows] = useState<NEETCutoffRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -89,11 +98,17 @@ export default function NEETCutoffAnalyzer() {
 
   // Switching between the MCC year and the older years: keep only the filters
   // the other source understands.
+  // Categories such as SEBC or NT-B exist only in Maharashtra counselling.
+  const changeQuota = (next: string) => {
+    if (next !== MH_STATE_QUOTA && isMhOnlyCategory(category)) setCategory("GN");
+    setQuota(next);
+  };
+
   const changeYear = (next: number) => {
     const nextMcc = next >= MCC_YEAR;
     if (nextMcc !== isMcc) {
-      const quotas = nextMcc ? MCC_QUOTAS.map((q) => q.value) : options.quotas;
-      if (!quotas.includes(quota)) setQuota("AIQ");
+      const quotas = nextMcc ? QUOTAS_2026.map((q) => q.value) : options.quotas;
+      if (!quotas.includes(quota)) changeQuota("AIQ");
       setState("All");
       setCollege("");
     }
@@ -109,7 +124,9 @@ export default function NEETCutoffAnalyzer() {
     const id = ++reqId.current;
     setLoading(true);
     setError(null);
-    const request: Promise<NEETCutoffRow[]> = isMcc
+    const request: Promise<NEETCutoffRow[]> = isMhState
+      ? getStateRoundCutoffs({ year, category, course, college: college || undefined })
+      : isMcc
       ? getMccRoundCutoffs({ year, category, quota, course, college: college || undefined })
       : getRoundCutoffs({
           college: college || undefined,
@@ -134,35 +151,10 @@ export default function NEETCutoffAnalyzer() {
       .finally(() => {
         if (id === reqId.current) setLoading(false);
       });
-  }, [college, state, quota, category, course, year, isMcc]);
+  }, [college, state, quota, category, course, year, isMcc, isMhState]);
 
   // Pivot flat rows into round-wise groups (one row per college / quota / category).
-  const groups = useMemo<CutoffGroup[]>(() => {
-    const map = new Map<string, CutoffGroup>();
-    for (const r of rows) {
-      const key = `${r.college}||${r.state}||${r.quota}||${r.category}`;
-      let g = map.get(key);
-      if (!g) {
-        g = {
-          key,
-          college: r.college,
-          state: r.state,
-          type: r.type,
-          quota: r.quota,
-          category: r.category,
-          year: r.year,
-          byRound: new Map(),
-          bestClosingRank: Number.POSITIVE_INFINITY,
-        };
-        map.set(key, g);
-      }
-      const existing = g.byRound.get(r.round);
-      // Keep the largest closing rank per round (last allotment in that round).
-      if (!existing || r.closing_rank > existing.closing_rank) g.byRound.set(r.round, r);
-      if (r.closing_rank && r.closing_rank < g.bestClosingRank) g.bestClosingRank = r.closing_rank;
-    }
-    return Array.from(map.values()).sort((a, b) => a.bestClosingRank - b.bestClosingRank);
-  }, [rows]);
+  const groups = useMemo<CutoffGroup[]>(() => groupCutoffRows(rows), [rows]);
 
   // Union of rounds present, for the table columns, with their labels
   // ("Round 2", or a named MCC round such as "Stray").
@@ -176,7 +168,11 @@ export default function NEETCutoffAnalyzer() {
     return Array.from(labels, ([round, label]) => ({ round, label })).sort((a, b) => a.round - b.round);
   }, [groups]);
 
-  const quotaName = isMcc ? mccQuotaLabel : quotaLabel;
+  const quotaName = isMcc ? quota2026Label : quotaLabel;
+  const categories = isMhState
+    ? [...NEET_COMMON_CATEGORIES, ...MH_ONLY_CATEGORIES]
+    : NEET_COMMON_CATEGORIES;
+  const categoryName = (v: string) => categories.find((c) => c.value === v)?.label ?? v;
 
   const totalPages = Math.max(1, Math.ceil(groups.length / GROUPS_PER_PAGE));
   const pageGroups = groups.slice((page - 1) * GROUPS_PER_PAGE, page * GROUPS_PER_PAGE);
@@ -297,8 +293,8 @@ export default function NEETCutoffAnalyzer() {
                 <Label>Quota</Label>
                 <FilterSelect
                   value={quota}
-                  onChange={setQuota}
-                  items={isMcc ? MCC_QUOTAS.map((q) => q.value) : options.quotas}
+                  onChange={changeQuota}
+                  items={isMcc ? QUOTAS_2026.map((q) => q.value) : options.quotas}
                   labelFor={quotaName}
                 />
               </div>
@@ -309,7 +305,7 @@ export default function NEETCutoffAnalyzer() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="max-h-72">
-                    {NEET_COMMON_CATEGORIES.map((c) => (
+                    {categories.map((c) => (
                       <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
                     ))}
                   </SelectContent>
@@ -375,7 +371,7 @@ export default function NEETCutoffAnalyzer() {
               ) : (
                 <>
                   <span className="font-bold text-gray-800">{groups.length.toLocaleString("en-IN")}</span>{" "}
-                  {college ? "matching entries" : "colleges"} · {category} ·{" "}
+                  {college ? "matching entries" : "colleges"} · {categoryName(category)} ·{" "}
                   {quotaName(quota)} · {isMcc ? `${course} · ` : ""}
                   {year}
                 </>
@@ -439,7 +435,10 @@ export default function NEETCutoffAnalyzer() {
                         return (
                           <tr key={g.key} className="border-t border-gray-100 hover:bg-emerald-50/30">
                             <td className="px-4 py-3 sticky left-0 bg-white">
-                              <p className="font-semibold text-gray-800 leading-snug">{g.college}</p>
+                              <p className="font-semibold text-gray-800 leading-snug">
+                                {g.college}
+                                {g.women && <WomenTag />}
+                              </p>
                               {g.state && (
                                 <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
                                   <span className="inline-flex items-center gap-1">
@@ -498,7 +497,10 @@ export default function NEETCutoffAnalyzer() {
                   );
                   return (
                     <div key={g.key} className="bg-white rounded-xl border border-emerald-100 p-4">
-                      <p className="font-bold text-gray-800 leading-snug">{g.college}</p>
+                      <p className="font-bold text-gray-800 leading-snug">
+                        {g.college}
+                        {g.women && <WomenTag />}
+                      </p>
                       {g.state && (
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
                           <span className="inline-flex items-center gap-1">
@@ -542,7 +544,9 @@ export default function NEETCutoffAnalyzer() {
               </div>
 
               <p className="mt-2 text-xs text-gray-400">
-                {isMcc
+                {isMhState
+                  ? "Numbers are the closing rank (last allotted NEET All India Rank) in each Maharashtra state quota round; “from” is the first rank allotted there in that round. Lines marked “women’s seats” are seats reserved for female candidates."
+                  : isMcc
                   ? "Numbers are the closing rank (last allotted All India Rank) in each MCC round; “from” is the first rank allotted there in that round."
                   : "Numbers are the closing rank (last allotted All India Rank) for each round; “sc” / “score” is the closing NEET score."}{" "}
                 A missing round means no seat was allotted in that round for this college / quota /
@@ -708,6 +712,10 @@ const selectClass =
 
 function Label({ children }: { children: React.ReactNode }) {
   return <label className="block text-sm font-semibold text-gray-700 mb-1.5">{children}</label>;
+}
+
+function WomenTag() {
+  return <span className="ml-1.5 text-xs font-medium text-gray-500">(women&rsquo;s seats)</span>;
 }
 
 function Step({ n, text }: { n: number; text: string }) {

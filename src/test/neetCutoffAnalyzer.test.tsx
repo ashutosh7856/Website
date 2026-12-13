@@ -8,11 +8,13 @@ import type { NEETCutoffRow } from "@/api/neetV2";
 
 const getMccRoundCutoffs = vi.hoisted(() => vi.fn());
 const getRoundCutoffs = vi.hoisted(() => vi.fn());
+const getStateRoundCutoffs = vi.hoisted(() => vi.fn());
 
 vi.mock("@/api/neetMcc", async (original) => {
   const actual = await original<typeof import("@/api/neetMcc")>();
   return { ...actual, getMccRoundCutoffs };
 });
+vi.mock("@/api/neetStateCutoffs", () => ({ getStateRoundCutoffs }));
 vi.mock("@/api/neetV2", async (original) => {
   const actual = await original<typeof import("@/api/neetV2")>();
   return {
@@ -28,6 +30,29 @@ vi.mock("lottie-react", () => ({ default: () => null }));
 
 import NEETCutoffAnalyzer from "@/pages/neet/NEETCutoffAnalyzer";
 import { mccItemsToCutoffRows } from "@/lib/neetMcc";
+import { stateItemsToCutoffRows } from "@/lib/neetStateCutoffs";
+
+const MH_ROWS: NEETCutoffRow[] = stateItemsToCutoffRows(
+  (
+    [
+      ["R1", "OPEN", 6376],
+      ["R1", "OPEN (W)", 6335],
+      ["R3", "OPEN", 9872],
+      ["SVR1", "OPEN", 12000],
+    ] as const
+  ).map(([round, quota, closingRank]) => ({
+    year: 2026,
+    state: "Maharashtra",
+    round,
+    quota,
+    category: "OPEN",
+    course: "MBBS",
+    collegeName: "GMC MUMBAI",
+    collegeCode: "1101",
+    openingRank: 1431,
+    closingRank,
+  })),
+);
 
 const MCC_ROWS: NEETCutoffRow[] = mccItemsToCutoffRows(
   (
@@ -87,6 +112,7 @@ function results(): HTMLElement {
 beforeEach(() => {
   getMccRoundCutoffs.mockReset().mockResolvedValue(MCC_ROWS);
   getRoundCutoffs.mockReset().mockResolvedValue({ cutoffs: [OLD_ROW] });
+  getStateRoundCutoffs.mockReset().mockResolvedValue(MH_ROWS);
   Element.prototype.scrollIntoView = vi.fn();
   Element.prototype.hasPointerCapture = vi.fn(() => false);
   Element.prototype.releasePointerCapture = vi.fn();
@@ -115,6 +141,8 @@ describe("/neet-cutoffs", () => {
       .find((s) => s["@type"] === "FAQPage");
     expect(faq.mainEntity[0].name).toBe("What is the NEET 2026 MBBS cut-off for government colleges?");
     expect(faq.mainEntity[0].acceptedAnswer.text).toMatch(/NEET UG 2026 MCC All India Quota Round 1/);
+    const mh = faq.mainEntity.find((q: { name: string }) => /Maharashtra state quota/.test(q.name));
+    expect(mh.acceptedAnswer.text).toMatch(/GMC Mumbai at 6,376/);
     // The static 2026 table is there without waiting for the API (it is what gets prerendered).
     expect(screen.getByRole("heading", { name: /MBBS cut-off 2026 for top government colleges/ })).toBeInTheDocument();
   });
@@ -156,5 +184,62 @@ describe("/neet-cutoffs", () => {
     expect(screen.getByText("State", { selector: "label" })).toBeInTheDocument();
     expect(screen.queryByText("Course", { selector: "label" })).not.toBeInTheDocument();
     expect(getMccRoundCutoffs).toHaveBeenCalledTimes(1);
+  });
+
+  it("loads Maharashtra state quota from the state source, with its rounds and categories", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await waitFor(results);
+
+    // Course, Quota, Category, Year.
+    const quotaTrigger = () => screen.getAllByRole("combobox")[1];
+    const categoryTrigger = () => screen.getAllByRole("combobox")[2];
+
+    // Maharashtra-only categories are not offered for All India Quota.
+    await user.click(categoryTrigger());
+    expect(screen.queryByRole("option", { name: "SEBC" })).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+
+    await user.click(quotaTrigger());
+    await user.click(screen.getByRole("option", { name: "Maharashtra State Quota" }));
+
+    await waitFor(() =>
+      expect(getStateRoundCutoffs).toHaveBeenLastCalledWith({
+        year: 2026,
+        category: "GN",
+        course: "MBBS",
+        college: undefined,
+      }),
+    );
+    const table = await waitFor(() => {
+      const t = results();
+      expect(t).toHaveTextContent("GMC MUMBAI");
+      return t;
+    });
+    expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
+      "College",
+      "Round 1",
+      "Round 3",
+      "Stray 1",
+    ]);
+    const lines = within(table).getAllByRole("row").slice(1);
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).not.toHaveTextContent("women");
+    expect(lines[1]).toHaveTextContent("(women’s seats)");
+
+    await user.click(categoryTrigger());
+    const cats = screen.getAllByRole("option").map((o) => o.textContent);
+    expect(cats).toEqual(expect.arrayContaining(["SEBC", "VJ-A", "NT-B", "NT-C", "NT-D"]));
+    await user.click(screen.getByRole("option", { name: "SEBC" }));
+    await waitFor(() =>
+      expect(getStateRoundCutoffs).toHaveBeenLastCalledWith(expect.objectContaining({ category: "SEBC" })),
+    );
+
+    // Back to All India Quota: SEBC is not an MCC category, so it falls back to General.
+    await user.click(quotaTrigger());
+    await user.click(screen.getByRole("option", { name: "All India Quota" }));
+    await waitFor(() =>
+      expect(getMccRoundCutoffs).toHaveBeenLastCalledWith(expect.objectContaining({ quota: "AIQ", category: "GN" })),
+    );
   });
 });
