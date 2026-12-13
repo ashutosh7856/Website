@@ -17,10 +17,23 @@ import { BLOGS_SNAPSHOT } from "@/data/blogsSnapshot";
 // to pick up the latest content.
 const SNAPSHOT_LIST = BLOGS_SNAPSHOT as unknown as BlogListItem[];
 
+// The live list has no slug field, so normalizeBlog derives one from the title.
+// A post published with its own slug would then never match its URL; the
+// snapshot holds the real slug (from the detail endpoint), so prefer it by id.
+const SNAPSHOT_SLUGS = new Map(SNAPSHOT_LIST.map((b) => [b.id, b.slug]));
+
+export async function fetchBlogsListWithSnapshotSlugs(): Promise<BlogListItem[]> {
+  const rows = await fetchBlogsList();
+  return rows.map((r) => {
+    const slug = SNAPSHOT_SLUGS.get(r.id);
+    return slug ? { ...r, slug } : r;
+  });
+}
+
 export function useBlogsList(options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: ["blogs", "list"],
-    queryFn: fetchBlogsList,
+    queryFn: fetchBlogsListWithSnapshotSlugs,
     enabled: options?.enabled ?? true,
     staleTime: 60_000,
     initialData: SNAPSHOT_LIST.length ? SNAPSHOT_LIST : undefined,
