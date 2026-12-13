@@ -84,7 +84,7 @@ const PAGES: Page[] = [
   ["NEET cut-offs", "Closing ranks by college and category", "/neet-cutoffs", "admission", "neet cutoff cut off closing rank mbbs medical", 9],
   ["NEET counselling", "MCC and state counselling explained", "/neet-counselling", "admission", "neet counselling mcc state quota mbbs medical admission", 9],
   ["JEE rank predictor", "Estimate your JEE Main rank", "/jee-rank-predictor", "admission", "jee main rank predictor percentile engineering", 8],
-  ["JEE college predictor", "NITs for your rank", "/jee-college-predictor", "admission", "jee college predictor nit iiit josaa engineering", 8],
+  ["JEE college predictor", "NITs, IIITs and GFTIs for your rank", "/jee-college-predictor", "admission", "jee college predictor nit iiit josaa engineering", 8],
   ["JEE counselling (JoSAA)", "Choice filling and seat allotment", "/jee-counselling", "admission", "jee counselling josaa csab choice filling engineering admission", 9],
   ["MHT-CET college predictor", "Maharashtra engineering colleges for your percentile", "/mhtcet-college-predictor", "admission", "mht cet mhtcet college predictor maharashtra engineering", 8],
   ["MHT-CET counselling (CAP)", "Maharashtra CAP rounds explained", "/mht-cet-counselling", "admission", "mht cet mhtcet counselling cap rounds maharashtra admission", 9],

@@ -266,7 +266,7 @@ export const FREE_MOCKS: FreeMockContent[] = [
       },
       {
         q: "Will my mock score tell me my JEE Main percentile?",
-        a: "No. The mock shows how you did on our questions; JEE Main percentiles are calculated by NTA from each shift's scores. Once you have your percentile, the free JEE rank and college predictors show your likely rank and the NITs within reach.",
+        a: "No. The mock shows how you did on our questions; JEE Main percentiles are calculated by NTA from each shift's scores. Once you have your percentile, the free JEE rank and college predictors show your likely rank and the NITs, IIITs and GFTIs within reach.",
       },
     ],
     related: [

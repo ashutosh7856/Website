@@ -56,7 +56,7 @@ export const JEE_RANK_PREDICTOR: JeeToolCopy = {
     {
       heading: "What to do with your rank",
       paragraphs: [
-        "Take the rank into the JEE Main college predictor to see which NITs it has reached in past JoSAA rounds. Then read how JoSAA and state counselling work before you fill your choices.",
+        "Take the rank into the JEE Main college predictor to see which NITs, IIITs and GFTIs it reached in JoSAA 2026. Then read how JoSAA and state counselling work before you fill your choices.",
       ],
     },
   ],
@@ -92,55 +92,64 @@ export const JEE_COLLEGE_PREDICTOR: JeeToolCopy = {
   path: "/jee-college-predictor",
   name: "JEE Main College Predictor",
   title: `JEE Main College Predictor ${Y} by Rank & Percentile`,
-  description: `Free JEE Main college predictor for ${Y}. Enter your marks or percentile, category, quota and seat pool to see the NITs your rank has reached in past JoSAA rounds, marked Safe, Moderate or Reach.`,
+  description: `Free JEE Main college predictor for ${Y}. Enter your marks or percentile, category, home state and seat pool to see the NITs, IIITs and GFTIs your rank reached in JoSAA 2026, marked Safe, Moderate or Reach.`,
   h1: `JEE Main College Predictor ${Y}`,
-  lead: "Enter your JEE Main marks or percentile with your category, quota and seat pool. You get the NITs your rank has reached in past JoSAA rounds, with each one's closing rank and your chance. Cut-offs change every year, so treat the list as a guide.",
+  lead: "Enter your JEE Main marks or percentile with your category, home state and seat pool. You get the NITs, IIITs and GFTIs your rank reached in JoSAA 2026, with each one's closing rank, quota and your chance. Cut-offs change every year, so treat the list as a guide.",
   how: [
     {
       heading: "How the college predictor works",
       paragraphs: [
-        "The predictor first turns your marks or percentile into an estimated JEE Main rank. It then compares that rank with NIT closing ranks from past JoSAA rounds, for the category, quota and seat pool you chose.",
+        "The predictor first turns your marks or percentile into an estimated JEE Main rank. It then compares that rank with the closing ranks of the final JoSAA 2026 round at NITs, IIITs and GFTIs, for your category, home state and seat pool.",
         "A closing rank is the last rank that got a seat in that programme in that round. If your rank is comfortably inside it, your chance is better; if it is close to or past it, the seat is less likely.",
       ],
     },
     {
       heading: "How to read Safe, Moderate and Reach",
       paragraphs: [
-        "Safe, Moderate and Reach are the predictor's high, medium and low chance bands. Safe means your estimated rank sits well inside the past closing rank, Moderate means it is close, and Reach means you would need the closing rank to move in your favour.",
-        "A balanced choice list has all three: a few Reach options at the top, a solid middle of Moderate ones and enough Safe ones at the end that you are not left without a seat. Closing ranks change every year and every round, so none of these is a guarantee.",
+        "Safe, Moderate and Reach are the predictor's high, medium and low chance bands. Safe means your estimated rank sits well inside the closing rank, Moderate means it is close, and Reach means you would need the closing rank to move in your favour.",
+        "Each college also shows the quota its seat falls under: Home State, Other State or All India. A balanced choice list has all three bands: a few Reach options at the top, a solid middle of Moderate ones and enough Safe ones at the end that you are not left without a seat. Closing ranks change every year and every round, so none of these is a guarantee.",
       ],
     },
     {
       heading: "Choosing the inputs",
       paragraphs: [
-        "Use your percentile once NTA has published it; before the result, use your expected marks and how hard your shift felt. Pick the category you will be allotted under, the quota you are eligible for, and the seat pool: Female-only seats are an extra pool, so female candidates should check both.",
+        "Use your percentile once NTA has published it; before the result, use your expected marks and how hard your shift felt. Pick the category you will be allotted under and, if you are OBC-NCL, EWS, SC or ST, add your category rank once you have it: category seats close on category ranks.",
+        "Add your home state to see home-state seats at the NITs in your state; every other NIT is checked on its other-state seats. Female-only seats are an extra pool, so female candidates should check both pools.",
       ],
     },
   ],
   faqs: [
     {
       q: "Which colleges does the JEE Main college predictor cover?",
-      a: "The National Institutes of Technology (NITs), which admit through JoSAA on JEE Main ranks. IIITs and other government-funded institutes are not included, so check their cut-offs on the JoSAA website. You can sort the list by closing rank.",
+      a: "The NITs, IIITs and other Government Funded Technical Institutes (GFTIs) that admit through JoSAA on JEE Main ranks. IITs are not included, because they admit on JEE Advanced ranks. You can switch between NITs, IIITs and GFTIs and sort the list by closing rank.",
     },
     {
       q: "What data are the predictions based on?",
-      a: "NIT closing ranks from past JoSAA rounds for each institute and programme, matched to your category, quota and seat pool. Cut-offs change every year, so use them as a guide, not a promise.",
+      a: "The closing ranks of the final JoSAA 2026 round for each institute and programme, matched to your category, home state and seat pool. Cut-offs change every year, so use them as a guide, not a promise.",
     },
     {
       q: "What do Safe, Moderate and Reach mean?",
-      a: "They are the predictor's high, medium and low chance bands. Safe means your estimated rank is well inside the programme's past closing rank, Moderate means it is close, and Reach means the closing rank would have to move in your favour.",
+      a: "They are the predictor's high, medium and low chance bands. Safe means your estimated rank is well inside the programme's closing rank, Moderate means it is close, and Reach means the closing rank would have to move in your favour.",
     },
     {
       q: "Should I enter marks or percentile?",
       a: "Your percentile, once NTA has published your result. Before that, enter your expected marks and choose how hard your shift was, and the predictor estimates the percentile and rank for you.",
     },
     {
-      q: "What do Home State quota and Female-only pool mean?",
-      a: "At NITs, part of the seats are for candidates from the state the NIT is in (Home State quota). The Female-only pool is a set of extra seats for female candidates, who are also considered for Gender-Neutral seats, so they should check both.",
+      q: "Why does the predictor ask for my home state?",
+      a: "At NITs, part of the seats are for candidates from the state the NIT is in (Home State quota) and the rest are Other State seats. With your home state, the predictor checks home-state seats at the NITs in your state and other-state seats everywhere else. IIITs and most GFTIs fill their seats on an All India basis, open to everyone.",
+    },
+    {
+      q: "Should I enter my category rank?",
+      a: "If you are OBC-NCL, EWS, SC or ST and have your category rank, yes. Category seats close on category ranks, so the list is more accurate with it. Without it, the predictor uses your overall rank for every seat, which is the cautious reading.",
+    },
+    {
+      q: "What does the Female-only pool mean?",
+      a: "It is a set of extra seats for female candidates, who are also considered for Gender-Neutral seats, so they should check both pools.",
     },
     {
       q: "Does a Safe college guarantee a seat?",
-      a: "No. Seats depend on this year's closing ranks, how many candidates choose each programme and the order of your own choices. A Safe result means past rounds closed well beyond your rank, nothing more.",
+      a: "No. Seats depend on this year's closing ranks, how many candidates choose each programme and the order of your own choices. A Safe result means the last round closed well beyond your rank, nothing more.",
     },
   ],
 };

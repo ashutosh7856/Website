@@ -27,7 +27,7 @@ const NEXT_STEPS: LinkItem[] = [
   { to: JEE_SHIFT_PERCENTILE_PATH, label: "Shift-wise percentile predictor", detail: "Percentile for your marks in your own shift" },
   { to: JEE_ANSWER_KEY_PATH, label: "JEE Main 2027 answer key", detail: "Shift-wise key, objections and scoring" },
   { to: "/jee-rank-predictor", label: "JEE Main rank predictor", detail: "Your expected rank from your marks" },
-  { to: "/jee-college-predictor", label: "JEE Main college predictor", detail: "NITs for your rank" },
+  { to: "/jee-college-predictor", label: "JEE Main college predictor", detail: "NITs, IIITs and GFTIs for your rank" },
   { to: JEE_MOCK_PATH, label: "Free JEE Main mock test", detail: "Full-length, +4/−1, with solutions" },
   { to: "/exams/jee-main", label: "JEE Main exam guide", detail: "Dates, pattern, eligibility and colleges" },
 ];

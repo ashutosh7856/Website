@@ -9,6 +9,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
+  JEE_COLLEGE_TOP_N,
+  JEE_HOME_STATES,
   predictJEEColleges,
   type JEECollegePredictionResponse,
   type College,
@@ -39,9 +41,10 @@ import {
   JeeHero,
   JeeToolContent,
   PredictionError,
+  QuotaBadge,
   SkeletonBlock,
 } from "@/components/jee/JeeUi";
-import { jeeCrumbs, jeeToolJsonLd } from "@/lib/jeeTools";
+import { jeeCrumbs, jeeToolJsonLd, josaaSourceLabel } from "@/lib/jeeTools";
 import { estimateJeeRank, type JeeRankEstimate } from "@/lib/jeeRankEstimate";
 import { trackEvent } from "@/lib/analytics";
 
@@ -53,8 +56,21 @@ const MAX_MARKS = 300;
 const INSTITUTE_FILTERS = ["All Institutes", "NITs", "IIITs", "GFTIs"] as const;
 const FILTER_LABEL: Record<string, string> = { "All Institutes": "All", NITs: "NITs", IIITs: "IIITs", GFTIs: "GFTIs" };
 
-/** The institute-type filter, as the page has always applied it (by the short name). */
+const TYPE_FOR_FILTER: Record<string, string> = { NITs: "NIT", IIITs: "IIIT", GFTIs: "GFTI" };
+
+/** Categories with their own seats, where a category rank can be compared. */
+const CATEGORIES_WITH_RANK = new Set(["OBC", "EWS", "SC", "ST"]);
+
+/** "" in the form = no home state chosen. Radix Select items can't use "" as a value. */
+const NO_STATE = "__none";
+
+/**
+ * The institute-type filter: by the answer's institute type, or for an answer
+ * without one (the backup service) by the short name, as the page always did.
+ */
 function matchesInstitute(college: College, filter: string): boolean {
+  if (filter === "All Institutes") return true;
+  if (college.institute_type) return college.institute_type === TYPE_FOR_FILTER[filter];
   const name = college.institute_short.toUpperCase();
   if (filter === "NITs") {
     return name.includes("NIT");
@@ -78,7 +94,10 @@ export default function JEECollegePredictor() {
   const [scoreTouched, setScoreTouched] = useState(false);
   const [shiftLevel, setShiftLevel] = useState<string>("moderate");
   const [category, setCategory] = useState<string>("General");
-  const [quota, setQuota] = useState<string>("All India");
+  // Optional: with it, home-state seats at NITs in that state are counted (JoSAA's rule).
+  const [homeState, setHomeState] = useState<string>("");
+  // Optional, only for categories with their own seats.
+  const [categoryRank, setCategoryRank] = useState<string>("");
   const [pool, setPool] = useState<string>("Gender-Neutral");
   const [isLoading, setIsLoading] = useState(false);
   const [prediction, setPrediction] =
@@ -107,9 +126,19 @@ export default function JEECollegePredictor() {
     percentile: string;
     shiftLevel: string;
     category: string;
-    quota: string;
+    homeState: string;
+    categoryRank: number | null;
     pool: string;
   } | null>(null);
+
+  const showCategoryRank = CATEGORIES_WITH_RANK.has(category);
+  const categoryRankValue = Number(categoryRank);
+  const categoryRankError =
+    showCategoryRank && categoryRank.trim() !== "" && !(Number.isInteger(categoryRankValue) && categoryRankValue >= 1)
+      ? "Enter a whole number, or leave it blank"
+      : null;
+  /** The category rank to send: only for a category with its own seats, and only a valid one. */
+  const sentCategoryRank = showCategoryRank && categoryRank.trim() !== "" && !categoryRankError ? categoryRankValue : null;
 
   const runPrediction = async () => {
     // Validation based on mode
@@ -146,8 +175,8 @@ export default function JEECollegePredictor() {
       summary: [
         mode === "marks" ? `${marks} marks` : `${percentile} percentile`,
         `${shiftLevel} shift`,
-        category,
-        quota,
+        sentCategoryRank !== null ? `${category} (category rank ${sentCategoryRank})` : category,
+        ...(homeState ? [`home state ${homeState}`] : []),
         pool,
       ].join(" · "),
     };
@@ -155,7 +184,7 @@ export default function JEECollegePredictor() {
     setSearch(searchInfo);
 
     // Check if params actually changed
-    const currentParams = { mode, marks, percentile, shiftLevel, category, quota, pool };
+    const currentParams = { mode, marks, percentile, shiftLevel, category, homeState, categoryRank: sentCategoryRank, pool };
     const paramsChanged = !lastParamsRef.current ||
       JSON.stringify(lastParamsRef.current) !== JSON.stringify(currentParams);
     if (!paramsChanged && prediction) return;
@@ -166,12 +195,16 @@ export default function JEECollegePredictor() {
 
     try {
       // Open to everyone: the college API needs no account.
+      // Other-state seats unless a home state is given (the backup service only knows the quota).
       const requestData: Parameters<typeof predictJEEColleges>[0] = {
         shift_level: shiftLevel,
         category,
-        quota,
+        quota: "Other State",
         pool,
+        top_n: JEE_COLLEGE_TOP_N,
       };
+      if (homeState) requestData.home_state = homeState;
+      if (sentCategoryRank !== null) requestData.category_rank = sentCategoryRank;
 
       // Add only marks OR percentile, not both
       if (mode === "marks") {
@@ -286,10 +319,10 @@ export default function JEECollegePredictor() {
     setCurrentPage(1);
   }, [instituteFilter, sortBy]);
 
-  // Clear prediction when category, quota, pool, or shift level changes to force re-fetch
+  // Clear prediction when category, home state, category rank, pool, or shift level changes to force re-fetch
   useEffect(() => {
     setPrediction(null);
-  }, [category, quota, pool, shiftLevel]);
+  }, [category, homeState, sentCategoryRank, pool, shiftLevel]);
 
   const switchMode = (next: PredictionMode) => {
     if (next === mode) return;
@@ -317,9 +350,20 @@ export default function JEECollegePredictor() {
     score: `${uid}-score`,
     shift: `${uid}-shift`,
     category: `${uid}-category`,
-    quota: `${uid}-quota`,
+    categoryRank: `${uid}-category-rank`,
+    homeState: `${uid}-home-state`,
     pool: `${uid}-pool`,
   };
+
+  // The service's rank first; the one worked out here from the same score only if it sent none.
+  const displayRank = useMemo(() => {
+    if (!prediction) return null;
+    if (Number.isFinite(prediction.estimated_rank)) return prediction.estimated_rank;
+    const local = estimateJeeRank(mode === "marks" ? { marks: parseFloat(marks) } : { percentile: parseFloat(percentile) });
+    return local?.estimatedRank ?? null;
+    // Recomputed only when a new answer arrives (the score in the form may have moved on since).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prediction]);
 
   // Page numbers around the current page (at most 5), as before.
   const pageNumbers = Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
@@ -335,7 +379,7 @@ export default function JEECollegePredictor() {
         title={COPY.title}
         description={COPY.description}
         canonical={COPY.path}
-        keywords={`JEE Main college predictor, JEE college predictor by rank, JEE college predictor by percentile, NIT predictor, JoSAA college predictor ${ADMISSION_YEAR}`}
+        keywords={`JEE Main college predictor, JEE college predictor by rank, JEE college predictor by percentile, NIT predictor, IIIT predictor, JoSAA college predictor ${ADMISSION_YEAR}`}
         jsonLd={jeeToolJsonLd(COPY)}
       />
       <main className="min-h-screen bg-[#F4F6FC] pb-8 text-[#0E1629]">
@@ -439,14 +483,41 @@ export default function JEECollegePredictor() {
                   </Select>
                 </JeeField>
 
-                <JeeField id={ids.quota} label="Quota">
-                  <Select value={quota} onValueChange={setQuota}>
-                    <SelectTrigger id={ids.quota} className={JEE_SELECT_CLASS}>
-                      <SelectValue placeholder="Select quota" />
+                {showCategoryRank && (
+                  <JeeField
+                    id={ids.categoryRank}
+                    label="Category rank"
+                    hint="Optional. Leave blank if you don't have it yet"
+                    error={categoryRankError}
+                  >
+                    <input
+                      id={ids.categoryRank}
+                      type="number"
+                      inputMode="numeric"
+                      step="1"
+                      min="1"
+                      value={categoryRank}
+                      onChange={(e) => setCategoryRank(e.target.value)}
+                      placeholder="e.g. 4500"
+                      aria-invalid={!!categoryRankError || undefined}
+                      aria-describedby={categoryRankError ? `${ids.categoryRank}-error` : `${ids.categoryRank}-hint`}
+                      className={JEE_INPUT_CLASS}
+                    />
+                  </JeeField>
+                )}
+
+                <JeeField id={ids.homeState} label="Your home state" hint="Optional. Adds home-state seats at NITs">
+                  <Select value={homeState} onValueChange={(value) => setHomeState(value === NO_STATE ? "" : value)}>
+                    <SelectTrigger id={ids.homeState} aria-describedby={`${ids.homeState}-hint`} className={JEE_SELECT_CLASS}>
+                      <SelectValue placeholder="Choose your state" />
                     </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="All India">All India</SelectItem>
-                      <SelectItem value="Home State">Home State</SelectItem>
+                    <SelectContent className="max-h-72">
+                      <SelectItem value={NO_STATE}>Don't use a home state</SelectItem>
+                      {JEE_HOME_STATES.map((state) => (
+                        <SelectItem key={state} value={state}>
+                          {state}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </JeeField>
@@ -464,7 +535,7 @@ export default function JEECollegePredictor() {
                 </JeeField>
 
                 <JeeSubmitCell>
-                  <button type="submit" disabled={isLoading || !!scoreError} className={JEE_PRIMARY_CLASS}>
+                  <button type="submit" disabled={isLoading || !!scoreError || !!categoryRankError} className={JEE_PRIMARY_CLASS}>
                     {isLoading ? (
                       <>
                         <Loader2 className="h-5 w-5 animate-spin motion-reduce:animate-none" aria-hidden />
@@ -558,19 +629,22 @@ export default function JEECollegePredictor() {
                         Colleges for your rank
                       </h2>
                       <p className="mt-1.5 text-[14px] text-slate-600">
-                        {Number.isFinite(prediction.estimated_rank) && (
+                        {displayRank !== null && (
                           <>
                             Estimated rank{" "}
-                            <span className="font-semibold tabular-nums text-[#182452]">{formatRank(prediction.estimated_rank)}</span>
+                            <span className="font-semibold tabular-nums text-[#182452]">{formatRank(displayRank)}</span>
                             {" · "}
                           </>
                         )}
-                        {category} · {quota} · {pool}
+                        {category}
+                        {prediction.home_state || homeState ? ` · ${prediction.home_state || homeState}` : ""} · {pool}
                       </p>
-                      <p className="mt-1 text-[13px] text-slate-500">NIT closing ranks from past JoSAA rounds, as a guide. Cut-offs change every year.</p>
+                      <p className="mt-1 text-[13px] text-slate-500">
+                        {josaaSourceLabel(prediction.year, prediction.round)}, as a guide. Cut-offs change every year.
+                      </p>
                     </div>
                     <WhatsAppShare
-                      summary={`My JEE Main college prediction: ${prediction.colleges.length} college options${Number.isFinite(prediction.estimated_rank) ? ` at an estimated rank of ~${formatShareNumber(prediction.estimated_rank)}` : ""}. Check which colleges fit your rank:`}
+                      summary={`My JEE Main college prediction: ${prediction.colleges.length} college options${displayRank !== null ? ` at an estimated rank of ~${formatShareNumber(displayRank)}` : ""}. Check which colleges fit your rank:`}
                       path="/jee-college-predictor"
                       predictor="jee_college_predictor"
                     />
@@ -632,15 +706,27 @@ export default function JEECollegePredictor() {
                           const isExpanded = expandedPrograms.has(actualIndex);
                           const programs = college.program_name ?? [];
                           const hasMultiplePrograms = programs.length > 1;
+                          const femaleOnly = /female/i.test(college.gender ?? "");
 
                           return (
                             <li key={actualIndex} className="grid gap-3 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6 sm:px-6">
                               <div className="min-w-0">
                                 <h3 className="font-[Poppins] text-[16px] font-semibold leading-snug text-[#0E1629]">
-                                  {college.institute_short}
+                                  {college.institute || college.institute_short}
                                 </h3>
+                                {(college.state || college.quota || femaleOnly) && (
+                                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[13px] text-slate-500">
+                                    {college.state && <span>{college.state}</span>}
+                                    <QuotaBadge quota={college.quota} />
+                                    {femaleOnly && (
+                                      <span className="inline-flex items-center rounded-md bg-rose-50 px-2 py-0.5 text-[12px] font-medium text-rose-700 ring-1 ring-inset ring-rose-200">
+                                        Female-only seat
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
                                 {programs.length > 0 && (
-                                  <div className="mt-1">
+                                  <div className="mt-2">
                                     {!isExpanded && <p className="text-[14px] leading-6 text-slate-600">{programs[0]}</p>}
                                     {isExpanded && (
                                       <ul className="space-y-1 text-[14px] leading-6 text-slate-600">
@@ -691,7 +777,7 @@ export default function JEECollegePredictor() {
                       {/* Only types with results get a tab, so an empty list means no college at all. */}
                       <p className="font-[Poppins] text-[16px] font-semibold text-[#0E1629]">No colleges matched these details</p>
                       <p className="mx-auto mt-1.5 max-w-md text-[14px] leading-6 text-slate-600">
-                        Try another quota or seat pool, or ask a counsellor to look at your options with you.
+                        Try another home state or seat pool, or ask a counsellor to look at your options with you.
                       </p>
                     </div>
                   )}

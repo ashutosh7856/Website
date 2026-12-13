@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import type { JeeFaq, JeeToolCopy } from "@/content/jeePredictors";
 import { engineeringCollegesAccepting } from "@/lib/examGuideColleges";
-import { JEE_PAGES, chanceTier, type ChanceTier, type JeeCrumb } from "@/lib/jeeTools";
+import { JEE_PAGES, chanceTier, josaaQuota, type ChanceTier, type JeeCrumb, type JosaaQuotaKind } from "@/lib/jeeTools";
 
 /**
  * Shared pieces of the JEE Main tools (rank and college predictor): the page
@@ -127,6 +127,23 @@ export function ChanceBadge({ chance }: { chance: string }) {
     >
       <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${style ? style.dot : "bg-slate-400"}`} />
       {style ? style.label : chance}
+    </span>
+  );
+}
+
+const QUOTA_STYLE: Record<JosaaQuotaKind, string> = {
+  home: "bg-[#EEF0FE] text-[#2F43F2] ring-[#2F43F2]/15",
+  other: "bg-slate-50 text-slate-600 ring-slate-200",
+  "all-india": "bg-slate-50 text-slate-600 ring-slate-200",
+};
+
+/** The seat's quota (Home State, Other State, All India); nothing for a quota it doesn't know. */
+export function QuotaBadge({ quota }: { quota?: string | null }) {
+  const q = josaaQuota(quota);
+  if (!q) return null;
+  return (
+    <span className={`inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-[12px] font-medium ring-1 ring-inset ${QUOTA_STYLE[q.kind]}`}>
+      {q.label}
     </span>
   );
 }

@@ -23,10 +23,35 @@ export function chanceTier(chance: string | null | undefined): ChanceTier | null
   return null;
 }
 
+export type JosaaQuotaKind = "home" | "other" | "all-india";
+
+/**
+ * A JoSAA seat quota as the student reads it. HS is Home State; GO (NIT Goa) and
+ * JK / LA (NIT Srinagar) are home-state quotas too. OS is Other State, AI All India.
+ */
+export function josaaQuota(quota: string | null | undefined): { kind: JosaaQuotaKind; label: string } | null {
+  const q = (quota ?? "").trim().toUpperCase();
+  if (q === "HS" || q === "GO" || q === "JK" || q === "LA") return { kind: "home", label: "Home State" };
+  if (q === "OS") return { kind: "other", label: "Other State" };
+  if (q === "AI") return { kind: "all-india", label: "All India" };
+  return null;
+}
+
+/** The last JoSAA round of each year with closing ranks on the site, so a result can say "final round". */
+const JOSAA_FINAL_ROUND: Record<number, number> = { 2025: 6, 2026: 5 };
+
+/** "JoSAA 2026 closing ranks (final round)" from the year and round of an answer; generic without them. */
+export function josaaSourceLabel(year?: number | null, round?: number | null): string {
+  if (!year) return "Closing ranks from past JoSAA rounds";
+  if (!round) return `JoSAA ${year} closing ranks`;
+  const which = JOSAA_FINAL_ROUND[year] === round ? "final round" : `round ${round}`;
+  return `JoSAA ${year} closing ranks (${which})`;
+}
+
 /** Every JEE page on the site, so each one links to the rest. */
 export const JEE_PAGES: { label: string; to: string; detail: string }[] = [
   { label: "JEE Main rank predictor", to: "/jee-rank-predictor", detail: "Your expected rank from your marks" },
-  { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs for your rank" },
+  { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs, IIITs and GFTIs for your rank" },
   { label: "JEE Main marks vs percentile", to: "/jee-main-marks-vs-percentile", detail: "Percentile and rank for your marks" },
   { label: "JEE Main score calculator", to: "/jee-main-score-calculator", detail: "Marks, percentile and rank from your answers" },
   { label: "JEE Main shift-wise percentile predictor", to: "/jee-main-shift-wise-percentile-predictor", detail: "Percentile for your marks in your own shift" },
