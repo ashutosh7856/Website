@@ -137,10 +137,10 @@ export const FREE_MOCKS: FreeMockContent[] = [
     fullName: "Joint Entrance Examination (Main), Paper 1 (B.E./B.Tech.)",
     guidePath: "/exams/jee-main",
     title: `Free JEE Main Mock Test ${Y} with Solutions`,
-    description: `Take two free full-length JEE Main ${Y} mock tests online: 75 questions in 3 hours with +4/−1 marking, plus Physics, Chemistry and Maths tests, step-by-step solutions and your score.`,
+    description: `Take three free full-length JEE Main ${Y} mock tests online: 75 questions in 3 hours with +4/−1 marking, plus Physics, Chemistry and Maths tests, step-by-step solutions and your score.`,
     h1: `Free JEE Main Mock Test ${Y}`,
     answer:
-      "Take two full-length JEE Main Paper 1 mocks online for free, each with 75 questions in 3 hours: 25 each in Physics, Chemistry and Mathematics (20 multiple choice and 5 numerical answers per subject), marked +4 for a correct answer and −1 for a wrong one. Each mock also comes as a separate timed test for every subject, with your score by subject the moment you submit and a step-by-step solution for every question. The questions are ProCounsel originals written in the JEE Main pattern, not NTA papers.",
+      "Take three full-length JEE Main Paper 1 mocks online for free, each with 75 questions in 3 hours: 25 each in Physics, Chemistry and Mathematics (20 multiple choice and 5 numerical answers per subject), marked +4 for a correct answer and −1 for a wrong one. Each mock also comes as a separate timed test for every subject, with your score by subject the moment you submit and a step-by-step solution for every question. The questions are ProCounsel originals written in the JEE Main pattern, not NTA papers.",
     papers: JEE_PAPERS,
     pattern: {
       intro: "Every full mock follows the JEE Main Paper 1 (B.E./B.Tech.) pattern NTA has used in recent sessions.",
@@ -241,8 +241,8 @@ export const FREE_MOCKS: FreeMockContent[] = [
         a: "Yes. It follows the Paper 1 pattern of recent sessions: 75 compulsory questions in 3 hours, 25 each in Physics, Chemistry and Mathematics (20 multiple choice and 5 numerical in each), +4 for a correct answer and −1 for a wrong one, including numerical answers. NTA confirms the pattern for each session in its information bulletin.",
       },
       {
-        q: "What is the difference between Mock 01 and Mock 02?",
-        a: "They are two separate papers with different questions, both in the same JEE Main pattern and marking. Take Mock 01 first, review it, work on your weak chapters and then take Mock 02 to see whether your score has moved.",
+        q: "What is the difference between Mock 01, Mock 02 and Mock 03?",
+        a: "They are three separate papers with different questions, all in the same JEE Main pattern and marking. Take them in order: after each one, review it and work on your weak chapters, then take the next to see whether your score has moved.",
       },
       {
         q: "Are these questions from past JEE Main papers?",
@@ -283,10 +283,10 @@ export const FREE_MOCKS: FreeMockContent[] = [
     fullName: "National Eligibility cum Entrance Test (Undergraduate)",
     guidePath: "/exams/neet-ug",
     title: `Free NEET Mock Test ${Y} with Solutions`,
-    description: `Take a free full-length NEET ${Y} mock test online: 180 questions in 3 hours for 720 marks with +4/−1 marking, plus Physics, Chemistry, Botany and Zoology tests and solutions.`,
+    description: `Take two free full-length NEET ${Y} mock tests online: 180 questions in 3 hours for 720 marks with +4/−1 marking, plus Physics, Chemistry, Botany and Zoology tests and solutions.`,
     h1: `Free NEET Mock Test ${Y}`,
     answer:
-      "Take a full-length NEET UG mock online for free: 180 compulsory multiple-choice questions in 3 hours for 720 marks, 45 each in Physics, Chemistry, Botany and Zoology, marked +4 for a correct answer and −1 for a wrong one. You also get a separate timed test for each subject, your score by subject the moment you submit, and an explanation for every question. The questions are ProCounsel originals based on the NCERT syllabus, not NTA papers.",
+      "Take two full-length NEET UG mocks online for free, each with 180 compulsory multiple-choice questions in 3 hours for 720 marks, 45 each in Physics, Chemistry, Botany and Zoology, marked +4 for a correct answer and −1 for a wrong one. You also get a separate timed test for each subject, your score by subject the moment you submit, and an explanation for every question. The questions are ProCounsel originals based on the NCERT syllabus, not NTA papers.",
     papers: NEET_PAPERS,
     pattern: {
       intro: "Every full mock follows the NEET UG pattern NTA has used in recent years.",

@@ -1,6 +1,6 @@
 /**
  * Free mock tests for JEE Main and NEET UG (procounsel-neet-api: exams "jee-main" / "neet-ug",
- * papers pc-jee-main-mock-01 and -02 / pc-neet-ug-mock-01). Plain JS so scripts/site-routes.mjs
+ * papers pc-jee-main-mock-01 to -03 / pc-neet-ug-mock-01 and -02). Plain JS so scripts/site-routes.mjs
  * (Node) can prerender and list the same public pages the app routes. Each exam page lists its
  * papers in order; a new paper published in the API is shown once it is added here and in
  * src/content/freeMocks.ts.
@@ -18,13 +18,17 @@ export const FREE_MOCK_PAGES = Object.freeze([
     papers: [
       { paperId: "pc-jee-main-mock-01", label: "Mock 01" },
       { paperId: "pc-jee-main-mock-02", label: "Mock 02" },
+      { paperId: "pc-jee-main-mock-03", label: "Mock 03" },
     ],
   },
   {
     slug: "neet-ug",
     path: "/free-neet-mock-test",
     examId: "neet-ug",
-    papers: [{ paperId: "pc-neet-ug-mock-01", label: "Mock 01" }],
+    papers: [
+      { paperId: "pc-neet-ug-mock-01", label: "Mock 01" },
+      { paperId: "pc-neet-ug-mock-02", label: "Mock 02" },
+    ],
   },
 ]);
 
