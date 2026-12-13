@@ -1,5 +1,6 @@
 import { EXAM_DATES } from "@/data/homeExams";
 import { JEE_MAIN_SYLLABUS_PATH } from "@/content/jeeMainSyllabus";
+import { JEE_MAIN_PYQ_PATH } from "@/content/jeeMainPyq";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import type { ExamGuideSlug } from "@/lib/examGuideRoutes.mjs";
 import type { PredictorStripExam } from "@/lib/predictorPartnerData";
@@ -66,6 +67,8 @@ export interface ExamGuide {
   };
   /** A page listing the full syllabus, linked under the pattern. */
   syllabusPath?: string;
+  /** A page of previous year papers, linked next to the syllabus. */
+  pyqPath?: string;
   dates: {
     /**
      * Announced dates: from EXAM_DATES, or quoted from an official notice
@@ -285,6 +288,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
       ],
     },
     syllabusPath: JEE_MAIN_SYLLABUS_PATH,
+    pyqPath: JEE_MAIN_PYQ_PATH,
     dates: {
       announced: JEE_MAIN_DATES,
       usual: [

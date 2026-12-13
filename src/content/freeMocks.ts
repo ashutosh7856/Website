@@ -3,6 +3,7 @@ import type { FreeMockSlug } from "@/lib/freeMockRoutes.mjs";
 import { FREE_MOCK_PAGES } from "@/lib/freeMockRoutes.mjs";
 import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import { JEE_MAIN_SYLLABUS_PATH } from "@/content/jeeMainSyllabus";
+import { JEE_MAIN_PYQ_PATH } from "@/content/jeeMainPyq";
 
 /**
  * Copy for the free mock test pages (/free-jee-main-mock-test, /free-neet-mock-test).
@@ -55,6 +56,8 @@ export interface FreeMockContent {
   coverage: { subject: string; chapters: string[] }[];
   /** A page listing the full syllabus, linked under the coverage. */
   syllabusPath?: string;
+  /** A page of previous year papers, linked next to the syllabus. */
+  pyqPath?: string;
   steps: HowToStep[];
   faqs: Faq[];
   related: { to: string; label: string }[];
@@ -158,6 +161,7 @@ export const FREE_MOCKS: FreeMockContent[] = [
     },
     source: { label: "NTA JEE (Main) official website", url: "https://jeemain.nta.nic.in/" },
     syllabusPath: JEE_MAIN_SYLLABUS_PATH,
+    pyqPath: JEE_MAIN_PYQ_PATH,
     coverage: [
       {
         subject: "Physics",
