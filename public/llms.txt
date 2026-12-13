@@ -52,6 +52,7 @@
 - [JEE Main shift-wise percentile predictor](https://procounsel.co.in/jee-main-shift-wise-percentile-predictor/): pick a 2026 Session 1 or Session 2 shift and enter marks (−75 to 300) for the percentile and rank range those marks reached in that shift, with every shift's marks for 99, 98, 95 and 90 percentile
 - [Free JEE Main mock test](https://procounsel.co.in/free-jee-main-mock-test/): three full-length 75-question Paper 1 mocks (+4/−1), each with Physics, Chemistry and Maths tests and solutions
 - [JEE Main syllabus](https://procounsel.co.in/jee-main-syllabus/): every Physics, Chemistry and Maths unit of Paper 1 with its topics, the units removed since 2024 and the exam pattern
+- [JEE Main previous year papers](https://procounsel.co.in/jee-main-previous-year-papers/): JEE Main 2026, 2025 and 2024 Paper 1 shifts by session and date, with the official question papers where available, each shift's reported difficulty and chapter weightage
 - [Free NEET mock test](https://procounsel.co.in/free-neet-mock-test/): two full-length 180-question NEET UG mocks (+4/−1), each with Physics, Chemistry, Botany and Zoology tests, with explanations
 - [MBA entrance exams](https://procounsel.co.in/mba-entrance-exams/): CAT, XAT, SNAP, NMAT, CMAT, MAH-CET, MAT and GMAT compared
 - [CAT exam pattern and dates](https://procounsel.co.in/mba-entrance-exams/cat/): from the CAT Centre's notices

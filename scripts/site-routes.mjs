@@ -157,6 +157,8 @@ export const STATIC_ROUTES = [
   ...EXAM_GUIDE_ROUTES,
   // JEE Main Paper 1 syllabus, unit by unit (src/content/jeeMainSyllabus.ts).
   "/jee-main-syllabus",
+  // JEE Main Paper 1 previous year papers by year, session and shift (src/content/jeeMainPyq.ts).
+  "/jee-main-previous-year-papers",
 
   // International university campuses in India (src/lib/indiaCampusRoutes.mjs).
   ...INDIA_CAMPUS_ROUTES,
@@ -595,6 +597,7 @@ export function routeToPriority(route) {
   ) return "0.85";
   if (FREE_MOCK_ROUTES.includes(route)) return "0.9";
   if (route === "/jee-main-syllabus") return "0.9";
+  if (route === "/jee-main-previous-year-papers") return "0.9";
   if (JEE_RESULT_ROUTES.includes(route)) return "0.9";
   if (SNAP_ANSWER_KEY_ROUTES.includes(route)) return "0.9";
   if (XAT_RESULT_ROUTES.includes(route)) return "0.9";

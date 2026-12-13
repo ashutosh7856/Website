@@ -15,6 +15,7 @@ import {
   REMOVED_UNITS,
   type SyllabusSubject,
 } from "@/content/jeeMainSyllabus";
+import { JEE_MAIN_PYQ_PATH } from "@/content/jeeMainPyq";
 import { JEE_SESSION1 } from "@/data/homeExams";
 import { EXAMS_HUB_PATH, examGuidePath } from "@/lib/examGuideRoutes.mjs";
 import { faqJsonLd } from "@/lib/mbaPublic";
@@ -38,6 +39,7 @@ const TABS = [
 
 const TOOLS = [
   { to: MOCK_PATH, label: "Free JEE Main mock test", detail: "75 questions in 3 hours, with solutions" },
+  { to: JEE_MAIN_PYQ_PATH, label: "JEE Main previous year papers", detail: "2026, 2025 and 2024 papers by shift" },
   { to: "/jee-rank-predictor", label: "JEE Main rank predictor", detail: "Your expected rank from your marks" },
   { to: "/jee-college-predictor", label: "JEE Main college predictor", detail: "NITs for your percentile" },
   { to: GUIDE_PATH, label: `JEE Main ${Y} exam guide`, detail: "Dates, eligibility, pattern and colleges" },
@@ -255,6 +257,13 @@ export default function JeeMainSyllabusPage() {
                 </div>
               ))}
             </div>
+            <p className="mt-4 max-w-3xl text-[15px] leading-7 text-slate-700">
+              Papers from 2023 and earlier still have questions on these chapters, so start with the{" "}
+              <Link to={JEE_MAIN_PYQ_PATH} className="font-semibold text-[#2F43F2] hover:underline">
+                JEE Main previous year papers from 2024 onward
+              </Link>
+              .
+            </p>
           </Section>
 
           <Section id="faq" title="Frequently asked questions">

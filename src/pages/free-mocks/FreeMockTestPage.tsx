@@ -278,6 +278,15 @@ export default function FreeMockTestPage({ slug }: { slug: FreeMockSlug }) {
                 .
               </p>
             )}
+            {mock.pyqPath && (
+              <p className="mt-2 text-[14px] text-slate-700">
+                Real papers from past shifts, with chapter weightage:{" "}
+                <Link to={mock.pyqPath} className="font-semibold text-[#2F43F2] hover:underline">
+                  {mock.name} previous year papers
+                </Link>
+                .
+              </p>
+            )}
           </Section>
 
           <HowToSteps title={`How do you get the most out of a ${mock.name} mock?`} steps={mock.steps} />

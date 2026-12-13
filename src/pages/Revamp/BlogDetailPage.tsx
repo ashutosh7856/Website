@@ -7,7 +7,7 @@ import QuickLeadForm from "@/components/leads/QuickLeadForm";
 import { useBlogDetail, useBlogsList } from "@/hooks/useBlogs";
 import { formatPublishedHeading } from "@/api/blogs";
 import { getAuthorImageWithFallback, getAuthorProfileByName } from "@/lib/blogAuthors";
-import { demoteBodyHeadings, dropRedundantLeadingHeading } from "@/lib/blogHtml";
+import { demoteBodyHeadings, dropRedundantLeadingHeading, extractBlogFaqs } from "@/lib/blogHtml";
 import { relatedBlogs, relatedCounsellingPage } from "@/lib/blogRelated";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
@@ -178,7 +178,19 @@ export default function BlogDetailPage() {
         { "@type": "ListItem", position: 3, name: blog.title, item: canonicalUrl },
       ],
     };
-    return { pageTitle, metaDescription, keywords, canonicalPath, jsonLd: [blogPosting, breadcrumbList] };
+    // A post with an FAQ section (an <h2> "Frequently asked questions" with <h3> questions) also gets FAQPage data.
+    const faqs = extractBlogFaqs(blog.description ?? "");
+    const faqPage =
+      faqs.length > 0
+        ? {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }
+        : null;
+    const jsonLd: Record<string, unknown>[] = [blogPosting, breadcrumbList];
+    if (faqPage) jsonLd.push(faqPage);
+    return { pageTitle, metaDescription, keywords, canonicalPath, jsonLd };
   }, [blog]);
 
   // End-of-post links: same-category posts and the counselling page this post
@@ -329,7 +341,16 @@ export default function BlogDetailPage() {
             )} */}
 
             <div
-              className="mt-4 sm:mt-6 text-[12px] sm:text-[18px] font-medium leading-relaxed text-[#6B7280] [&_p]:mb-4 sm:[&_p]:mb-6 [&_ol]:list-decimal [&_ul]:list-disc [&_ol]:pl-5 [&_ul]:pl-5 [&_li]:mb-1 [&_strong]:text-[#0E1629]"
+              className={[
+                "mt-4 sm:mt-6 text-[16px] sm:text-[18px] leading-relaxed text-slate-700",
+                "[&_p]:mb-4 sm:[&_p]:mb-6 [&_ol]:list-decimal [&_ul]:list-disc [&_ol]:pl-5 [&_ul]:pl-5 [&_ol]:mb-5 [&_ul]:mb-5 [&_li]:mb-1.5 [&_strong]:text-[#0E1629]",
+                "[&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-[Poppins] [&_h2]:text-[21px] sm:[&_h2]:text-[26px] [&_h2]:font-semibold [&_h2]:leading-snug [&_h2]:text-[#0E1629]",
+                "[&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-[Poppins] [&_h3]:text-[17px] sm:[&_h3]:text-[20px] [&_h3]:font-semibold [&_h3]:leading-snug [&_h3]:text-[#0E1629]",
+                "[&_a]:font-semibold [&_a]:text-[#2F43F2] [&_a]:underline [&_a]:decoration-[#2F43F2]/30 [&_a]:underline-offset-2 [&_a:hover]:decoration-[#2F43F2]",
+                "[&_table]:mb-6 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:border-collapse [&_table]:text-[14px] sm:[&_table]:text-[15px]",
+                "[&_th]:whitespace-nowrap [&_th]:border-b [&_th]:border-slate-200 [&_th]:bg-slate-50 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold [&_th]:text-[#0E1629]",
+                "[&_td]:border-b [&_td]:border-slate-100 [&_td]:px-3 [&_td]:py-2 [&_td]:align-top [&_td]:tabular-nums",
+              ].join(" ")}
               dangerouslySetInnerHTML={{ __html: descriptionHtml }}
             />
             <AdSenseUnit className="mt-5 px-0 sm:px-0" />

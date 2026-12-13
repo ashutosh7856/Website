@@ -46,3 +46,42 @@ export function dropRedundantLeadingHeading(html: string, title: string): string
     return isSame ? "" : match;
   });
 }
+
+const stripTags = (value: string) =>
+  value
+    // Inline tags join their text; block tags separate it.
+    .replace(/<\/?(?:a|strong|em|b|i|u|span|code|sup|sub)(?:\s[^>]*)?>/gi, "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&rsquo;|&lsquo;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/**
+ * The question-and-answer pairs of a post's FAQ section, for FAQPage JSON-LD.
+ * The section is the first <h2> whose text mentions "frequently asked" or "FAQ";
+ * each <h3> inside it is a question and the text up to the next heading is its
+ * answer. Posts without such a section return [].
+ */
+export function extractBlogFaqs(html: string): { q: string; a: string }[] {
+  const start = html.search(/<h2(?:\s[^>]*)?>(?:(?!<\/h2>)[\s\S])*?(?:frequently asked|faq)/i);
+  if (start < 0) return [];
+  const afterHeading = html.indexOf("</h2>", start);
+  if (afterHeading < 0) return [];
+  const rest = html.slice(afterHeading + 5);
+  const end = rest.search(/<h2[\s>]/i);
+  const section = end < 0 ? rest : rest.slice(0, end);
+
+  const faqs: { q: string; a: string }[] = [];
+  const re = /<h3(?:\s[^>]*)?>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3[\s>]|$)/gi;
+  for (const m of section.matchAll(re)) {
+    const q = stripTags(m[1]);
+    const a = stripTags(m[2]);
+    if (q && a) faqs.push({ q, a });
+  }
+  return faqs;
+}

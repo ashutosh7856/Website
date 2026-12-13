@@ -376,6 +376,14 @@ function GuideBody({ guide }: { guide: ExamGuide }) {
                 </Link>
               </p>
             )}
+            {guide.pyqPath && (
+              <p className="mt-2 text-[14px] text-slate-700">
+                Past papers by year and shift:{" "}
+                <Link to={guide.pyqPath} className="font-semibold text-[#2F43F2] hover:underline">
+                  {guide.name} previous year papers
+                </Link>
+              </p>
+            )}
             <FreeMockCta guide={guide} />
           </Section>
 
