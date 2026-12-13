@@ -22,6 +22,14 @@ export interface MockTestCard {
   detail: string;
 }
 
+/** One paper's tests on the page: its full mock first, then a test per subject. */
+export interface MockPaperCard {
+  paperId: string;
+  /** "Mock 01" */
+  label: string;
+  tests: [MockTestCard, ...MockTestCard[]];
+}
+
 export interface PatternRow {
   part: string;
   questions: string;
@@ -40,7 +48,8 @@ export interface FreeMockContent {
   description: string;
   h1: string;
   answer: string;
-  tests: MockTestCard[];
+  /** Every published paper, in order (FREE_MOCK_PAGES). */
+  papers: MockPaperCard[];
   pattern: { intro: string; rows: PatternRow[]; notes: string[] };
   source: { label: string; url: string };
   coverage: { subject: string; chapters: string[] }[];
@@ -59,25 +68,65 @@ const page = (slug: FreeMockSlug) => FREE_MOCK_PAGES.find((p) => p.slug === slug
 const JEE = page("jee-main");
 const NEET = page("neet-ug");
 
-const jeeSubject = (id: string, name: string): MockTestCard => ({
-  testId: `${JEE.paperId}-${id}`,
+const jeeSubject = (paperId: string, id: string, name: string): MockTestCard => ({
+  testId: `${paperId}-${id}`,
   name: `${name} test`,
   kind: "subject",
   questions: 25,
   minutes: 60,
   marks: 100,
-  detail: `All 25 ${name} questions of the mock (20 multiple choice, 5 numerical) on their own, in 60 minutes.`,
+  detail: `All 25 ${name} questions of this mock (20 multiple choice, 5 numerical) on their own, in 60 minutes.`,
 });
 
-const neetSubject = (id: string, name: string): MockTestCard => ({
-  testId: `${NEET.paperId}-${id}`,
+const neetSubject = (paperId: string, id: string, name: string): MockTestCard => ({
+  testId: `${paperId}-${id}`,
   name: `${name} test`,
   kind: "subject",
   questions: 45,
   minutes: 45,
   marks: 180,
-  detail: `All 45 ${name} questions of the mock on their own, in 45 minutes: a minute a question, as in the full paper.`,
+  detail: `All 45 ${name} questions of this mock on their own, in 45 minutes: a minute a question, as in the full paper.`,
 });
+
+/** Every JEE Main paper has the same shape: the 75-question Paper 1, then Physics, Chemistry and Maths. */
+const JEE_PAPERS: MockPaperCard[] = JEE.papers.map(({ paperId, label }) => ({
+  paperId,
+  label,
+  tests: [
+    {
+      testId: `${paperId}-full`,
+      name: "Full mock test",
+      kind: "full",
+      questions: 75,
+      minutes: 180,
+      marks: 300,
+      detail: "The complete Paper 1 in one sitting. Move freely between Physics, Chemistry and Maths, as in the real exam.",
+    },
+    jeeSubject(paperId, "phy", "Physics"),
+    jeeSubject(paperId, "chem", "Chemistry"),
+    jeeSubject(paperId, "math", "Mathematics"),
+  ],
+}));
+
+const NEET_PAPERS: MockPaperCard[] = NEET.papers.map(({ paperId, label }) => ({
+  paperId,
+  label,
+  tests: [
+    {
+      testId: `${paperId}-full`,
+      name: "Full mock test",
+      kind: "full",
+      questions: 180,
+      minutes: 180,
+      marks: 720,
+      detail: "The complete paper in one 3-hour sitting. Move freely between the four subjects, as in the real exam.",
+    },
+    neetSubject(paperId, "phy", "Physics"),
+    neetSubject(paperId, "chem", "Chemistry"),
+    neetSubject(paperId, "bot", "Botany"),
+    neetSubject(paperId, "zoo", "Zoology"),
+  ],
+}));
 
 export const FREE_MOCKS: FreeMockContent[] = [
   {
@@ -88,24 +137,11 @@ export const FREE_MOCKS: FreeMockContent[] = [
     fullName: "Joint Entrance Examination (Main), Paper 1 (B.E./B.Tech.)",
     guidePath: "/exams/jee-main",
     title: `Free JEE Main Mock Test ${Y} with Solutions`,
-    description: `Take a free full-length JEE Main ${Y} mock test online: 75 questions in 3 hours with +4/−1 marking, plus Physics, Chemistry and Maths tests, step-by-step solutions and your score.`,
+    description: `Take two free full-length JEE Main ${Y} mock tests online: 75 questions in 3 hours with +4/−1 marking, plus Physics, Chemistry and Maths tests, step-by-step solutions and your score.`,
     h1: `Free JEE Main Mock Test ${Y}`,
     answer:
-      "Take a full-length JEE Main Paper 1 mock online for free: 75 questions in 3 hours, 25 each in Physics, Chemistry and Mathematics (20 multiple choice and 5 numerical answers per subject), marked +4 for a correct answer and −1 for a wrong one. You also get a separate timed test for each subject, your score by subject the moment you submit, and a step-by-step solution for every question. The questions are ProCounsel originals written in the JEE Main pattern, not NTA papers.",
-    tests: [
-      {
-        testId: `${JEE.paperId}-full`,
-        name: "Full mock test",
-        kind: "full",
-        questions: 75,
-        minutes: 180,
-        marks: 300,
-        detail: "The complete Paper 1 in one sitting. Move freely between Physics, Chemistry and Maths, as in the real exam.",
-      },
-      jeeSubject("phy", "Physics"),
-      jeeSubject("chem", "Chemistry"),
-      jeeSubject("math", "Mathematics"),
-    ],
+      "Take two full-length JEE Main Paper 1 mocks online for free, each with 75 questions in 3 hours: 25 each in Physics, Chemistry and Mathematics (20 multiple choice and 5 numerical answers per subject), marked +4 for a correct answer and −1 for a wrong one. Each mock also comes as a separate timed test for every subject, with your score by subject the moment you submit and a step-by-step solution for every question. The questions are ProCounsel originals written in the JEE Main pattern, not NTA papers.",
+    papers: JEE_PAPERS,
     pattern: {
       intro: "Every full mock follows the JEE Main Paper 1 (B.E./B.Tech.) pattern NTA has used in recent sessions.",
       rows: [
@@ -117,7 +153,7 @@ export const FREE_MOCKS: FreeMockContent[] = [
       notes: [
         "Every question is compulsory.",
         "+4 for a correct answer, −1 for a wrong one and 0 for a question you leave, for numerical answers as well as multiple choice.",
-        "Numerical answers are typed in as a number; in this mock every numerical answer is a whole number.",
+        "Numerical answers are typed in as a number; in these mocks every numerical answer is a whole number.",
       ],
     },
     source: { label: "NTA JEE (Main) official website", url: "https://jeemain.nta.nic.in/" },
@@ -198,11 +234,15 @@ export const FREE_MOCKS: FreeMockContent[] = [
     faqs: [
       {
         q: "Is this JEE Main mock test really free?",
-        a: "Yes. The full-length mock, the Physics, Chemistry and Maths tests, your results and every solution are free. You only need a free ProCounsel account, so your answers and timer can be saved while you take the test.",
+        a: "Yes. Both full-length mocks, their Physics, Chemistry and Maths tests, your results and every solution are free. You only need a free ProCounsel account, so your answers and timer can be saved while you take the test.",
       },
       {
         q: "Does the mock follow the latest JEE Main pattern?",
         a: "Yes. It follows the Paper 1 pattern of recent sessions: 75 compulsory questions in 3 hours, 25 each in Physics, Chemistry and Mathematics (20 multiple choice and 5 numerical in each), +4 for a correct answer and −1 for a wrong one, including numerical answers. NTA confirms the pattern for each session in its information bulletin.",
+      },
+      {
+        q: "What is the difference between Mock 01 and Mock 02?",
+        a: "They are two separate papers with different questions, both in the same JEE Main pattern and marking. Take Mock 01 first, review it, work on your weak chapters and then take Mock 02 to see whether your score has moved.",
       },
       {
         q: "Are these questions from past JEE Main papers?",
@@ -222,7 +262,7 @@ export const FREE_MOCKS: FreeMockContent[] = [
       },
       {
         q: "Will my mock score tell me my JEE Main percentile?",
-        a: "No. The mock shows how you did on our questions; JEE Main percentiles are calculated by NTA from each shift's scores. Once you have your percentile, the free JEE rank and college predictors show your likely rank and the NITs, IIITs and other colleges within reach.",
+        a: "No. The mock shows how you did on our questions; JEE Main percentiles are calculated by NTA from each shift's scores. Once you have your percentile, the free JEE rank and college predictors show your likely rank and the NITs within reach.",
       },
     ],
     related: [
@@ -247,21 +287,7 @@ export const FREE_MOCKS: FreeMockContent[] = [
     h1: `Free NEET Mock Test ${Y}`,
     answer:
       "Take a full-length NEET UG mock online for free: 180 compulsory multiple-choice questions in 3 hours for 720 marks, 45 each in Physics, Chemistry, Botany and Zoology, marked +4 for a correct answer and −1 for a wrong one. You also get a separate timed test for each subject, your score by subject the moment you submit, and an explanation for every question. The questions are ProCounsel originals based on the NCERT syllabus, not NTA papers.",
-    tests: [
-      {
-        testId: `${NEET.paperId}-full`,
-        name: "Full mock test",
-        kind: "full",
-        questions: 180,
-        minutes: 180,
-        marks: 720,
-        detail: "The complete paper in one 3-hour sitting. Move freely between the four subjects, as in the real exam.",
-      },
-      neetSubject("phy", "Physics"),
-      neetSubject("chem", "Chemistry"),
-      neetSubject("bot", "Botany"),
-      neetSubject("zoo", "Zoology"),
-    ],
+    papers: NEET_PAPERS,
     pattern: {
       intro: "Every full mock follows the NEET UG pattern NTA has used in recent years.",
       rows: [
@@ -399,4 +425,12 @@ export const FREE_MOCKS: FreeMockContent[] = [
 
 export function freeMock(slug: FreeMockSlug): FreeMockContent {
   return FREE_MOCKS.find((m) => m.slug === slug)!;
+}
+
+/** A short line for links to an exam's mocks: "2 full mocks of 75 questions, with solutions". */
+export function mockCountLine(m: FreeMockContent): string {
+  const full = m.papers[0].tests[0];
+  return m.papers.length > 1
+    ? `${m.papers.length} full mocks of ${full.questions} questions, with solutions`
+    : `${full.questions} questions with solutions`;
 }

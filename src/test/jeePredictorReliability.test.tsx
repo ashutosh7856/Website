@@ -36,6 +36,7 @@ vi.mock("@/api/academic", async (original) => {
 import JEERankPredictor from "@/pages/JEERankPredictor";
 import JEECollegePredictor from "@/pages/JEECollegePredictor";
 import { predictJEEColleges, predictJEERank } from "@/api/jee";
+import { JEE_COLLEGE_PREDICTOR, JEE_RANK_PREDICTOR } from "@/content/jeePredictors";
 import { useAuthStore } from "@/store/AuthStore";
 
 const PRIMARY = "https://neet-api.test/api/v1/jee-main/";
@@ -118,7 +119,8 @@ describe("JEE predictor client", () => {
     const body = { marks: 180, shift_level: "moderate", category: "General", quota: "All India", pool: "Gender-Neutral" };
     await expect(predictJEEColleges(body)).resolves.toEqual(COLLEGE_ANSWER);
     expect(calls.map((c) => c.url)).toEqual([`${PRIMARY}predict-colleges`, `${LEGACY}predict-colleges`]);
-    expect(calls[1].body).toEqual(body);
+    expect(calls[1].body).toEqual(calls[0].body);
+    expect(calls[1].body).toEqual({ ...body, category: "GEN", quota: "OS", pool: "GENDER-NEUTRAL" });
   });
 
   it("treats a missing route (not yet deployed) like a down service", async () => {
@@ -252,5 +254,88 @@ describe("JEE college predictor page", () => {
     expect(alert).toHaveTextContent("12,581 – 13,047");
     expect(screen.getByRole("link", { name: /see your rank in detail/i })).toHaveAttribute("href", "/jee-rank-predictor");
     expect(events()[0]).toEqual(["jee_predictor_submitted", { tool: "college", input: "percentile" }]);
+  });
+});
+
+describe("JEE college predictor: what is sent and shown", () => {
+  it("sends category, quota and pool as the JoSAA codes the data uses", async () => {
+    const cases: [string, string][] = [
+      ["General", "GEN"],
+      ["OBC", "OBC-NCL"],
+      ["EWS", "GEN-EWS"],
+      ["SC", "SC"],
+      ["ST", "ST"],
+    ];
+    for (const [label, code] of cases) {
+      const calls = stubFetch({ status: 200, body: COLLEGE_ANSWER });
+      await predictJEEColleges({ percentile: 95, shift_level: "moderate", category: label, quota: "Home State", pool: "Female-Only" });
+      expect(calls[0].body).toEqual({ percentile: 95, shift_level: "moderate", category: code, quota: "HS", pool: "FEMALE-ONLY" });
+    }
+    // Codes pass through unchanged.
+    const calls = stubFetch({ status: 200, body: COLLEGE_ANSWER });
+    await predictJEEColleges({ marks: 150, shift_level: "easy", category: "OBC-NCL", quota: "OS", pool: "GENDER-NEUTRAL" });
+    expect(calls[0].body).toMatchObject({ category: "OBC-NCL", quota: "OS", pool: "GENDER-NEUTRAL" });
+  });
+
+  it("the page's default choices reach the service as GEN, OS and GENDER-NEUTRAL", async () => {
+    const calls = stubFetch({ status: 200, body: COLLEGE_ANSWER });
+    await submitCollege("180");
+    await screen.findByText("NIT-Calicut");
+    expect(calls[0].body).toEqual({ marks: 180, shift_level: "moderate", category: "GEN", quota: "OS", pool: "GENDER-NEUTRAL" });
+  });
+
+  it("shows no institute-type tabs when every result is one type", async () => {
+    stubFetch({
+      status: 200,
+      body: {
+        estimated_rank: 12000,
+        colleges: [
+          { institute_short: "NIT-Calicut", program_name: ["Civil Engineering"], closing_rank: 13022, chance: "High" },
+          { institute_short: "NIT-Trichy", program_name: ["Civil Engineering"], closing_rank: 12500, chance: "High" },
+        ],
+      },
+    });
+    await submitCollege("180");
+    await screen.findByText("NIT-Trichy");
+    expect(screen.queryByRole("group", { name: "Institute type" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /IIITs/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /GFTIs/ })).not.toBeInTheDocument();
+  });
+
+  it("shows a tab only for the types that have results", async () => {
+    stubFetch({
+      status: 200,
+      body: {
+        estimated_rank: 12000,
+        colleges: [
+          { institute_short: "NIT-Calicut", program_name: ["Civil Engineering"], closing_rank: 13022, chance: "High" },
+          { institute_short: "IIIT-Allahabad", program_name: ["Information Technology"], closing_rank: 12800, chance: "High" },
+        ],
+      },
+    });
+    await submitCollege("180");
+    const group = await screen.findByRole("group", { name: "Institute type" });
+    expect(Array.from(group.querySelectorAll("button")).map((b) => b.textContent)).toEqual(["All2", "NITs1", "IIITs1"]);
+    fireEvent.click(screen.getByRole("button", { name: /IIITs/ }));
+    expect(screen.queryByText("NIT-Calicut")).not.toBeInTheDocument();
+    expect(screen.getByText("IIIT-Allahabad")).toBeInTheDocument();
+  });
+
+  it("says where the closing ranks come from, honestly", async () => {
+    stubFetch({ status: 200, body: COLLEGE_ANSWER });
+    await submitCollege("180");
+    await screen.findByText("NIT-Calicut");
+    expect(screen.getByText("NIT closing ranks from past JoSAA rounds, as a guide. Cut-offs change every year.")).toBeInTheDocument();
+    expect(document.body.textContent ?? "").not.toMatch(/CSAB|Round 6|\bdataset\b|\bCSV\b/i);
+    expectNoInternalWords();
+  });
+
+  it("the tool's copy claims only NITs and past JoSAA rounds", () => {
+    const copy = JSON.stringify(JEE_COLLEGE_PREDICTOR);
+    expect(copy).not.toMatch(/CSAB|Round 6|\bdataset\b|\bCSV\b|\bAPI\b/);
+    expect(copy).not.toMatch(/NITs, IIITs and GFTIs/);
+    expect(copy).toMatch(/past JoSAA rounds/);
+    expect(copy).toMatch(/[Cc]ut-offs change every year/);
+    expect(JSON.stringify(JEE_RANK_PREDICTOR)).not.toMatch(/CSAB|IIITs and GFTIs/);
   });
 });

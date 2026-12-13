@@ -300,11 +300,11 @@ export const EXAM_GUIDES: ExamGuide[] = [
     ],
     cutoffs: [
       "JEE Main has two kinds of cut-off. The qualifying cut-off (a percentile, by category) decides who can register for JEE Advanced. The JoSAA opening and closing ranks decide which institute and branch you can get, and they change every year and every round.",
-      "Use our JEE Main rank predictor to turn your expected marks into an expected rank, then the JEE Main college predictor (marks or percentile) to see the NITs, IIITs and GFTIs that rank has reached in recent JoSAA rounds.",
+      "Use our JEE Main rank predictor to turn your expected marks into an expected rank, then the JEE Main college predictor (marks or percentile) to see the NITs that rank has reached in past JoSAA rounds.",
     ],
     tools: [
       { label: "JEE Main rank predictor", to: "/jee-rank-predictor", detail: "Your expected rank from your marks" },
-      { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs, IIITs and GFTIs by marks or percentile" },
+      { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs by marks or percentile" },
       { label: "JEE Main 2027 admit card", to: "/jee-main-2027-admit-card", detail: "City slip and admit card dates, what to carry" },
       { label: "JEE Main 2027 answer key", to: "/jee-main-2027-answer-key", detail: "Session 1 shift-wise key and objections" },
       { label: "JEE Main marks vs percentile", to: "/jee-main-marks-vs-percentile", detail: "Percentile and rank for your marks" },
@@ -333,7 +333,7 @@ export const EXAM_GUIDES: ExamGuide[] = [
       },
       {
         q: "Which colleges can I get through JEE Main?",
-        a: "NITs, IIITs and GFTIs through JoSAA and CSAB, engineering colleges in states that use JEE Main ranks, and many private universities. Our JEE college predictor shows the institutes your rank has reached in recent rounds.",
+        a: "NITs, IIITs and GFTIs through JoSAA and CSAB, engineering colleges in states that use JEE Main ranks, and many private universities. Our JEE college predictor shows the NITs your rank has reached in past JoSAA rounds.",
       },
       {
         q: "What is the difference between JEE Main and JEE Advanced?",
