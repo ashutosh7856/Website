@@ -209,7 +209,7 @@ export default function JeeScoreCalculator2027() {
                 <Link to="/jee-college-predictor" className={link}>
                   JEE Main college predictor
                 </Link>{" "}
-                for the NITs that rank has reached in JoSAA.
+                for the NITs, IIITs and GFTIs that rank reached in JoSAA 2026.
               </p>
             </Prose>
           </Section>

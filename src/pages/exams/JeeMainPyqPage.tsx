@@ -42,7 +42,7 @@ const TOOLS = [
   { to: MOCK_PATH, label: "Free JEE Main mock test", detail: "75 questions in 3 hours, with solutions" },
   { to: JEE_MAIN_SYLLABUS_PATH, label: "JEE Main syllabus", detail: "Every Physics, Chemistry and Maths unit" },
   { to: "/jee-main-marks-vs-percentile", label: "JEE Main marks vs percentile", detail: "What your score is worth" },
-  { to: "/jee-college-predictor", label: "JEE Main college predictor", detail: "NITs for your percentile" },
+  { to: "/jee-college-predictor", label: "JEE Main college predictor", detail: "NITs, IIITs and GFTIs for your percentile" },
   { to: GUIDE_PATH, label: "JEE Main exam guide", detail: "Dates, eligibility, pattern and colleges" },
 ];
 

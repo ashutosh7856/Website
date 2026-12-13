@@ -41,7 +41,7 @@ const TOOLS = [
   { to: MOCK_PATH, label: "Free JEE Main mock test", detail: "75 questions in 3 hours, with solutions" },
   { to: JEE_MAIN_PYQ_PATH, label: "JEE Main previous year papers", detail: "2026, 2025 and 2024 papers by shift" },
   { to: "/jee-rank-predictor", label: "JEE Main rank predictor", detail: "Your expected rank from your marks" },
-  { to: "/jee-college-predictor", label: "JEE Main college predictor", detail: "NITs for your percentile" },
+  { to: "/jee-college-predictor", label: "JEE Main college predictor", detail: "NITs, IIITs and GFTIs for your percentile" },
   { to: GUIDE_PATH, label: `JEE Main ${Y} exam guide`, detail: "Dates, eligibility, pattern and colleges" },
 ];
 

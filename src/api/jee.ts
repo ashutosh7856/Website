@@ -12,16 +12,28 @@ import { NEET_API_URL } from "@/api/neetApiBase";
  * Each request waits at most JEE_REQUEST_TIMEOUT_MS, and a request that gets no
  * answer (timeout, network, 5xx, 404 before the new route is deployed) is retried
  * once on the next service. A rejected input (400/422) is not retried.
+ *
+ * The college predictor's newer request fields (home state, category rank,
+ * institute types, result count) and response fields (full name, type, state,
+ * quota, JoSAA year and round) exist only on procounsel-neet-api. The old service
+ * is sent the original fields and its answers lack the new ones, so every new
+ * field is optional.
  */
 
 const LEGACY_BASE_URL = "https://chatbot-backend-364445951625.asia-south1.run.app";
 
 export const JEE_REQUEST_TIMEOUT_MS = 12_000;
 
+interface Endpoint {
+  url: string;
+  /** The old Cloud Run service: it knows only the original request fields. */
+  legacy: boolean;
+}
+
 /** Where each endpoint is asked, in order. Always two attempts: one retry after a cold start. */
-function endpoints(path: string): string[] {
-  const legacy = `${LEGACY_BASE_URL}/jee-main/${path}`;
-  return NEET_API_URL ? [`${NEET_API_URL}/api/v1/jee-main/${path}`, legacy] : [legacy, legacy];
+function endpoints(path: string): Endpoint[] {
+  const legacy = { url: `${LEGACY_BASE_URL}/jee-main/${path}`, legacy: true };
+  return NEET_API_URL ? [{ url: `${NEET_API_URL}/api/v1/jee-main/${path}`, legacy: false }, legacy] : [legacy, legacy];
 }
 
 /** One request's outcome when it failed: the HTTP status (none for timeout/network) and the body's `detail`. */
@@ -80,11 +92,15 @@ async function postOnce<T>(url: string, body: unknown): Promise<T> {
   return data as T;
 }
 
-async function postWithRetry<T>(path: string, body: unknown, fallbackMessage: string): Promise<T> {
+/**
+ * `legacyBody`, when given, is what the old service is sent instead of `body`
+ * (it predates the newer request fields).
+ */
+async function postWithRetry<T>(path: string, body: unknown, fallbackMessage: string, legacyBody: unknown = body): Promise<T> {
   let lastError: unknown;
-  for (const url of endpoints(path)) {
+  for (const { url, legacy } of endpoints(path)) {
     try {
-      return await postOnce<T>(url, body);
+      return await postOnce<T>(url, legacy ? legacyBody : body);
     } catch (error) {
       lastError = error;
       if (!isRetryable(error)) break;
@@ -111,26 +127,100 @@ export function predictJEERank(data: JEERankPredictionRequest): Promise<JEERankP
   return postWithRetry<JEERankPredictionResponse>("predict-rank", data, "Failed to predict rank");
 }
 
+export type JEEInstituteType = "NIT" | "IIIT" | "GFTI";
+
 export interface JEECollegePredictionRequest {
   marks?: number;
   percentile?: number;
   shift_level: string;
   category: string;
+  /** OS / HS / AI. The new service ignores it when `home_state` is set. */
   quota: string;
   pool: string;
+  /** One of JEE_HOME_STATES. New service only. */
+  home_state?: string;
+  /** Category (or PwD) rank, compared with category seats' closing ranks. New service only. */
+  category_rank?: number;
+  /** Default: all three. New service only. */
+  institute_types?: JEEInstituteType[];
+  /** 1-50, default 30. New service only (the old one returns 10). */
+  top_n?: number;
 }
 
+/** Request fields only procounsel-neet-api understands; the old service is sent the rest. */
+const NEW_ONLY_FIELDS = ["home_state", "category_rank", "institute_types", "top_n"] as const;
+
 export interface College {
+  /** Full name, e.g. "National Institute of Technology Calicut". Not sent by the old service. */
+  institute?: string;
   institute_short: string;
+  institute_type?: JEEInstituteType;
+  state?: string;
   program_name: string[];
   closing_rank: number;
+  /** OPEN, OBC-NCL, ... (the seat the closing rank belongs to). */
+  seat_type?: string;
+  /** HS, OS, AI, or GO / JK / LA (home-state quotas at NIT Goa and NIT Srinagar). */
+  quota?: string;
+  /** "Gender-Neutral" or "Female-only (including Supernumerary)". */
+  gender?: string;
   chance: string;
 }
 
 export interface JEECollegePredictionResponse {
   estimated_rank: number;
+  /** JoSAA year and round the closing ranks come from. Not sent by the old service. */
+  year?: number;
+  round?: number;
+  home_state?: string | null;
   colleges: College[];
 }
+
+/** How many colleges the page asks for (the service allows up to 50). */
+export const JEE_COLLEGE_TOP_N = 30;
+
+/**
+ * The values `home_state` accepts: the 36 states and union territories as JoSAA
+ * names them (GET /api/v1/jee-main/states). Bundled so the form never waits on a request.
+ */
+export const JEE_HOME_STATES = [
+  "Andaman and Nicobar Islands",
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chandigarh",
+  "Chhattisgarh",
+  "Dadra and Nagar Haveli and Daman and Diu",
+  "Delhi",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jammu and Kashmir",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Ladakh",
+  "Lakshadweep",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Puducherry",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal",
+] as const;
 
 /**
  * The form's labels -> the JoSAA codes the predict-colleges data is keyed on (category GEN,
@@ -179,6 +269,18 @@ export function toCollegeRequestBody(data: JEECollegePredictionRequest): JEEColl
   };
 }
 
+/** The body for the old service: the original fields only. */
+export function toLegacyCollegeRequestBody(data: JEECollegePredictionRequest): JEECollegePredictionRequest {
+  const body = toCollegeRequestBody(data);
+  for (const field of NEW_ONLY_FIELDS) delete body[field];
+  return body;
+}
+
 export function predictJEEColleges(data: JEECollegePredictionRequest): Promise<JEECollegePredictionResponse> {
-  return postWithRetry<JEECollegePredictionResponse>("predict-colleges", toCollegeRequestBody(data), "Failed to predict colleges");
+  return postWithRetry<JEECollegePredictionResponse>(
+    "predict-colleges",
+    toCollegeRequestBody(data),
+    "Failed to predict colleges",
+    toLegacyCollegeRequestBody(data),
+  );
 }
