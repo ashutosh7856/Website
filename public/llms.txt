@@ -50,9 +50,9 @@
 - [JEE Main marks vs percentile](https://procounsel.co.in/jee-main-marks-vs-percentile/): estimated percentile and rank for your marks, from the 2025 and 2026 results
 - [JEE Main score calculator](https://procounsel.co.in/jee-main-score-calculator/): marks out of 300 from correct and wrong answers per subject and section (+4/−1), with the estimated percentile and rank
 - [JEE Main shift-wise percentile predictor](https://procounsel.co.in/jee-main-shift-wise-percentile-predictor/): pick a 2026 Session 1 or Session 2 shift and enter marks (−75 to 300) for the percentile and rank range those marks reached in that shift, with every shift's marks for 99, 98, 95 and 90 percentile
-- [Free JEE Main mock test](https://procounsel.co.in/free-jee-main-mock-test/): two full-length 75-question Paper 1 mocks (+4/−1), each with Physics, Chemistry and Maths tests and solutions
+- [Free JEE Main mock test](https://procounsel.co.in/free-jee-main-mock-test/): three full-length 75-question Paper 1 mocks (+4/−1), each with Physics, Chemistry and Maths tests and solutions
 - [JEE Main syllabus](https://procounsel.co.in/jee-main-syllabus/): every Physics, Chemistry and Maths unit of Paper 1 with its topics, the units removed since 2024 and the exam pattern
-- [Free NEET mock test](https://procounsel.co.in/free-neet-mock-test/): full-length 180-question NEET UG mock (+4/−1) and Physics, Chemistry, Botany and Zoology tests, with explanations
+- [Free NEET mock test](https://procounsel.co.in/free-neet-mock-test/): two full-length 180-question NEET UG mocks (+4/−1), each with Physics, Chemistry, Botany and Zoology tests, with explanations
 - [MBA entrance exams](https://procounsel.co.in/mba-entrance-exams/): CAT, XAT, SNAP, NMAT, CMAT, MAH-CET, MAT and GMAT compared
 - [CAT exam pattern and dates](https://procounsel.co.in/mba-entrance-exams/cat/): from the CAT Centre's notices
 - [CAT preparation strategy](https://procounsel.co.in/mba-resources/cat-preparation-strategy/): a plan for the next CAT

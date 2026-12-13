@@ -103,13 +103,25 @@ describe("free mock routes and SEO", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("lists both JEE Main papers and the one NEET paper", () => {
+  it("lists the three JEE Main papers and the two NEET papers", () => {
     const papers = (slug: string) => FREE_MOCK_PAGES.find((p) => p.slug === slug)!.papers;
     expect(papers("jee-main")).toEqual([
       { paperId: "pc-jee-main-mock-01", label: "Mock 01" },
       { paperId: "pc-jee-main-mock-02", label: "Mock 02" },
+      { paperId: "pc-jee-main-mock-03", label: "Mock 03" },
     ]);
-    expect(papers("neet-ug")).toEqual([{ paperId: "pc-neet-ug-mock-01", label: "Mock 01" }]);
+    expect(papers("neet-ug")).toEqual([
+      { paperId: "pc-neet-ug-mock-01", label: "Mock 01" },
+      { paperId: "pc-neet-ug-mock-02", label: "Mock 02" },
+    ]);
+    const neet = FREE_MOCKS.find((m) => m.slug === "neet-ug")!;
+    expect(neet.papers[1].tests.map((t) => t.testId)).toEqual([
+      "pc-neet-ug-mock-02-full",
+      "pc-neet-ug-mock-02-phy",
+      "pc-neet-ug-mock-02-chem",
+      "pc-neet-ug-mock-02-bot",
+      "pc-neet-ug-mock-02-zoo",
+    ]);
     const jee = FREE_MOCKS.find((m) => m.slug === "jee-main")!;
     expect(jee.papers[1].tests.map((t) => t.testId)).toEqual([
       "pc-jee-main-mock-02-full",
@@ -120,8 +132,8 @@ describe("free mock routes and SEO", () => {
     expect(jee.papers[1].tests[0]).toMatchObject({ questions: 75, minutes: 180, marks: 300 });
     for (const t of jee.papers[1].tests.slice(1)) expect(t).toMatchObject({ questions: 25, minutes: 60, marks: 100 });
     // The copy no longer talks about a single JEE mock.
-    expect(jee.description).toMatch(/^Take two free full-length/);
-    expect(jee.answer).toMatch(/two full-length/);
+    expect(jee.description).toMatch(/^Take three free full-length/);
+    expect(jee.answer).toMatch(/three full-length/);
   });
 
   it("gives each page a unique title, description and H1", () => {
@@ -139,7 +151,7 @@ describe("/free-jee-main-mock-test", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Free JEE Main Mock Test 20\d\d$/);
     expect(screen.getByRole("table", { name: /JEE Main pattern/ })).toHaveTextContent("75");
     // One labelled block per paper, each with its full mock first, then three subject tests.
-    for (const label of ["Mock 01", "Mock 02"]) {
+    for (const label of ["Mock 01", "Mock 02", "Mock 03"]) {
       const block = screen.getByRole("region", { name: `JEE Main ${label}` });
       const buttons = within(block).getAllByRole("button");
       expect(buttons.map((b) => b.textContent)).toEqual(["Start full mock", "Start", "Start", "Start"]);
@@ -150,8 +162,8 @@ describe("/free-jee-main-mock-test", () => {
         "Mathematics test",
       ]);
     }
-    expect(screen.getAllByRole("button", { name: /Start full mock/ })).toHaveLength(2);
-    expect(screen.getAllByRole("button", { name: /^Start$/ })).toHaveLength(6);
+    expect(screen.getAllByRole("button", { name: /Start full mock/ })).toHaveLength(3);
+    expect(screen.getAllByRole("button", { name: /^Start$/ })).toHaveLength(9);
     expect(screen.getAllByText(/not NTA papers/).length).toBeGreaterThan(0);
     await waitFor(() => expect(ldTypes()).toEqual(expect.arrayContaining(["WebPage", "BreadcrumbList", "FAQPage", "HowTo"])));
     expect(get).not.toHaveBeenCalled();
@@ -182,14 +194,14 @@ describe("/free-jee-main-mock-test", () => {
 });
 
 describe("/free-neet-mock-test and /free-mock-tests", () => {
-  it("NEET: four subject tests and the 720-mark pattern", () => {
+  it("NEET: two papers, each with four subject tests, and the 720-mark pattern", () => {
     renderAt("/free-neet-mock-test");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Free NEET Mock Test 20\d\d$/);
-    expect(screen.getAllByRole("button", { name: /^Start$/ })).toHaveLength(4);
-    expect(screen.getAllByRole("button", { name: /Start full mock/ })).toHaveLength(1);
-    // A single paper keeps the unlabelled layout.
-    expect(screen.queryByRole("region", { name: /Mock 01/ })).not.toBeInTheDocument();
-    expect(screen.queryByText(/Mock 01/)).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^Start$/ })).toHaveLength(8);
+    expect(screen.getAllByRole("button", { name: /Start full mock/ })).toHaveLength(2);
+    for (const label of ["Mock 01", "Mock 02"]) {
+      expect(screen.getByRole("region", { name: `NEET UG ${label}` })).toBeInTheDocument();
+    }
     expect(screen.getByRole("table", { name: /NEET UG pattern/ })).toHaveTextContent("720");
   });
 
@@ -201,9 +213,11 @@ describe("/free-neet-mock-test and /free-mock-tests", () => {
     }
     const card = (to: string) => screen.getAllByRole("link").find((a) => a.getAttribute("href") === to)!;
     expect(card("/free-jee-main-mock-test")).toHaveTextContent(
-      "2 full mocks of 75 questions in 3 hours for 300 marks, each with 3 subject tests (Physics, Chemistry, Mathematics).",
+      "3 full mocks of 75 questions in 3 hours for 300 marks, each with 3 subject tests (Physics, Chemistry, Mathematics).",
     );
-    expect(card("/free-neet-mock-test")).toHaveTextContent("180 questions in 3 hours for 720 marks, plus 4 subject tests");
+    expect(card("/free-neet-mock-test")).toHaveTextContent(
+      "2 full mocks of 180 questions in 3 hours for 720 marks, each with 4 subject tests (Physics, Chemistry, Botany, Zoology).",
+    );
   });
 });
 
