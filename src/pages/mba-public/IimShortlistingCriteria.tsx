@@ -75,7 +75,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Which IIMs give gender diversity points?",
-    a: `${names(GENDER)} include gender in the shortlisting score. The points and who gets them are in each IIM's table; IIM Lucknow's 2026-28 policy names only female candidates.`,
+    a: `${names(GENDER)} include gender in the shortlisting score. The points and who gets them are in each IIM's table; IIM Lucknow's 2027-29 policy names only female candidates.`,
   },
   {
     q: "Are these the 2027-29 policies?",
