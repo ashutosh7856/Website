@@ -9,6 +9,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
+  Search,
+  X,
   Stethoscope,
   MapPin,
   Building2,
@@ -34,6 +36,9 @@ import {
   type NEETCutoffRow,
   type NEETOptions,
 } from "@/api/neetV2";
+import { getMccRoundCutoffs, MCC_YEAR } from "@/api/neetMcc";
+import { MCC_COURSES, MCC_QUOTAS, mccQuotaLabel } from "@/lib/neetMcc";
+import NeetMccTopCutoffs from "@/components/neet/NeetMccTopCutoffs";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 
 const ACCENT = "#059669";
@@ -59,7 +64,11 @@ export default function NEETCutoffAnalyzer() {
   const [state, setState] = useState("All");
   const [quota, setQuota] = useState("AIQ");
   const [category, setCategory] = useState("GN");
-  const [year, setYear] = useState<number>(2025);
+  const [course, setCourse] = useState<string>("MBBS");
+  const [year, setYear] = useState<number>(MCC_YEAR);
+  // MCC_YEAR comes from procounsel-neet-api (MCC All India Quota only: no state,
+  // college type, closing score or seats); earlier years from the older source.
+  const isMcc = year >= MCC_YEAR;
 
   const [rows, setRows] = useState<NEETCutoffRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,6 +82,24 @@ export default function NEETCutoffAnalyzer() {
     getNEETOptions().then(setOptions).catch(() => {});
   }, []);
 
+  const years = useMemo(
+    () => Array.from(new Set([MCC_YEAR, ...options.years])).sort((a, b) => b - a),
+    [options.years],
+  );
+
+  // Switching between the MCC year and the older years: keep only the filters
+  // the other source understands.
+  const changeYear = (next: number) => {
+    const nextMcc = next >= MCC_YEAR;
+    if (nextMcc !== isMcc) {
+      const quotas = nextMcc ? MCC_QUOTAS.map((q) => q.value) : options.quotas;
+      if (!quotas.includes(quota)) setQuota("AIQ");
+      setState("All");
+      setCollege("");
+    }
+    setYear(next);
+  };
+
   // Run the query whenever a filter changes (college handled via its own effect debounce).
   useEffect(() => {
     // Not during the prerender: the API is blocked there, so the page was saved
@@ -82,18 +109,21 @@ export default function NEETCutoffAnalyzer() {
     const id = ++reqId.current;
     setLoading(true);
     setError(null);
-    getRoundCutoffs({
-      college: college || undefined,
-      state,
-      type: "All",
-      quota,
-      category,
-      year,
-      limit: 3000,
-    })
-      .then((res) => {
+    const request: Promise<NEETCutoffRow[]> = isMcc
+      ? getMccRoundCutoffs({ year, category, quota, course, college: college || undefined })
+      : getRoundCutoffs({
+          college: college || undefined,
+          state,
+          type: "All",
+          quota,
+          category,
+          year,
+          limit: 3000,
+        }).then((res) => res.cutoffs ?? []);
+    request
+      .then((cutoffs) => {
         if (id !== reqId.current) return;
-        setRows(res.cutoffs ?? []);
+        setRows(cutoffs);
         setPage(1);
       })
       .catch((e) => {
@@ -104,7 +134,7 @@ export default function NEETCutoffAnalyzer() {
       .finally(() => {
         if (id === reqId.current) setLoading(false);
       });
-  }, [college, state, quota, category, year]);
+  }, [college, state, quota, category, course, year, isMcc]);
 
   // Pivot flat rows into round-wise groups (one row per college / quota / category).
   const groups = useMemo<CutoffGroup[]>(() => {
@@ -134,12 +164,19 @@ export default function NEETCutoffAnalyzer() {
     return Array.from(map.values()).sort((a, b) => a.bestClosingRank - b.bestClosingRank);
   }, [rows]);
 
-  // Union of rounds present, for the table columns.
+  // Union of rounds present, for the table columns, with their labels
+  // ("Round 2", or a named MCC round such as "Stray").
   const roundColumns = useMemo(() => {
-    const set = new Set<number>();
-    for (const g of groups) for (const r of g.byRound.keys()) set.add(r);
-    return Array.from(set).sort((a, b) => a - b);
+    const labels = new Map<number, string>();
+    for (const g of groups) {
+      for (const [r, row] of g.byRound) {
+        if (!labels.has(r)) labels.set(r, row.round_label ?? `Round ${r}`);
+      }
+    }
+    return Array.from(labels, ([round, label]) => ({ round, label })).sort((a, b) => a.round - b.round);
   }, [groups]);
+
+  const quotaName = isMcc ? mccQuotaLabel : quotaLabel;
 
   const totalPages = Math.max(1, Math.ceil(groups.length / GROUPS_PER_PAGE));
   const pageGroups = groups.slice((page - 1) * GROUPS_PER_PAGE, page * GROUPS_PER_PAGE);
@@ -154,7 +191,7 @@ export default function NEETCutoffAnalyzer() {
         operatingSystem: "Web",
         offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
         description:
-          "Free tool to look up round-wise NEET UG closing ranks and closing scores for every MBBS/BDS college in India across AIQ and state quota, to plan NEET 2027 admissions.",
+          "Free tool to look up round-wise NEET UG 2026 MCC All India Quota closing ranks for MBBS and BDS colleges, by category, with 2022–2025 AIQ and state quota cut-offs for comparison.",
       },
       {
         "@context": "https://schema.org",
@@ -180,10 +217,10 @@ export default function NEETCutoffAnalyzer() {
   return (
     <>
       <PageSEO
-        title="NEET Cutoff 2025 – Round-wise Closing Ranks for All MBBS Colleges"
-        description="Free NEET cutoff analyzer: round-wise closing ranks and scores for every MBBS & BDS college in India, for AIQ and state quota, across all categories. Based on NEET 2025, 2024, 2023 & 2022 counselling data — plan your NEET 2027 college choices."
+        title="NEET Cutoff 2026: Round-wise MBBS Closing Ranks"
+        description="NEET UG 2026 cut-offs from MCC All India Quota counselling: MBBS and BDS closing ranks for Round 1, 2, 3 and stray rounds, by category. 2022–2025 too."
         canonical="/neet-cutoffs"
-        keywords="NEET 2026 cutoff, NEET cutoff 2026, NEET round wise cutoff, NEET closing rank 2026, MBBS cutoff 2026, NEET college cutoff, NEET cutoff analyzer, AIQ cutoff, state quota MBBS cutoff, NEET closing rank government colleges, MBBS admission cutoff, NEET 2025 cutoff, medical college cutoff India"
+        keywords="NEET 2026 cutoff, NEET cutoff 2026, MBBS cut off 2026 for government colleges, medical college cut off 2026, MCC cutoff 2026, NEET AIQ cutoff 2026, NEET round wise cutoff, NEET closing rank 2026, MBBS cutoff 2026, NEET college cutoff, NEET cutoff analyzer, AIQ cutoff, state quota MBBS cutoff, NEET closing rank government colleges, MBBS admission cutoff, NEET 2025 cutoff, medical college cutoff India"
         jsonLd={jsonLd}
       />
 
@@ -209,15 +246,15 @@ export default function NEETCutoffAnalyzer() {
             <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-xs font-semibold text-emerald-50 ring-1 ring-white/25">
               <TableProperties className="h-3.5 w-3.5" />
-              NEET UG 2025 data · Round-wise Cutoff Analyzer
+              NEET UG 2026 · MCC All India Quota cut-offs
             </span>
             <h1 className="mt-5 text-3xl md:text-[42px] font-bold text-white leading-tight">
-              NEET Cutoff 2025 — Round-wise Closing Ranks
+              NEET Cutoff 2026: Round-wise MBBS Closing Ranks
             </h1>
             <p className="mt-3 text-emerald-50/90 text-sm md:text-base max-w-2xl mx-auto lg:mx-0">
-              See the last rank that got a seat in each MBBS/BDS college, in every counselling
-              round — for All India Quota and state quota, in every category. Based on the latest
-              NEET 2025 counselling data to help you plan your NEET 2027 college choices.
+              The last All India Rank that got a seat at each MBBS and BDS college in NEET UG 2026
+              MCC counselling, round by round — Round 1, 2, 3 and the stray rounds — in every
+              category, including PwD. Pick an earlier year to compare with 2022–2025.
             </p>
             <Link
               to="/neet-college-predictor"
@@ -238,20 +275,31 @@ export default function NEETCutoffAnalyzer() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
               <div className="md:col-span-4">
                 <Label>College</Label>
-                <CollegeAutocomplete value={college} onChange={setCollege} state={state} />
+                {isMcc ? (
+                  <CollegeSearch value={college} onChange={setCollege} />
+                ) : (
+                  <CollegeAutocomplete value={college} onChange={setCollege} state={state} />
+                )}
               </div>
 
-              <div className="md:col-span-2">
-                <Label>State</Label>
-                <FilterSelect value={state} onChange={setState} items={options.states} />
-              </div>
+              {isMcc ? (
+                <div className="md:col-span-2">
+                  <Label>Course</Label>
+                  <FilterSelect value={course} onChange={setCourse} items={[...MCC_COURSES]} />
+                </div>
+              ) : (
+                <div className="md:col-span-2">
+                  <Label>State</Label>
+                  <FilterSelect value={state} onChange={setState} items={options.states} />
+                </div>
+              )}
               <div className="md:col-span-2">
                 <Label>Quota</Label>
                 <FilterSelect
                   value={quota}
                   onChange={setQuota}
-                  items={options.quotas}
-                  labelFor={quotaLabel}
+                  items={isMcc ? MCC_QUOTAS.map((q) => q.value) : options.quotas}
+                  labelFor={quotaName}
                 />
               </div>
               <div className="md:col-span-2">
@@ -269,12 +317,12 @@ export default function NEETCutoffAnalyzer() {
               </div>
               <div className="md:col-span-2">
                 <Label>Year</Label>
-                <Select value={String(year)} onValueChange={(v) => setYear(Number(v))}>
+                <Select value={String(year)} onValueChange={(v) => changeYear(Number(v))}>
                   <SelectTrigger className={selectClass}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {options.years.map((y) => (
+                    {years.map((y) => (
                       <SelectItem key={y} value={String(y)}>{y}</SelectItem>
                     ))}
                   </SelectContent>
@@ -303,7 +351,10 @@ export default function NEETCutoffAnalyzer() {
                   Round 1.
                 </p>
                 <div className="mt-3 grid sm:grid-cols-3 gap-2.5">
-                  <Step n={1} text="Search a college, or filter by state, quota & category." />
+                  <Step
+                    n={1}
+                    text={`Search a college, or filter by ${isMcc ? "course" : "state"}, quota & category.`}
+                  />
                   <Step n={2} text="Read across the rounds to see how the closing rank rises." />
                   <Step n={3} text="Compare it with your rank to judge your realistic chances." />
                 </div>
@@ -325,7 +376,8 @@ export default function NEETCutoffAnalyzer() {
                 <>
                   <span className="font-bold text-gray-800">{groups.length.toLocaleString("en-IN")}</span>{" "}
                   {college ? "matching entries" : "colleges"} · {category} ·{" "}
-                  {quotaLabel(quota)} · {year}
+                  {quotaName(quota)} · {isMcc ? `${course} · ` : ""}
+                  {year}
                 </>
               )}
             </p>
@@ -368,10 +420,12 @@ export default function NEETCutoffAnalyzer() {
                         <th className="text-left font-bold px-4 py-3 sticky left-0 bg-emerald-50/70 min-w-[240px]">
                           College
                         </th>
-                        <th className="text-center font-bold px-3 py-3 whitespace-nowrap">Seats</th>
-                        {roundColumns.map((r) => (
-                          <th key={r} className="text-center font-bold px-3 py-3 whitespace-nowrap">
-                            Round {r}
+                        {!isMcc && (
+                          <th className="text-center font-bold px-3 py-3 whitespace-nowrap">Seats</th>
+                        )}
+                        {roundColumns.map((c) => (
+                          <th key={c.round} className="text-center font-bold px-3 py-3 whitespace-nowrap">
+                            {c.label}
                           </th>
                         ))}
                       </tr>
@@ -386,21 +440,25 @@ export default function NEETCutoffAnalyzer() {
                           <tr key={g.key} className="border-t border-gray-100 hover:bg-emerald-50/30">
                             <td className="px-4 py-3 sticky left-0 bg-white">
                               <p className="font-semibold text-gray-800 leading-snug">{g.college}</p>
-                              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
-                                <span className="inline-flex items-center gap-1">
-                                  <MapPin className="h-3 w-3" />
-                                  {g.state}
-                                </span>
-                                {g.type && <span>· {g.type}</span>}
-                              </p>
+                              {g.state && (
+                                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
+                                  <span className="inline-flex items-center gap-1">
+                                    <MapPin className="h-3 w-3" />
+                                    {g.state}
+                                  </span>
+                                  {g.type && <span>· {g.type}</span>}
+                                </p>
+                              )}
                             </td>
-                            <td className="px-3 py-3 text-center text-gray-600 font-medium">
-                              {totalSeats || "-"}
-                            </td>
-                            {roundColumns.map((r) => {
-                              const row = g.byRound.get(r);
+                            {!isMcc && (
+                              <td className="px-3 py-3 text-center text-gray-600 font-medium">
+                                {totalSeats || "-"}
+                              </td>
+                            )}
+                            {roundColumns.map((c) => {
+                              const row = g.byRound.get(c.round);
                               return (
-                                <td key={r} className="px-3 py-3 text-center">
+                                <td key={c.round} className="px-3 py-3 text-center">
                                   {row ? (
                                     <div>
                                       <p className="font-bold text-emerald-700 whitespace-nowrap">
@@ -409,6 +467,11 @@ export default function NEETCutoffAnalyzer() {
                                       {row.closing_score != null && (
                                         <p className="text-[11px] text-gray-400">
                                           {row.closing_score} sc
+                                        </p>
+                                      )}
+                                      {row.opening_rank != null && (
+                                        <p className="text-[11px] text-gray-400 whitespace-nowrap">
+                                          from {row.opening_rank.toLocaleString("en-IN")}
                                         </p>
                                       )}
                                     </div>
@@ -436,31 +499,38 @@ export default function NEETCutoffAnalyzer() {
                   return (
                     <div key={g.key} className="bg-white rounded-xl border border-emerald-100 p-4">
                       <p className="font-bold text-gray-800 leading-snug">{g.college}</p>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin className="h-3 w-3" />
-                          {g.state}
-                        </span>
-                        {g.type && <span>· {g.type}</span>}
-                        {totalSeats > 0 && <span>· {totalSeats} seats</span>}
-                      </p>
+                      {g.state && (
+                        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="h-3 w-3" />
+                            {g.state}
+                          </span>
+                          {g.type && <span>· {g.type}</span>}
+                          {totalSeats > 0 && <span>· {totalSeats} seats</span>}
+                        </p>
+                      )}
                       <div className="mt-3 grid grid-cols-3 gap-2">
-                        {roundColumns.map((r) => {
-                          const row = g.byRound.get(r);
+                        {roundColumns.map((c) => {
+                          const row = g.byRound.get(c.round);
                           if (!row) return null;
                           return (
                             <div
-                              key={r}
+                              key={c.round}
                               className="rounded-lg border border-emerald-100 bg-emerald-50/40 px-2.5 py-2 text-center"
                             >
-                              <p className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">
-                                Round {r}
+                              <p className="text-[11px] font-semibold leading-tight text-emerald-700">
+                                {c.label}
                               </p>
                               <p className="mt-0.5 text-sm font-extrabold text-gray-800">
                                 {row.closing_rank?.toLocaleString("en-IN")}
                               </p>
                               {row.closing_score != null && (
                                 <p className="text-[10px] text-gray-400">{row.closing_score} score</p>
+                              )}
+                              {row.opening_rank != null && (
+                                <p className="text-[10px] text-gray-400">
+                                  from {row.opening_rank.toLocaleString("en-IN")}
+                                </p>
                               )}
                             </div>
                           );
@@ -472,9 +542,11 @@ export default function NEETCutoffAnalyzer() {
               </div>
 
               <p className="mt-2 text-xs text-gray-400">
-                Numbers are the closing rank (last allotted All India Rank) for each round;
-                “sc” / “score” is the closing NEET score. A missing round means no seat was
-                allotted in that round for this college / quota / category.
+                {isMcc
+                  ? "Numbers are the closing rank (last allotted All India Rank) in each MCC round; “from” is the first rank allotted there in that round."
+                  : "Numbers are the closing rank (last allotted All India Rank) for each round; “sc” / “score” is the closing NEET score."}{" "}
+                A missing round means no seat was allotted in that round for this college / quota /
+                category.
               </p>
 
               {/* Pagination */}
@@ -501,6 +573,8 @@ export default function NEETCutoffAnalyzer() {
               )}
             </>
           )}
+
+          <NeetMccTopCutoffs />
 
           {/* Counselling CTA band */}
           <div className="mt-8 rounded-2xl overflow-hidden">
@@ -554,7 +628,7 @@ export default function NEETCutoffAnalyzer() {
             </h2>
             <p className="mt-2 max-w-3xl text-sm sm:text-[15px] leading-relaxed text-gray-600">
               Our NEET College Predictor now shows each college&rsquo;s closing rank broken
-              out year by year and round by round — 2025 R1, R2, R3 and onwards — with every
+              out year by year and round by round — R1, R2, R3 and onwards — with every
               figure labelled <span className="font-semibold text-emerald-700">Official</span>{" "}
               when it is parsed from the counselling authority&rsquo;s own document, or{" "}
               <span className="font-semibold text-gray-700">Reference</span> when it comes from
@@ -643,6 +717,45 @@ function Step({ n, text }: { n: number; text: string }) {
         {n}
       </span>
       <span className="text-xs text-gray-600 leading-snug">{text}</span>
+    </div>
+  );
+}
+
+/** Free-text college search for MCC years (matches part of the college name). */
+function CollegeSearch({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [text, setText] = useState(value);
+  useEffect(() => setText(value), [value]);
+  useEffect(() => {
+    const q = text.trim();
+    if (q === value || (q.length > 0 && q.length < 3)) return;
+    const t = setTimeout(() => onChange(q), 350);
+    return () => clearTimeout(t);
+  }, [text, value, onChange]);
+
+  return (
+    <div className="relative">
+      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+      <input
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Search a medical college…"
+        aria-label="Search a medical college"
+        className="w-full h-12 pl-10 pr-10 bg-white border border-emerald-200 rounded-xl text-base text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition-all"
+      />
+      {text && (
+        <button
+          type="button"
+          onClick={() => {
+            setText("");
+            onChange("");
+          }}
+          aria-label="Clear college"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      )}
     </div>
   );
 }

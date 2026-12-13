@@ -1,4 +1,5 @@
 import type { SeoSection, SeoFaqItem } from "./SeoArticle";
+import { NEET_MCC_TOP_COLLEGES, NEET_MCC_TOP_YEAR } from "@/data/neetMcc2026Top";
 
 /**
  * Long-form, keyword-rich page content sourced from the ProCounsel SEO brief.
@@ -158,15 +159,31 @@ export const aboutContent: { title: string; intro: string; sections: SeoSection[
   ],
 };
 
+/** FAQ answer built from the committed 2026 MCC snapshot, so it matches the table on the page. */
+function neetMcc2026TopAnswer(): string {
+  const fmt = (n: number) => n.toLocaleString("en-IN");
+  const r1 = NEET_MCC_TOP_COLLEGES.filter((c) => c.closing[1]);
+  const named = r1
+    .slice(0, 3)
+    .map((c) => `${c.college} closed at ${fmt(c.closing[1]!)}`)
+    .join(", ");
+  const last = r1[r1.length - 1];
+  return (
+    `In NEET UG ${NEET_MCC_TOP_YEAR} MCC All India Quota Round 1 (General category), ${named}. ` +
+    `Of the ${r1.length} colleges that filled first, the last, ${last.college}, closed at ${fmt(last.closing[1]!)}. ` +
+    "Closing ranks rise in Round 2, Round 3 and the stray round as seats are vacated; the table above shows each round for every college, quota and category."
+  );
+}
+
 export const neetCutoffContent: {
   title: string;
   intro: string;
   sections: SeoSection[];
   faqs: SeoFaqItem[];
 } = {
-  title: "NEET Cutoff 2025: Round-wise Closing Ranks for Every MBBS College in India",
+  title: "NEET Cutoff 2026: Round-wise Closing Ranks for MBBS Colleges in India",
   intro:
-    "Every year, lakhs of NEET aspirants ask the same question — 'With my rank, which MBBS college can I actually get, and in which counselling round?' The answer lives in the round-wise closing ranks. This free tool lets you look up the real NEET closing rank and closing score for any medical or dental college across all counselling rounds, for both All India Quota (AIQ) and state quota. It uses the latest completed NEET 2025 counselling data (plus 2024, 2023 and 2022) so you can plan your NEET 2026 MCC and state choice-filling with confidence instead of guesswork — and we update it as NEET 2026 rounds are announced.",
+    "Every year, lakhs of NEET aspirants ask the same question — 'With my rank, which MBBS college can I actually get, and in which counselling round?' The answer lives in the round-wise closing ranks. This free tool shows the NEET UG 2026 closing ranks from MCC counselling — All India Quota, AIIMS and JIPMER, deemed universities and the other MCC quotas — for Round 1, Round 2, Round 3 and the stray vacancy rounds, in every category including PwD. For comparison, the 2025, 2024, 2023 and 2022 cut-offs are also here, with state quota closing ranks and closing scores.",
   sections: [
     {
       heading: "What 'round-wise cutoff' actually means",
@@ -179,7 +196,7 @@ export const neetCutoffContent: {
       heading: "AIQ vs State Quota cutoffs",
       paragraphs: [
         "15% of government seats go through the All India Quota (AIQ), open to candidates from every state, while 85% are filled through each state's own counselling under the state quota (SQ), usually reserved for domicile candidates. Cutoffs for the same college can differ sharply between AIQ and SQ — state quota often closes at a higher (easier) rank for local students.",
-        "Use the Quota filter to switch between AIQ, State Quota, Management and NRI quotas, and the Category filter for General, EWS, OBC, SC, ST and PwD reservations, so the closing ranks you see match your exact counselling pool.",
+        "For 2026, pick the MCC quota you are eligible for — All India Quota, AIIMS/JIPMER/BHU/AMU seats, deemed universities, Delhi and IP University, ESIC or NRI — and choose MBBS or BDS. Pick an earlier year to see state quota, management and NRI cut-offs as well. The Category filter covers General, EWS, OBC, SC, ST and PwD, so the closing ranks you see match your exact counselling pool.",
       ],
     },
     {
@@ -192,15 +209,19 @@ export const neetCutoffContent: {
     {
       heading: "Data, accuracy and disclaimer",
       paragraphs: [
-        "Closing ranks shown here are compiled from the latest published MCC and state counselling result sheets (2022–2025). They are an excellent guide to where a college is likely to close, but the exact cutoff each year depends on the number of candidates, paper difficulty, seat-matrix changes and reservation rules. Treat these numbers as planning guidance, not a guarantee of admission.",
+        "The 2026 closing ranks are taken from MCC's official round-wise allotment results for NEET UG 2026. The 2022–2025 figures are compiled from published MCC and state counselling result sheets. They are an excellent guide to where a college is likely to close, but the exact cutoff each year depends on the number of candidates, paper difficulty, seat-matrix changes and reservation rules. Treat these numbers as planning guidance, not a guarantee of admission.",
       ],
     },
   ],
   faqs: [
     {
+      question: "What is the NEET 2026 MBBS cut-off for government colleges?",
+      answer: neetMcc2026TopAnswer(),
+    },
+    {
       question: "What is the NEET closing rank for MBBS in government colleges?",
       answer:
-        "It varies widely by college, quota and category. Top central and state government colleges under General AIQ often close between roughly 1,000 and 20,000 in the later rounds, while many state government colleges under state quota close well beyond that for domicile candidates. Search a specific college above to see its exact round-wise closing rank for 2025 and earlier years.",
+        "It varies widely by college, quota and category. Top central and state government colleges under General AIQ often close between roughly 1,000 and 20,000 in the later rounds, while many state government colleges under state quota close well beyond that for domicile candidates. Search a specific college above to see its exact round-wise closing rank for 2026 and earlier years.",
     },
     {
       question: "Does the NEET cutoff go up or down in later rounds?",
@@ -220,7 +241,7 @@ export const neetCutoffContent: {
     {
       question: "Are these NEET cutoffs official?",
       answer:
-        "They are compiled from official MCC and state counselling result sheets published after each round (2022–2025). They are a reliable planning guide, but the current year's exact cutoff always depends on that year's candidates, difficulty and seat matrix.",
+        "The 2026 cut-offs come from MCC's official result for each round of NEET UG 2026 counselling; 2022–2025 are compiled from official MCC and state counselling result sheets. They are a reliable planning guide, but each year's exact cutoff depends on that year's candidates, difficulty and seat matrix.",
     },
   ],
 };
