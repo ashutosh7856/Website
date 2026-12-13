@@ -89,8 +89,11 @@ export interface NEETCutoffRow {
   category: string;
   year: number;
   round: number;
+  /** Column label when the round has a name (MCC "Stray"); otherwise "Round {n}". */
+  round_label?: string;
   closing_rank: number;
-  closing_score: number;
+  opening_rank?: number | null;
+  closing_score: number | null;
   seats: number;
   state_rank: number | null;
   category_rank: number | null;
@@ -382,7 +385,7 @@ export const NEET_FALLBACK_OPTIONS: NEETOptions = {
     "Govt-ESI", "Govt-State", "Private", "Private-Deemed", "Private-Deemed-Minority",
     "Private-Minority", "Private-University",
   ],
-  years: [2025, 2024, 2023, 2022],
+  years: [2026, 2025, 2024, 2023, 2022],
   rounds: [1, 2, 3, 4, 5, 6, 7, 8, 9],
 };
 
