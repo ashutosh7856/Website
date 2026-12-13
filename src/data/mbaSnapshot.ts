@@ -17924,7 +17924,7 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       "shortName": "CAT",
       "conductingBody": "Indian Institutes of Management (CAT 2026 conducted by IIM Indore)",
       "officialUrl": "https://iimcat.ac.in",
-      "year": null,
+      "year": 2026,
       "sections": [
         {
           "id": "Verbal Ability and Reading Comprehension (VARC)",
@@ -19461,7 +19461,7 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       "shortName": "NMAT",
       "conductingBody": "Graduate Management Admission Council (GMAC), delivered by Graduate Management Global Connection (India) Private Limited (GMGC), a GMAC subsidiary",
       "officialUrl": "https://www.mba.com/exams/nmat",
-      "year": null,
+      "year": 2026,
       "sections": [
         {
           "id": "Language Skills",
@@ -19803,7 +19803,7 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       "shortName": "SNAP",
       "conductingBody": "Symbiosis Test Secretariat, Symbiosis International (Deemed University), Pune",
       "officialUrl": "https://www.snaptest.org/",
-      "year": null,
+      "year": 2026,
       "sections": [
         {
           "id": "General English",
@@ -20127,7 +20127,7 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       "shortName": "XAT",
       "conductingBody": "XLRI - Xavier School of Management, Jamshedpur (on behalf of XAMI - Xavier Association of Management Institutes)",
       "officialUrl": "https://xatonline.in/",
-      "year": null,
+      "year": 2027,
       "sections": [
         {
           "id": "Part 1 - Verbal Ability and Logical Reasoning (VA & LR)",
