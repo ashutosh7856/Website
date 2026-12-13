@@ -120,6 +120,7 @@ const PAGES: Page[] = [
   ["JEE Main 2027 answer key", "Session 1 shift-wise key, objections and score", "/jee-main-2027-answer-key", "admission", "jee main answer key 2027 session 1 shift wise response sheet objection challenge", 9],
   ["JEE Main marks vs percentile", "Percentile and rank for your marks", "/jee-main-marks-vs-percentile", "admission", "jee main marks vs percentile rank calculator 2027", 9],
   ["JEE Main score calculator", "Marks, percentile and rank from your answers", "/jee-main-score-calculator", "admission", "jee main score calculator marks calculator 2027 response sheet correct wrong", 9],
+  ["JEE Main shift-wise percentile predictor", "Percentile and rank for your marks in your shift", "/jee-main-shift-wise-percentile-predictor", "admission", "jee main shift wise percentile predictor marks vs percentile shift 1 shift 2 normalisation 2027 session", 9],
   ["Free JEE Main mock test", "Two full-length JEE Main mocks with solutions", "/free-jee-main-mock-test", "admission", "free jee main mock test online practice paper", 9],
   ["Free NEET mock test", "Full-length NEET mock with solutions", "/free-neet-mock-test", "admission", "free neet mock test online practice paper ug", 9],
   ["Free mock tests", "JEE Main, NEET and CAT mocks", "/free-mock-tests", "admission", "free mock test online practice test series", 8],

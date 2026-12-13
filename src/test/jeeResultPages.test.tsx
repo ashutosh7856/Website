@@ -135,6 +135,7 @@ describe("JEE result-season routes and SEO", () => {
       "/jee-main-2027-answer-key",
       "/jee-main-marks-vs-percentile",
       "/jee-main-score-calculator",
+      "/jee-main-shift-wise-percentile-predictor",
     ]);
     for (const route of JEE_RESULT_ROUTES) {
       expect(STATIC_ROUTES).toContain(route);
