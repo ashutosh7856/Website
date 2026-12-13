@@ -234,6 +234,11 @@ export const neetCutoffContent: {
         "All India Quota (15% of government seats) is open to everyone nationwide and usually has tighter cutoffs. State quota (85%) is mostly for domicile candidates of that state and often closes at an easier rank for locals. Use the Quota filter to compare both for any college.",
     },
     {
+      question: "What is the Maharashtra state quota MBBS cut-off for NEET 2026?",
+      answer:
+        "In Maharashtra state quota counselling for NEET UG 2026, Seth GS Medical College (GSMC) Mumbai filled first, closing at All India Rank 1,796 for the OPEN category in Round 1 (4,246 by Round 3). Lokmanya Tilak (LTMMC) Mumbai closed at 4,886, BJMC Pune at 5,364, GMC Mumbai at 6,376 and Nair Mumbai at 7,034 in Round 1. GMC Nagpur closed at 10,502. Choose Maharashtra State Quota in the Quota filter to see every college round by round, including the stray rounds, SEBC, VJ-A and NT categories, and the separate women's seats.",
+    },
+    {
       question: "Can I predict my MBBS college from these cutoffs?",
       answer:
         "Yes — compare your NEET rank against the round-wise closing ranks for your category and quota. For an automatic, ranked list of colleges you can realistically get with an admission-probability score for each, use the ProCounsel NEET College Predictor.",

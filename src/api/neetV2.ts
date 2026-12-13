@@ -91,6 +91,8 @@ export interface NEETCutoffRow {
   round: number;
   /** Column label when the round has a name (MCC "Stray"); otherwise "Round {n}". */
   round_label?: string;
+  /** Counselling authority's college code, when the source has one (Maharashtra CAP). */
+  college_code?: string;
   closing_rank: number;
   opening_rank?: number | null;
   closing_score: number | null;
