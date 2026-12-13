@@ -56,7 +56,7 @@ export const JEE_RANK_PREDICTOR: JeeToolCopy = {
     {
       heading: "What to do with your rank",
       paragraphs: [
-        "Take the rank into the JEE Main college predictor to see which NITs, IIITs and GFTIs it has reached in recent JoSAA and CSAB rounds. Then read how JoSAA and state counselling work before you fill your choices.",
+        "Take the rank into the JEE Main college predictor to see which NITs it has reached in past JoSAA rounds. Then read how JoSAA and state counselling work before you fill your choices.",
       ],
     },
   ],
@@ -92,14 +92,14 @@ export const JEE_COLLEGE_PREDICTOR: JeeToolCopy = {
   path: "/jee-college-predictor",
   name: "JEE Main College Predictor",
   title: `JEE Main College Predictor ${Y} by Rank & Percentile`,
-  description: `Free JEE Main college predictor for ${Y}. Enter your marks or percentile, category, quota and seat pool to see NITs, IIITs and GFTIs with their JoSAA and CSAB closing ranks, marked Safe, Moderate or Reach.`,
+  description: `Free JEE Main college predictor for ${Y}. Enter your marks or percentile, category, quota and seat pool to see the NITs your rank has reached in past JoSAA rounds, marked Safe, Moderate or Reach.`,
   h1: `JEE Main College Predictor ${Y}`,
-  lead: "Enter your JEE Main marks or percentile with your category, quota and seat pool. You get the NITs, IIITs and GFTIs your rank has reached in recent counselling rounds, with each programme's closing rank and your chance.",
+  lead: "Enter your JEE Main marks or percentile with your category, quota and seat pool. You get the NITs your rank has reached in past JoSAA rounds, with each one's closing rank and your chance. Cut-offs change every year, so treat the list as a guide.",
   how: [
     {
       heading: "How the college predictor works",
       paragraphs: [
-        "The predictor first turns your marks or percentile into an estimated JEE Main rank. It then compares that rank with the closing ranks of NIT, IIIT and GFTI programmes in the JoSAA Round 6 and CSAB special round data, for the category, quota and seat pool you chose.",
+        "The predictor first turns your marks or percentile into an estimated JEE Main rank. It then compares that rank with NIT closing ranks from past JoSAA rounds, for the category, quota and seat pool you chose.",
         "A closing rank is the last rank that got a seat in that programme in that round. If your rank is comfortably inside it, your chance is better; if it is close to or past it, the seat is less likely.",
       ],
     },
@@ -120,11 +120,11 @@ export const JEE_COLLEGE_PREDICTOR: JeeToolCopy = {
   faqs: [
     {
       q: "Which colleges does the JEE Main college predictor cover?",
-      a: "NITs, IIITs and GFTIs that admit through JoSAA and CSAB on JEE Main ranks. You can filter the list by institute type and sort it by closing rank.",
+      a: "The National Institutes of Technology (NITs), which admit through JoSAA on JEE Main ranks. IIITs and other government-funded institutes are not included, so check their cut-offs on the JoSAA website. You can sort the list by closing rank.",
     },
     {
       q: "What data are the predictions based on?",
-      a: "The closing ranks from the JoSAA Round 6 and CSAB special round data for each institute and programme, matched to your category, quota and seat pool. Closing ranks change every year, so use them as a guide, not a promise.",
+      a: "NIT closing ranks from past JoSAA rounds for each institute and programme, matched to your category, quota and seat pool. Cut-offs change every year, so use them as a guide, not a promise.",
     },
     {
       q: "What do Safe, Moderate and Reach mean?",

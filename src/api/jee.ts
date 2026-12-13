@@ -132,6 +132,53 @@ export interface JEECollegePredictionResponse {
   colleges: College[];
 }
 
+/**
+ * The form's labels -> the JoSAA codes the predict-colleges data is keyed on (category GEN,
+ * OBC-NCL, GEN-EWS, SC, ST; quota OS for other-state / all-India seats, HS for home-state seats;
+ * pool GENDER-NEUTRAL / FEMALE-ONLY, matched case-insensitively). Both services filter by exact
+ * code: an unknown category falls back to GEN rows and an unknown quota is not applied at all.
+ * Codes already in this form pass through unchanged.
+ */
+const CATEGORY_CODES: Record<string, string> = {
+  GENERAL: "GEN",
+  GEN: "GEN",
+  OPEN: "GEN",
+  OBC: "OBC-NCL",
+  "OBC-NCL": "OBC-NCL",
+  EWS: "GEN-EWS",
+  "GEN-EWS": "GEN-EWS",
+  SC: "SC",
+  ST: "ST",
+};
+
+const QUOTA_CODES: Record<string, string> = {
+  "ALL INDIA": "OS",
+  "OTHER STATE": "OS",
+  OS: "OS",
+  "HOME STATE": "HS",
+  HS: "HS",
+};
+
+const POOL_CODES: Record<string, string> = {
+  "GENDER-NEUTRAL": "GENDER-NEUTRAL",
+  "FEMALE-ONLY": "FEMALE-ONLY",
+};
+
+function toCode(table: Record<string, string>, value: string): string {
+  const key = value.trim().toUpperCase();
+  return table[key] ?? key;
+}
+
+/** The request as the services expect it: category, quota and pool as JoSAA codes. */
+export function toCollegeRequestBody(data: JEECollegePredictionRequest): JEECollegePredictionRequest {
+  return {
+    ...data,
+    category: toCode(CATEGORY_CODES, data.category),
+    quota: toCode(QUOTA_CODES, data.quota),
+    pool: toCode(POOL_CODES, data.pool),
+  };
+}
+
 export function predictJEEColleges(data: JEECollegePredictionRequest): Promise<JEECollegePredictionResponse> {
-  return postWithRetry<JEECollegePredictionResponse>("predict-colleges", data, "Failed to predict colleges");
+  return postWithRetry<JEECollegePredictionResponse>("predict-colleges", toCollegeRequestBody(data), "Failed to predict colleges");
 }

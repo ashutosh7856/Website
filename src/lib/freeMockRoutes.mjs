@@ -1,7 +1,9 @@
 /**
  * Free mock tests for JEE Main and NEET UG (procounsel-neet-api: exams "jee-main" / "neet-ug",
- * papers pc-jee-main-mock-01 / pc-neet-ug-mock-01). Plain JS so scripts/site-routes.mjs (Node)
- * can prerender and list the same public pages the app routes.
+ * papers pc-jee-main-mock-01 and -02 / pc-neet-ug-mock-01). Plain JS so scripts/site-routes.mjs
+ * (Node) can prerender and list the same public pages the app routes. Each exam page lists its
+ * papers in order; a new paper published in the API is shown once it is added here and in
+ * src/content/freeMocks.ts.
  *
  * Public, prerendered: FREE_MOCK_TESTS_PATH and each exam's page.
  * Signed-in only, never indexed: the player /mock-test/<testId> and /mock-test/result/<attemptId>.
@@ -9,8 +11,21 @@
 export const FREE_MOCK_TESTS_PATH = "/free-mock-tests";
 
 export const FREE_MOCK_PAGES = Object.freeze([
-  { slug: "jee-main", path: "/free-jee-main-mock-test", examId: "jee-main", paperId: "pc-jee-main-mock-01" },
-  { slug: "neet-ug", path: "/free-neet-mock-test", examId: "neet-ug", paperId: "pc-neet-ug-mock-01" },
+  {
+    slug: "jee-main",
+    path: "/free-jee-main-mock-test",
+    examId: "jee-main",
+    papers: [
+      { paperId: "pc-jee-main-mock-01", label: "Mock 01" },
+      { paperId: "pc-jee-main-mock-02", label: "Mock 02" },
+    ],
+  },
+  {
+    slug: "neet-ug",
+    path: "/free-neet-mock-test",
+    examId: "neet-ug",
+    papers: [{ paperId: "pc-neet-ug-mock-01", label: "Mock 01" }],
+  },
 ]);
 
 export const FREE_MOCK_ROUTES = Object.freeze([FREE_MOCK_TESTS_PATH, ...FREE_MOCK_PAGES.map((p) => p.path)]);

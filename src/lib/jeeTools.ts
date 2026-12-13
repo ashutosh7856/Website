@@ -26,7 +26,7 @@ export function chanceTier(chance: string | null | undefined): ChanceTier | null
 /** Every JEE page on the site, so each one links to the rest. */
 export const JEE_PAGES: { label: string; to: string; detail: string }[] = [
   { label: "JEE Main rank predictor", to: "/jee-rank-predictor", detail: "Your expected rank from your marks" },
-  { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs, IIITs and GFTIs for your rank" },
+  { label: "JEE Main college predictor", to: "/jee-college-predictor", detail: "NITs for your rank" },
   { label: "JEE Main marks vs percentile", to: "/jee-main-marks-vs-percentile", detail: "Percentile and rank for your marks" },
   { label: "JEE Main score calculator", to: "/jee-main-score-calculator", detail: "Marks, percentile and rank from your answers" },
   { label: "JEE Main 2027 admit card", to: "/jee-main-2027-admit-card", detail: "City slip and admit card dates, what to carry" },

@@ -65,7 +65,7 @@ export const PREDICTORS: PredictorItem[] = [
     title: "JEE College Predictor",
     exam: "JEE Main",
     description:
-      "Discover the NITs, IIITs and GFTIs that match your expected JEE rank and category.",
+      "Discover the NITs that match your expected JEE rank and category.",
     path: "/jee-college-predictor",
     icon: <GraduationCap className="h-6 w-6" />,
     accent: "#4338CA",

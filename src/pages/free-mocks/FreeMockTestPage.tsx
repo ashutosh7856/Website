@@ -15,7 +15,7 @@ import {
   Td,
   Th,
 } from "@/components/mba-public/MbaPublicUi";
-import { FREE_MOCKS, freeMock, type FreeMockContent, type MockTestCard } from "@/content/freeMocks";
+import { FREE_MOCKS, freeMock, mockCountLine, type FreeMockContent, type MockPaperCard, type MockTestCard } from "@/content/freeMocks";
 import { FREE_MOCK_TESTS_PATH, type FreeMockSlug } from "@/lib/freeMockRoutes.mjs";
 import { faqJsonLd, howToJsonLd } from "@/lib/mbaPublic";
 import { webPageJsonLd } from "@/lib/webPageSchema";
@@ -27,7 +27,7 @@ import { webPageJsonLd } from "@/lib/webPageSchema";
  */
 
 /** When this page's copy was last edited (WebPage dateModified and the visible date). */
-const UPDATED = { iso: "2026-12-10", label: "10 Dec 2026" };
+const UPDATED = { iso: "2026-12-13", label: "13 Dec 2026" };
 
 const TABS = [
   { label: "Tests", anchor: "tests" },
@@ -56,18 +56,29 @@ function Meta({ test }: { test: MockTestCard }) {
   );
 }
 
-function TestCards({ mock }: { mock: FreeMockContent }) {
-  const [full, ...subjects] = mock.tests;
+/** One paper: its full mock, then its subject tests. `labelled` adds the paper's own heading ("Mock 02"). */
+function PaperTests({ mock, paper, labelled }: { mock: FreeMockContent; paper: MockPaperCard; labelled: boolean }) {
+  const [full, ...subjects] = paper.tests;
+  const Card = labelled ? "h4" : "h3";
+  const headingId = `paper-${paper.paperId}`;
   return (
-    <div className="space-y-4">
+    <section aria-labelledby={labelled ? headingId : undefined} className="space-y-4">
+      {labelled && (
+        <div className="flex items-center gap-3">
+          <h3 id={headingId} className="shrink-0 font-[Poppins] text-[17px] font-semibold text-slate-900 sm:text-[18px]">
+            {mock.name} {paper.label}
+          </h3>
+          <span className="h-px flex-1 bg-slate-200" aria-hidden />
+        </div>
+      )}
       <article className="relative overflow-hidden rounded-2xl border border-[#2F43F2]/25 bg-white p-5 shadow-[0_1px_2px_rgba(14,22,41,0.04),0_8px_24px_-12px_rgba(47,67,242,0.25)] sm:p-7">
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 bg-gradient-to-l from-[#2F43F2]/[0.06] to-transparent sm:block" aria-hidden />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-[13px] font-medium text-[#2F43F2]">Full-length · {mock.name} pattern</p>
-            <h3 className="mt-1 font-[Poppins] text-[20px] font-semibold sm:text-[22px]">
+            <Card className="mt-1 font-[Poppins] text-[20px] font-semibold sm:text-[22px]">
               {mock.name} {full.name.toLowerCase()}
-            </h3>
+            </Card>
             <div className="mt-2">
               <Meta test={full} />
             </div>
@@ -80,7 +91,7 @@ function TestCards({ mock }: { mock: FreeMockContent }) {
       <ul className={`grid gap-3 sm:grid-cols-2 ${subjects.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {subjects.map((t) => (
           <li key={t.testId} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md">
-            <h3 className="font-[Poppins] text-[16px] font-semibold">{t.name}</h3>
+            <Card className="font-[Poppins] text-[16px] font-semibold">{t.name}</Card>
             <div className="mt-2">
               <Meta test={t} />
             </div>
@@ -89,9 +100,23 @@ function TestCards({ mock }: { mock: FreeMockContent }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+function TestCards({ mock }: { mock: FreeMockContent }) {
+  const labelled = mock.papers.length > 1;
+  return (
+    <div className="space-y-4">
+      <div className={labelled ? "space-y-10" : undefined}>
+        {mock.papers.map((paper) => (
+          <PaperTests key={paper.paperId} mock={mock} paper={paper} labelled={labelled} />
+        ))}
+      </div>
       <p className="text-[13px] leading-6 text-slate-500">
-        A subject test uses the same questions as that subject in the full mock, so take the full mock first if you want
-        an unseen paper.
+        {labelled
+          ? "Each mock is a different paper. A subject test uses the same questions as that subject in its full mock, so take the full mock first if you want an unseen paper."
+          : "A subject test uses the same questions as that subject in the full mock, so take the full mock first if you want an unseen paper."}
       </p>
     </div>
   );
@@ -99,14 +124,14 @@ function TestCards({ mock }: { mock: FreeMockContent }) {
 
 export default function FreeMockTestPage({ slug }: { slug: FreeMockSlug }) {
   const mock = freeMock(slug);
-  const full = mock.tests[0];
+  const full = mock.papers[0].tests[0];
   const crumbs = [
     { name: "Home", to: "/" },
     { name: "Free mock tests", to: FREE_MOCK_TESTS_PATH },
     { name: `${mock.name} mock test` },
   ];
   const others = [
-    ...FREE_MOCKS.filter((m) => m.slug !== slug).map((m) => ({ to: m.path, label: `Free ${m.name} mock test`, detail: `${m.tests[0].questions} questions with solutions` })),
+    ...FREE_MOCKS.filter((m) => m.slug !== slug).map((m) => ({ to: m.path, label: `Free ${m.name} mock test`, detail: mockCountLine(m) })),
     { to: "/free-cat-mock-test", label: "Free CAT mock tests", detail: "Full-length and sectional, with solutions" },
   ];
   const jsonLd = [
@@ -139,7 +164,7 @@ export default function FreeMockTestPage({ slug }: { slug: FreeMockSlug }) {
                     href="#tests"
                     className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-[14.5px] font-semibold text-[#2F43F2] hover:bg-[#2F43F2]/5"
                   >
-                    Or pick a subject test
+                    {mock.papers.length > 1 ? `Or see all ${mock.papers.length} mocks and subject tests` : "Or pick a subject test"}
                   </a>
                 </div>
                 <p className="mt-4 text-[13px] text-slate-500">

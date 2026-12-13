@@ -309,7 +309,7 @@ export default function JEERankPredictor() {
                     </Link>
                     {Number.isFinite(prediction.estimated_rank) && (
                       <WhatsAppShare
-                        summary={`My JEE Main rank estimate: ~${formatShareNumber(prediction.estimated_rank)} (score ${prediction.marks}). Check your rank and NIT/IIIT chances:`}
+                        summary={`My JEE Main rank estimate: ~${formatShareNumber(prediction.estimated_rank)} (score ${prediction.marks}). Check your rank and NIT chances:`}
                         path="/jee-rank-predictor"
                         predictor="jee_rank_predictor"
                       />

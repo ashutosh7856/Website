@@ -19,14 +19,17 @@ const DESCRIPTION = `Free full-length mock tests for JEE Main, NEET UG, CAT, XAT
 
 const EXAMS = [
   ...FREE_MOCKS.map((m) => {
-    const full = m.tests[0];
+    const [full, ...subjects] = m.papers[0].tests;
+    const n = m.papers.length;
+    const shape = `${full.questions} questions in ${full.minutes / 60} hours for ${full.marks} marks`;
+    const names = subjects.map((t) => t.name.replace(/ test$/, "")).join(", ");
     return {
       to: m.path,
       name: m.name,
-      body: `${full.questions} questions in ${full.minutes / 60} hours for ${full.marks} marks, plus ${m.tests.length - 1} subject tests (${m.tests
-        .slice(1)
-        .map((t) => t.name.replace(/ test$/, ""))
-        .join(", ")}).`,
+      body:
+        n > 1
+          ? `${n} full mocks of ${shape}, each with ${subjects.length} subject tests (${names}).`
+          : `${shape}, plus ${subjects.length} subject tests (${names}).`,
     };
   }),
   {

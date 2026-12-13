@@ -229,11 +229,26 @@ export default function JEECollegePredictor() {
     });
   };
 
+  /** Colleges per institute type, shown in the filter buttons. */
+  const filterCounts = useMemo(() => {
+    const colleges = prediction?.colleges ?? [];
+    return Object.fromEntries(
+      INSTITUTE_FILTERS.map((f) => [f, colleges.filter((c) => matchesInstitute(c, f)).length]),
+    ) as Record<string, number>;
+  }, [prediction?.colleges]);
+
+  // Only types with results get a tab, and the tabs only show when there are two types to choose
+  // between: an empty tab, or a single tab equal to "All", would do nothing.
+  const typeFilters = INSTITUTE_FILTERS.filter((f) => f !== "All Institutes" && (filterCounts[f] ?? 0) > 0);
+  const showTypeFilters = typeFilters.length > 1;
+  const visibleFilters: string[] = showTypeFilters ? ["All Institutes", ...typeFilters] : ["All Institutes"];
+  const activeFilter = visibleFilters.includes(instituteFilter) ? instituteFilter : "All Institutes";
+
   // Filter and sort colleges
   const filteredAndSortedColleges = useMemo(() => {
     if (!prediction?.colleges) return [];
 
-    const filtered = prediction.colleges.filter((college) => matchesInstitute(college, instituteFilter));
+    const filtered = prediction.colleges.filter((college) => matchesInstitute(college, activeFilter));
 
     // Sort by closing rank
     filtered.sort((a, b) => {
@@ -245,15 +260,7 @@ export default function JEECollegePredictor() {
     });
 
     return filtered;
-  }, [prediction?.colleges, instituteFilter, sortBy]);
-
-  /** Colleges per institute type, shown in the filter buttons. */
-  const filterCounts = useMemo(() => {
-    const colleges = prediction?.colleges ?? [];
-    return Object.fromEntries(
-      INSTITUTE_FILTERS.map((f) => [f, colleges.filter((c) => matchesInstitute(c, f)).length]),
-    ) as Record<string, number>;
-  }, [prediction?.colleges]);
+  }, [prediction?.colleges, activeFilter, sortBy]);
 
   // Pagination
   const totalPages = Math.ceil(
@@ -328,7 +335,7 @@ export default function JEECollegePredictor() {
         title={COPY.title}
         description={COPY.description}
         canonical={COPY.path}
-        keywords={`JEE Main college predictor, JEE college predictor by rank, JEE college predictor by percentile, NIT predictor, IIIT predictor, JoSAA college predictor ${ADMISSION_YEAR}`}
+        keywords={`JEE Main college predictor, JEE college predictor by rank, JEE college predictor by percentile, NIT predictor, JoSAA college predictor ${ADMISSION_YEAR}`}
         jsonLd={jeeToolJsonLd(COPY)}
       />
       <main className="min-h-screen bg-[#F4F6FC] pb-8 text-[#0E1629]">
@@ -560,10 +567,10 @@ export default function JEECollegePredictor() {
                         )}
                         {category} · {quota} · {pool}
                       </p>
-                      <p className="mt-1 text-[13px] text-slate-500">Closing ranks from JoSAA Round 6 and the CSAB special round</p>
+                      <p className="mt-1 text-[13px] text-slate-500">NIT closing ranks from past JoSAA rounds, as a guide. Cut-offs change every year.</p>
                     </div>
                     <WhatsAppShare
-                      summary={`My JEE Main college prediction: ${prediction.colleges.length} NIT/IIIT/GFTI options${Number.isFinite(prediction.estimated_rank) ? ` at an estimated rank of ~${formatShareNumber(prediction.estimated_rank)}` : ""}. Check which colleges fit your rank:`}
+                      summary={`My JEE Main college prediction: ${prediction.colleges.length} college options${Number.isFinite(prediction.estimated_rank) ? ` at an estimated rank of ~${formatShareNumber(prediction.estimated_rank)}` : ""}. Check which colleges fit your rank:`}
                       path="/jee-college-predictor"
                       predictor="jee_college_predictor"
                     />
@@ -571,26 +578,28 @@ export default function JEECollegePredictor() {
 
                   {/* Toolbar: institute type and sort */}
                   <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                    <div role="group" aria-label="Institute type" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                      {INSTITUTE_FILTERS.map((filter) => (
-                        <button
-                          key={filter}
-                          type="button"
-                          aria-pressed={instituteFilter === filter}
-                          onClick={() => {
-                            setInstituteFilter(filter);
-                            setCurrentPage(1);
-                          }}
-                          className={`inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F43F2]/30 ${
-                            instituteFilter === filter ? "bg-[#EEF0FE] text-[#2F43F2]" : "text-slate-600 hover:bg-slate-50 hover:text-[#0E1629]"
-                          }`}
-                        >
-                          {FILTER_LABEL[filter]}
-                          <span className="tabular-nums text-[13px] text-slate-400">{filterCounts[filter] ?? 0}</span>
-                        </button>
-                      ))}
-                    </div>
-                    <div className="flex items-center gap-2">
+                    {showTypeFilters && (
+                      <div role="group" aria-label="Institute type" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        {visibleFilters.map((filter) => (
+                          <button
+                            key={filter}
+                            type="button"
+                            aria-pressed={activeFilter === filter}
+                            onClick={() => {
+                              setInstituteFilter(filter);
+                              setCurrentPage(1);
+                            }}
+                            className={`inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F43F2]/30 ${
+                              activeFilter === filter ? "bg-[#EEF0FE] text-[#2F43F2]" : "text-slate-600 hover:bg-slate-50 hover:text-[#0E1629]"
+                            }`}
+                          >
+                            {FILTER_LABEL[filter]}
+                            <span className="tabular-nums text-[13px] text-slate-400">{filterCounts[filter] ?? 0}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2 sm:ml-auto">
                       <span id={`${uid}-sort`} className="text-[13px] text-slate-500">
                         Closing rank
                       </span>
@@ -679,26 +688,11 @@ export default function JEECollegePredictor() {
                     </>
                   ) : (
                     <div className="px-5 py-10 text-center sm:px-6">
-                      <p className="font-[Poppins] text-[16px] font-semibold text-[#0E1629]">
-                        {instituteFilter === "All Institutes" ? "No colleges matched these details" : `No ${FILTER_LABEL[instituteFilter]} in this list`}
-                      </p>
+                      {/* Only types with results get a tab, so an empty list means no college at all. */}
+                      <p className="font-[Poppins] text-[16px] font-semibold text-[#0E1629]">No colleges matched these details</p>
                       <p className="mx-auto mt-1.5 max-w-md text-[14px] leading-6 text-slate-600">
-                        {instituteFilter === "All Institutes"
-                          ? "Try another quota or seat pool, or ask a counsellor to look at your options with you."
-                          : "The other institute types still have options for your rank."}
+                        Try another quota or seat pool, or ask a counsellor to look at your options with you.
                       </p>
-                      {instituteFilter !== "All Institutes" && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setInstituteFilter("All Institutes");
-                            setCurrentPage(1);
-                          }}
-                          className="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-4 font-[Poppins] text-[14px] font-semibold text-[#0E1629] transition-colors hover:border-[#2F43F2]/40 hover:text-[#2F43F2]"
-                        >
-                          Show all institutes
-                        </button>
-                      )}
                     </div>
                   )}
 
