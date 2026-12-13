@@ -1,6 +1,97 @@
-import axios from "axios";
+import { NEET_API_URL } from "@/api/neetApiBase";
 
-const JEE_RANK_PREDICTOR_BASE_URL = "https://chatbot-backend-364445951625.asia-south1.run.app";
+/**
+ * JEE Main rank and college predictor.
+ *
+ * Served by procounsel-neet-api under /api/v1/jee-main (base URL from
+ * VITE_NEET_COUNSELLING_API_URL). The chatbot backend on Cloud Run, which served
+ * these first with the same request and response bodies, stays as the backup:
+ * it cold-starts and has returned 503 for hours at a time, so it is only asked
+ * when the first service doesn't answer.
+ *
+ * Each request waits at most JEE_REQUEST_TIMEOUT_MS, and a request that gets no
+ * answer (timeout, network, 5xx, 404 before the new route is deployed) is retried
+ * once on the next service. A rejected input (400/422) is not retried.
+ */
+
+const LEGACY_BASE_URL = "https://chatbot-backend-364445951625.asia-south1.run.app";
+
+export const JEE_REQUEST_TIMEOUT_MS = 12_000;
+
+/** Where each endpoint is asked, in order. Always two attempts: one retry after a cold start. */
+function endpoints(path: string): string[] {
+  const legacy = `${LEGACY_BASE_URL}/jee-main/${path}`;
+  return NEET_API_URL ? [`${NEET_API_URL}/api/v1/jee-main/${path}`, legacy] : [legacy, legacy];
+}
+
+/** One request's outcome when it failed: the HTTP status (none for timeout/network) and the body's `detail`. */
+class AttemptError extends Error {
+  readonly status: number | null;
+  readonly detail: unknown;
+
+  constructor(status: number | null, detail: unknown) {
+    super(status === null ? "No answer" : `HTTP ${status}`);
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+function isRetryable(error: unknown): boolean {
+  if (!(error instanceof AttemptError)) return true;
+  const { status } = error;
+  return status === null || status >= 500 || status === 404 || status === 429;
+}
+
+function toError(error: unknown, fallback: string): Error {
+  const detail = error instanceof AttemptError ? error.detail : undefined;
+  if (Array.isArray(detail) && detail.length > 0) {
+    return new Error(detail.map((err: { msg?: string }) => err.msg || "Validation error").join(", "));
+  }
+  if (typeof detail === "string" && detail) return new Error(detail);
+  return new Error(fallback);
+}
+
+/**
+ * Plain `fetch` with an AbortController timeout (rather than axios): the same
+ * code path in the browser and in tests, where `fetch` is stubbed.
+ */
+async function postOnce<T>(url: string, body: unknown): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), JEE_REQUEST_TIMEOUT_MS);
+  let response: Response;
+  let data: unknown;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    data = await response.json().catch(() => undefined);
+  } catch {
+    throw new AttemptError(null, undefined);
+  } finally {
+    clearTimeout(timer);
+  }
+  if (!response.ok) {
+    throw new AttemptError(response.status, (data as { detail?: unknown } | undefined)?.detail);
+  }
+  if (data === undefined) throw new AttemptError(null, undefined);
+  return data as T;
+}
+
+async function postWithRetry<T>(path: string, body: unknown, fallbackMessage: string): Promise<T> {
+  let lastError: unknown;
+  for (const url of endpoints(path)) {
+    try {
+      return await postOnce<T>(url, body);
+    } catch (error) {
+      lastError = error;
+      if (!isRetryable(error)) break;
+    }
+  }
+  throw toError(lastError, fallbackMessage);
+}
 
 export interface JEERankPredictionRequest {
   marks: number;
@@ -16,39 +107,8 @@ export interface JEERankPredictionResponse {
   confidence: string;
 }
 
-export async function predictJEERank(
-  data: JEERankPredictionRequest
-): Promise<JEERankPredictionResponse> {
-  try {
-    const endpoint = `${JEE_RANK_PREDICTOR_BASE_URL}/jee-main/predict-rank`;
-    
-    const response = await axios.post<JEERankPredictionResponse>(
-      endpoint,
-      data,
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        timeout: 30000,
-      }
-    );
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      // Handle validation errors (422)
-      if (error.response?.status === 422) {
-        const detail = error.response.data?.detail;
-        if (Array.isArray(detail) && detail.length > 0) {
-          const errorMsg = detail.map((err: { msg?: string }) => err.msg || "Validation error").join(", ");
-          throw new Error(errorMsg);
-        }
-      }
-      throw new Error(
-        error.response?.data?.detail || error.message || "Failed to predict rank"
-      );
-    }
-    throw new Error("Failed to predict rank");
-  }
+export function predictJEERank(data: JEERankPredictionRequest): Promise<JEERankPredictionResponse> {
+  return postWithRetry<JEERankPredictionResponse>("predict-rank", data, "Failed to predict rank");
 }
 
 export interface JEECollegePredictionRequest {
@@ -72,38 +132,6 @@ export interface JEECollegePredictionResponse {
   colleges: College[];
 }
 
-export async function predictJEEColleges(
-  data: JEECollegePredictionRequest
-): Promise<JEECollegePredictionResponse> {
-  try {
-    const endpoint = `${JEE_RANK_PREDICTOR_BASE_URL}/jee-main/predict-colleges`;
-    
-    const response = await axios.post<JEECollegePredictionResponse>(
-      endpoint,
-      data,
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        timeout: 30000,
-      }
-    );
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      // Handle validation errors (422)
-      if (error.response?.status === 422) {
-        const detail = error.response.data?.detail;
-        if (Array.isArray(detail) && detail.length > 0) {
-          const errorMsg = detail.map((err: { msg?: string }) => err.msg || "Validation error").join(", ");
-          throw new Error(errorMsg);
-        }
-      }
-      throw new Error(
-        error.response?.data?.detail || error.message || "Failed to predict colleges"
-      );
-    }
-    throw new Error("Failed to predict colleges");
-  }
+export function predictJEEColleges(data: JEECollegePredictionRequest): Promise<JEECollegePredictionResponse> {
+  return postWithRetry<JEECollegePredictionResponse>("predict-colleges", data, "Failed to predict colleges");
 }
-

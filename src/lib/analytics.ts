@@ -57,6 +57,12 @@ export interface AnalyticsEvents {
   jee_percentile_calculated: { marks_bucket: string };
   /** The JEE Main score calculator gave a total out of 300 (in 20-mark buckets, or "below 0"). */
   jee_score_calculated: { total_bucket: string };
+  /** JEE rank / college predictor: a prediction was asked for. */
+  jee_predictor_submitted: { tool: "rank" | "college"; input: "marks" | "percentile" };
+  /** A result was shown: the server's answer, or the in-browser rank estimate when the server didn't answer. */
+  jee_predictor_result: { tool: "rank" | "college"; path: "server" | "estimate"; results?: number };
+  /** No answer: the server failed (path=server; the estimate may still follow), or no estimate was possible either (path=estimate). */
+  jee_predictor_error: { tool: "rank" | "college"; path: "server" | "estimate" };
   login_gate: { tool: string; action: "shown" | "login_click" };
   mba_college_predictor_used: { tool: string; percentile_bucket?: string; results?: number };
   /** A filter on an "MBA colleges at N percentile" page was changed or cleared (value = the band id or state). */

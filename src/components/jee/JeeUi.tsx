@@ -151,18 +151,34 @@ export function SkeletonBlock({ className = "" }: { className?: string }) {
   return <div aria-hidden className={`animate-pulse rounded-md bg-slate-200/70 motion-reduce:animate-none ${className}`} />;
 }
 
-/** The prediction service did not answer: say so, offer a retry and the phone number. */
-export function PredictionError({ onRetry, busy }: { onRetry: () => void; busy: boolean }) {
+/**
+ * The prediction didn't come back: say so plainly, keep the inputs, offer a
+ * retry and the phone number. `title` and `children` replace the default
+ * heading and message.
+ */
+export function PredictionError({
+  onRetry,
+  busy,
+  title = "We couldn't work this out just now",
+  children,
+}: {
+  onRetry: () => void;
+  busy: boolean;
+  title?: string;
+  children?: ReactNode;
+}) {
   return (
     <div role="alert" className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
-      <h2 className="font-[Poppins] text-[17px] font-semibold text-amber-950">The predictor is not responding</h2>
-      <p className="mt-1.5 max-w-xl text-[14px] leading-6 text-amber-900">
-        Your inputs are still here. Try again in a minute, or call{" "}
-        <a href="tel:+917004789484" className="font-medium underline underline-offset-2">
-          +91 70047 89484
-        </a>{" "}
-        and a counsellor will work it out with you.
-      </p>
+      <h2 className="font-[Poppins] text-[17px] font-semibold text-amber-950">{title}</h2>
+      {children ?? (
+        <p className="mt-1.5 max-w-xl text-[14px] leading-6 text-amber-900">
+          Your inputs are still here. Try again in a minute, or call{" "}
+          <a href="tel:+917004789484" className="font-medium underline underline-offset-2">
+            +91 70047 89484
+          </a>{" "}
+          and a counsellor will work it out with you.
+        </p>
+      )}
       <button
         type="button"
         onClick={onRetry}

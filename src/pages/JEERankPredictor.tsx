@@ -35,6 +35,9 @@ import {
   SkeletonBlock,
 } from "@/components/jee/JeeUi";
 import { jeeCrumbs, jeeToolJsonLd } from "@/lib/jeeTools";
+import { estimateAsRankPrediction } from "@/lib/jeeRankEstimate";
+import { trackEvent } from "@/lib/analytics";
+import { readNumberParam } from "@/lib/predictorPrefill";
 
 /** JEE Main Paper 1 is marked out of 300 (src/content/examGuides.ts). */
 const MAX_MARKS = 300;
@@ -60,6 +63,12 @@ export default function JEERankPredictor() {
   useEffect(() => {
     setPrediction(null);
   }, [shiftLevel]);
+
+  // Opened from the college predictor with marks (?marks=180): start filled in.
+  useEffect(() => {
+    const value = readNumberParam("marks", { min: 0, max: MAX_MARKS });
+    if (value !== null) setMarks(value);
+  }, []);
 
   const marksValue = parseFloat(marks);
   const marksError =
@@ -100,6 +109,7 @@ export default function JEERankPredictor() {
 
     setIsLoading(true);
     setPrediction(null);
+    trackEvent("jee_predictor_submitted", { tool: "rank", input: "marks" });
 
     try {
       // Open to everyone: the rank API needs no account.
@@ -110,12 +120,24 @@ export default function JEERankPredictor() {
       setPrediction(response);
       setPredictionFailed(false);
       lastParamsRef.current = currentParams;
+      trackEvent("jee_predictor_result", { tool: "rank", path: "server" });
     } catch (error) {
-      // A raw "Network Error" told the student nothing (the service was down).
       console.error("[ProCounsel] JEE rank prediction failed:", error);
-      setPredictionFailed(true);
-      toast.error("Our prediction service isn't responding right now. Please try again in a minute, or call +91 70047 89484 for help.", { duration: 7000 });
-      setPrediction(null);
+      trackEvent("jee_predictor_error", { tool: "rank", path: "server" });
+      // The service is down on the day it matters most (result day): work the
+      // rank out here from the published marks → percentile rows instead. It
+      // renders exactly like a server answer.
+      const estimate = estimateAsRankPrediction(marksValue, shiftLevel);
+      if (estimate) {
+        setPrediction(estimate);
+        setPredictionFailed(false);
+        lastParamsRef.current = currentParams;
+        trackEvent("jee_predictor_result", { tool: "rank", path: "estimate" });
+      } else {
+        setPredictionFailed(true);
+        setPrediction(null);
+        trackEvent("jee_predictor_error", { tool: "rank", path: "estimate" });
+      }
     } finally {
       setIsLoading(false);
     }
@@ -209,7 +231,7 @@ export default function JEERankPredictor() {
                     {isLoading ? (
                       <>
                         <Loader2 className="h-5 w-5 animate-spin motion-reduce:animate-none" aria-hidden />
-                        Predicting
+                        Working it out
                       </>
                     ) : (
                       "Predict my rank"
@@ -222,8 +244,8 @@ export default function JEERankPredictor() {
             {/* Loading */}
             {isLoading && (
               <div aria-busy="true" aria-live="polite" className="mt-6 rounded-2xl border border-[#E3E7F0] bg-white p-5 sm:p-7">
-                <span className="sr-only">Predicting your rank</span>
-                <SkeletonBlock className="h-4 w-40" />
+                <p className="text-[14px] font-medium text-slate-600">Working out your rank…</p>
+                <SkeletonBlock className="mt-3 h-4 w-40" />
                 <SkeletonBlock className="mt-3 h-10 w-56" />
                 <SkeletonBlock className="mt-3 h-4 w-48" />
                 <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
@@ -305,7 +327,7 @@ export default function JEERankPredictor() {
                 heading={
                   prediction
                     ? "Want a counsellor to review your rank with you?"
-                    : "Our predictor is busy. A counsellor can work out your rank with you."
+                    : "A counsellor can work out your rank with you."
                 }
                 className="mt-6"
               />
