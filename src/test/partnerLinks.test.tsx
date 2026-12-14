@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { parseLivePartners, resolvePartner, resolvePartnerList } from "@/lib/partnerLinks";
 import { partnerFor } from "@/data/partnerColleges";
 import { INDIA_CAMPUS_SLUGS } from "@/lib/indiaCampusRoutes.mjs";
+import { DUBAI_CAMPUS_SLUGS } from "@/lib/dubaiCampusRoutes.mjs";
 
 /**
  * Partner links managed in the admin panel: the live list from the backend is
@@ -76,7 +77,7 @@ describe("resolvePartner", () => {
     const other = { slug: "riim-pune", applyLinks: [], coverUrl: null, logoUrl: null, gallery: [] };
     for (const slug of INDIA_CAMPUS_SLUGS) expect(resolvePartner(slug, [other]), slug).toEqual(partnerFor(slug));
     const list = resolvePartnerList([other]).map((p) => p.slug);
-    expect(list).toEqual(["riim-pune", ...INDIA_CAMPUS_SLUGS]);
+    expect(list).toEqual(["riim-pune", ...DUBAI_CAMPUS_SLUGS, ...INDIA_CAMPUS_SLUGS]);
     const york = { slug: "university-of-york-mumbai", applyLinks: [{ label: "Apply", url: "https://a.test/york" }], coverUrl: null, logoUrl: null, gallery: [] };
     expect(resolvePartner(york.slug, [other, york])?.applyLinks).toEqual(york.applyLinks);
     expect(resolvePartnerList([other, york]).filter((p) => p.slug === york.slug)).toEqual([york]);

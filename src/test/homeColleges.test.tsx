@@ -52,14 +52,17 @@ async function applyThrough(button: HTMLElement) {
 
 describe("home page colleges", () => {
   it("opens on Partner colleges: badge, verified facts, Apply now (form, then the official site until a link is added)", async () => {
-    serve([]); // nothing imported yet: the bundled partners (18 MBA colleges, 6 international campuses)
+    serve([]); // nothing imported yet: the bundled partners (18 MBA colleges, 2 Dubai and 6 international campuses)
     renderSection();
     expect(screen.getByRole("tab", { name: /Partner colleges/ })).toHaveAttribute("aria-selected", "true");
     const list = screen.getByRole("list");
     expect(within(list).getAllByRole("listitem")).toHaveLength(8);
-    await userEvent.click(screen.getByRole("button", { name: /Show all 24 partner colleges/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Show all 26 partner colleges/ }));
     const all = within(screen.getByRole("list")).getAllByRole("listitem");
-    expect(all).toHaveLength(24);
+    expect(all).toHaveLength(26);
+    // The Dubai campuses are promoted first.
+    expect(all[0]).toHaveTextContent("SIU Dubai");
+    expect(all[1]).toHaveTextContent("SP Jain Dubai");
     const iims = all.find((li) => within(li).queryByRole("link", { name: "IIMS Pune" }))!;
     expect(iims).toHaveTextContent("Partner");
     expect(iims).toHaveTextContent("Admissions 2027");
@@ -76,7 +79,7 @@ describe("home page colleges", () => {
       { slug: "masters-union-gurugram", applyLinks: [{ label: "A", url: "https://a.test/" }, { label: "B", url: "https://b.test/" }] },
     ]);
     renderSection();
-    // The three live partners, plus the international campuses (always partners), up to the section's 8.
+    // The three live partners, plus the Dubai and international campuses (always partners), up to the section's 8.
     const LIVE = ["/mba-colleges/riim-pune", "/mba-colleges/iims-pune", "/mba-colleges/masters-union-gurugram"];
     const hrefs = () =>
       within(screen.getByRole("list"))
@@ -84,12 +87,15 @@ describe("home page colleges", () => {
         .map((li) => li.querySelector("a")?.getAttribute("href") ?? "");
     await waitFor(() => {
       const h = hrefs();
-      expect(h.every((x) => LIVE.includes(x) || x.startsWith("/international-campuses/")), h.join(" ")).toBe(true);
+      expect(h.every((x) => LIVE.includes(x) || x.startsWith("/international-campuses/") || x.startsWith("/dubai-colleges/")), h.join(" ")).toBe(true);
       for (const x of LIVE) expect(h).toContain(x);
     });
     expect(hrefs()).toHaveLength(8);
     const items = within(screen.getByRole("list")).getAllByRole("listitem");
-    expect(items[0]).toHaveTextContent("IIMS Pune");
+    // Dubai campuses first (promoted), then partners with their own link.
+    expect(items[0]).toHaveTextContent("SIU Dubai");
+    expect(items[1]).toHaveTextContent("SP Jain Dubai");
+    expect(items[2]).toHaveTextContent("IIMS Pune");
     const iims = await applyThrough(screen.getByRole("button", { name: "Apply now to IIMS Pune" }));
     expect(iims).toHaveAttribute("href", "https://iimspune.edu.in/apply?utm_campaign=ProCounsel");
     expect(iims.getAttribute("rel")).toContain("sponsored");

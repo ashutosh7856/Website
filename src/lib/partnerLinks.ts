@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { API_CONFIG } from "@/api/config";
 import { PARTNER_COLLEGES, partnerFor, type PartnerApplyLink, type PartnerCollege, type PartnerPhoto } from "@/data/partnerColleges";
 import { INDIA_CAMPUS_SLUGS } from "@/lib/indiaCampusRoutes.mjs";
+import { DUBAI_CAMPUS_SLUGS } from "@/lib/dubaiCampusRoutes.mjs";
 
 /**
  * Partner (tie-up) colleges as the team manages them in the admin panel
@@ -12,15 +13,15 @@ import { INDIA_CAMPUS_SLUGS } from "@/lib/indiaCampusRoutes.mjs";
  * in src/data/partnerColleges.ts is used instead, so the label and Apply
  * buttons never vanish on an outage or before the admin import.
  *
- * Exception: the international campuses in India (INDIA_CAMPUS_SLUGS,
- * confirmed partners since Dec 2026) are always partners, from the bundled
+ * Exception: the international campuses in India (INDIA_CAMPUS_SLUGS) and the
+ * Dubai campuses (DUBAI_CAMPUS_SLUGS), confirmed partners since Dec 2026, are always partners, from the bundled
  * list when the admin panel has no entry for them. An admin entry for a campus
  * replaces its bundled links and photos. The public API only lists shown
  * partners, so hiding a campus means removing it from ALWAYS_PARTNERS here.
  */
 
 /** Partners whatever the admin list says (see above). */
-const ALWAYS_PARTNERS: readonly string[] = INDIA_CAMPUS_SLUGS;
+const ALWAYS_PARTNERS: readonly string[] = [...DUBAI_CAMPUS_SLUGS, ...INDIA_CAMPUS_SLUGS];
 
 function bundledEntry(slug: string): LivePartner | null {
   const p = partnerFor(slug);

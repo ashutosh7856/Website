@@ -181,6 +181,8 @@ const JeeMainSyllabusPage = lazy(() => import('@/pages/exams/JeeMainSyllabusPage
 const JeeMainPyqPage = lazy(() => import('@/pages/exams/JeeMainPyqPage'));
 const IndiaCampusesHubPage = lazy(() => import('@/pages/campuses/IndiaCampusesHub'));
 const IndiaCampusPage = lazy(() => import('@/pages/campuses/IndiaCampusPage'));
+const DubaiCampusesHubPage = lazy(() => import('@/pages/campuses/DubaiCampusesHub'));
+const DubaiCampusPage = lazy(() => import('@/pages/campuses/DubaiCampusPage'));
 const LawCollegesHubPage = lazy(() => import('@/pages/law/LawCollegesHub'));
 const LawCollegePage = lazy(() => import('@/pages/law/LawCollegePage'));
 const ClatCutoffPage = lazy(() => import('@/pages/law/ClatCutoffPage'));
@@ -372,6 +374,9 @@ export default function AppRoutes() {
                         {/* International university campuses in India (src/data/indiaCampuses.ts) */}
                         <Route path='/international-campuses' element={<IndiaCampusesHubPage />} />
                         <Route path='/international-campuses/:slug' element={<IndiaCampusPage />} />
+                        {/* ProCounsel partner campuses in Dubai (src/data/dubaiCampuses.ts) */}
+                        <Route path='/dubai-colleges' element={<DubaiCampusesHubPage />} />
+                        <Route path='/dubai-colleges/:slug' element={<DubaiCampusPage />} />
                         <Route path='/law-colleges' element={<LawCollegesHubPage />} />
                         <Route path='/law-colleges/:slug' element={<LawCollegePage />} />
                         <Route path='/clat-cutoff' element={<ClatCutoffPage />} />

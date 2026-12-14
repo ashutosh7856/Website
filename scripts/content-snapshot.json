@@ -9,7 +9,7 @@
       "establishedYear": "1887",
       "accreditation": "AICTE, NBA, NAAC",
       "collegeType": "Govt",
-      "popularityCount": 1138,
+      "popularityCount": 1197,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -46,7 +46,7 @@
       "establishedYear": "1999",
       "accreditation": "NAAC, AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 924,
+      "popularityCount": 985,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -91,7 +91,7 @@
       "establishedYear": "1854",
       "accreditation": "AICTE, NBA, NAAC, UGC",
       "collegeType": "Govt",
-      "popularityCount": 838,
+      "popularityCount": 890,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -123,7 +123,7 @@
       "establishedYear": "1994",
       "accreditation": "NAAC (A+), NBA, AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 425,
+      "popularityCount": 482,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -131,47 +131,6 @@
           "courseLevel": "UG",
           "duration": "4 Years",
           "examsAccepted": []
-        }
-      ]
-    },
-    {
-      "collegeId": "SJIMR_MUMBAI",
-      "collegeName": "S.P. Jain Institute of Management and Research",
-      "collegesLocationCity": "Mumbai",
-      "collegesLocationState": "Maharashtra",
-      "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SJIMR_MUMBAI/logo/SJIMR_MUMBAI_logo_20250828_114954_S.P.%20Jain%20Institute%20of%20Management%20and%20Research%20logo.jpg",
-      "establishedYear": "1981",
-      "accreditation": "AACSB, AMBA, EQUIS",
-      "collegeType": "Pvt",
-      "popularityCount": 424,
-      "coursesOffered": [
-        {
-          "courseId": "MANAGEMENT",
-          "courseName": "Management",
-          "courseLevel": "PG",
-          "duration": "2 Years",
-          "examsAccepted": [
-            {
-              "examId": "CAT",
-              "examName": "CAT"
-            },
-            {
-              "examId": "XAT",
-              "examName": "XAT"
-            },
-            {
-              "examId": "GMAT",
-              "examName": "GMAT"
-            },
-            {
-              "examId": "NMAT",
-              "examName": "NMAT"
-            },
-            {
-              "examId": "CMAT",
-              "examName": "CMAT"
-            }
-          ]
         }
       ]
     },
@@ -184,7 +143,7 @@
       "establishedYear": "1983",
       "accreditation": "NAAC (A), NBA, AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 419,
+      "popularityCount": 475,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -217,6 +176,47 @@
       ]
     },
     {
+      "collegeId": "SJIMR_MUMBAI",
+      "collegeName": "S.P. Jain Institute of Management and Research",
+      "collegesLocationCity": "Mumbai",
+      "collegesLocationState": "Maharashtra",
+      "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SJIMR_MUMBAI/logo/SJIMR_MUMBAI_logo_20250828_114954_S.P.%20Jain%20Institute%20of%20Management%20and%20Research%20logo.jpg",
+      "establishedYear": "1981",
+      "accreditation": "AACSB, AMBA, EQUIS",
+      "collegeType": "Pvt",
+      "popularityCount": 474,
+      "coursesOffered": [
+        {
+          "courseId": "MANAGEMENT",
+          "courseName": "Management",
+          "courseLevel": "PG",
+          "duration": "2 Years",
+          "examsAccepted": [
+            {
+              "examId": "CAT",
+              "examName": "CAT"
+            },
+            {
+              "examId": "XAT",
+              "examName": "XAT"
+            },
+            {
+              "examId": "GMAT",
+              "examName": "GMAT"
+            },
+            {
+              "examId": "NMAT",
+              "examName": "NMAT"
+            },
+            {
+              "examId": "CMAT",
+              "examName": "CMAT"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "collegeId": "VNIT_NAGPUR",
       "collegeName": "Visvesvaraya National Institute of Technology",
       "collegesLocationCity": "Nagpur",
@@ -225,7 +225,7 @@
       "establishedYear": "1960",
       "accreditation": "AICTE, UGC, NBA, NIRF",
       "collegeType": "Govt",
-      "popularityCount": 383,
+      "popularityCount": 442,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -262,7 +262,7 @@
       "establishedYear": "2021",
       "accreditation": "AICTE, NAAC, NBA",
       "collegeType": "Pvt",
-      "popularityCount": 368,
+      "popularityCount": 431,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -295,7 +295,7 @@
       "establishedYear": "2005",
       "accreditation": "AICTE, NAAC, NBA",
       "collegeType": "Pvt",
-      "popularityCount": 359,
+      "popularityCount": 419,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -332,7 +332,7 @@
       "establishedYear": "2006",
       "accreditation": "NAAC (A+), AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 348,
+      "popularityCount": 398,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -373,7 +373,7 @@
       "establishedYear": "1977",
       "accreditation": "NBA, NAAC, AACSB (Membership), AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 327,
+      "popularityCount": 377,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -418,7 +418,7 @@
       "establishedYear": "1991",
       "accreditation": "NAAC (A), NBA, AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 322,
+      "popularityCount": 372,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -454,7 +454,7 @@
       "establishedYear": "1994",
       "accreditation": "AICTE, NAAC, NBA",
       "collegeType": "Pvt",
-      "popularityCount": 319,
+      "popularityCount": 370,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -479,7 +479,7 @@
       "establishedYear": "1965",
       "accreditation": "AICTE, NAAC",
       "collegeType": "Govt",
-      "popularityCount": 316,
+      "popularityCount": 367,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -520,7 +520,7 @@
       "establishedYear": "1996",
       "accreditation": "NBA, NAAC (A+), AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 312,
+      "popularityCount": 366,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -556,7 +556,7 @@
       "establishedYear": "1994",
       "accreditation": "NA",
       "collegeType": "Pvt",
-      "popularityCount": 310,
+      "popularityCount": 364,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -601,7 +601,7 @@
       "establishedYear": "1978",
       "accreditation": "NAAC, NBA, AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 307,
+      "popularityCount": 357,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -626,7 +626,7 @@
       "establishedYear": "1995",
       "accreditation": "AMBA, AACSB, NBA",
       "collegeType": "Govt",
-      "popularityCount": 303,
+      "popularityCount": 353,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -651,7 +651,7 @@
       "establishedYear": "2017",
       "accreditation": "AICTE, NBA",
       "collegeType": "Pvt",
-      "popularityCount": 290,
+      "popularityCount": 340,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -668,25 +668,33 @@
       ]
     },
     {
-      "collegeId": "SCFMHRD_PUNE",
-      "collegeName": "Symbiosis Centre for Management & Human Resource Development",
+      "collegeId": "DMS_PUNE",
+      "collegeName": "Department of Management Sciences (PUMBA)",
       "collegesLocationCity": "Pune",
       "collegesLocationState": "Maharashtra",
-      "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SCFMHRD_PUNE/logo/SCFMHRD_PUNE_logo_20250830_090408_Symbiosis%20Centre%20for%20Management%20%26%20Human%20Resource%20Development%20logo.png",
-      "establishedYear": "1993",
-      "accreditation": "NAAC, NBA, AICTE",
-      "collegeType": "Pvt",
-      "popularityCount": 285,
+      "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/DMS_PUNE/logo/DMS_PUNE_logo_20250831_081008_Department%20of%20Management%20Sciences%20%28PUMBA%29%20LOGO.jpg",
+      "establishedYear": "1971",
+      "accreditation": "AICTE, NAAC, UGC, NBA",
+      "collegeType": "Govt",
+      "popularityCount": 335,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
-          "courseName": "Management",
+          "courseName": "MBA",
           "courseLevel": "PG",
           "duration": "2 Years",
           "examsAccepted": [
             {
-              "examId": "SNAP",
-              "examName": "SNAP"
+              "examId": "MAH_MBA_CET",
+              "examName": "MAH MBA CET"
+            },
+            {
+              "examId": "CAT",
+              "examName": "CAT"
+            },
+            {
+              "examId": "CMAT",
+              "examName": "CMAT"
             }
           ]
         }
@@ -701,7 +709,7 @@
       "establishedYear": "1933",
       "accreditation": "UGC, AICTE, NBA, NAAC",
       "collegeType": "Govt",
-      "popularityCount": 283,
+      "popularityCount": 335,
       "coursesOffered": [
         {
           "courseId": "ENGINEERING",
@@ -734,33 +742,25 @@
       ]
     },
     {
-      "collegeId": "DMS_PUNE",
-      "collegeName": "Department of Management Sciences (PUMBA)",
+      "collegeId": "SCFMHRD_PUNE",
+      "collegeName": "Symbiosis Centre for Management & Human Resource Development",
       "collegesLocationCity": "Pune",
       "collegesLocationState": "Maharashtra",
-      "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/DMS_PUNE/logo/DMS_PUNE_logo_20250831_081008_Department%20of%20Management%20Sciences%20%28PUMBA%29%20LOGO.jpg",
-      "establishedYear": "1971",
-      "accreditation": "AICTE, NAAC, UGC, NBA",
-      "collegeType": "Govt",
-      "popularityCount": 281,
+      "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SCFMHRD_PUNE/logo/SCFMHRD_PUNE_logo_20250830_090408_Symbiosis%20Centre%20for%20Management%20%26%20Human%20Resource%20Development%20logo.png",
+      "establishedYear": "1993",
+      "accreditation": "NAAC, NBA, AICTE",
+      "collegeType": "Pvt",
+      "popularityCount": 335,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
-          "courseName": "MBA",
+          "courseName": "Management",
           "courseLevel": "PG",
           "duration": "2 Years",
           "examsAccepted": [
             {
-              "examId": "MAH_MBA_CET",
-              "examName": "MAH MBA CET"
-            },
-            {
-              "examId": "CAT",
-              "examName": "CAT"
-            },
-            {
-              "examId": "CMAT",
-              "examName": "CMAT"
+              "examId": "SNAP",
+              "examName": "SNAP"
             }
           ]
         }
@@ -775,7 +775,7 @@
       "establishedYear": "1963",
       "accreditation": "NAAC, AICTE",
       "collegeType": "Govt",
-      "popularityCount": 281,
+      "popularityCount": 331,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -800,7 +800,7 @@
       "establishedYear": "1981",
       "accreditation": "NBA, NAAC, AACSB (Member), AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 281,
+      "popularityCount": 331,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -841,7 +841,7 @@
       "establishedYear": "1936",
       "accreditation": "NAAC, UGC",
       "collegeType": "Deemed",
-      "popularityCount": 279,
+      "popularityCount": 329,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -866,7 +866,7 @@
       "establishedYear": "2000",
       "accreditation": "AICTE",
       "collegeType": "Pvt",
-      "popularityCount": 276,
+      "popularityCount": 326,
       "coursesOffered": [
         {
           "courseId": "MANAGEMENT",
@@ -1003,20 +1003,6 @@
       "isTrending": false
     },
     {
-      "courseId": "ab721e02-21c9-4da1-af3e-7612c9081c98",
-      "courseName": "Asdsa",
-      "counsellorName": "",
-      "courseThumbnailUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/CounsellorCourses/9470988669/ab721e02-21c9-4da1-af3e-7612c9081c98/thumbnail_1778520224836.jpg",
-      "category": "COURSE",
-      "rating": 0,
-      "coursePrice": 100,
-      "coursePriceAfterDiscount": 90,
-      "courseTimeHours": 0,
-      "courseTimeMinutes": 0,
-      "soldCount": 0,
-      "isTrending": false
-    },
-    {
       "courseId": "b1b74f9c-7f68-4240-ab50-2b6d483baf3a",
       "courseName": "Music Class",
       "counsellorName": "",
@@ -1025,20 +1011,6 @@
       "rating": 0,
       "coursePrice": 12000,
       "coursePriceAfterDiscount": 11000,
-      "courseTimeHours": 0,
-      "courseTimeMinutes": 0,
-      "soldCount": 0,
-      "isTrending": false
-    },
-    {
-      "courseId": "b801e862-fbfb-41b7-9864-779f77c70d08",
-      "courseName": "IIT Foundation Physics",
-      "counsellorName": "",
-      "courseThumbnailUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/CounsellorCourses/9470988669/b801e862-fbfb-41b7-9864-779f77c70d08/thumbnail_1763658447530.jpg",
-      "category": "PYQ",
-      "rating": 0,
-      "coursePrice": 2500,
-      "coursePriceAfterDiscount": 2000,
       "courseTimeHours": 0,
       "courseTimeMinutes": 0,
       "soldCount": 0,
@@ -1665,6 +1637,103 @@
   ],
   "counsellors": [
     {
+      "counsellorId": "7903334159",
+      "encodedId": "NzkwMzMzNDE1OQ",
+      "firstName": "Amit",
+      "lastName": "Kumar",
+      "city": "Pune",
+      "states": [
+        "Maharashtra"
+      ],
+      "expertise": [
+        "Engineering",
+        "MBA",
+        "Law",
+        "BCA",
+        "B.Com",
+        "HSC"
+      ],
+      "languagesKnow": [
+        "Hindi",
+        "English"
+      ],
+      "experience": 8,
+      "rating": 5,
+      "numberOfRatings": 0,
+      "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/7903334159/1761941441090photo.jpg",
+      "organisationName": "Aspire Edutech Services",
+      "description": "I am a passionate career architect and admission strategist guiding students toward excellence in Law, Medical, Engineering, and MBA domains.\nWith a blend of academic insight and real-world experience, I help students navigate complex admission processes, identify their true potential, and secure seats in institutions that match their ambitions.\n\nMy counselling approach is rooted in clarity, confidence, and customised strategy — empowering every student to make informed choices and transform aspirations into achievements.",
+      "ratePerYear": 999,
+      "plusAmount": 999,
+      "proAmount": 50000,
+      "eliteAmount": 99000
+    },
+    {
+      "counsellorId": "9470988669",
+      "encodedId": "OTQ3MDk4ODY2OQ",
+      "firstName": "Ashutosh",
+      "lastName": "Kumar",
+      "city": "Pune",
+      "states": [
+        "Maharashtra",
+        "Karnataka",
+        "Delhi",
+        "Tamil Nadu"
+      ],
+      "expertise": [
+        "Engineering",
+        "MBA",
+        "Law",
+        "Medical"
+      ],
+      "languagesKnow": [
+        "Hindi",
+        "English"
+      ],
+      "experience": 5,
+      "rating": 5,
+      "numberOfRatings": 1,
+      "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/9470988669/1787559832646photo.jpg",
+      "organisationName": "Aspire Educations",
+      "description": "As an Education Counsellor, I help students make confident and informed decisions about their academic and career paths. I take the time to understand each student’s interests, strengths, and goals, and guide them toward courses, colleges, and careers that truly fit their potential. My approach combines up-to-date knowledge of educational trends, entrance exams, and admission processes with a deep commitment to mentorship. I believe counselling is not just about giving advice — it’s about empowering students to discover their path with clarity, purpose, and confidence.",
+      "ratePerYear": 999,
+      "plusAmount": 999,
+      "proAmount": 25000,
+      "eliteAmount": 100000
+    },
+    {
+      "counsellorId": "7004789484",
+      "encodedId": "NzAwNDc4OTQ4NA",
+      "firstName": "Aswini",
+      "lastName": "Verma",
+      "city": "Pune",
+      "states": [
+        "Maharashtra"
+      ],
+      "expertise": [
+        "Engineering",
+        "Medical"
+      ],
+      "languagesKnow": [
+        "Hindi",
+        "English",
+        "Marathi",
+        "Telugu",
+        "Tamil",
+        "Kannada"
+      ],
+      "experience": 5,
+      "rating": 4,
+      "numberOfRatings": 0,
+      "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/7004789484/1779872492098photo.jpg",
+      "organisationName": "Catalyst",
+      "description": "Experienced Career Counsellor specializing in student guidance, aptitude analysis, and goal setting. Dedicated to helping individuals build fulfilling and future-ready careers.",
+      "ratePerYear": 1,
+      "plusAmount": 1,
+      "proAmount": 25000,
+      "eliteAmount": 100000
+    },
+    {
       "counsellorId": "9028744233",
       "encodedId": "OTAyODc0NDIzMw",
       "firstName": "Poorva",
@@ -1766,70 +1835,6 @@
       "eliteAmount": 100000
     },
     {
-      "counsellorId": "7004789484",
-      "encodedId": "NzAwNDc4OTQ4NA",
-      "firstName": "Aswini",
-      "lastName": "Verma",
-      "city": "Pune",
-      "states": [
-        "Maharashtra"
-      ],
-      "expertise": [
-        "Engineering",
-        "Medical"
-      ],
-      "languagesKnow": [
-        "Hindi",
-        "English",
-        "Marathi",
-        "Telugu",
-        "Tamil",
-        "Kannada"
-      ],
-      "experience": 5,
-      "rating": 4,
-      "numberOfRatings": 0,
-      "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/7004789484/1779872492098photo.jpg",
-      "organisationName": "Catalyst",
-      "description": "Experienced Career Counsellor specializing in student guidance, aptitude analysis, and goal setting. Dedicated to helping individuals build fulfilling and future-ready careers.",
-      "ratePerYear": 10000,
-      "plusAmount": 10000,
-      "proAmount": 25000,
-      "eliteAmount": 100000
-    },
-    {
-      "counsellorId": "7903334159",
-      "encodedId": "NzkwMzMzNDE1OQ",
-      "firstName": "Amit",
-      "lastName": "Kumar",
-      "city": "Pune",
-      "states": [
-        "Maharashtra"
-      ],
-      "expertise": [
-        "Engineering",
-        "MBA",
-        "Law",
-        "BCA",
-        "B.Com",
-        "HSC"
-      ],
-      "languagesKnow": [
-        "Hindi",
-        "English"
-      ],
-      "experience": 8,
-      "rating": 5,
-      "numberOfRatings": 0,
-      "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/7903334159/1761941441090photo.jpg",
-      "organisationName": "Aspire Edutech Services",
-      "description": "I am a passionate career architect and admission strategist guiding students toward excellence in Law, Medical, Engineering, and MBA domains.\nWith a blend of academic insight and real-world experience, I help students navigate complex admission processes, identify their true potential, and secure seats in institutions that match their ambitions.\n\nMy counselling approach is rooted in clarity, confidence, and customised strategy — empowering every student to make informed choices and transform aspirations into achievements.",
-      "ratePerYear": 10000,
-      "plusAmount": 10000,
-      "proAmount": 50000,
-      "eliteAmount": 99000
-    },
-    {
       "counsellorId": "8600308485",
       "encodedId": "ODYwMDMwODQ4NQ",
       "firstName": "Rushikesh",
@@ -1911,39 +1916,6 @@
       "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/9158755455/1768024454583photo.jpg",
       "organisationName": "GlobalCMOpartner",
       "description": "I am a Marketing & Communication Strategist and Sales Enablement Marketer with 25+ years of experience helping IT firms, startups, and SMEs drive growth through integrated go-to-market, branding, and visibility strategies. I specialize in bridging sales and marketing, designing 360° campaigns, and building leadership visibility that positions CXOs and organizations as trusted thought leaders.\n\nAlongside industry consulting, I actively contribute to entrepreneurship education in premium institutions, designing practical curricula and authoring learning resources on Entrepreneurship and Marketing & Communications. I also work closely with organizations on Good Company, Good Culture initiatives, enabling leadership excellence, engaged teams, and sustainable growth.\n\nPurpose: To catalyze organizational and leadership growth by blending Strategic Marketing, Sales Enablement, Leadership Development, and Culture Coaching—helping businesses scale with impact, visibility, and integrity.",
-      "ratePerYear": 5000,
-      "plusAmount": 5000,
-      "proAmount": 25000,
-      "eliteAmount": 100000
-    },
-    {
-      "counsellorId": "9470988669",
-      "encodedId": "OTQ3MDk4ODY2OQ",
-      "firstName": "Ashutosh",
-      "lastName": "Kumar",
-      "city": "Bangalore",
-      "states": [
-        "Maharashtra",
-        "Karnataka",
-        "Delhi",
-        "Tamil Nadu"
-      ],
-      "expertise": [
-        "Engineering",
-        "MBA",
-        "Law",
-        "Medical"
-      ],
-      "languagesKnow": [
-        "Hindi",
-        "English"
-      ],
-      "experience": 5,
-      "rating": 4,
-      "numberOfRatings": 1,
-      "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/9470988669/1787559832646photo.jpg",
-      "organisationName": "Aspire Consultants",
-      "description": "As an Education Counsellor, I help students make confident and informed decisions about their academic and career paths. I take the time to understand each student’s interests, strengths, and goals, and guide them toward courses, colleges, and careers that truly fit their potential. My approach combines up-to-date knowledge of educational trends, entrance exams, and admission processes with a deep commitment to mentorship. I believe counselling is not just about giving advice — it’s about empowering students to discover their path with clarity, purpose, and confidence.",
       "ratePerYear": 5000,
       "plusAmount": 5000,
       "proAmount": 25000,
@@ -2147,66 +2119,6 @@
       "eliteAmount": 100000
     },
     {
-      "counsellorId": "0000000091",
-      "encodedId": "MDAwMDAwMDA5MQ",
-      "firstName": "Ananya",
-      "lastName": "Verma",
-      "city": "Bengaluru",
-      "states": [
-        "Andaman and Nicobar Islands",
-        "Dadra and Nagar Haveli and Daman and Diu"
-      ],
-      "expertise": [
-        "Engineering",
-        "MBA",
-        "Medical",
-        "Hotel Management"
-      ],
-      "languagesKnow": [
-        "Hindi",
-        "English",
-        "Marathi"
-      ],
-      "experience": 5,
-      "rating": 5,
-      "numberOfRatings": 1,
-      "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/0000000091/1760890914598photo.jpg",
-      "organisationName": "Eduserv",
-      "description": "A compassionate and approachable Career Counsellor who believes that the right guidance can change a student’s life. Helps learners explore their passions, strengths, and opportunities through interactive sessions designed to simplify decision-making and boost confidence.",
-      "ratePerYear": 1,
-      "plusAmount": 1,
-      "proAmount": 20000,
-      "eliteAmount": 50000
-    },
-    {
-      "counsellorId": "2200000000",
-      "encodedId": "MjIwMDAwMDAwMA",
-      "firstName": "Harshit",
-      "lastName": "Sharma",
-      "city": "Mumbai",
-      "states": [
-        "Maharashtra",
-        "Karnataka"
-      ],
-      "expertise": [
-        "Law",
-        "Engineering"
-      ],
-      "languagesKnow": [
-        "Hindi"
-      ],
-      "experience": 3,
-      "rating": 5,
-      "numberOfRatings": 0,
-      "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/2200000000/1760893623349photo.jpg",
-      "organisationName": "Catalyst Consultant",
-      "description": "Passionate about empowering students to make confident career choices, this counsellor blends psychological insight with practical knowledge of academic and professional options. Through one-on-one sessions, they help learners understand their strengths, explore opportunities, and chart a clear path toward success.",
-      "ratePerYear": 5000,
-      "plusAmount": 5000,
-      "proAmount": 25000,
-      "eliteAmount": 100000
-    },
-    {
       "counsellorId": "6202753914",
       "encodedId": "NjIwMjc1MzkxNA",
       "firstName": "Rithika",
@@ -2334,8 +2246,8 @@
       "photoUrl": "",
       "organisationName": "ASPIRE EDUTECH",
       "description": "My name is Ramnik Sourav and i am an Engineering  ,MEDICAL& Career Counsellor with 5 years of experience guiding students through JEE Main, MHT CET, NEET, MSE, ITI, and Polytechnic admissions. I help  students make informed academic and career decisions by providing personalized counselling, college guidance, and admission support.",
-      "ratePerYear": 10000,
-      "plusAmount": 10000,
+      "ratePerYear": 999,
+      "plusAmount": 999,
       "proAmount": 25000,
       "eliteAmount": 50000
     },
@@ -3702,34 +3614,6 @@
       "description": "Narendra Deoram Jejurkar Mathematics Educator & Student Counselor I believe that a strong foundation in Mathematics is the gateway to a student’s future success. With 25 years of experience in the field of education, my mission has always been to simplify complex concepts and help students overcome their fear of numbers.  As the founder of Shree Jay Gajanan Classes in Nashik, I specialize in teaching Mathematics for students in SSC & HSC boards. My approach goes beyond the textbook; I act as a counselor and mentor, guiding my students through their academic challenges and helping them build the confidence they need to excel in their board exams and beyond.  How I Can Help Targeted Coaching: Comprehensive math preparation for 10th and 12th standards.  Expert Guidance: 25 years of insights into student psychology and academic performance.  Consistent Support: I am available every day to ensure students stay on track with their goals.  Get In Touch I invite you to visit my center for a consultation to discuss your child’s academic journey.  Address: Shop No. 7, Rajiv Complex, Rajiv Nagar, Nashik.  Office Hours: 12:00 PM to 3:00 PM (Available All Days)",
       "ratePerYear": 5000,
       "plusAmount": 5000,
-      "proAmount": 10000,
-      "eliteAmount": 50000
-    },
-    {
-      "counsellorId": "8624989351",
-      "encodedId": "ODYyNDk4OTM1MQ",
-      "firstName": "Vedant",
-      "lastName": "Hongunte",
-      "city": "Pune",
-      "states": [
-        "Maharashtra"
-      ],
-      "expertise": [
-        "Engineering"
-      ],
-      "languagesKnow": [
-        "Hindi",
-        "Marathi",
-        "English"
-      ],
-      "experience": 1,
-      "rating": 4,
-      "numberOfRatings": 0,
-      "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/8624989351/1767175685993photo.jpg",
-      "organisationName": "Aditya COEP",
-      "description": "I’m Vedant, an Engineering Admission and Career Counsellor dedicated to helping students navigate this important phase with clarity and confidence.\nI guide students in selecting the right college and branch across Maharashtra, keeping their rank, interests, and goals in mind.\nI provide step-by-step support during CAP rounds, including detailed cutoff analysis and accurate option filling.\nMy counselling style is simple, honest, and student-friendly, so students feel comfortable asking questions.\nI focus on reducing stress by explaining every option clearly and practically.\nMy aim is to help students make well-informed decisions they feel confident about in the long run.",
-      "ratePerYear": 3000,
-      "plusAmount": 3000,
       "proAmount": 10000,
       "eliteAmount": 50000
     },
@@ -6011,7 +5895,7 @@
           "applicationProcess": "Apply via institution/department or as per sponsor notification."
         }
       ],
-      "popularityCount": 1138,
+      "popularityCount": 1197,
       "nirfOverallRank": "ranked 101-150 band (Engineering, NIRF 2023)",
       "accreditation": "AICTE, NBA, NAAC",
       "establishedYear": "1887",
@@ -6179,7 +6063,7 @@
           "applicationProcess": "The committee identifies candidates with exceptional entrance exam scores or academic backgrounds and may offer a scholarship as an incentive to join. This decision is part of their evaluation of your admission application"
         }
       ],
-      "popularityCount": 924,
+      "popularityCount": 985,
       "nirfOverallRank": "46th in the Management Category by NIRF (2023)",
       "accreditation": "NAAC, AICTE",
       "establishedYear": "1999",
@@ -6359,7 +6243,7 @@
           "applicationProcess": "As per sponsor/dept. guidelines; announced to students each academic year."
         }
       ],
-      "popularityCount": 838,
+      "popularityCount": 890,
       "nirfOverallRank": "ranked 73rd (Engineering, NIRF 2023)",
       "accreditation": "AICTE, NBA, NAAC, UGC",
       "establishedYear": "1854",
@@ -6508,7 +6392,7 @@
           "applicationProcess": "Guidelines circulated; award based on merit and need"
         }
       ],
-      "popularityCount": 424,
+      "popularityCount": 474,
       "nirfOverallRank": "20th in the Management Category by NIRF (2024)",
       "accreditation": "AACSB, AMBA, EQUIS",
       "establishedYear": "1981",
@@ -6691,7 +6575,7 @@
           "applicationProcess": "Apply on Maharashtra DTE website and college office."
         }
       ],
-      "popularityCount": 383,
+      "popularityCount": 442,
       "nirfOverallRank": "41st in Engineering by NIRF (2023)",
       "accreditation": "AICTE, UGC, NBA, NIRF",
       "establishedYear": "1960",
@@ -6848,7 +6732,7 @@
           "applicationProcess": "Application and supporting documents required during admissions."
         }
       ],
-      "popularityCount": 368,
+      "popularityCount": 431,
       "nirfOverallRank": "NA",
       "accreditation": "AICTE, NAAC, NBA",
       "establishedYear": "2021",
@@ -6983,7 +6867,7 @@
           "applicationProcess": "Apply through the Maharashtra state scholarship portal after admission."
         }
       ],
-      "popularityCount": 322,
+      "popularityCount": 372,
       "nirfOverallRank": "101-150 band (Engineering, 2023)",
       "accreditation": "NAAC (A), NBA, AICTE",
       "establishedYear": "1991",
@@ -7134,7 +7018,7 @@
           "applicationProcess": "Automatic/department nomination each academic year."
         }
       ],
-      "popularityCount": 359,
+      "popularityCount": 419,
       "nirfOverallRank": "151-200 band (Engineering, NIRF 2023)",
       "accreditation": "AICTE, NAAC, NBA",
       "establishedYear": "2005",
@@ -7245,7 +7129,7 @@
         "AICTE"
       ],
       "scholarships": [],
-      "popularityCount": 310,
+      "popularityCount": 364,
       "nirfOverallRank": "NA",
       "accreditation": "NA",
       "establishedYear": "1994",
@@ -7325,7 +7209,7 @@
           "applicationProcess": "Apply through government scholarship portals after admission."
         }
       ],
-      "popularityCount": 425,
+      "popularityCount": 482,
       "nirfOverallRank": "101-150 band (Engineering, 2023)",
       "accreditation": "NAAC (A+), NBA, AICTE",
       "establishedYear": "1994",
@@ -7463,7 +7347,7 @@
           "applicationProcess": "Apply through MahaDBT scholarship portal after admission."
         }
       ],
-      "popularityCount": 419,
+      "popularityCount": 475,
       "nirfOverallRank": "201-250 band (Engineering, 2023)",
       "accreditation": "NAAC (A), NBA, AICTE",
       "establishedYear": "1983",
@@ -7605,7 +7489,7 @@
           "applicationProcess": "Apply through government portals and validate with institute."
         }
       ],
-      "popularityCount": 307,
+      "popularityCount": 357,
       "nirfOverallRank": "13th (Management Category, 2024)",
       "accreditation": "NAAC, NBA, AICTE",
       "establishedYear": "1978",
@@ -7740,7 +7624,7 @@
           "applicationProcess": "Apply online through the state/national scholarship portals with required documentation."
         }
       ],
-      "popularityCount": 312,
+      "popularityCount": 366,
       "nirfOverallRank": "130th by NIRF",
       "accreditation": "NBA, NAAC (A+), AICTE",
       "establishedYear": "1996",
@@ -7875,7 +7759,7 @@
           "applicationProcess": "Shortlisted and selected by institute committee based on performance."
         }
       ],
-      "popularityCount": 316,
+      "popularityCount": 367,
       "nirfOverallRank": "6th (IIRF, 2025)",
       "accreditation": "AICTE, NAAC",
       "establishedYear": "1965",
@@ -8021,7 +7905,7 @@
           "applicationProcess": "Apply as per notification each academic year."
         }
       ],
-      "popularityCount": 319,
+      "popularityCount": 370,
       "nirfOverallRank": "Ranked in 101–150 band (Engineering, NIRF 2023)",
       "accreditation": "AICTE, NAAC, NBA",
       "establishedYear": "1994",
@@ -8182,7 +8066,7 @@
           "applicationProcess": "Automatic or application through student portal."
         }
       ],
-      "popularityCount": 303,
+      "popularityCount": 353,
       "nirfOverallRank": "10th (Management, 2024)",
       "accreditation": "AMBA, AACSB, NBA",
       "establishedYear": "1995",
@@ -8317,7 +8201,7 @@
           "applicationProcess": "Apply through national/state government portals after admission."
         }
       ],
-      "popularityCount": 348,
+      "popularityCount": 398,
       "nirfOverallRank": "101-150 band (Engineering, 2023)",
       "accreditation": "NAAC (A+), AICTE",
       "establishedYear": "2006",
@@ -8445,7 +8329,7 @@
           "applicationProcess": "Automatic or via institute/centralized portal as notified."
         }
       ],
-      "popularityCount": 285,
+      "popularityCount": 335,
       "nirfOverallRank": "31st (University Rankings, 2024)",
       "accreditation": "NAAC, NBA, AICTE",
       "establishedYear": "1993",
@@ -8571,7 +8455,7 @@
           "applicationProcess": "Scholarship applications are processed during the first year of the program.\nSelection is done through an internal process by the institute."
         }
       ],
-      "popularityCount": 281,
+      "popularityCount": 331,
       "nirfOverallRank": "31st (Management, 2024)",
       "accreditation": "NAAC, AICTE",
       "establishedYear": "1963",
@@ -8716,7 +8600,7 @@
           "applicationProcess": "Via sponsor/department each year."
         }
       ],
-      "popularityCount": 283,
+      "popularityCount": 335,
       "nirfOverallRank": "5th in Pharmacy, 25th in Engineering by NIRF (2023)",
       "accreditation": "UGC, AICTE, NBA, NAAC",
       "establishedYear": "1933",
@@ -8881,7 +8765,7 @@
           "applicationProcess": "Application via relevant government scholarship portal and college verification."
         }
       ],
-      "popularityCount": 290,
+      "popularityCount": 340,
       "nirfOverallRank": "21st (Management category, 2024)",
       "accreditation": "AICTE, NBA",
       "establishedYear": "2017",
@@ -9016,7 +8900,7 @@
           "applicationProcess": "Students must submit financial documents for review by the TISS Financial Aid Committee."
         }
       ],
-      "popularityCount": 279,
+      "popularityCount": 329,
       "nirfOverallRank": "58th (Universities, 2024)",
       "accreditation": "NAAC, UGC",
       "establishedYear": "1936",
@@ -9158,7 +9042,7 @@
           "applicationProcess": "Apply through institute's scholarship portal with required documents after securing admission."
         }
       ],
-      "popularityCount": 281,
+      "popularityCount": 331,
       "nirfOverallRank": "63rd (Management Category, 2024)",
       "accreditation": "NBA, NAAC, AACSB (Member), AICTE",
       "establishedYear": "1981",
@@ -9286,7 +9170,7 @@
           "applicationProcess": "Eligible students may apply post-admission through the student portal; selection is based on academic and financial documents."
         }
       ],
-      "popularityCount": 327,
+      "popularityCount": 377,
       "nirfOverallRank": "73rd (Management Category, 2023)",
       "accreditation": "NBA, NAAC, AACSB (Membership), AICTE",
       "establishedYear": "1977",
@@ -9460,7 +9344,7 @@
           "applicationProcess": "Apply during admissions; shortlisting by committee based on profile and interactions."
         }
       ],
-      "popularityCount": 276,
+      "popularityCount": 326,
       "nirfOverallRank": "78th (IIRF Ranking, 2024)",
       "accreditation": "AICTE",
       "establishedYear": "2000",
@@ -9631,7 +9515,7 @@
           "applicationProcess": "Awarded automatically based on academic records."
         }
       ],
-      "popularityCount": 281,
+      "popularityCount": 335,
       "nirfOverallRank": "19th (Management Category, 2021)",
       "accreditation": "AICTE, NAAC, UGC, NBA",
       "establishedYear": "1971",

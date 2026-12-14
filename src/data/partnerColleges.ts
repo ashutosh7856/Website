@@ -54,6 +54,9 @@ export const PARTNER_COLLEGES: Record<string, PartnerCollege> = {
   "ibs-mumbai": { applyLinks: [] },
   "ibs-pune": { applyLinks: [] },
   "universal-ai-university": { applyLinks: [] },
+  // Partner campuses in Dubai (Dec 2026); profiles in src/data/dubaiCampuses.ts.
+  "siu-dubai": { applyLinks: [] },
+  "sp-jain-dubai": { applyLinks: [] },
   // International university campuses in India (Dec 2026); profiles in src/data/indiaCampuses.ts.
   "university-of-york-mumbai": { applyLinks: [] },
   "university-of-liverpool-bengaluru": { applyLinks: [] },

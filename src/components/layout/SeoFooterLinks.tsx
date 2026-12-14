@@ -100,6 +100,7 @@ const EXPLORE_LINKS: { name: string; to: string }[] = [
   { name: "Law Colleges in India", to: "/law-colleges" },
   { name: "Career Counselling", to: "/career-counselling" },
   { name: "Study Abroad Consultants", to: "/study-abroad" },
+  { name: "Study in Dubai: SIU Dubai, SP Jain Dubai", to: "/dubai-colleges" },
   { name: "International Campuses in India", to: "/international-campuses" },
   { name: "Admission Counselling", to: "/counselling" },
   { name: "Browse Colleges", to: "/colleges" },

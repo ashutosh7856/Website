@@ -27,6 +27,103 @@ export interface CounsellorSnapshotItem {
 
 export const COUNSELLORS_SNAPSHOT: CounsellorSnapshotItem[] = [
   {
+    "counsellorId": "7903334159",
+    "encodedId": "NzkwMzMzNDE1OQ",
+    "firstName": "Amit",
+    "lastName": "Kumar",
+    "city": "Pune",
+    "states": [
+      "Maharashtra"
+    ],
+    "expertise": [
+      "Engineering",
+      "MBA",
+      "Law",
+      "BCA",
+      "B.Com",
+      "HSC"
+    ],
+    "languagesKnow": [
+      "Hindi",
+      "English"
+    ],
+    "experience": 8,
+    "rating": 5,
+    "numberOfRatings": 0,
+    "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/7903334159/1761941441090photo.jpg",
+    "organisationName": "Aspire Edutech Services",
+    "ratePerYear": 999,
+    "plusAmount": 999,
+    "proAmount": 50000,
+    "eliteAmount": 99000,
+    "bioLength": 527
+  },
+  {
+    "counsellorId": "9470988669",
+    "encodedId": "OTQ3MDk4ODY2OQ",
+    "firstName": "Ashutosh",
+    "lastName": "Kumar",
+    "city": "Pune",
+    "states": [
+      "Maharashtra",
+      "Karnataka",
+      "Delhi",
+      "Tamil Nadu"
+    ],
+    "expertise": [
+      "Engineering",
+      "MBA",
+      "Law",
+      "Medical"
+    ],
+    "languagesKnow": [
+      "Hindi",
+      "English"
+    ],
+    "experience": 5,
+    "rating": 5,
+    "numberOfRatings": 1,
+    "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/9470988669/1787559832646photo.jpg",
+    "organisationName": "Aspire Educations",
+    "ratePerYear": 999,
+    "plusAmount": 999,
+    "proAmount": 25000,
+    "eliteAmount": 100000,
+    "bioLength": 575
+  },
+  {
+    "counsellorId": "7004789484",
+    "encodedId": "NzAwNDc4OTQ4NA",
+    "firstName": "Aswini",
+    "lastName": "Verma",
+    "city": "Pune",
+    "states": [
+      "Maharashtra"
+    ],
+    "expertise": [
+      "Engineering",
+      "Medical"
+    ],
+    "languagesKnow": [
+      "Hindi",
+      "English",
+      "Marathi",
+      "Telugu",
+      "Tamil",
+      "Kannada"
+    ],
+    "experience": 5,
+    "rating": 4,
+    "numberOfRatings": 0,
+    "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/7004789484/1779872492098photo.jpg",
+    "organisationName": "Catalyst",
+    "ratePerYear": 1,
+    "plusAmount": 1,
+    "proAmount": 25000,
+    "eliteAmount": 100000,
+    "bioLength": 176
+  },
+  {
     "counsellorId": "9028744233",
     "encodedId": "OTAyODc0NDIzMw",
     "firstName": "Poorva",
@@ -128,70 +225,6 @@ export const COUNSELLORS_SNAPSHOT: CounsellorSnapshotItem[] = [
     "bioLength": 274
   },
   {
-    "counsellorId": "7004789484",
-    "encodedId": "NzAwNDc4OTQ4NA",
-    "firstName": "Aswini",
-    "lastName": "Verma",
-    "city": "Pune",
-    "states": [
-      "Maharashtra"
-    ],
-    "expertise": [
-      "Engineering",
-      "Medical"
-    ],
-    "languagesKnow": [
-      "Hindi",
-      "English",
-      "Marathi",
-      "Telugu",
-      "Tamil",
-      "Kannada"
-    ],
-    "experience": 5,
-    "rating": 4,
-    "numberOfRatings": 0,
-    "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/7004789484/1779872492098photo.jpg",
-    "organisationName": "Catalyst",
-    "ratePerYear": 10000,
-    "plusAmount": 10000,
-    "proAmount": 25000,
-    "eliteAmount": 100000,
-    "bioLength": 176
-  },
-  {
-    "counsellorId": "7903334159",
-    "encodedId": "NzkwMzMzNDE1OQ",
-    "firstName": "Amit",
-    "lastName": "Kumar",
-    "city": "Pune",
-    "states": [
-      "Maharashtra"
-    ],
-    "expertise": [
-      "Engineering",
-      "MBA",
-      "Law",
-      "BCA",
-      "B.Com",
-      "HSC"
-    ],
-    "languagesKnow": [
-      "Hindi",
-      "English"
-    ],
-    "experience": 8,
-    "rating": 5,
-    "numberOfRatings": 0,
-    "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/7903334159/1761941441090photo.jpg",
-    "organisationName": "Aspire Edutech Services",
-    "ratePerYear": 10000,
-    "plusAmount": 10000,
-    "proAmount": 50000,
-    "eliteAmount": 99000,
-    "bioLength": 527
-  },
-  {
     "counsellorId": "8600308485",
     "encodedId": "ODYwMDMwODQ4NQ",
     "firstName": "Rushikesh",
@@ -277,39 +310,6 @@ export const COUNSELLORS_SNAPSHOT: CounsellorSnapshotItem[] = [
     "proAmount": 25000,
     "eliteAmount": 100000,
     "bioLength": 992
-  },
-  {
-    "counsellorId": "9470988669",
-    "encodedId": "OTQ3MDk4ODY2OQ",
-    "firstName": "Ashutosh",
-    "lastName": "Kumar",
-    "city": "Bangalore",
-    "states": [
-      "Maharashtra",
-      "Karnataka",
-      "Delhi",
-      "Tamil Nadu"
-    ],
-    "expertise": [
-      "Engineering",
-      "MBA",
-      "Law",
-      "Medical"
-    ],
-    "languagesKnow": [
-      "Hindi",
-      "English"
-    ],
-    "experience": 5,
-    "rating": 4,
-    "numberOfRatings": 1,
-    "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/9470988669/1787559832646photo.jpg",
-    "organisationName": "Aspire Consultants",
-    "ratePerYear": 5000,
-    "plusAmount": 5000,
-    "proAmount": 25000,
-    "eliteAmount": 100000,
-    "bioLength": 575
   },
   {
     "counsellorId": "9967503759",
@@ -509,66 +509,6 @@ export const COUNSELLORS_SNAPSHOT: CounsellorSnapshotItem[] = [
     "bioLength": 473
   },
   {
-    "counsellorId": "0000000091",
-    "encodedId": "MDAwMDAwMDA5MQ",
-    "firstName": "Ananya",
-    "lastName": "Verma",
-    "city": "Bengaluru",
-    "states": [
-      "Andaman and Nicobar Islands",
-      "Dadra and Nagar Haveli and Daman and Diu"
-    ],
-    "expertise": [
-      "Engineering",
-      "MBA",
-      "Medical",
-      "Hotel Management"
-    ],
-    "languagesKnow": [
-      "Hindi",
-      "English",
-      "Marathi"
-    ],
-    "experience": 5,
-    "rating": 5,
-    "numberOfRatings": 1,
-    "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/0000000091/1760890914598photo.jpg",
-    "organisationName": "Eduserv",
-    "ratePerYear": 1,
-    "plusAmount": 1,
-    "proAmount": 20000,
-    "eliteAmount": 50000,
-    "bioLength": 272
-  },
-  {
-    "counsellorId": "2200000000",
-    "encodedId": "MjIwMDAwMDAwMA",
-    "firstName": "Harshit",
-    "lastName": "Sharma",
-    "city": "Mumbai",
-    "states": [
-      "Maharashtra",
-      "Karnataka"
-    ],
-    "expertise": [
-      "Law",
-      "Engineering"
-    ],
-    "languagesKnow": [
-      "Hindi"
-    ],
-    "experience": 3,
-    "rating": 5,
-    "numberOfRatings": 0,
-    "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/2200000000/1760893623349photo.jpg",
-    "organisationName": "Catalyst Consultant",
-    "ratePerYear": 5000,
-    "plusAmount": 5000,
-    "proAmount": 25000,
-    "eliteAmount": 100000,
-    "bioLength": 316
-  },
-  {
     "counsellorId": "6202753914",
     "encodedId": "NjIwMjc1MzkxNA",
     "firstName": "Rithika",
@@ -695,8 +635,8 @@ export const COUNSELLORS_SNAPSHOT: CounsellorSnapshotItem[] = [
     "numberOfRatings": 0,
     "photoUrl": "",
     "organisationName": "ASPIRE EDUTECH",
-    "ratePerYear": 10000,
-    "plusAmount": 10000,
+    "ratePerYear": 999,
+    "plusAmount": 999,
     "proAmount": 25000,
     "eliteAmount": 50000,
     "bioLength": 333
@@ -2066,34 +2006,6 @@ export const COUNSELLORS_SNAPSHOT: CounsellorSnapshotItem[] = [
     "proAmount": 10000,
     "eliteAmount": 50000,
     "bioLength": 1166
-  },
-  {
-    "counsellorId": "8624989351",
-    "encodedId": "ODYyNDk4OTM1MQ",
-    "firstName": "Vedant",
-    "lastName": "Hongunte",
-    "city": "Pune",
-    "states": [
-      "Maharashtra"
-    ],
-    "expertise": [
-      "Engineering"
-    ],
-    "languagesKnow": [
-      "Hindi",
-      "Marathi",
-      "English"
-    ],
-    "experience": 1,
-    "rating": 4,
-    "numberOfRatings": 0,
-    "photoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/counsellors/8624989351/1767175685993photo.jpg",
-    "organisationName": "Aditya COEP",
-    "ratePerYear": 3000,
-    "plusAmount": 3000,
-    "proAmount": 10000,
-    "eliteAmount": 50000,
-    "bioLength": 677
   },
   {
     "counsellorId": "8637055724",

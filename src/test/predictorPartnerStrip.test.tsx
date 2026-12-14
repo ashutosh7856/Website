@@ -100,16 +100,18 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("the strip, by exam", () => {
-  it("MBA: up to 6 partner colleges, each with Apply, and See all", () => {
+  it("MBA: up to 6 partner colleges, the Dubai campuses first, each with Apply, and See all", () => {
     renderNode(<PredictorPartnerStrip exam="mba" page="test" />);
     expect(within(strip()).getByRole("heading", { name: "We help you get admission" })).toBeInTheDocument();
     const names = listed();
     expect(names).toHaveLength(6);
-    const partnerNames = new Set(Object.keys(PARTNER_COLLEGES).map((slug) => MBA_COLLEGE_CARDS[slug]?.shortName));
+    expect(names.slice(0, 2)).toEqual(["SIU Dubai", "SP Jain Dubai"]);
+    const partnerNames = new Set([...Object.keys(PARTNER_COLLEGES).map((slug) => MBA_COLLEGE_CARDS[slug]?.shortName), "SIU Dubai", "SP Jain Dubai"]);
     for (const n of names) expect(partnerNames).toContain(n);
     expect(within(strip()).getAllByRole("button", { name: /^Apply to / }).length + within(strip()).queryAllByRole("link", { name: /^Apply to / }).length).toBeGreaterThanOrEqual(6);
     expect(within(strip()).getByRole("link", { name: /See all/ })).toHaveAttribute("href", "/mba-colleges");
-    expect(within(strip()).getAllByRole("link", { name: names[0] })[0].getAttribute("href")).toMatch(/^\/mba-colleges\//);
+    expect(within(strip()).getAllByRole("link", { name: names[0] })[0].getAttribute("href")).toBe("/dubai-colleges/siu-dubai");
+    expect(within(strip()).getAllByRole("link", { name: names[2] })[0].getAttribute("href")).toMatch(/^\/mba-colleges\//);
   });
 
   it.each([

@@ -14,6 +14,7 @@ import { useChatStore } from "@/store/ChatStore";
 import EnquiryPopup from "@/components/Revamp/shared/EnquiryPopup";
 import LoginPromptPopup from "@/components/Revamp/shared/LoginPromptPopup";
 import AppInstallBanner from "@/components/shared/AppInstallBanner";
+import { partnerPromoMode, partnerPromoPageId } from "@/lib/partnerPromoPages";
 
 // Interaction-gated / conditional heavy components — lazy so they stay out of
 // the main bundle that hydrates on every page load (Chatbot pulls in
@@ -22,6 +23,7 @@ const Lottie = lazy(() => import("lottie-react"));
 const Chatbot = lazy(() => import("@/components/chatbot/Chatbot"));
 const VoiceChat = lazy(() => import("@/components/chatbot/VoiceChat"));
 const LiveStreamView = lazy(() => import("@/components/live/userView"));
+const DubaiPartnerPromo = lazy(() => import("@/components/colleges/DubaiPartnerPromo"));
 const LoginCard = lazy(() => import("@/components/cards/LoginCard").then((m) => ({ default: m.LoginCard })));
 const OnboardingCard = lazy(() => import("@/components/cards/OnboardingCard"));
 const EditProfileModal = lazy(() => import("@/components/student-dashboard/EditProfileModal"));
@@ -274,6 +276,8 @@ export default function RevampLayout() {
         isAuthenticated && (role === 'proBuddy' || role === 'counselor');
 
     const shouldShowFooter = !isPromoPage && (!isRestrictedRole || isRestrictedDashboardRoute);
+    // Partner colleges (Dubai campuses first) above the footer on content and tool pages.
+    const partnerPromo = partnerPromoMode(location.pathname);
 
     // School students do not live in this layout at all — they get their own
     // shell (SchoolStudentLayout), mounted on a sibling route. Redirecting at
@@ -314,6 +318,11 @@ export default function RevampLayout() {
                 <Outlet />
             </motion.div>
         </div>
+        {shouldShowFooter && partnerPromo && (
+            <Suspense fallback={null}>
+                <DubaiPartnerPromo key={location.pathname} page={partnerPromoPageId(location.pathname)} dubaiOnly={partnerPromo === "dubai"} />
+            </Suspense>
+        )}
         {shouldShowFooter && <SeoFooterLinks />}
         {shouldShowFooter && <Footer />}
         {!isRestrictedRole && !isFocusedPredictorPage && <EnquiryPopup />}

@@ -5,6 +5,7 @@ import { SITE_ORIGIN, absoluteUrl } from "../src/lib/siteUrl.mjs";
 import { MBA_PROFILE_FOR_COLLEGE } from "../src/lib/collegeProfileAlias.mjs";
 import { EXAM_GUIDE_ROUTES } from "../src/lib/examGuideRoutes.mjs";
 import { INDIA_CAMPUS_ROUTES } from "../src/lib/indiaCampusRoutes.mjs";
+import { DUBAI_CAMPUS_ROUTES } from "../src/lib/dubaiCampusRoutes.mjs";
 import { LAW_COLLEGE_ROUTES } from "../src/lib/lawCollegeRoutes.mjs";
 import { FREE_MOCK_ROUTES } from "../src/lib/freeMockRoutes.mjs";
 import { JEE_RESULT_ROUTES } from "../src/lib/jeeResultRoutes.mjs";
@@ -162,6 +163,8 @@ export const STATIC_ROUTES = [
 
   // International university campuses in India (src/lib/indiaCampusRoutes.mjs).
   ...INDIA_CAMPUS_ROUTES,
+  // ProCounsel partner campuses in Dubai (src/lib/dubaiCampusRoutes.mjs).
+  ...DUBAI_CAMPUS_ROUTES,
   ...LAW_COLLEGE_ROUTES,
 
   // Free JEE Main / NEET mock tests and their hub (src/lib/freeMockRoutes.mjs).

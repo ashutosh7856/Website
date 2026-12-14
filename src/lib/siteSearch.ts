@@ -4,6 +4,8 @@ import { MBA_COLLEGE_CARDS } from "@/data/mbaCollegeCards";
 import { COUNSELLING_CITIES } from "@/lib/counsellingCities";
 import { INDIA_CAMPUSES } from "@/data/indiaCampuses";
 import { indiaCampusPath } from "@/lib/indiaCampusRoutes.mjs";
+import { DUBAI_CAMPUSES } from "@/data/dubaiCampuses";
+import { dubaiCampusPath } from "@/lib/dubaiCampusRoutes.mjs";
 import { MBA_CITIES, MBA_EXAMS, MBA_PERCENTILES, MBA_SPECIALISATIONS } from "@/lib/mbaRoutes.mjs";
 import { buildDirectory, normalize, queryTokens, tokenMatches, type DirectorySource } from "@/lib/collegeDirectory";
 
@@ -137,6 +139,7 @@ const PAGES: Page[] = [
   ["MBA colleges", "Every MBA college with fees and cut-offs", "/mba-colleges", "college", "mba colleges pgdm b school management list", 9],
   ["Study abroad universities", "UK, USA, Australia and Ireland", "/study-abroad/universities", "college", "abroad universities uk usa australia ireland foreign", 5],
   ["Law colleges in India", "BA LLB, LLB and LLM: fees, seats, CLAT and MH-CET Law", "/law-colleges", "college", "law llb ballb bballb llm legal colleges college clat mh cet mhcet nlu nlus national university universities", 8],
+  ["Colleges in Dubai", "SIU Dubai and SP Jain Dubai: courses, fees, admission", "/dubai-colleges", "college", "dubai uae study in dubai symbiosis siu sp jain spjain spj abroad campus campuses colleges universities bba mba", 9],
   ["International campuses in India", "UK, US and Australian universities in India", "/international-campuses", "college", "international foreign global university universities campus campuses india uk usa australia branch", 7],
 ];
 
@@ -211,6 +214,19 @@ function generated(): SiteEntry[] {
     if (tab && card && TAB_LABEL[tab[2]]) {
       out.push(entry(`${card.shortName} ${TAB_LABEL[tab[2]]}`, [card.city, card.state].filter(Boolean).join(", "), url, "admission", `${card.name} ${TAB_WORDS[tab[2]]} mba`, 3));
     }
+  }
+  for (const c of DUBAI_CAMPUSES) {
+    out.push(
+      entry(
+        c.shortName,
+        `Dubai · ${c.courses.join(", ")}`,
+        dubaiCampusPath(c.slug),
+        "college",
+        `${c.name} ${c.parentUniversity} dubai uae study in dubai partner ${c.slug.replace(/-/g, " ")} ${c.programmes.map((p) => p.name).join(" ")}`,
+        9,
+        c.logo,
+      ),
+    );
   }
   for (const c of INDIA_CAMPUSES) {
     out.push(

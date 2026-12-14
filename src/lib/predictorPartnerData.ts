@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { academicApi } from "@/api/academic";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
 import { MBA_COLLEGE_CARDS } from "@/data/mbaCollegeCards";
+import { DUBAI_CAMPUSES } from "@/data/dubaiCampuses";
+import { dubaiCampusPath } from "@/lib/dubaiCampusRoutes.mjs";
 import type { AbroadCountryId } from "@/data/abroadUniversities";
 import type { PartnerApplyLink } from "@/data/partnerColleges";
 import { ABROAD_STRIP_UNIVERSITIES, MEDICAL_PARTNERS, type StripCollegeEntry } from "@/data/predictorPartners";
@@ -19,8 +21,9 @@ import type { CollegeApiResponse } from "@/types/academic";
  * predictor's hero (PredictorApplyCard), so both list the same colleges and
  * file the same leads.
  *
- * - mba (CAT / IIM tools): the partner colleges (admin panel list with the
- *   campus cover and logo; bundled list as fallback). Apply opens the partner
+ * - mba (CAT / IIM tools): the partner campuses in Dubai first (promoted), then
+ *   the partner MBA colleges (admin panel list with the campus cover and logo;
+ *   bundled list as fallback). Apply opens the partner
  *   application form.
  * - jee / mhtcet: featured engineering colleges (GET /api/featured_colleges/all,
  *   seeded by COLLEGES_SNAPSHOT), those accepting the page's exam first. Apply
@@ -54,7 +57,7 @@ export const PARTNER_COPY: Record<PredictorStripExam, ExamCopy> = {
     title: "We help you get admission",
     subtitle: "Applications are open at our partner colleges. We help you apply, free.",
     panelTitle: "Get admission help at these colleges",
-    panelSubtitle: "Our partner B-schools. We help you apply, free.",
+    panelSubtitle: "Partner colleges in Dubai and India. We help you apply, free.",
     seeAll: { to: "/mba-colleges", label: "See all" },
     course: "MBA",
     leadExam: "CAT",
@@ -156,7 +159,24 @@ export function usePredictorPartners(exam: PredictorStripExam): PartnerEntry[] {
 
   return useMemo<PartnerEntry[]>(() => {
     if (isMba) {
-      return partnerList
+      const dubai: PartnerEntry[] = DUBAI_CAMPUSES.flatMap((d) => {
+        const p = partnerList.find((x) => x.slug === d.slug);
+        if (!p) return [];
+        return [
+          {
+            key: d.slug,
+            name: d.shortName,
+            place: null,
+            href: dubaiCampusPath(d.slug),
+            mark: initialsOf(d.shortName),
+            logoUrl: p.logoUrl ?? d.logo,
+            coverUrl: p.coverUrl ?? d.cover,
+            chips: d.courses.slice(0, 3),
+            apply: { kind: "mba", slug: d.slug, fullName: d.name, applyLinks: p.applyLinks, website: d.admissionsUrl ?? d.website, deadline: null },
+          },
+        ];
+      });
+      const mba: PartnerEntry[] = partnerList
         .filter((p) => MBA_COLLEGE_CARDS[p.slug])
         .sort(
           (a, b) =>
@@ -178,6 +198,7 @@ export function usePredictorPartners(exam: PredictorStripExam): PartnerEntry[] {
             apply: { kind: "mba", slug: p.slug, fullName: card.name, applyLinks: p.applyLinks, website: card.website, deadline: card.deadline },
           };
         });
+      return [...dubai, ...mba].slice(0, STRIP_MAX_SHOWN);
     }
     const fromStrip = (c: StripCollegeEntry): PartnerEntry => ({
       key: c.id,

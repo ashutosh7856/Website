@@ -78,7 +78,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1887",
     "accreditation": "AICTE, NBA, NAAC",
     "collegeType": "Govt",
-    "popularityCount": 1138,
+    "popularityCount": 1197,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -115,7 +115,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1999",
     "accreditation": "NAAC, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 924,
+    "popularityCount": 985,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -160,7 +160,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1854",
     "accreditation": "AICTE, NBA, NAAC, UGC",
     "collegeType": "Govt",
-    "popularityCount": 838,
+    "popularityCount": 890,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -192,7 +192,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1994",
     "accreditation": "NAAC (A+), NBA, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 425,
+    "popularityCount": 482,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -200,47 +200,6 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
         "courseLevel": "UG",
         "duration": "4 Years",
         "examsAccepted": []
-      }
-    ]
-  },
-  {
-    "collegeId": "SJIMR_MUMBAI",
-    "collegeName": "S.P. Jain Institute of Management and Research",
-    "collegesLocationCity": "Mumbai",
-    "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SJIMR_MUMBAI/logo/SJIMR_MUMBAI_logo_20250828_114954_S.P.%20Jain%20Institute%20of%20Management%20and%20Research%20logo.jpg",
-    "establishedYear": "1981",
-    "accreditation": "AACSB, AMBA, EQUIS",
-    "collegeType": "Pvt",
-    "popularityCount": 424,
-    "coursesOffered": [
-      {
-        "courseId": "MANAGEMENT",
-        "courseName": "Management",
-        "courseLevel": "PG",
-        "duration": "2 Years",
-        "examsAccepted": [
-          {
-            "examId": "CAT",
-            "examName": "CAT"
-          },
-          {
-            "examId": "XAT",
-            "examName": "XAT"
-          },
-          {
-            "examId": "GMAT",
-            "examName": "GMAT"
-          },
-          {
-            "examId": "NMAT",
-            "examName": "NMAT"
-          },
-          {
-            "examId": "CMAT",
-            "examName": "CMAT"
-          }
-        ]
       }
     ]
   },
@@ -253,7 +212,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1983",
     "accreditation": "NAAC (A), NBA, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 419,
+    "popularityCount": 475,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -286,6 +245,47 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
+    "collegeId": "SJIMR_MUMBAI",
+    "collegeName": "S.P. Jain Institute of Management and Research",
+    "collegesLocationCity": "Mumbai",
+    "collegesLocationState": "Maharashtra",
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SJIMR_MUMBAI/logo/SJIMR_MUMBAI_logo_20250828_114954_S.P.%20Jain%20Institute%20of%20Management%20and%20Research%20logo.jpg",
+    "establishedYear": "1981",
+    "accreditation": "AACSB, AMBA, EQUIS",
+    "collegeType": "Pvt",
+    "popularityCount": 474,
+    "coursesOffered": [
+      {
+        "courseId": "MANAGEMENT",
+        "courseName": "Management",
+        "courseLevel": "PG",
+        "duration": "2 Years",
+        "examsAccepted": [
+          {
+            "examId": "CAT",
+            "examName": "CAT"
+          },
+          {
+            "examId": "XAT",
+            "examName": "XAT"
+          },
+          {
+            "examId": "GMAT",
+            "examName": "GMAT"
+          },
+          {
+            "examId": "NMAT",
+            "examName": "NMAT"
+          },
+          {
+            "examId": "CMAT",
+            "examName": "CMAT"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "collegeId": "VNIT_NAGPUR",
     "collegeName": "Visvesvaraya National Institute of Technology",
     "collegesLocationCity": "Nagpur",
@@ -294,7 +294,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1960",
     "accreditation": "AICTE, UGC, NBA, NIRF",
     "collegeType": "Govt",
-    "popularityCount": 383,
+    "popularityCount": 442,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -331,7 +331,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "2021",
     "accreditation": "AICTE, NAAC, NBA",
     "collegeType": "Pvt",
-    "popularityCount": 368,
+    "popularityCount": 431,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -364,7 +364,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "2005",
     "accreditation": "AICTE, NAAC, NBA",
     "collegeType": "Pvt",
-    "popularityCount": 359,
+    "popularityCount": 419,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -401,7 +401,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "2006",
     "accreditation": "NAAC (A+), AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 348,
+    "popularityCount": 398,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -442,7 +442,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1977",
     "accreditation": "NBA, NAAC, AACSB (Membership), AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 327,
+    "popularityCount": 377,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -487,7 +487,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1991",
     "accreditation": "NAAC (A), NBA, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 322,
+    "popularityCount": 372,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -523,7 +523,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1994",
     "accreditation": "AICTE, NAAC, NBA",
     "collegeType": "Pvt",
-    "popularityCount": 319,
+    "popularityCount": 370,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -548,7 +548,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1965",
     "accreditation": "AICTE, NAAC",
     "collegeType": "Govt",
-    "popularityCount": 316,
+    "popularityCount": 367,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -589,7 +589,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1996",
     "accreditation": "NBA, NAAC (A+), AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 312,
+    "popularityCount": 366,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -625,7 +625,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1994",
     "accreditation": "NA",
     "collegeType": "Pvt",
-    "popularityCount": 310,
+    "popularityCount": 364,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -670,7 +670,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1978",
     "accreditation": "NAAC, NBA, AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 307,
+    "popularityCount": 357,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -695,7 +695,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1995",
     "accreditation": "AMBA, AACSB, NBA",
     "collegeType": "Govt",
-    "popularityCount": 303,
+    "popularityCount": 353,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -720,7 +720,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "2017",
     "accreditation": "AICTE, NBA",
     "collegeType": "Pvt",
-    "popularityCount": 290,
+    "popularityCount": 340,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -737,25 +737,33 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
-    "collegeId": "SCFMHRD_PUNE",
-    "collegeName": "Symbiosis Centre for Management & Human Resource Development",
+    "collegeId": "DMS_PUNE",
+    "collegeName": "Department of Management Sciences (PUMBA)",
     "collegesLocationCity": "Pune",
     "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SCFMHRD_PUNE/logo/SCFMHRD_PUNE_logo_20250830_090408_Symbiosis%20Centre%20for%20Management%20%26%20Human%20Resource%20Development%20logo.png",
-    "establishedYear": "1993",
-    "accreditation": "NAAC, NBA, AICTE",
-    "collegeType": "Pvt",
-    "popularityCount": 285,
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/DMS_PUNE/logo/DMS_PUNE_logo_20250831_081008_Department%20of%20Management%20Sciences%20%28PUMBA%29%20LOGO.jpg",
+    "establishedYear": "1971",
+    "accreditation": "AICTE, NAAC, UGC, NBA",
+    "collegeType": "Govt",
+    "popularityCount": 335,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
-        "courseName": "Management",
+        "courseName": "MBA",
         "courseLevel": "PG",
         "duration": "2 Years",
         "examsAccepted": [
           {
-            "examId": "SNAP",
-            "examName": "SNAP"
+            "examId": "MAH_MBA_CET",
+            "examName": "MAH MBA CET"
+          },
+          {
+            "examId": "CAT",
+            "examName": "CAT"
+          },
+          {
+            "examId": "CMAT",
+            "examName": "CMAT"
           }
         ]
       }
@@ -770,7 +778,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1933",
     "accreditation": "UGC, AICTE, NBA, NAAC",
     "collegeType": "Govt",
-    "popularityCount": 283,
+    "popularityCount": 335,
     "coursesOffered": [
       {
         "courseId": "ENGINEERING",
@@ -803,33 +811,25 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     ]
   },
   {
-    "collegeId": "DMS_PUNE",
-    "collegeName": "Department of Management Sciences (PUMBA)",
+    "collegeId": "SCFMHRD_PUNE",
+    "collegeName": "Symbiosis Centre for Management & Human Resource Development",
     "collegesLocationCity": "Pune",
     "collegesLocationState": "Maharashtra",
-    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/DMS_PUNE/logo/DMS_PUNE_logo_20250831_081008_Department%20of%20Management%20Sciences%20%28PUMBA%29%20LOGO.jpg",
-    "establishedYear": "1971",
-    "accreditation": "AICTE, NAAC, UGC, NBA",
-    "collegeType": "Govt",
-    "popularityCount": 281,
+    "logoUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/college/SCFMHRD_PUNE/logo/SCFMHRD_PUNE_logo_20250830_090408_Symbiosis%20Centre%20for%20Management%20%26%20Human%20Resource%20Development%20logo.png",
+    "establishedYear": "1993",
+    "accreditation": "NAAC, NBA, AICTE",
+    "collegeType": "Pvt",
+    "popularityCount": 335,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
-        "courseName": "MBA",
+        "courseName": "Management",
         "courseLevel": "PG",
         "duration": "2 Years",
         "examsAccepted": [
           {
-            "examId": "MAH_MBA_CET",
-            "examName": "MAH MBA CET"
-          },
-          {
-            "examId": "CAT",
-            "examName": "CAT"
-          },
-          {
-            "examId": "CMAT",
-            "examName": "CMAT"
+            "examId": "SNAP",
+            "examName": "SNAP"
           }
         ]
       }
@@ -844,7 +844,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1963",
     "accreditation": "NAAC, AICTE",
     "collegeType": "Govt",
-    "popularityCount": 281,
+    "popularityCount": 331,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -869,7 +869,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1981",
     "accreditation": "NBA, NAAC, AACSB (Member), AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 281,
+    "popularityCount": 331,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -910,7 +910,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "1936",
     "accreditation": "NAAC, UGC",
     "collegeType": "Deemed",
-    "popularityCount": 279,
+    "popularityCount": 329,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -935,7 +935,7 @@ export const COLLEGES_SNAPSHOT: CollegeSnapshotItem[] = [
     "establishedYear": "2000",
     "accreditation": "AICTE",
     "collegeType": "Pvt",
-    "popularityCount": 276,
+    "popularityCount": 326,
     "coursesOffered": [
       {
         "courseId": "MANAGEMENT",
@@ -1073,20 +1073,6 @@ export const COURSES_SNAPSHOT: CourseSnapshotItem[] = [
     "isTrending": false
   },
   {
-    "courseId": "ab721e02-21c9-4da1-af3e-7612c9081c98",
-    "courseName": "Asdsa",
-    "counsellorName": "",
-    "courseThumbnailUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/CounsellorCourses/9470988669/ab721e02-21c9-4da1-af3e-7612c9081c98/thumbnail_1778520224836.jpg",
-    "category": "COURSE",
-    "rating": 0,
-    "coursePrice": 100,
-    "coursePriceAfterDiscount": 90,
-    "courseTimeHours": 0,
-    "courseTimeMinutes": 0,
-    "soldCount": 0,
-    "isTrending": false
-  },
-  {
     "courseId": "b1b74f9c-7f68-4240-ab50-2b6d483baf3a",
     "courseName": "Music Class",
     "counsellorName": "",
@@ -1095,20 +1081,6 @@ export const COURSES_SNAPSHOT: CourseSnapshotItem[] = [
     "rating": 0,
     "coursePrice": 12000,
     "coursePriceAfterDiscount": 11000,
-    "courseTimeHours": 0,
-    "courseTimeMinutes": 0,
-    "soldCount": 0,
-    "isTrending": false
-  },
-  {
-    "courseId": "b801e862-fbfb-41b7-9864-779f77c70d08",
-    "courseName": "IIT Foundation Physics",
-    "counsellorName": "",
-    "courseThumbnailUrl": "https://storage.googleapis.com/procounsellor-71824.firebasestorage.app/CounsellorCourses/9470988669/b801e862-fbfb-41b7-9864-779f77c70d08/thumbnail_1763658447530.jpg",
-    "category": "PYQ",
-    "rating": 0,
-    "coursePrice": 2500,
-    "coursePriceAfterDiscount": 2000,
     "courseTimeHours": 0,
     "courseTimeMinutes": 0,
     "soldCount": 0,
@@ -1754,7 +1726,7 @@ export const TEST_COUNT_BY_GROUP: Record<string, number> = {
 // Real counts for the /courses hero — these replaced hard-coded placeholders.
 export const CONTENT_COUNTS = {
   colleges: 26,
-  courses: 10,
+  courses: 8,
   testGroups: 10,
   tests: 109,
   courseEnrolments: 2,

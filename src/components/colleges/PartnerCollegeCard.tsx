@@ -141,7 +141,7 @@ export function PartnerCollegeCard({ partner, index, page, formId }: { partner: 
           <div className="rounded-xl bg-[#F5F7FF] px-3 py-2">
             <dt className="font-[Poppins] text-[10.5px] font-medium uppercase tracking-wide text-[#6B7280]">{card.feeLabel}</dt>
             <dd className="mt-0.5 font-[Poppins] text-[15px] font-bold text-[#0E1629]">
-              {card.feeValue !== null ? `${lakh(card.feeValue)}${card.kind === "campus" ? "/yr" : ""}` : "See details"}
+              {card.feeText ?? (card.feeValue !== null ? `${lakh(card.feeValue)}${card.kind === "campus" ? "/yr" : ""}` : "See details")}
             </dd>
           </div>
           <div className="rounded-xl bg-[#F5F7FF] px-3 py-2">
