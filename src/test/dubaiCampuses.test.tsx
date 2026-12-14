@@ -93,10 +93,13 @@ describe("partner band pages", () => {
     expect(partnerPromoMode("/mba-colleges/iims-pune")).toBe("full");
     expect(partnerPromoMode("/iim-shortlists-2027")).toBe("full");
     expect(partnerPromoMode("/jee-main-score-calculator")).toBe("full");
-    expect(partnerPromoMode("/cat-2026-answer-key")).toBe("dubai");
-    expect(partnerPromoMode("/mba-resources/some-guide")).toBe("dubai");
-    expect(partnerPromoMode("/jee-rank-predictor")).toBeNull();
-    expect(partnerPromoMode("/cat-percentile-predictor")).toBeNull();
+    expect(partnerPromoMode("/cat-2026-answer-key")).toBe("full");
+    expect(partnerPromoMode("/xat-2027-answer-key")).toBe("full");
+    expect(partnerPromoMode("/mba-resources/some-guide")).toBe("full");
+    expect(partnerPromoMode("/jee-rank-predictor")).toBe("full");
+    expect(partnerPromoMode("/cat-percentile-predictor")).toBe("full");
+    expect(partnerPromoMode("/neet-cutoffs")).toBe("full");
+    expect(partnerPromoMode("/study-abroad/university-predictor")).toBeNull();
     expect(partnerPromoMode("/")).toBeNull();
     expect(partnerPromoMode("/dubai-colleges")).toBeNull();
     expect(partnerPromoMode("/mba/dashboard")).toBeNull();

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Handshake, MapPin } from "lucide-react";
 import { initialsOf, lakh, partnerFacts } from "@/lib/partnerFacts";
 import { trackEvent } from "@/lib/analytics";
@@ -69,6 +69,23 @@ export function PartnerApplyButton({
 }
 
 /**
+ * Click anywhere on a college card opens the college's details page. Links
+ * and buttons inside the card (Apply now) keep their own action, and clicks
+ * in the apply dialog (a portal, outside the card's DOM) are ignored.
+ */
+export function useOpenCardDetails(href: string, onOpen?: () => void) {
+  const navigate = useNavigate();
+  return (e: React.MouseEvent<HTMLElement>) => {
+    const target = e.target as Element;
+    if (!e.currentTarget.contains(target)) return;
+    if (target.closest("a, button, input, select, textarea, [role=dialog]")) return;
+    if (window.getSelection()?.toString()) return;
+    onOpen?.();
+    navigate(href);
+  };
+}
+
+/**
  * One partner college: colour cover (or the institute's own photo), logo,
  * verified facts as stat boxes and exam pills, Apply now and View details.
  */
@@ -84,9 +101,10 @@ export function PartnerCollegeCard({ partner, index, page, formId }: { partner: 
   const exams = card.tags.slice(0, 3);
   const mark = initialsOf(card.shortName);
   const track = () => trackEvent("partner_widget_click", { college: partner.slug, page, target: "college_page" });
+  const openDetails = useOpenCardDetails(collegePage, track);
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#E3E7F0] bg-white shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(14,22,41,0.35)] motion-reduce:hover:translate-y-0">
+    <div onClick={openDetails} className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[22px] border border-[#E3E7F0] bg-white shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(14,22,41,0.35)] motion-reduce:hover:translate-y-0">
       {/* Cover: the institute's photo when uploaded, else its colour with large initials. */}
       <div className={`relative h-[96px] shrink-0 overflow-hidden bg-gradient-to-br ${COVERS[index % COVERS.length]}`}>
         {partner.coverUrl ? (

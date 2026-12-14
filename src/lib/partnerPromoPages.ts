@@ -1,27 +1,18 @@
 /**
- * Which pages show the partner college band (DubaiPartnerPromo) above the
- * footer: content and tool pages (blogs, exam guides, MBA and IIM pages,
- * calculators, counselling and college guides). Not the home page, the
- * predictors (they have their own partner card), /colleges or the Dubai pages,
- * which list partners already, nor account, test or dashboard pages.
- *
- * "dubai": the page already lists the other partner colleges, so the band
- * shows only the Dubai campuses.
+ * Which pages show the partner college strip (PartnerPromoStrip) at the top
+ * of the page, under the header: content and tool pages (blogs, exam guides,
+ * answer keys, calculators, predictors, MBA and IIM pages, counselling and
+ * college guides). Every one shows all partner colleges, Dubai campuses first.
+ * Not the home page, /colleges or the Dubai pages, which list partners
+ * already, nor account, test or dashboard pages.
  */
-export type PartnerPromoMode = "full" | "dubai";
-
-/** Pages with their own partner list or partner card. */
-const DUBAI_ONLY: RegExp[] = [
-  /^\/cat-2026-answer-key$/,
-  /^\/cat-score-calculator$/,
-  /^\/neet-cutoffs$/,
-  /^\/exams\/[^/]+$/,
-  /^\/mba-without-cat$/,
-  /^\/mba-entrance-exams\/(?!cat$)[^/]+$/,
-  /^\/mba-resources\/(?!iim-shortlisting-criteria$|cat-50-to-85-percentile-options$|mba-exam-calendar-2027$)[^/]+$/,
-];
+export type PartnerPromoMode = "full";
 
 const FULL: RegExp[] = [
+  /^\/[a-z0-9-]*answer-key$/,
+  /^\/[a-z0-9-]*(calculator|predictor|cutoffs?|syllabus|previous-year-papers|result)$/,
+  /^\/exams\/[^/]+$/,
+  /^\/mba-without-cat$/,
   /^\/admissions(\/blogs(\/.*)?|\/deadlines(\/.*)?)?$/,
   /^\/exams$/,
   /^\/mba-colleges(\/.*)?$/,
@@ -46,8 +37,8 @@ const FULL: RegExp[] = [
 
 export function partnerPromoMode(pathname: string): PartnerPromoMode | null {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  if (/predictor/.test(path)) return null;
-  if (DUBAI_ONLY.some((r) => r.test(path))) return "dubai";
+  // The focused full-screen predictor keeps the whole screen for the tool.
+  if (path === "/study-abroad/university-predictor") return null;
   if (FULL.some((r) => r.test(path))) return "full";
   return null;
 }
