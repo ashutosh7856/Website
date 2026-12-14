@@ -201,7 +201,7 @@ const CounsellorListingCards: React.FC<CardProps> = ({
                             <Search className="w-5 h-5 text-[#6B7280]" strokeWidth={2} />
                             <input 
                                 type="text" 
-                                placeholder="Search for counsellors" 
+                                placeholder="Search for counsellors" aria-label="Search counsellors" 
                                 value={searchInput}
                                 onChange={(e) => setSearchInput(e.target.value)}
                                 className="w-full bg-transparent outline-none font-['Poppins'] font-medium text-[14px] text-[#6B7280] placeholder-[#6B7280]" 
@@ -212,7 +212,7 @@ const CounsellorListingCards: React.FC<CardProps> = ({
                         <div className="flex flex-row justify-between sm:justify-center items-center gap-3">
                             <span className="font-['Poppins'] font-medium text-[14px] text-[#525055]">Sort by:</span>
                             <Select value={selectedSort} onValueChange={setSelectedSort}>
-                                <SelectTrigger className="w-40 h-12 bg-white rounded-lg border border-transparent hover:border-gray-200 outline-none focus:ring-0 font-['Poppins'] font-medium text-xs text-[#525055] shadow-none cursor-pointer">
+                                <SelectTrigger className="w-auto min-w-[11.5rem] whitespace-nowrap gap-2 h-12 bg-white rounded-lg border border-transparent hover:border-gray-200 outline-none focus:ring-0 font-['Poppins'] font-medium text-xs text-[#525055] shadow-none cursor-pointer">
                                     <SelectValue placeholder="Popularity" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -234,7 +234,7 @@ const CounsellorListingCards: React.FC<CardProps> = ({
                         <Search className="w-5 h-5 text-[#6B7280]" strokeWidth={2} />
                         <input 
                             type="text" 
-                            placeholder="Search for counsellors" 
+                            placeholder="Search for counsellors" aria-label="Search counsellors" 
                             value={searchInput}
                             onChange={(e) => setSearchInput(e.target.value)}
                             className="w-full bg-transparent outline-none font-['Poppins'] font-medium text-[14px] text-[#6B7280] placeholder-[#6B7280]" 
@@ -245,7 +245,7 @@ const CounsellorListingCards: React.FC<CardProps> = ({
                     <div className="flex flex-row justify-between items-center gap-3">
                         <span className="font-['Poppins'] font-medium text-[13px] text-[#525055]">Sort by:</span>
                         <Select value={selectedSort} onValueChange={setSelectedSort}>
-                            <SelectTrigger className="w-37.5 h-9 bg-white rounded-lg border border-gray-200 outline-none focus:ring-0 font-['Poppins'] font-medium text-xs text-[#525055] shadow-none cursor-pointer">
+                            <SelectTrigger className="w-auto min-w-[11.5rem] whitespace-nowrap gap-2 h-9 bg-white rounded-lg border border-gray-200 outline-none focus:ring-0 font-['Poppins'] font-medium text-xs text-[#525055] shadow-none cursor-pointer">
                                 <SelectValue placeholder="Popularity" />
                             </SelectTrigger>
                             <SelectContent>

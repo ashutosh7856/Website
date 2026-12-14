@@ -309,6 +309,18 @@ describe("exams/ (research shape)", () => {
     expect(JSON.stringify(e)).not.toContain("VERBATIM");
   });
 
+  it("links a key date to the source its sourceUrl names, and falls back for an unknown one", () => {
+    const e = buildExamInfo({
+      ...exam,
+      keyDates: [
+        { event: "XAT 2027 exam", date: "2027-01-03", tentative: false, sourceUrl: "https://xatonline.in/overview.pdf" },
+        { event: "Result", dateText: "Last week of January 2027", tentative: true, sourceUrl: "https://elsewhere.example/notice" },
+      ],
+    }, "xat");
+    expect(e.dates[0].source.title).toBe("XAT overview");
+    expect(e.dates[1].source.title).toBe("XAT 2027 Bulletin");
+  });
+
   it("rejects an exam file without sources", () => {
     expect(() => buildExamInfo({ ...exam, sources: [] }, "xat")).toThrow();
   });

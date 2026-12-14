@@ -258,7 +258,10 @@ describe("on every predictor page, a card in the hero, above the tool", () => {
     const { container } = renderNode(<Page />, path);
     expect(screen.queryByTestId("predictor-partner-strip")).toBeNull(); // the card replaces the strip
     const cards = screen.getAllByTestId("predictor-apply-card");
-    expect(cards).toHaveLength(1);
+    // The MBA tools put the tool first on phones: the hero card is desktop-only
+    // and a phone-only copy follows the tool. Everywhere else: one card.
+    const phoneCopy = exam === "mba";
+    expect(cards).toHaveLength(phoneCopy ? 2 : 1);
     expect(cards[0]).toHaveAttribute("data-exam", exam);
     expect(within(cards[0]).getByRole("heading", { level: 2 })).toHaveTextContent(/Get (admission help|help applying)|Free NEET counselling call/);
     const h1 = container.querySelectorAll("h1");
@@ -269,6 +272,11 @@ describe("on every predictor page, a card in the hero, above the tool", () => {
     expect(tool).not.toBeNull();
     expect(cards[0].compareDocumentPosition(tool!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(cards[0].contains(tool)).toBe(false);
+    if (phoneCopy) {
+      expect(cards[0].closest(".hidden.lg\\:block")).not.toBeNull();
+      expect(tool!.compareDocumentPosition(cards[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(cards[1].closest(".lg\\:hidden")).not.toBeNull();
+    }
   });
 
   it("the card is on the predictor pages only, the strip on the exam guides only (never the home page or hub pages)", () => {

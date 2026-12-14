@@ -678,6 +678,10 @@ export function adaptResearchExam(data) {
     const hit = list.find((s) => re.test(s.supports)) ?? list[0];
     return { kind: "official", title: hit.title, url: hit.url, year: numOrNull(hit.year), retrievedAt: strOrNull(hit.retrievedAt) ?? "" };
   };
+  const pickUrl = (url) => {
+    const hit = strOrNull(url) && list.find((s) => s.url === url);
+    return hit ? { kind: "official", title: hit.title, url: hit.url, year: numOrNull(hit.year), retrievedAt: strOrNull(hit.retrievedAt) ?? "" } : null;
+  };
   const p = data.pattern && typeof data.pattern === "object" ? data.pattern : null;
   const facts = [];
   const add = (label, value, re, note = null) => {
@@ -706,7 +710,9 @@ export function adaptResearchExam(data) {
       tentative: d.tentative === true,
       // The machine-readable day, for the deadline tracker and calendar files; only exact days have one.
       iso: dayLabel(d?.date) ? d.date : null,
-      source: pick(/date|registration|admit|result|schedule/),
+      // A row may name its own document (sourceUrl, one of `sources`), e.g. the
+      // next cycle's notice while the bulletin is still last cycle's.
+      source: pickUrl(d?.sourceUrl) ?? pick(/date|registration|admit|result|schedule/),
     });
   }
   const accepting = data.acceptingInstitutes && typeof data.acceptingInstitutes === "object" ? data.acceptingInstitutes : {};

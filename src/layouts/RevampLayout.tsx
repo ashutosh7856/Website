@@ -56,6 +56,21 @@ export default function RevampLayout() {
     const location = useLocation();
     const [chatbotAnimation, setChatbotAnimation] = useState<object | null>(null);
     const robotRef = useRef<LottieRefCurrentProps | null>(null);
+    // Phones: while a form field has focus the on-screen keyboard is up and the
+    // chat bubble would sit on top of the field being typed in; step aside.
+    const [typingInField, setTypingInField] = useState(false);
+    useEffect(() => {
+        const isField = (el: EventTarget | null) =>
+            el instanceof HTMLElement && el.matches("input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), select, textarea");
+        const onIn = (e: FocusEvent) => { if (isField(e.target)) setTypingInField(true); };
+        const onOut = (e: FocusEvent) => { if (isField(e.target)) setTypingInField(false); };
+        document.addEventListener("focusin", onIn);
+        document.addEventListener("focusout", onOut);
+        return () => {
+            document.removeEventListener("focusin", onIn);
+            document.removeEventListener("focusout", onOut);
+        };
+    }, []);
     const prevAuthenticatedRef = useRef(false);
     const isFocusedPredictorPage = location.pathname === '/study-abroad/university-predictor';
 
@@ -342,7 +357,7 @@ export default function RevampLayout() {
                 // animation is scaled up visually and ignores the pointer.
                 // College pages have a sticky "Get a call back" bar on phones;
                 // sit above it instead of covering its button.
-                className={`fixed right-2 md:right-10 ${location.pathname.startsWith('/college-details/') ? 'bottom-20' : 'bottom-3'} md:bottom-10 z-50 flex h-16 w-16 cursor-pointer items-center justify-center rounded-full transition-transform duration-300 hover:scale-110`}
+                className={`fixed right-2 md:right-10 ${location.pathname.startsWith('/college-details/') ? 'bottom-20' : 'bottom-3'} md:bottom-10 z-50 flex h-14 w-14 md:h-16 md:w-16 cursor-pointer items-center justify-center rounded-full transition-transform duration-300 hover:scale-110 ${typingInField ? 'max-md:hidden' : ''}`}
                 aria-label="Toggle Chatbot"
                 onMouseEnter={() => robotRef.current?.goToAndPlay(0, true)}
             >
@@ -353,7 +368,7 @@ export default function RevampLayout() {
                             of SVG redraws on the main thread (three loops cost
                             a phone 2-3 s of scripting), and an endless one keeps
                             it repainting for as long as the page is open. */}
-                        <Lottie lottieRef={robotRef} animationData={chatbotAnimation} loop={false} autoplay className="pointer-events-none h-full w-full scale-[2]" />
+                        <Lottie lottieRef={robotRef} animationData={chatbotAnimation} loop={false} autoplay className="pointer-events-none h-full w-full scale-150 md:scale-[2]" />
                     </Suspense>
                 ) : (
                     <ChatbotIcon />

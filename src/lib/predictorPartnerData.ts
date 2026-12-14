@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { academicApi } from "@/api/academic";
 import { COLLEGES_SNAPSHOT } from "@/data/contentSnapshot";
@@ -224,10 +224,26 @@ export function trackPartnerClick(
 }
 
 /** Records one impression of a partner block. */
-export function usePartnerImpression(exam: PredictorStripExam, page: string, placement: PartnerPlacement, count: number) {
+/** Is the element (or an ancestor) display: none, i.e. a copy meant for another screen size? */
+function isDisplayNone(el: HTMLElement): boolean {
+  for (let n: HTMLElement | null = el; n; n = n.parentElement) {
+    if (getComputedStyle(n).display === "none") return true;
+  }
+  return false;
+}
+
+export function usePartnerImpression(
+  exam: PredictorStripExam,
+  page: string,
+  placement: PartnerPlacement,
+  count: number,
+  /** The card's element: a copy hidden at this screen size (display: none) is not counted as seen. */
+  element?: RefObject<HTMLElement | null>,
+) {
   const seen = useRef(false);
   useEffect(() => {
     if (seen.current) return;
+    if (element?.current && isDisplayNone(element.current)) return;
     seen.current = true;
     trackEvent("predictor_partner_strip_view", { exam, page, colleges: count, placement });
   }, [exam, page, placement, count]);

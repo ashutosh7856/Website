@@ -200,7 +200,7 @@ function Page() {
             <p>
               We track {ROWS.length} dated events for the 2027 MBA intake: {DEADLINES.length} institutes&rsquo; own application
               deadlines and the entrance exams&rsquo; registration, test and result dates. As of {LAST_VERIFIED},{" "}
-              {NEXT.length ? `the next college deadline is ${NEXT[0].name}'s on ${deadlineLabel(NEXT[0])}` : "the college deadlines we track have passed"}.
+              {NEXT.length ? `the next college deadline is ${NEXT[0].name}'s, ${NEXT[0].precision === "day" ? "on" : "in"} ${deadlineLabel(NEXT[0])}` : "the college deadlines we track have passed"}.
               Every row links to the official page; dates the source calls tentative are flagged.
             </p>
           }

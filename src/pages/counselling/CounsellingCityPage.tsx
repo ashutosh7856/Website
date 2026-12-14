@@ -13,6 +13,7 @@ import { collegesForCity } from "@/lib/cityColleges";
 import CityLocalColleges from "@/components/counselling/CityLocalColleges";
 import type { AllCounselor } from "@/types/academic";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
+import { nameWithCity } from "@/lib/placeName";
 
 const ACCENT = "#2F43F2";
 
@@ -104,7 +105,7 @@ export default function CounsellingCityPage() {
           <div className="relative max-w-[1100px] mx-auto px-4 sm:px-8 pt-12 pb-14 text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur px-4 py-1.5 text-xs font-semibold text-gray-100 ring-1 ring-white/20">
               <MapPin className="h-3.5 w-3.5" />
-              {cityData.city}, {cityData.state}
+              {nameWithCity(cityData.city, cityData.state)}
             </span>
             <h1 className="mt-5 text-3xl md:text-[42px] font-bold text-white leading-tight">
               {content.h1}

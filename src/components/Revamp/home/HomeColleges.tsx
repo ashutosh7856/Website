@@ -11,6 +11,7 @@ import { mbaProfilePathFor } from "@/lib/collegeProfileAlias.mjs";
 import { LAW_COLLEGES } from "@/data/lawColleges";
 import { LAW_COLLEGES_PATH, lawCollegePath } from "@/lib/lawCollegeRoutes.mjs";
 import SectionLabel from "./SectionLabel";
+import { nameWithCity } from "@/lib/placeName";
 
 type Stream = "partners" | "all" | "mba" | "engineering" | "law";
 
@@ -174,7 +175,7 @@ export default function HomeColleges() {
                       <h3 className="font-[Poppins] text-[15px] font-semibold leading-snug text-[#0E1629] line-clamp-2 group-hover:text-[#2F43F2]">{c.name}</h3>
                       <p className="mt-1 inline-flex items-center gap-1 font-[Poppins] text-[12.5px] text-[#4B5563]">
                         <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        {c.city}, {c.state}
+                        {nameWithCity(c.city, c.state)}
                       </p>
                     </div>
                   </div>

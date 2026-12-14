@@ -40,3 +40,28 @@ export function shieldEmailLinks(html) {
   });
   return { html: out, count };
 }
+
+const STYLESHEET = /<link\b[^>]*\brel="stylesheet"[^>]*>/i;
+const MODULE_PRELOAD = /<link\b[^>]*\brel="modulepreload"[^>]*>/gi;
+
+/**
+ * Vite's lazy-route loader adds a <link rel="modulepreload"> for every chunk a
+ * page pulls in, and react-snap saves them all into the HTML: 77 on the home
+ * page. On a slow phone they share the connection with the one stylesheet the
+ * first paint waits for (measured on the home page, 1.6 Mbps and 4x CPU: CSS
+ * done at 3.7 s instead of 1.5 s, first paint at 5.8 s instead of 3.0 s).
+ * The app imports those chunks itself once it runs, and the build's own
+ * preloads (written before the stylesheet in index.html) stay, so this only
+ * drops the ones react-snap copied in after the stylesheet.
+ */
+export function dropRuntimeModulePreloads(html) {
+  const head = html.indexOf("</head>");
+  const css = html.search(STYLESHEET);
+  if (head === -1 || css === -1 || css > head) return { html, count: 0 };
+  let count = 0;
+  const tail = html.slice(css, head).replace(MODULE_PRELOAD, () => {
+    count += 1;
+    return "";
+  });
+  return { html: html.slice(0, css) + tail + html.slice(head), count };
+}

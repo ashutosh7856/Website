@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { X, GraduationCap, Users, CalendarCheck } from "lucide-react";
 import { useAuthStore } from "@/store/AuthStore";
+import { claimPopupSlot, releasePopupSlot } from "@/lib/popupSlot";
 
 const LOGIN_PROMPT_SHOWN_KEY = "revamp-login-prompt-shown";
 const SHOW_DELAY_MS = 25000; // after the enquiry popup (14s) so they never overlap
@@ -22,7 +23,7 @@ export default function LoginPromptPopup() {
       // Try again a little later instead.
       const active = document.activeElement;
       const typing = !!active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
-      if (typing || document.querySelector("[data-enquiry-popup]") || useAuthStore.getState().isLoginToggle) {
+      if (typing || useAuthStore.getState().isLoginToggle || !claimPopupSlot("login-prompt")) {
         timerId = window.setTimeout(show, 10000);
         return;
       }
@@ -35,6 +36,13 @@ export default function LoginPromptPopup() {
 
     return () => window.clearTimeout(timerId);
   }, [isAuthenticated]);
+
+  // Hold the pop-up slot while shown; free it on close or unmount.
+  useEffect(() => {
+    if (!isVisible) return;
+    claimPopupSlot("login-prompt");
+    return () => releasePopupSlot("login-prompt");
+  }, [isVisible]);
 
   // Never show over the login card or once logged in
   if (!isVisible || isAuthenticated || isLoginToggle) return null;

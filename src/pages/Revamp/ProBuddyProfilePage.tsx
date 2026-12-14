@@ -17,6 +17,7 @@ import { decodeCounselorId, formatAcademicYearLabel } from '@/lib/utils';
 import { useAuthStore } from '@/store/AuthStore';
 import toast from 'react-hot-toast';
 import { noteLeadActivity } from '@/api/leads';
+import { nameWithCity } from "@/lib/placeName";
 
 declare global {
   interface Window { Razorpay: unknown; }
@@ -552,7 +553,7 @@ export default function ProBuddyProfilePage() {
                                     <div className="flex items-center gap-[4px]">
                                         <MapPin className="w-[15px] h-[15px] text-[#6b7280]" />
                                         <p className="text-[#6b7280] text-[12px] font-normal leading-[18px] tracking-[0.02em]">
-                                            {probuddy.city}, {probuddy.state}
+                                            {nameWithCity(probuddy.city, probuddy.state)}
                                         </p>
                                     </div>
                                 </div>

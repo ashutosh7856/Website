@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import type { ImportantDate } from '@/types/academic';
+import { pastCycleNote, pastCycleYear } from '@/lib/pastCycle';
 
 interface ImportantDatesTabProps {
   importantDates?: ImportantDate[];
@@ -19,6 +20,7 @@ const ImportantDatesTab = ({ importantDates = [] }: ImportantDatesTabProps) => {
     .map((entry) => ({
       title: entry.event?.trim() || '',
       details: (entry.details || []).filter((d) => d?.stage?.trim() || d?.date?.trim()),
+      pastYear: pastCycleYear(entry),
     }))
     .filter((item) => item.title && item.details.length > 0);
 
@@ -63,6 +65,11 @@ const ImportantDatesTab = ({ importantDates = [] }: ImportantDatesTabProps) => {
 
             {isOpen && (
               <div className="px-3 pb-4 md:px-4 md:pb-6 flex flex-col gap-2 md:gap-3">
+                {item.pastYear !== null && (
+                  <p className="rounded-lg bg-amber-50 px-3 py-2 text-[13px] leading-5 text-amber-900" style={{ fontFamily: 'Poppins' }}>
+                    {pastCycleNote(item.pastYear)}
+                  </p>
+                )}
                 {item.details.map((detail, detailIndex) => (
                   <div key={detailIndex} className="flex items-baseline gap-3">
                     <span

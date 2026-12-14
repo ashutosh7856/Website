@@ -367,6 +367,7 @@ export default function IimCallPredictor() {
         <Hero
           lead={false}
           aside={<PredictorApplyCard exam="mba" page="iim_call_predictor" />}
+          asideOnPhones={false}
           crumbs={CRUMBS}
           eyebrow="Free tool · estimate"
           title="IIM Call Predictor: Your Composite Score at Every IIM"
@@ -518,6 +519,11 @@ export default function IimCallPredictor() {
           )}
 
           <HowToSteps title="How do you use the IIM call predictor?" steps={STEPS} />
+
+          {/* Phones: the partner card comes after the tool instead of above it. */}
+          <div className="mt-8 lg:hidden">
+            <PredictorApplyCard exam="mba" page="iim_call_predictor" />
+          </div>
 
           <Section id="method" title="How is the estimate worked out?">
             <Card>

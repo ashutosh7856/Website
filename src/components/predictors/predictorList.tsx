@@ -82,6 +82,26 @@ export const PREDICTORS: PredictorItem[] = [
     tint: "linear-gradient(135deg, #ECFEFF 0%, #FFFFFF 100%)",
   },
   {
+    title: "CAT Percentile Predictor",
+    exam: "CAT / MBA",
+    description:
+      "Enter your expected VARC, DILR and QA scores to estimate your overall and sectional CAT 2026 percentile range.",
+    path: "/cat-percentile-predictor",
+    icon: <TrendingUp className="h-6 w-6" />,
+    accent: "#7B1FA2",
+    tint: "linear-gradient(135deg, #F7EEFB 0%, #FFFFFF 100%)",
+  },
+  {
+    title: "IIM Call Predictor",
+    exam: "CAT / MBA",
+    description:
+      "Check each IIM's official CAT 2026 minimums and estimate your shortlisting composite from that IIM's own formula.",
+    path: "/iim-call-predictor",
+    icon: <Briefcase className="h-6 w-6" />,
+    accent: "#7B1FA2",
+    tint: "linear-gradient(135deg, #F7EEFB 0%, #FFFFFF 100%)",
+  },
+  {
     title: "CAT College Predictor",
     exam: "CAT / MBA",
     description:

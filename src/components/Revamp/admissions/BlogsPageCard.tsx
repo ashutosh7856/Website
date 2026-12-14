@@ -126,9 +126,7 @@ export default function BlogsPageCard({
           />
         </>
       ) : (
-        <div className="w-full h-[136px] rounded-[10px] border border-dashed border-[#C7D3E5] bg-[#EEF3FB] flex items-center justify-center text-center px-2">
-          <img src="/logo.svg" alt="" aria-hidden="true" className="h-10 w-10 opacity-60" />
-        </div>
+        <BlogCover title={title} className="h-[136px] rounded-[10px]" />
       )}
       <span className="absolute top-1 left-1 inline-flex items-center px-1.5 py-0.5 rounded-[999px] bg-[#A2AECA] text-[10px] font-normal text-[#0E1629] max-w-[calc(100%-8px)] truncate">
         {tag}
@@ -262,9 +260,7 @@ export default function BlogsPageCard({
                 />
               </>
             ) : (
-              <div className="w-full h-[167px] rounded-[8px] border border-dashed border-[#C7D3E5] bg-[#EEF3FB] flex items-center justify-center">
-                <img src="/logo.svg" alt="" aria-hidden="true" className="h-10 w-10 opacity-60" />
-              </div>
+              <BlogCover title={title} className="h-[167px] rounded-[8px]" />
             )}
           </div>
 
@@ -343,3 +339,18 @@ export default function BlogsPageCard({
   );
 }
 
+/**
+ * Cover for a post that has no image yet: the title on the brand gradient, so
+ * the card reads as designed instead of an empty dashed box.
+ */
+function BlogCover({ title, className }: { title: string; className: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`relative w-full overflow-hidden bg-gradient-to-br from-[#0E1629] via-[#1D2A6B] to-[#2F43F2] p-3 pt-7 flex flex-col justify-end ${className}`}
+    >
+      <img src="/logo.svg" alt="" className="absolute right-2 top-2 h-6 w-6 opacity-90" />
+      <span className="line-clamp-3 font-[Poppins] text-[12px] md:text-[13px] font-semibold leading-snug text-white">{title}</span>
+    </div>
+  );
+}

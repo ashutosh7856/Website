@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Globe, Phone, Mail, MapPin, X } from 'lucide-react';
 import type { CollegeDetails } from '@/types';
+import { pastCycleNote, pastCycleYear } from '@/lib/pastCycle';
 
 interface InfoTabProps {
   data: CollegeDetails;
@@ -90,6 +91,11 @@ const InfoTab = ({ data }: InfoTabProps) => {
                 <h4 className="text-[#242645] font-semibold text-[14px] md:text-[16px]" style={{ fontFamily: 'Poppins' }}>
                   {group.event}
                 </h4>
+                {pastCycleYear(group) !== null && (
+                  <p className="-mt-1 rounded-lg bg-amber-50 px-3 py-2 text-[12px] md:text-[13px] leading-5 text-amber-900" style={{ fontFamily: 'Poppins' }}>
+                    {pastCycleNote(pastCycleYear(group)!)}
+                  </p>
+                )}
                 
                 <div className="overflow-hidden rounded-lg border border-[#EFEFEF]">
                   <table className="w-full text-left border-collapse">

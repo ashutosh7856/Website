@@ -24,11 +24,17 @@ const FREE_MOCK_LINKS = [
   { label: "All free mock tests", to: "/free-mock-tests" },
 ];
 
+// CAT season: the MBA tools lead; the rest keep their list order.
+const HUB_PREDICTORS = [
+  ...PREDICTORS.filter((p) => p.exam === "CAT / MBA"),
+  ...PREDICTORS.filter((p) => p.exam !== "CAT / MBA"),
+];
+
 export default function PredictorsHub() {
   return (
     <>
       <PageSEO
-        title="Free Rank & College Predictors – NEET, JEE, MHT-CET, CAT | ProCounsel"
+        title="Free Rank & College Predictors – CAT, NEET, JEE, MHT-CET | ProCounsel"
         description="Free rank and college predictors for NEET, JEE Main, MHT-CET and CAT, plus a study abroad university predictor. Free to use: sign in with your mobile number to see your full result."
         canonical="/predictors"
         jsonLd={webPageJsonLd({
@@ -69,7 +75,7 @@ export default function PredictorsHub() {
         {/* Cards */}
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 -mt-8 relative z-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {PREDICTORS.map((p) => (
+            {HUB_PREDICTORS.map((p) => (
               <Link
                 key={p.path}
                 to={p.path}

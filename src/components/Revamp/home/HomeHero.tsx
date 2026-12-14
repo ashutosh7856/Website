@@ -19,7 +19,7 @@ import {
 import { useSearchStore } from "@/store/SearchStore";
 import { SearchResults } from "@/components/layout/SearchResults";
 import { useSearchKeyboard } from "@/components/layout/searchKeyboard";
-import { UPCOMING_MBA_EXAMS, daysUntil } from "@/data/homeExams";
+import { EXAM_DATES_CHECKED, UPCOMING_MBA_EXAMS, daysUntil } from "@/data/homeExams";
 import { trackEvent } from "@/lib/analytics";
 import LeadDialog from "./LeadDialog";
 import { COUNSELLORS_SNAPSHOT } from "@/data/counsellorsSnapshot";
@@ -292,7 +292,7 @@ export default function HomeHero() {
                 </li>
               ))}
             </ul>
-            <p className="mt-1 font-[Poppins] text-[11px] text-[#6B7280]">Dates from official sources, checked 14 Nov 2026.</p>
+            <p className="mt-1 font-[Poppins] text-[11px] text-[#6B7280]">Dates from official sources, checked {EXAM_DATES_CHECKED.label}.</p>
           </div>
         </div>
       </div>

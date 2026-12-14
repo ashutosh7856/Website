@@ -9,6 +9,7 @@ import { usePartnerList } from "@/lib/partnerLinks";
 import { initialsOf, lakh } from "@/lib/partnerFacts";
 import { webPageJsonLd } from "@/lib/webPageSchema";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
+import { nameWithCity } from "@/lib/placeName";
 
 /**
  * /international-campuses: the international universities that have opened
@@ -86,7 +87,7 @@ export default function IndiaCampusesHub() {
                     <div className="min-w-0">
                       <h2 className="font-[Poppins] text-[16.5px] font-semibold leading-snug text-[#0E1629] group-hover:text-[#2F43F2]">{c.name}</h2>
                       <p className="mt-1 inline-flex items-center gap-1 font-[Poppins] text-[13px] text-gray-500">
-                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> {c.city}, {c.state}
+                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> {nameWithCity(c.city, c.state)}
                       </p>
                     </div>
                   </div>

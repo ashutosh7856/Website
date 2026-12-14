@@ -209,6 +209,7 @@ export default function CatPercentilePredictor() {
           lead={false}
           updated={UPDATED_ISO ? formatDay(UPDATED_ISO) : undefined}
           aside={<PredictorApplyCard exam="mba" page="percentile_predictor" />}
+          asideOnPhones={false}
           officialData={false}
           crumbs={CRUMBS}
           eyebrow="Free tool · estimate"
@@ -360,6 +361,11 @@ export default function CatPercentilePredictor() {
               )}
             </div>
           )}
+
+          {/* Phones: the partner card comes after the tool instead of above it. */}
+          <div className="mt-8 lg:hidden">
+            <PredictorApplyCard exam="mba" page="percentile_predictor" />
+          </div>
 
           <HowToSteps title="How do you predict your CAT percentile?" steps={STEPS} />
 

@@ -77,7 +77,7 @@ describe("CAT 2026 phases", () => {
     expect(status("CAT 2026")).toBe("Held");
     expect(status("NMAT")).toBe("Ongoing");
     expect(status("XAT 2027")).toBe("Upcoming");
-    expect(status("CMAT 2027")).toBe("Awaited");
+    expect(status("CMAT 2027")).toBe("Upcoming"); // 7 Feb 2027 on the NTA calendar
   });
 
   it("answers 'When is CAT 2026?' in the right tense, never with a result date", () => {

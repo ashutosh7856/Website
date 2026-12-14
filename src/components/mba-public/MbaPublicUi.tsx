@@ -79,6 +79,7 @@ export function Hero({
   leadHeading = "Get a free MBA counselling call",
   leadSubheading = "Tell us where you stand and an MBA counsellor will call you back. Free, no login needed.",
   aside,
+  asideOnPhones = true,
   children,
 }: {
   crumbs: Crumb[];
@@ -103,6 +104,11 @@ export function Hero({
   leadSubheading?: string;
   /** The right half of the hero on tool pages (e.g. the partner-college card); takes the place of the lead form. */
   aside?: ReactNode;
+  /**
+   * false: phones skip the aside here, so the tool right under the hero is the
+   * first thing they reach; the page shows its own copy after the tool.
+   */
+  asideOnPhones?: boolean;
   children?: ReactNode;
 }) {
   const formId = `mba-top-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
@@ -130,7 +136,7 @@ export function Hero({
             {children}
           </div>
           {aside ? (
-            <div className="mt-6 min-w-0">{aside}</div>
+            <div className={`mt-6 min-w-0 ${asideOnPhones ? "" : "hidden lg:block"}`}>{aside}</div>
           ) : lead && (
             <aside aria-label="Get MBA admission help" className="mt-6 lg:mt-6">
               <QuickLeadForm

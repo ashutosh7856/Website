@@ -235,6 +235,7 @@ export default function CatEligibilityTool() {
           lead={false}
           updated={UPDATED_ISO ? formatDay(UPDATED_ISO) : undefined}
           aside={<PredictorApplyCard exam="mba" page="cat_college_predictor" />}
+          asideOnPhones={false}
           crumbs={CRUMBS}
           eyebrow="Free tool"
           title="CAT College Predictor: Which IIMs' Minimums Does Your Percentile Clear?"
@@ -309,6 +310,11 @@ export default function CatEligibilityTool() {
           )}
 
           <HowToSteps title="How do you use the CAT college predictor?" steps={STEPS} />
+
+          {/* Phones: the partner card comes after the tool instead of above it. */}
+          <div className="mt-8 lg:hidden">
+            <PredictorApplyCard exam="mba" page="cat_college_predictor" />
+          </div>
 
           <Section id="how-to-read" title="How do you read your result?">
             <ul className="grid gap-3 md:grid-cols-3">

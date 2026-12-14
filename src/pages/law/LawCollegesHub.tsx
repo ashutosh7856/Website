@@ -10,6 +10,7 @@ import { webPageJsonLd } from "@/lib/webPageSchema";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import { trackEvent } from "@/lib/analytics";
 import { LawLogo } from "./LawCollegePage";
+import { nameWithCity } from "@/lib/placeName";
 
 /**
  * /law-colleges: every law college with a verified ProCounsel profile, with a
@@ -125,7 +126,7 @@ export default function LawCollegesHub() {
                     <LawLogo college={c} size="md" />
                     <h2 className="mt-3 font-[Poppins] text-[16.5px] font-semibold leading-snug text-[#0E1629] group-hover:text-[#2F43F2]">{c.name}</h2>
                     <p className="mt-1 inline-flex items-center gap-1 font-[Poppins] text-[13px] text-gray-500">
-                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> {c.city}, {c.state}
+                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> {nameWithCity(c.city, c.state)}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       <span className="rounded-md bg-[#F5F7FB] px-2 py-0.5 font-[Poppins] text-[11.5px] font-medium text-[#0E1629]">{c.typeLabel}</span>

@@ -74,8 +74,8 @@ const RESULTS_PAGE_SIZE = 8;
 const DIRECTORY_LIMIT = 300;
 /** Sentinel for the state <Select>; the query treats it as "no state filter". */
 const ALL_INDIA = "__all_india__";
-const SHELL_MAX = "max-w-[1400px]";
-const SHELL = `mx-auto w-full ${SHELL_MAX} px-4 md:px-8`;
+const SHELL_MAX = "max-w-6xl";
+const SHELL = `mx-auto w-full ${SHELL_MAX} px-5 sm:px-6 lg:px-10`;
 
 export default function NEETPredictor() {
   const { isAuthenticated, toggleLogin } = useAuthStore();

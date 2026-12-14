@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moveQueryStateToBodyEnd, shieldEmailLinks } from "../../scripts/prerender-html-perf.mjs";
+import { dropRuntimeModulePreloads, moveQueryStateToBodyEnd, shieldEmailLinks } from "../../scripts/prerender-html-perf.mjs";
 
 const STATE = `<script type="text/javascript">window["__PC_QUERY_STATE__"]={"mutations":[],"queries":[{"queryKey":["x"]}]};</script>`;
 const page = (head: string, body: string) =>
@@ -24,5 +24,20 @@ describe("prerendered HTML post-processing", () => {
     expect(once.count).toBe(1);
     expect(once.html).toContain(`<img src="/m.svg"><!--email_off-->${link}<!--email_on--></div><a href="/about">About</a>`);
     expect(shieldEmailLinks(once.html)).toEqual({ html: once.html, count: 0 });
+  });
+
+  it("drops the modulepreloads react-snap copied in after the stylesheet, keeping the build's own", () => {
+    const html = `<!DOCTYPE html><html><head><script type="module" src="/assets/index.js"></script><link rel="modulepreload" href="/assets/react-vendor.js"><link href="/assets/index.css" rel="stylesheet"><style id="_goober"></style><link href="/assets/Home.js" rel="modulepreload" crossorigin="" as="script"><link href="/assets/star.js" rel="modulepreload" crossorigin="" as="script"><link rel="canonical" href="https://procounsel.co.in/"></head><body><link rel="modulepreload" href="/in-body.js"></body></html>`;
+    const out = dropRuntimeModulePreloads(html);
+    expect(out.count).toBe(2);
+    expect(out.html).toContain('<link rel="modulepreload" href="/assets/react-vendor.js">');
+    expect(out.html).not.toContain("/assets/Home.js");
+    expect(out.html).not.toContain("/assets/star.js");
+    expect(out.html).toContain('<style id="_goober"></style><link rel="canonical"');
+    // Body untouched; idempotent; a page with no stylesheet in <head> is left alone.
+    expect(out.html).toContain('<body><link rel="modulepreload" href="/in-body.js"></body>');
+    expect(dropRuntimeModulePreloads(out.html)).toEqual({ html: out.html, count: 0 });
+    const noCss = "<html><head><link rel=\"modulepreload\" href=\"/a.js\"></head><body></body></html>";
+    expect(dropRuntimeModulePreloads(noCss)).toEqual({ html: noCss, count: 0 });
   });
 });

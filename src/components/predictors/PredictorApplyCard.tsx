@@ -73,7 +73,8 @@ export default function PredictorApplyCard({
   const headingId = useId();
   const copy = PARTNER_COPY[exam];
   const entries = usePredictorPartners(exam);
-  usePartnerImpression(exam, page, "hero", entries.length);
+  const rootRef = useRef<HTMLElement>(null);
+  usePartnerImpression(exam, page, "hero", entries.length, rootRef);
 
   const listRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
@@ -127,6 +128,7 @@ export default function PredictorApplyCard({
 
   return (
     <section
+      ref={rootRef}
       aria-labelledby={headingId}
       data-testid="predictor-apply-card"
       data-exam={exam}

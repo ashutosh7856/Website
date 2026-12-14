@@ -405,9 +405,11 @@ export default function RevampHeader() {
         : "flex w-full items-center justify-between gap-[10px] overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
     const mobileHeaderHeight = isRestrictedRole ? 52 : 116;
-    const mobileScrolledHeaderHeight = isRestrictedRole ? 32 : 56;
     const desktopHeaderHeight = isRestrictedRole ? 96 : 184;
-    const desktopScrolledHeaderHeight = isRestrictedRole ? 56 : 100;
+    // Literal class names so Tailwind generates them: phone / md+ heights, un-scrolled and scrolled.
+    const headerHeightClass = isRestrictedRole
+        ? (isScrolled ? "h-[32px] md:h-[56px]" : "h-[52px] md:h-[96px]")
+        : (isScrolled ? "h-[56px] md:h-[100px]" : "h-[116px] md:h-[184px]");
     const desktopTopRowHeight = isRestrictedRole ? 32 : 60;
     const desktopTopRowMargin = isRestrictedRole
         ? (isScrolled ? "2px" : "4px")
@@ -426,15 +428,12 @@ export default function RevampHeader() {
                 style={{ height: mobileHeaderHeight }}
             />
             
-            <motion.header 
-                initial={false}
-                animate={{ 
-                    height: isMobile 
-                        ? (isScrolled ? mobileScrolledHeaderHeight : mobileHeaderHeight) 
-                        : (isScrolled ? desktopScrolledHeaderHeight : desktopHeaderHeight) 
-                }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="fixed top-0 left-0 right-0 z-50 bg-[#C6DDF0]/40 flex flex-col items-center border-b border-gray-100 backdrop-blur-md"
+            {/* Height comes from CSS breakpoints, not from JS: the prerendered
+                HTML and a phone's first paint then already have the phone
+                height (a JS isMobile flag starts false, so phones used to paint
+                the 184px desktop header over the top of the page first). */}
+            <header
+                className={`fixed top-0 left-0 right-0 z-50 bg-[#C6DDF0]/40 flex flex-col items-center border-b border-gray-100 backdrop-blur-md transition-[height] duration-300 ease-in-out ${headerHeightClass}`}
                 style={{ overflow: "visible" }}
             >
             {isAuthenticated && isRestrictedRole && (
@@ -472,7 +471,7 @@ export default function RevampHeader() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ duration: 0.2 }}
-                            className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 h-full"
+                            className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 xl:gap-4 2xl:gap-3 h-full"
                         >
                             {visibleTabs.map((tab) => {
                                 const link = (
@@ -813,7 +812,7 @@ export default function RevampHeader() {
 
             </div>
 
-        </motion.header>
+        </header>
         <StudyAbroadSheet open={isAbroadSheetOpen} onClose={() => setIsAbroadSheetOpen(false)} />
         </>
     );

@@ -6,7 +6,7 @@ import type { MbaSnapshot } from "@/data/mbaSnapshotTypes";
 export type { MbaSnapshot } from "@/data/mbaSnapshotTypes";
 
 export const MBA_SNAPSHOT: MbaSnapshot = {
-  "retrievedAt": "2026-12-13",
+  "retrievedAt": "2026-12-14",
   "dataFreshness": {
     "retrievedAt": "2026-12-13",
     "cutoffPolicyBatches": [
@@ -18240,7 +18240,7 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
       "facts": [
         {
           "label": "Exam cycle",
-          "value": "CMAT 2026 (latest completed cycle; exam held 25 Jan 2026, result 17 Feb 2026). As of 2026-11-11 the CMAT site's About page mentions CMAT-2027 for Academic Session 2027-28, but no CMAT 2027 information bulletin or public notice has been released; the Information Bulletin link still points to the CMAT 2026 bulletin.",
+          "value": "CMAT 2026 (latest completed cycle; exam held 25 Jan 2026, result 17 Feb 2026). CMAT-2027 (Academic Session 2027-28): the application form opened on 23 Nov 2026 and NTA's examination calendar lists the exam on 7 Feb 2027 (tentative); the CMAT 2027 information bulletin is not yet in this record.",
           "note": null,
           "tentative": false,
           "source": {
@@ -18481,17 +18481,32 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "iso": "2026-02-17"
         },
         {
-          "label": "CMAT 2027 registration / exam dates",
-          "value": "Not yet announced by NTA as of 2026-11-11",
+          "label": "CMAT 2027 application form opens",
+          "value": "23 Nov 2026",
+          "note": null,
+          "tentative": false,
+          "source": {
+            "kind": "official",
+            "title": "CMAT-2027 Application Form is Live! (cmat.nta.nic.in, published 23 Nov 2026)",
+            "url": "https://cmat.nta.nic.in/cmat-2027-application-form-is-live/",
+            "year": null,
+            "retrievedAt": "2026-12-14"
+          },
+          "iso": "2026-11-23"
+        },
+        {
+          "label": "CMAT 2027 exam (NTA examination calendar)",
+          "value": "7 Feb 2027",
           "note": null,
           "tentative": true,
           "source": {
             "kind": "official",
-            "title": "CMAT 2026 Information Bulletin (NTA)",
-            "url": "https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2025/10/202510171049586023.pdf",
+            "title": "National Testing Agency - Examination Calendar, December 2026 Cycle onwards",
+            "url": "https://nta.ac.in/Download/Notice/ExamcalendarRevised.pdf",
             "year": null,
-            "retrievedAt": "2026-11-11"
-          }
+            "retrievedAt": "2026-12-14"
+          },
+          "iso": "2027-02-07"
         }
       ],
       "acceptedBy": [],
@@ -18522,6 +18537,20 @@ export const MBA_SNAPSHOT: MbaSnapshot = {
           "url": "https://cmat.nta.nic.in/about-cmat/",
           "year": null,
           "retrievedAt": "2026-11-11"
+        },
+        {
+          "kind": "official",
+          "title": "CMAT-2027 Application Form is Live! (cmat.nta.nic.in, published 23 Nov 2026)",
+          "url": "https://cmat.nta.nic.in/cmat-2027-application-form-is-live/",
+          "year": null,
+          "retrievedAt": "2026-12-14"
+        },
+        {
+          "kind": "official",
+          "title": "National Testing Agency - Examination Calendar, December 2026 Cycle onwards",
+          "url": "https://nta.ac.in/Download/Notice/ExamcalendarRevised.pdf",
+          "year": null,
+          "retrievedAt": "2026-12-14"
         }
       ]
     },

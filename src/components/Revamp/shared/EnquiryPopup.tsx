@@ -11,6 +11,7 @@ import { getPredictorSearch } from "@/lib/predictorIntent";
 import { buildQuickLeadPayload, COURSE_CHOICES, normalizeIndianMobile } from "@/lib/quickLead";
 import { canonicalPath } from "@/lib/siteUrl.mjs";
 import { useAuthStore } from "@/store/AuthStore";
+import { claimPopupSlot, releasePopupSlot } from "@/lib/popupSlot";
 
 const ENQUIRY_AUTO_SHOWN_KEY = "revamp-enquiry-auto-shown";
 const SHOW_DELAY_MS = 14000;
@@ -36,6 +37,9 @@ export default function EnquiryPopup() {
 
     let timerId = 0;
     const show = () => {
+      // The pop-up is desktop-only (hidden below md). Opening it on a phone
+      // showed nothing, yet its hidden copy kept the login prompt waiting.
+      if (!window.matchMedia?.("(min-width: 768px)").matches) return;
       // Never on top of the login dialog, and not for someone signed in: they
       // are already a known lead. Checked when the timer fires, so logging in
       // during the wait also counts. (The side "Enquiry" tab still works.)
@@ -44,7 +48,7 @@ export default function EnquiryPopup() {
       // Not while they are typing into a calculator or form: it stole the
       // click on "Calculate my score". Try again a little later instead.
       const active = document.activeElement;
-      if ((active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) || document.querySelector("[data-login-prompt]")) {
+      if ((active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) || !claimPopupSlot("enquiry")) {
         timerId = window.setTimeout(show, 10000);
         return;
       }
@@ -55,6 +59,14 @@ export default function EnquiryPopup() {
 
     return () => window.clearTimeout(timerId);
   }, []);
+
+  // Hold the pop-up slot while open (also when opened from the side tab), so
+  // the login prompt waits its turn; free it on close or unmount.
+  useEffect(() => {
+    if (!isVisible) return;
+    claimPopupSlot("enquiry");
+    return () => releasePopupSlot("enquiry");
+  }, [isVisible]);
 
   const handleClose = () => {
     setIsVisible(false);
