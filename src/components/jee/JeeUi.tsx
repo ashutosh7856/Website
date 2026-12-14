@@ -17,7 +17,20 @@ import { JEE_PAGES, chanceTier, josaaQuota, type ChanceTier, type JeeCrumb, type
 /** One width for the hero and everything under it, so their edges line up. */
 export const JEE_CONTAINER_CLASS = "mx-auto max-w-6xl px-4 sm:px-6 lg:px-10";
 
-export function JeeHero({ crumbs, title, lead, aside }: { crumbs: JeeCrumb[]; title: string; lead: string; aside?: ReactNode }) {
+export function JeeHero({
+  crumbs,
+  title,
+  lead,
+  aside,
+  asideOnPhones = true,
+}: {
+  crumbs: JeeCrumb[];
+  title: string;
+  lead: string;
+  aside?: ReactNode;
+  /** false: the aside shows from lg up only (the page repeats it after the tool for phones). */
+  asideOnPhones?: boolean;
+}) {
   return (
     <section className="border-b border-[#E3E7F0] bg-white">
       <div className={`${JEE_CONTAINER_CLASS} pb-8 pt-5 sm:pb-10 sm:pt-7`}>
@@ -44,7 +57,7 @@ export function JeeHero({ crumbs, title, lead, aside }: { crumbs: JeeCrumb[]; ti
             </h1>
             <p className="mt-3 max-w-2xl text-[15px] leading-7 text-slate-600 sm:text-[16px]">{lead}</p>
           </div>
-          {aside && <div className="mt-6 min-w-0 lg:mt-0">{aside}</div>}
+          {aside && <div className={`mt-6 min-w-0 lg:mt-0 ${asideOnPhones ? "" : "hidden lg:block"}`}>{aside}</div>}
         </div>
       </div>
     </section>

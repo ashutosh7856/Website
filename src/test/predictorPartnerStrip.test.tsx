@@ -258,9 +258,9 @@ describe("on every predictor page, a card in the hero, above the tool", () => {
     const { container } = renderNode(<Page />, path);
     expect(screen.queryByTestId("predictor-partner-strip")).toBeNull(); // the card replaces the strip
     const cards = screen.getAllByTestId("predictor-apply-card");
-    // The MBA tools put the tool first on phones: the hero card is desktop-only
-    // and a phone-only copy follows the tool. Everywhere else: one card.
-    const phoneCopy = exam === "mba";
+    // The MBA and JEE tools put the tool first on phones: the hero card is
+    // desktop-only and a phone-only copy follows the tool. Elsewhere: one card.
+    const phoneCopy = exam === "mba" || exam === "jee";
     expect(cards).toHaveLength(phoneCopy ? 2 : 1);
     expect(cards[0]).toHaveAttribute("data-exam", exam);
     expect(within(cards[0]).getByRole("heading", { level: 2 })).toHaveTextContent(/Get (admission help|help applying)|Free NEET counselling call/);

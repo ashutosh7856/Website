@@ -177,6 +177,7 @@ export default function JEERankPredictor() {
           title={COPY.h1}
           lead={COPY.lead}
           aside={<PredictorApplyCard exam="jee" page="jee_rank_predictor" />}
+          asideOnPhones={false}
         />
 
         <div className={`${JEE_CONTAINER_CLASS} pt-6 sm:pt-8`}>
@@ -332,6 +333,10 @@ export default function JEERankPredictor() {
                 className="mt-6"
               />
             )}
+            {/* Phones: the tool first, the partner card after it (the hero copy is desktop-only). */}
+            <div className="mt-8 lg:hidden">
+              <PredictorApplyCard exam="jee" page="jee_rank_predictor" />
+            </div>
             <JeeToolContent copy={COPY} />
           </>
         </div>

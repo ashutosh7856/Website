@@ -388,6 +388,7 @@ export default function JEECollegePredictor() {
           title={COPY.h1}
           lead={COPY.lead}
           aside={<PredictorApplyCard exam="jee" page="jee_college_predictor" />}
+          asideOnPhones={false}
         />
 
         <div className={`${JEE_CONTAINER_CLASS} pt-6 sm:pt-8`}>
@@ -860,6 +861,10 @@ export default function JEECollegePredictor() {
                 />
               </div>
             )}
+            {/* Phones: the tool first, the partner card after it (the hero copy is desktop-only). */}
+            <div className="mt-8 lg:hidden">
+              <PredictorApplyCard exam="jee" page="jee_college_predictor" />
+            </div>
             <JeeToolContent copy={COPY} />
           </>
         </div>
