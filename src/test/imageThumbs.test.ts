@@ -48,8 +48,8 @@ describe("thumbUrl", () => {
 describe("index.html fallback", () => {
   it("swaps a failed copy for the original before React's onError sees it", () => {
     const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
-    const script = html.match(/<script>\s*(document\.addEventListener\("error"[\s\S]*?)<\/script>/)?.[1];
-    expect(script).toBeTruthy();
+    const script = html.match(/<script>\s*((?:\/\/[^\n]*\n\s*)*if \(navigator\.userAgent !== "ReactSnap"\) document\.addEventListener\("error"[\s\S]*?)<\/script>/)?.[1];
+    expect(script).toBeTruthy(); // and never in the prerender, where every third-party image "fails"
     const remove = document.addEventListener.bind(document);
     let handler: EventListener | null = null;
     document.addEventListener = ((type: string, fn: EventListener, capture?: boolean) => {

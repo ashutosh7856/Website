@@ -9,7 +9,9 @@
       own onError (which would show a placeholder) and also before hydration.
     -->
     <script>
-      document.addEventListener("error", function (e) {
+      // Not in the prerender: it blocks third-party images, so every copy
+      // would "fail" there and the saved HTML would carry the originals.
+      if (navigator.userAgent !== "ReactSnap") document.addEventListener("error", function (e) {
         var t = e.target, full = t && t.tagName === "IMG" && t.getAttribute("data-full");
         if (full && t.src !== full) { e.stopPropagation(); t.removeAttribute("data-full"); t.src = full; }
       }, true);

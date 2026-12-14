@@ -14,6 +14,7 @@ import CityLocalColleges from "@/components/counselling/CityLocalColleges";
 import type { AllCounselor } from "@/types/academic";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import { nameWithCity } from "@/lib/placeName";
+import { thumbImgProps } from "@/lib/imageThumbs";
 
 const ACCENT = "#2F43F2";
 
@@ -216,7 +217,7 @@ function CounsellorCard({ c, href }: { c: AllCounselor; href: string }) {
       className="block text-left rounded-xl border border-gray-100 bg-white hover:border-[#2F43F2]/30 hover:shadow-md transition-all p-4 cursor-pointer"
     >
       <div className="flex items-center gap-3">
-        <img loading="lazy" src={img} alt={name} className="h-14 w-14 rounded-full object-cover border border-gray-100" />
+        <img loading="lazy" {...thumbImgProps(img, 56)} alt={name} className="h-14 w-14 rounded-full object-cover border border-gray-100" />
         <div className="min-w-0">
           <p className="font-bold text-gray-800 leading-snug truncate">{name}</p>
           <p className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
