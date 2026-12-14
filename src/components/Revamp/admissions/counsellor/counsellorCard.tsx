@@ -3,6 +3,7 @@ import { useState } from "react";
 import { IS_PRERENDER } from "@/lib/clientReady";
 import { Link, useNavigate } from "react-router-dom";
 import { encodeCounselorId } from "@/lib/utils";
+import { thumbImgProps } from "@/lib/imageThumbs";
 
 interface FancyCardProps {
   counsellorId: string;
@@ -95,7 +96,7 @@ export default function FancyCard({
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : undefined}
             decoding="async"
-            src={imageUrl}
+            {...thumbImgProps(imageUrl, 240)}
             alt={name}
             className="w-full md:w-55 h-33.75 md:h-52 rounded-[10px] object-cover shrink-0"
             // The prerender blocks third-party images: keep the <img> in the saved

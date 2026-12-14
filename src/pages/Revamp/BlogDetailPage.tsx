@@ -11,6 +11,7 @@ import { demoteBodyHeadings, dropRedundantLeadingHeading, extractBlogFaqs } from
 import { relatedBlogs, relatedCounsellingPage } from "@/lib/blogRelated";
 import { absoluteUrl } from "@/lib/siteUrl.mjs";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
+import { thumbBlogHtml } from "@/lib/imageThumbs";
 
 function escapeHtml(text: string): string {
   return text
@@ -126,7 +127,7 @@ export default function BlogDetailPage() {
   }, [blog?.slug, id, navigate]);
 
   const descriptionHtml = useMemo(
-    () => (blog?.description ? normalizeDescriptionToHtml(blog.description, blog.title) : ""),
+    () => (blog?.description ? thumbBlogHtml(normalizeDescriptionToHtml(blog.description, blog.title)) : ""),
     [blog?.description, blog?.title]
   );
 

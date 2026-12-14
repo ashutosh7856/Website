@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { IS_PRERENDER } from "@/lib/clientReady";
 import { Link, useNavigate } from "react-router-dom";
 import { getAuthorImageWithFallback, getAuthorProfileByName } from "@/lib/blogAuthors";
+import { thumbImgProps } from "@/lib/imageThumbs";
 
 interface BlogCardProps {
   id?: number | string;
@@ -80,7 +81,7 @@ export default function BlogCard({ id, slug, title, author, readTime, imageUrl }
             )}
             <img loading="lazy" decoding="async"
               ref={imageRef}
-              src={imageUrl}
+              {...thumbImgProps(imageUrl, 300)}
               alt={title}
               onLoadStart={() => setIsImageLoading(true)}
               onLoad={() => setIsImageLoading(false)}

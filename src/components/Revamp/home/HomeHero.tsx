@@ -24,6 +24,7 @@ import { trackEvent } from "@/lib/analytics";
 import LeadDialog from "./LeadDialog";
 import { COUNSELLORS_SNAPSHOT } from "@/data/counsellorsSnapshot";
 import { PARTNER_COLLEGES } from "@/data/partnerColleges";
+import { thumbImgProps } from "@/lib/imageThumbs";
 
 /** Real ProCounsel counsellors (best rated, with a photo) for the hero panel. */
 const FACES = [...COUNSELLORS_SNAPSHOT]
@@ -231,7 +232,7 @@ export default function HomeHero() {
                 {FACES.map((c) => (
                   <img
                     key={c.counsellorId}
-                    src={c.photoUrl}
+                    {...thumbImgProps(c.photoUrl, 48)}
                     alt={`${c.firstName} ${c.lastName}, ProCounsel counsellor`}
                     width={48}
                     height={48}

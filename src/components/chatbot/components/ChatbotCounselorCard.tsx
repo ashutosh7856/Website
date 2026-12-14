@@ -4,6 +4,7 @@ import type { AllCounselor, CounselorDetails } from "@/types/academic";
 import { Star } from "lucide-react";
 import { useState } from "react";
 import AppointmentCard from "@/components/appointment-cards/AppointmentCard";
+import { thumbImgProps } from "@/lib/imageThumbs";
 
 interface ChatbotCounselorCardProps {
   counselor: AllCounselor;
@@ -37,7 +38,7 @@ export function ChatbotCounselorCard({ counselor }: ChatbotCounselorCardProps) {
       <div className="bg-[#141414] rounded-2xl px-3 md:px-4 pt-3 md:pt-4 pb-4 border-[#6C6969] border-[1px] w-[320px] md:w-[380px] h-[92px]">
         <div className="flex gap-2 md:gap-3 text-[#6C6969] font-sans">
           <img loading="lazy" decoding="async"
-            src={counselor?.photoUrlSmall || fallback}
+            {...thumbImgProps(counselor?.photoUrlSmall || fallback, 48)}
             alt={fullName}
             className="w-10 h-10 md:w-12 md:h-12 rounded-full border-[#6C6969] border-[1px] shrink-0"
             onError={(e) => {

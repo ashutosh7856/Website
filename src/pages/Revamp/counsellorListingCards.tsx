@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { CounselorCardSkeleton } from '@/components/skeletons/CounselorSkeletons';
 import FancyCard from '@/components/Revamp/admissions/counsellor/counsellorCard';
+import { thumbImgProps } from "@/lib/imageThumbs";
 
 interface ListingCounsellor {
     id: string;
@@ -73,7 +74,7 @@ const MobileCounselorCard = ({
             <div className="absolute inset-0 z-10 box-border flex flex-row gap-2 p-3">
                 <div className="relative h-full w-[42%] max-w-35 shrink-0 overflow-hidden rounded-[10px] bg-[#F5F5F7]">
                     {counsellor.imageUrl && (
-                        <img loading="lazy" decoding="async" src={counsellor.imageUrl} alt={counsellor.name} className="h-full w-full object-cover" />
+                        <img loading="lazy" decoding="async" {...thumbImgProps(counsellor.imageUrl, 140)} alt={counsellor.name} className="h-full w-full object-cover" />
                     )}
 
                     {counsellor.rating > 0 && (

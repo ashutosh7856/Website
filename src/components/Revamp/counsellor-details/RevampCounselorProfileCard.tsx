@@ -6,6 +6,7 @@ import { Bookmark, Lock, Star, Share2, Check, MessageCircle, Phone } from 'lucid
 import { useState } from 'react';
 import { encodeCounselorId } from '@/lib/utils';
 import toast from 'react-hot-toast';
+import { thumbImgProps } from "@/lib/imageThumbs";
 
 type Props = {
   counselor: CounselorDetails;
@@ -70,7 +71,7 @@ export function RevampCounselorProfileCard({
       <div className="flex flex-row items-start gap-3 sm:gap-4 relative">
         <div className="relative shrink-0">
           <img loading="lazy" decoding="async"
-            src={imageUrl}
+            {...thumbImgProps(imageUrl, 120)}
             alt={fullName}
             className="w-[96px] h-[96px] sm:w-[119px] sm:h-[119px] rounded-[8px] border border-[#EFEFEF] object-cover"
           />
